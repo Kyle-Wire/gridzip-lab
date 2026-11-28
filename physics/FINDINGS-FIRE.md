@@ -701,3 +701,30 @@ conifer stands the formula was fitted on, and embers rose 40 to 60 times on East
 Tubbs, which drives the house counts. Leads for a new amendment, compressor first: the crown rate only where the
 stand is conifer (LANDFIRE existing vegetation type), held to the fitted range at its edges; and the ember source
 tied to the crown fraction rather than to intensity alone.
+
+## A26 (model runs): conifer-only Cruz rate held to its fitted range (C2), with and without H3(2.44) (28 Nov 2026)
+
+Runs FireSim 97b9969 to eba9990 (E0 priors, HRRR as analysed, 3 seeds, Tubbs 2; East Troublesome C2 scored on the
+two seeds that finished inside the cap). Term step: `cruz_conifer_held` found when planted, not named (as
+predicted).
+
+| | E0 | C2 | C2+H3(2.44) |
+|---|---|---|---|
+| East Troublesome ratio 12.3 / 23.7 / 36.8 h | 0.29 / 0.30 / 0.36 | 0.53 / 0.83 / 1.04 | 0.53 / 0.83 / 0.97 |
+| East Troublesome overlap at 12.3 h / A8 / houses (618) | 0.272 / 3.49 / 74 | 0.441 / 3.03 / 664 | 0.441 / 3.10 / 671 |
+| Tubbs ratio at 42.98 h / overlap / A8 | 1.86 / 0.44 / 4.08 | 2.44 / 0.34 / 4.84 | 1.71 / 0.47 / 3.60 |
+| Marshall overlap at 2.95 h / end ratio / A8 | 0.461 / 2.35 / 2.45 | 0.406 / 0.88 / 2.39 | 0.406 / 0.88 / 1.95 |
+| Camp ratio at 20.08 h / A8 (C2 = C2+H3 on Camp) | 1.33 / 3.02 | 3.17 / 5.65 | same |
+
+By A26's fixed rule C2+H3 is **not kept**, for two reasons: Camp's last ratio moves away from 1 (1.33 to 3.17)
+and its A8 is worse by 2.6; and Marshall's overlap at its first mapped time drops by 0.055, over the 0.02 allowed
+(C2 changes Marshall's first three hours slightly through its few conifer cells). C2 alone fails A25's rule on
+Camp and Tubbs. Predictions: East Troublesome (0.5 to 0.9 at 12.3 h), Camp (2 to 4) and Marshall right; Tubbs
+wrong (3 to 6 predicted, 1.71 came out).
+
+What it shows: the timber miss is solved in kind. East Troublesome runs at the right pace and size for the first
+time (1.04 at 36.8 h, houses 664 against 618, house AUC 0.50 to 0.72), with spotting 20 times E0 against C1's 40
+to 60. Tubbs and Marshall are their best yet with the after-wind hold. Camp is now the one fire that fails: its
+1-h moisture is under Cruz's 7 % floor in every torching cell, so the held rate is the formula's edge everywhere,
+and its spotting is 2.3 times E0. The next lead (coordinator's, written in A26): the ember source tied to the
+crown fraction rather than to fireline intensity, compressor first, under its own amendment.
