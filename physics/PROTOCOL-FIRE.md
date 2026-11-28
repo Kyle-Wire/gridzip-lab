@@ -872,3 +872,49 @@ conifer timber models below (East Troublesome 0.92, Tubbs 0.79, Marshall 0.65, C
   2 to 4); Tubbs C2+H3 3 to 6 at 43 h; Marshall C2+H3 within 0.1 of H3(2.44)'s 0.96. So the candidate is predicted
   **not** kept, failing on Camp and Tubbs. Spot fires stay several times E0's wherever C2 crowns, which, if so,
   points to the coordinator's other lead (the ember source tied to the crown fraction), under its own amendment.
+
+### A27 (28 Nov 2026, 3:10 PM ET): embers counted by the fuel a cell burns, not by its crown rate (E1), on C2+H3(2.44)
+
+Seen: every A26 result and the coordinator's verdict (C2+H3(2.44) not kept, on Camp's last ratio 3.17 and on Marshall's
+first-time overlap 0.461 to 0.415). Also seen, as inputs only, on the A26 runs' own fields (no A27 run): the share of
+scored points where the model crowned in the hour it arrived (Camp C2 0.48, East Troublesome C2+H3 0.27, Tubbs C2+H3
+0.40, Marshall C2+H3 0.007) and, there, fli / fli_ember (below): median 19, 19, 13 (10th to 90th percentile about 4 to 34).
+- What sets ember numbers now (FireSim `firesim/embers.py`, read in full): each solver cell, once, in the step it burns,
+  throws Poisson(gen · I · A) effective embers, I the cell's fireline intensity in MW/m (none under fli_min = 500 kW/m),
+  A the cell area, gen = 2e-5 per m2 per MW/m (an uncalibrated prior, never sourced). Throw distance is lognormal with
+  median d_med · (I / 10)^0.4 · (u / 10); each landing on unburned fuel lights with p_ign = 0.3. In a torching cell
+  `firesim/landscape.py` sets I = (H_surface + CFL · H · CFB) · R_final / 60, so under C2 the count grows with the Cruz
+  rate R_final as well as with the canopy fuel burned: a crowning cell throws R_final / R_surface times what the same
+  fuel would at the surface rate (the 13 to 19 above). That is where C2's 2 to 20 times E0's spot fires come from.
+- Source (opened, CC BY 4.0): Thompson, Yip, Koo, Linn, Marshall, Refai and Schroeder 2022, "Quantifying firebrand
+  production and transport using the acoustic analysis of in-fire cameras", Fire Technology 58: 1617-1638
+  (doi 10.1007/s10694-021-01194-y), an experimental boreal spruce crown fire (head fire intensity about 43,000 kW/m).
+  They give production as a number per mass of fuel consumed, "the rate of firebrand production per unit of consumed
+  canopy biomass" (sec. 2.3): 59 per kg of canopy fine fuel averaged over the source area, 643 per kg at the peak
+  shower. Their discussion also notes an "expected non-linear increase in firebrand production and travel with
+  increasing fireline intensity" from other studies, which is a limit stated now: they measured one fire.
+- Setting E1 (`--ember-source fuel`): the count is set by the fuel the cell consumes, per Thompson et al.: in a torching
+  cell I_n = (H_surface + CFL · H · CFB) · R_surface / 60, the same fuel at the surface rate; everywhere else I_n = I.
+  So surface cells throw exactly what they do in E0, and a crowning cell throws in proportion to (surface + canopy
+  fuel burned), as the per-kg relation says, without the extra R_final / R_surface. Throw distance still uses I. No
+  new constant; gen, fli_min, p_ign stay E0's priors (their 59 or 643 per kg are not used as numbers: our embers are
+  "effective" ones, and which share of firebrands can light fuel is not in the paper). The held edge zeroes I_n as I.
+- Compressor first: tables from the A26 runs the setting changes (ET, Tubbs, Marshall C2+H3(2.44); Camp C2), suffix
+  `_a27`, with `t12_ember_xs`: ln(I / I_n) in the cell's model arrival hour (0 where it did not crown), summed upwind
+  along the window-mean wind with weight e^(-x/L), L = 100, 300, 1000, 3000 m, as the `ember` column. Term
+  `ember_rate_excess` = b · that sum (knots over L). T2o and T2, A21's thinning, four fires, leave one out, planted check
+  first. Predicted: named on T2o with b > 0 (too far where the crown rate inflated the embers upwind), not transferring
+  to Marshall (almost no crowning there).
+- Runs (C2+H3(2.44)'s command line plus `--ember-source fuel`; 115-minute cap; partial results): East Troublesome,
+  Tubbs, Marshall C2+H3(2.44)+E1; Camp C2+E1 (no wind-event cut).
+- Rule, fixed now, same shape as A26's, against E0: kept only if on every fire the area ratio at the last mapped time
+  moves toward 1 or does not move away by more than 0.1, East Troublesome's ratio moves toward 1 at every mapped time,
+  the first mapped time's overlap is not worse by more than 0.02 on every fire (Marshall: E0 0.461; Tubbs: the 5.5 h
+  outside-share not higher by more than 0.02), and A8 improves on at least two fires with none worse by more than 0.1.
+  Also read, not for the rule: each fire against its own A26 run (what E1 alone does).
+- Predicted: embers in crowning cells fall by about the medians above; spot fires on Camp and East Troublesome fall to
+  0.5 to 1.5 times E0's. Camp's last ratio 1.8 to 2.8 (down from 3.17, still more than 0.1 above E0's 1.33: the C2 rate
+  itself still runs fast in Camp's dry conifer); East Troublesome 0.8 to 1.05 at 36.8 h (some of C2's gain was spotting),
+  first-time overlap within 0.03 of 0.42; Tubbs 1.5 to 1.7 at 43 h; Marshall within 0.02 of C2+H3 on every number, so its
+  first-time overlap stays about 0.415. So **not kept**, failing on Marshall's first-time overlap (C2's, untouched by E1)
+  and on Camp's last ratio and A8.
