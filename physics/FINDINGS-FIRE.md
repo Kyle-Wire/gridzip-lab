@@ -768,3 +768,42 @@ crown spotting that the fuel-burned count does not give it (its runs in the real
 spotting kilometres ahead). Leads for a new amendment, compressor first: (1) on Camp, the dead-moisture term T2o named
 here (too far where it is driest) alongside the C2 rate held at its 7 % floor; (2) on East Troublesome, throw distance
 for crown embers lofted by the plume (Albini-style lofting height from crown flame length) rather than more embers.
+
+## A28 (model runs): embers counted by fuel mass consumed, no rate in the count (E2), on C2+H3(2.44) (28 Nov 2026)
+
+Runs FireSim 8770ece and on (E0 priors, HRRR as analysed, 3 seeds, Tubbs 2; Camp C2+E2, no wind-event cut; outputs
+143ade0, 174c613, 5b29f9d, 97bf9ce). R_ref by A28's rule, fixed before any E2 run: 10.552 m/min (per-fire medians Camp
+3.51, Tubbs 4.08, Marshall 21.90, East Troublesome 4.22). Because Marshall's fast grass pulls the equal-weight pooled
+median far above the other three fires' own, E2 gives a median surface cell about 2.5 to 3 times its E0 count on Camp,
+Tubbs and East Troublesome and about 0.5 times on Marshall. Compressor step (tables from the A27 runs, 0f54de0):
+`ember_mass_gap` **not named** on T2o or T2 (planted checks pass, noise twin names nothing). On T2 the best model holding
+it is 16.6 bits behind the winner, with b = +0.33, the opposite sign to the b < 0 predicted. Prediction wrong.
+
+| | E0 | A27 (E1) | A28 (E2) |
+|---|---|---|---|
+| Marshall ratio 2.95 / 15.27 h | 0.68 / 2.35 | 0.74 / 1.03 | 0.59 / 0.89 |
+| Marshall first-time overlap / A8 / houses (1,196) / AUC | 0.461 / 2.45 / 2,570 / 0.837 | 0.446 / 2.09 / 2,048 / 0.819 | 0.419 / 1.77 / 1,195 / 0.834 |
+| Tubbs ratio 42.98 h / overlap / 5.5 h outside-share | 1.86 / 0.437 / 0.18 | 1.46 / 0.498 / 0.084, 0.169 | 1.53 / 0.504 / 0.135, 0.151 |
+| Tubbs A8 / houses (5,185) | 4.13 / 11,619 | 3.02 / 6,207 | 3.22 / 8,314 |
+| Camp ratio 20.08 h / first overlap / A8 / houses (16,493) | 1.33 / 0.106 / 3.02 / 14,172 | 1.92 / 0.134 / 3.82 / 16,376 | 2.52 / 0.136 / 4.79 / 17,263 |
+| East Troublesome ratio 12.3 / 23.7 / 36.8 h | 0.29 / 0.30 / 0.36 | 0.30 / 0.34 / 0.38 | 0.32 / 0.38 / 0.44 |
+| East Troublesome A8 / houses (618) / AUC | 3.49 / 74 / 0.50 | 3.38 / 129 / 0.54 | 3.11 / 152 / 0.56 |
+| Spot fires, late hour (Marshall h14 seed mean / Camp h24 / ET h43) | 1,300 / 34,700 / 1,350 | 780 / 27,300 / 670 | 410 / 39,800 / 2,140 |
+
+By A28's fixed rule C2+H3+E2 is **not kept**, on three clauses: Camp's last ratio moves away from 1 (1.33 to 2.52), Camp's
+A8 is worse by 1.77, and Marshall's first-time overlap falls by 0.042 (over the 0.02 allowed). East Troublesome moves
+toward 1 at every time and A8 improves on Marshall, Tubbs and East Troublesome. Predictions: Camp 1.5 to 1.9 wrong (2.52:
+E2 raised Camp's embers, because R_ref sits three times above Camp's own surface rate, which A28 did not foresee);
+East Troublesome 0.5 to 0.9 wrong (0.44; spot fires 2.3 to 4.7 times A27 against 3 to 10 predicted); Tubbs 1.3 to 1.6
+right; Marshall 0.7 to 1.0 right, with the house risk predicted not seen (1,195 houses against 1,196 observed, its
+best house count yet).
+
+What A26 to A28 show together: the ember count moves Camp and East Troublesome together, both up or both down, so no
+choice of ember source fixes both. East Troublesome gains only about 0.06 for each doubling of its spot fires, while
+Camp gains about 0.6. Camp's overrun is the C2 rate in its dry fuel (1-h moisture under Cruz's 7 % floor everywhere),
+not its embers. East Troublesome's remaining miss is not ember numbers either: with C2's rate and no ember inflation
+it stays near 0.4, so the run it misses is spread, not spotting count. Leads, each under its own amendment, compressor
+first: (1) Camp: where C2 is used outside its moisture range, return to the R91 rate (a range limit, not a new fit);
+(2) East Troublesome: the overnight run (hours 12 to 27) under the wind aloft and the dry, warm night, which the T2
+search has named as wind every time (`wind_speed` +0.40 here); (3) keep E1 as the ember source for both, the only
+setting that moved every fire's house count toward observed.
