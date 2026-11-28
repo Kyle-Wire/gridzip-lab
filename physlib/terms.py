@@ -340,4 +340,11 @@ FIRE += [
          "in conifer timber, where the Cruz et al. 2005 rate held to its fitted range is fast, the model is too slow (b<0) or too fast (b>0)",
          ("crown_c2",), lambda c: c["crown_c2"], group="crownc2"),
 ]
+# PROTOCOL-FIRE amendment A27: ember_xs[:, j] = Σ upwind ln(I / I_n) e^(−x/L_j) / Σ e^(−x/L_j), I the model's fireline
+# intensity and I_n the same fuel at the surface rate, in each cell's model arrival hour (0 where it did not crown).
+FIRE += [
+    Term("ember_rate_excess", "fire", "b · Σ_upwind ln(I / I_n) e^(−x/L) / Σ e^(−x/L)",
+         "where crowning cells upwind threw embers by their crown rate rather than the fuel they burned, the model runs too far (b>0)",
+         ("ember_xs", "ember_L"), lambda c: _knots(c, "ember_xs", "ember_L"), family=(100.0, 3000.0, True), group="emberx", unit="m"),
+]
 DOMAINS["fire"] = FIRE
