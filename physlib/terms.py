@@ -347,4 +347,12 @@ FIRE += [
          "where crowning cells upwind threw embers by their crown rate rather than the fuel they burned, the model runs too far (b>0)",
          ("ember_xs", "ember_L"), lambda c: _knots(c, "ember_xs", "ember_L"), family=(100.0, 3000.0, True), group="emberx", unit="m"),
 ]
+# PROTOCOL-FIRE amendment A28: ember_mass[:, j] = Σ upwind ln(I_n,E2 / I_n,E1) e^(−x/L_j) / Σ e^(−x/L_j), with I_n,E2 = heat
+# per area · R_ref / 60 and I_n,E1 = heat per area · R_surface / 60 (so the log is ln(R_ref / R_surface)), in each cell's
+# model arrival hour, 0 under fli_min (FireSim scripts/error_table.py --r-ref).
+FIRE += [
+    Term("ember_mass_gap", "fire", "b · Σ_upwind ln(I_n,E2 / I_n,E1) e^(−x/L) / Σ e^(−x/L)",
+         "where counting embers by fuel mass (E2) would throw more upwind than counting by surface-rate intensity (E1), the model falls short (b<0)",
+         ("ember_mass", "ember_L"), lambda c: _knots(c, "ember_mass", "ember_L"), family=(100.0, 3000.0, True), group="embermass", unit="m"),
+]
 DOMAINS["fire"] = FIRE

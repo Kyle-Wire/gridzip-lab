@@ -1,0 +1,1015 @@
+{
+ "thin": 5,
+ "thinning": null,
+ "protocol": "PROTOCOL-FIRE A18",
+ "tables": {
+  "Camp": {
+   "fire": "Camp 2018",
+   "run": "camp_M3_24h_hrrr_g0_road0_E0_C2E1_ens3",
+   "firesim_commit": "0c5363c88045195cdf8040d894d192a3f7f6c54c",
+   "hours": 24.0,
+   "t_end_min": 1205.0,
+   "step_m": 300.0,
+   "points": 7987,
+   "blocks": 1202,
+   "ember_L": [
+    100.0,
+    300.0,
+    1000.0,
+    3000.0
+   ],
+   "gap_d": [
+    3.0,
+    5.0,
+    7.5,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "outlines": [
+    201.0,
+    417.0,
+    567.0,
+    1205.0
+   ],
+   "passes": [],
+   "has_850": true,
+   "has_700": true,
+   "has_model_terrain": false,
+   "wind_event_cut_hour": 24,
+   "box_u10": [
+    6.2,
+    6.91,
+    7.95,
+    7.87,
+    7.06,
+    6.61,
+    6.61,
+    5.7,
+    5.84,
+    5.8,
+    5.31,
+    5.61,
+    5.62,
+    5.76,
+    5.46,
+    5.33,
+    5.14,
+    5.29,
+    5.08,
+    5.04,
+    4.62,
+    4.34,
+    4.2,
+    3.97
+   ]
+  },
+  "Tubbs": {
+   "fire": "Tubbs 2017",
+   "run": "tubbs_M3_44h_hrrr_g0_road0_E0_C2H3E1",
+   "firesim_commit": "e6068efb763093d7b3247f75abb49af656f62591",
+   "hours": 44.0,
+   "t_end_min": 2579.0,
+   "step_m": 300.0,
+   "points": 2253,
+   "blocks": 962,
+   "ember_L": [
+    100.0,
+    300.0,
+    1000.0,
+    3000.0
+   ],
+   "gap_d": [
+    3.0,
+    5.0,
+    7.5,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "outlines": [
+    2115.0,
+    2454.0,
+    2579.0
+   ],
+   "passes": [
+    330.0,
+    910.0,
+    1010.0,
+    1750.0,
+    2430.0
+   ],
+   "has_850": true,
+   "has_700": true,
+   "has_model_terrain": false,
+   "wind_event_cut_hour": 17,
+   "box_u10": [
+    6.95,
+    7.66,
+    7.89,
+    8.72,
+    8.68,
+    7.89,
+    7.43,
+    6.41,
+    4.43,
+    3.75,
+    3.12,
+    3.6,
+    4.2,
+    4.68,
+    5.18,
+    4.37,
+    3.19,
+    2.91,
+    2.5,
+    2.65,
+    2.19,
+    1.59,
+    1.44,
+    1.73,
+    1.79,
+    1.7,
+    1.63,
+    1.77,
+    1.84,
+    2.05,
+    2.13,
+    2.11,
+    2.13,
+    2.08,
+    1.89,
+    1.23,
+    1.05,
+    1.14,
+    1.22,
+    1.91,
+    2.97,
+    3.7,
+    4.19,
+    3.85
+   ]
+  },
+  "Marshall": {
+   "fire": "Marshall 2021",
+   "run": "marshall_M3_14h_hrrr_g0_road0_E0_C2H3E1_ens3",
+   "firesim_commit": "54682abf161e5ed58fc1c47272f2d0eb055e41b9",
+   "hours": 14.0,
+   "t_end_min": 177.0,
+   "step_m": 300.0,
+   "points": 275,
+   "blocks": 446,
+   "ember_L": [
+    100.0,
+    300.0,
+    1000.0,
+    3000.0
+   ],
+   "gap_d": [
+    3.0,
+    5.0,
+    7.5,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "outlines": [
+    177.0
+   ],
+   "passes": [],
+   "has_850": true,
+   "has_700": true,
+   "has_model_terrain": true,
+   "wind_event_cut_hour": 6,
+   "box_u10": [
+    13.9,
+    14.43,
+    14.93,
+    13.73,
+    11.78,
+    4.76,
+    3.16,
+    5.22,
+    5.14,
+    4.27,
+    4.34,
+    5.25,
+    5.51,
+    4.38
+   ]
+  },
+  "EastTroublesome": {
+   "fire": "East Troublesome 2020 (run of 21-23 Oct)",
+   "run": "et_M3_43h_hrrr_g0_road0_E0_C2H3E1_ens3",
+   "firesim_commit": "32fec61ce3954cc1353c6d5a4ab2628a04c7d821",
+   "hours": 43.0,
+   "t_end_min": 2210.0,
+   "step_m": 300.0,
+   "points": 7469,
+   "blocks": 302,
+   "ember_L": [
+    100.0,
+    300.0,
+    1000.0,
+    3000.0
+   ],
+   "gap_d": [
+    3.0,
+    5.0,
+    7.5,
+    10.0,
+    15.0,
+    20.0,
+    30.0
+   ],
+   "outlines": [
+    739.0,
+    1421.0,
+    2210.0
+   ],
+   "passes": [],
+   "has_850": true,
+   "has_700": true,
+   "has_model_terrain": true,
+   "wind_event_cut_hour": 27,
+   "box_u10": [
+    9.78,
+    9.2,
+    7.71,
+    6.06,
+    4.84,
+    4.63,
+    4.84,
+    4.75,
+    5.0,
+    5.46,
+    5.69,
+    5.84,
+    6.06,
+    5.69,
+    5.5,
+    5.88,
+    5.58,
+    5.34,
+    6.33,
+    7.15,
+    8.36,
+    8.71,
+    8.63,
+    8.12,
+    7.13,
+    6.05,
+    4.91,
+    3.22,
+    2.36,
+    2.07,
+    2.16,
+    2.28,
+    2.42,
+    2.63,
+    2.69,
+    2.89,
+    3.06,
+    3.07,
+    3.04,
+    2.97,
+    2.94,
+    2.81,
+    3.06
+   ]
+  }
+ },
+ "T2o": {
+  "n": 414,
+  "n_by_fire": {
+   "Camp": 264,
+   "Tubbs": 75,
+   "Marshall": 7,
+   "EastTroublesome": 68
+  },
+  "level": {
+   "Camp": 0.5568181818181818,
+   "Tubbs": 0.3466666666666667,
+   "Marshall": 0.2857142857142857,
+   "EastTroublesome": 0.38235294117647056
+  },
+  "spread": {
+   "Camp": 0.4967612044180544,
+   "Tubbs": 0.47590848793532653,
+   "Marshall": 0.45175395145262565,
+   "EastTroublesome": 0.4859621071134796
+  },
+  "inputs": [
+   "aloft",
+   "back",
+   "bld100",
+   "calm",
+   "crew",
+   "dry",
+   "edge_age",
+   "ember",
+   "ember_mass",
+   "flank",
+   "held",
+   "heldx",
+   "late",
+   "lee1",
+   "lee5",
+   "line_canopy",
+   "line_developed",
+   "line_grass",
+   "line_nonburn",
+   "line_shrub",
+   "line_slope_any",
+   "line_slope_run",
+   "line_timber",
+   "lndist",
+   "lnroad",
+   "lnu",
+   "moist",
+   "night",
+   "rh",
+   "run",
+   "slow"
+  ],
+  "planted": {
+   "noise_only": {
+    "named": [],
+    "pass": true
+   },
+   "wind": {
+    "planted": "wind_speed",
+    "named": [
+     "wind_speed"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "lee": {
+    "planted": "lee_descent_5km",
+    "named": [
+     "lee_descent_5km"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "calm": {
+    "planted": "calm_share",
+    "named": [
+     "calm_share"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "ember": {
+    "planted": "ember",
+    "named": [
+     "ember"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "flank": {
+    "planted": "flank_spread",
+    "named": [
+     "flank_spread"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "late": {
+    "planted": "late_arrival",
+    "named": [
+     "late_arrival"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "slow": {
+    "planted": "slow_edge",
+    "named": [
+     "slow_edge"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "held": {
+    "planted": "held_edge",
+    "named": [
+     "held_edge"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "crown": {
+    "planted": "dry_crown",
+    "named": [
+     "dry_crown"
+    ],
+    "pass": true,
+    "extra_groups": []
+   },
+   "embermass": {
+    "planted": "ember_mass_gap",
+    "named": [
+     "ember_mass_gap"
+    ],
+    "pass": true,
+    "extra_groups": []
+   }
+  },
+  "winner": [
+   "wind_run",
+   "fuel_timber",
+   "canopy_cover"
+  ],
+  "coef": {
+   "level": 4.763647347556883e-17,
+   "wind_run": -0.283249048726061,
+   "fuel_timber": -1.2090360097822888,
+   "canopy_cover": 2.8901614487332603
+  },
+  "alpha": {},
+  "bits_saved_per_reading": 0.18039406172061723,
+  "sd_before": 0.5,
+  "sd_after": 0.40625,
+  "holdout": [
+   {
+    "fold": "fit the others, test Camp",
+    "formula_bpr": 3.1185929182292895,
+    "one_correction_bpr": 3.0493618212298386,
+    "transfers": false
+   },
+   {
+    "fold": "fit the others, test Tubbs",
+    "formula_bpr": 2.9460751205132665,
+    "one_correction_bpr": 3.006925772906793,
+    "transfers": true
+   },
+   {
+    "fold": "fit the others, test Marshall",
+    "formula_bpr": 4.117510995784206,
+    "one_correction_bpr": 2.9174290565972414,
+    "transfers": false
+   },
+   {
+    "fold": "fit the others, test EastTroublesome",
+    "formula_bpr": 3.704882032626076,
+    "one_correction_bpr": 3.048036802323584,
+    "transfers": false
+   }
+  ],
+  "transfers": false,
+  "ladder": [
+   {
+    "terms": [],
+    "structure_bits": 9.044394119358454,
+    "param_bits": 20.0,
+    "residual_bits": 1260.040648460188,
+    "total_bits": 1289.0850425795466,
+    "bits_per_reading": 3.1137319869071174,
+    "n": 414,
+    "sd": 0.5,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17
+    },
+    "alpha": {},
+    "added": "one correction"
+   },
+   {
+    "terms": [
+     "canopy_cover"
+    ],
+    "structure_bits": 20.13318235807536,
+    "param_bits": 24.0,
+    "residual_bits": 1186.5307345725596,
+    "total_bits": 1230.663916930635,
+    "bits_per_reading": 2.9726181568372825,
+    "n": 414,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17,
+     "canopy_cover": 1.5963862244888147
+    },
+    "alpha": {},
+    "added": "canopy_cover"
+   },
+   {
+    "terms": [
+     "canopy_cover",
+     "fuel_timber"
+    ],
+    "structure_bits": 30.221970596792268,
+    "param_bits": 28.0,
+    "residual_bits": 1157.234442654754,
+    "total_bits": 1215.4564132515463,
+    "bits_per_reading": 2.9358850561631553,
+    "n": 414,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17,
+     "canopy_cover": 2.9860948172598576,
+     "fuel_timber": -1.0908532831815427
+    },
+    "alpha": {},
+    "added": "fuel_timber"
+   },
+   {
+    "terms": [
+     "canopy_cover",
+     "fuel_timber",
+     "wind_run"
+    ],
+    "structure_bits": 43.310758835509176,
+    "param_bits": 36.0,
+    "residual_bits": 1135.091142191702,
+    "total_bits": 1214.4019010272111,
+    "bits_per_reading": 2.9333379251865,
+    "n": 414,
+    "sd": 0.40625,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17,
+     "canopy_cover": 2.890161448733263,
+     "fuel_timber": -1.2090360097822899,
+     "wind_run": -0.2832490487260603
+    },
+    "alpha": {},
+    "added": "wind_run"
+   }
+  ],
+  "ranked": [
+   {
+    "terms": [
+     "wind_run",
+     "fuel_timber",
+     "canopy_cover"
+    ],
+    "structure_bits": 43.310758835509176,
+    "param_bits": 36.0,
+    "residual_bits": 1135.091142191702,
+    "total_bits": 1214.4019010272111,
+    "bits_per_reading": 2.9333379251865,
+    "n": 414,
+    "sd": 0.40625,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17,
+     "wind_run": -0.283249048726061,
+     "fuel_timber": -1.2090360097822888,
+     "canopy_cover": 2.8901614487332603
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "fuel_timber",
+     "canopy_cover"
+    ],
+    "structure_bits": 30.221970596792268,
+    "param_bits": 28.0,
+    "residual_bits": 1157.234442654754,
+    "total_bits": 1215.4564132515463,
+    "bits_per_reading": 2.9358850561631553,
+    "n": 414,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17,
+     "fuel_timber": -1.0908532831815416,
+     "canopy_cover": 2.986094817259858
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "fuel_timber",
+     "canopy_cover",
+     "backing_spread"
+    ],
+    "structure_bits": 43.310758835509176,
+    "param_bits": 36.0,
+    "residual_bits": 1141.1042497367764,
+    "total_bits": 1220.4150085722856,
+    "bits_per_reading": 2.9478623395465835,
+    "n": 414,
+    "sd": 0.40625,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17,
+     "fuel_timber": -1.177967938956069,
+     "canopy_cover": 2.9047725054183244,
+     "backing_spread": 0.3059025021015534
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "wind_run",
+     "fuel_timber",
+     "canopy_cover",
+     "slope_run"
+    ],
+    "structure_bits": 53.39954707422608,
+    "param_bits": 42.0,
+    "residual_bits": 1125.2241927689408,
+    "total_bits": 1220.623739843167,
+    "bits_per_reading": 2.9483665213603065,
+    "n": 414,
+    "sd": 0.40625,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17,
+     "wind_run": -0.31850946287647663,
+     "fuel_timber": -1.3517394644327407,
+     "canopy_cover": 3.111102375735355,
+     "slope_run": -1.7193890291246123
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "crew_hours",
+     "fuel_timber",
+     "canopy_cover",
+     "late_arrival"
+    ],
+    "structure_bits": 53.39954707422608,
+    "param_bits": 44.0,
+    "residual_bits": 1126.1280366429019,
+    "total_bits": 1223.527583717128,
+    "bits_per_reading": 2.955380636997894,
+    "n": 414,
+    "sd": 0.40625,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 4.763647347556883e-17,
+     "crew_hours": 0.017270805953602912,
+     "fuel_timber": -1.0176366441437623,
+     "canopy_cover": 2.731229784257602,
+     "late_arrival": 0.5590871679867337
+    },
+    "alpha": {}
+   }
+  ],
+  "verdict": [
+   [
+    "wind_run",
+    "named; no look-alike within 10:1"
+   ],
+   [
+    "fuel_timber",
+    "named; no look-alike within 10:1"
+   ],
+   [
+    "canopy_cover",
+    "named; no look-alike within 10:1"
+   ]
+  ],
+  "bootstrap": {
+   "B": 30,
+   "selected": {
+    "canopy_cover": 0.9666666666666667,
+    "fuel": 0.8,
+    "late": 0.3333333333333333,
+    "wind_run": 0.3,
+    "crew": 0.2,
+    "moisture": 0.16666666666666666,
+    "flank": 0.1,
+    "slope": 0.06666666666666667,
+    "night_share": 0.06666666666666667,
+    "wind": 0.03333333333333333,
+    "embermass": 0.03333333333333333,
+    "ember": 0.03333333333333333,
+    "slow": 0.03333333333333333,
+    "barrier": 0.03333333333333333
+   },
+   "coef_90": {
+    "wind_run": [
+     -0.3700620339812908,
+     -0.18070613448287334
+    ],
+    "fuel_timber": [
+     -1.6456037810962403,
+     -0.7438771039375502
+    ],
+    "canopy_cover": [
+     2.264849268502928,
+     3.3159831647778595
+    ]
+   }
+  },
+  "lookalikes": {
+   "wind_run": [],
+   "fuel_timber": [],
+   "canopy_cover": []
+  },
+  "neighbour": {
+   "gain": 0.43282042233602946,
+   "where": "all inputs",
+   "null_95": -0.07129703620987501,
+   "p": 0.01,
+   "structure_left": true
+  },
+  "null_bits_saved": {
+   "max": 0.0,
+   "mean": 0.0,
+   "all": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "terms_meta": {
+   "wind_speed": {
+    "formula": "\u03b2 \u00b7 ln U\u2081\u2080",
+    "meaning": "spread responds to wind more (\u03b2<0 in T1) or less than the model says, or the wind input is biased where it is strong",
+    "physics": true,
+    "unit": ""
+   },
+   "wind_aloft": {
+    "formula": "\u03b2 \u00b7 ln(U\u2088\u2085\u2080 / U\u2081\u2080)",
+    "meaning": "strong wind aloft that the surface analysis does not bring down to the fire",
+    "physics": true,
+    "unit": ""
+   },
+   "lee_descent_1km": {
+    "formula": "b \u00b7 (z upwind at 1 km \u2212 z)",
+    "meaning": "downslope wind: ground falling along the wind aloft",
+    "physics": true,
+    "unit": ""
+   },
+   "lee_descent_5km": {
+    "formula": "b \u00b7 (z upwind at 5 km \u2212 z)",
+    "meaning": "downslope windstorm on the lee of a ridge",
+    "physics": true,
+    "unit": ""
+   },
+   "wind_run": {
+    "formula": "b \u00b7 cos(wind, line from ignition)",
+    "meaning": "heading against flanking and backing spread is out of balance",
+    "physics": true,
+    "unit": ""
+   },
+   "calm_share": {
+    "formula": "b \u00b7 share of hours with U\u2081\u2080 < 2 m/s",
+    "meaning": "creep and burnout in calm air (the model keeps a fire alive, or kills it, in light wind)",
+    "physics": true,
+    "unit": ""
+   },
+   "night_share": {
+    "formula": "b \u00b7 share of hours at night",
+    "meaning": "night recovery of moisture and stable air",
+    "physics": true,
+    "unit": ""
+   },
+   "crew_hours": {
+    "formula": "b \u00b7 daylight hours after hour 9",
+    "meaning": "suppression: crews hold lines once they are in place",
+    "physics": true,
+    "unit": ""
+   },
+   "road_distance": {
+    "formula": "b \u00b7 ln(distance to a road line)",
+    "meaning": "roads as lines crews hold or fire fails to cross",
+    "physics": true,
+    "unit": ""
+   },
+   "distance": {
+    "formula": "b \u00b7 ln(distance from ignition)",
+    "meaning": "the miss grows or shrinks with the length of the run",
+    "physics": true,
+    "unit": ""
+   },
+   "fuel_grass": {
+    "formula": "\u03b4 \u00b7 share of grass on the line",
+    "meaning": "grass spread rate is off",
+    "physics": true,
+    "unit": ""
+   },
+   "fuel_shrub": {
+    "formula": "\u03b4 \u00b7 share of shrub on the line",
+    "meaning": "shrub spread rate is off",
+    "physics": true,
+    "unit": ""
+   },
+   "fuel_timber": {
+    "formula": "\u03b4 \u00b7 share of timber on the line",
+    "meaning": "timber litter and understorey spread rate is off",
+    "physics": true,
+    "unit": ""
+   },
+   "fuel_nonburnable": {
+    "formula": "\u03b4 \u00b7 share of non-burnable on the line",
+    "meaning": "barriers stop or pass fire differently than modelled",
+    "physics": true,
+    "unit": ""
+   },
+   "fuel_developed": {
+    "formula": "\u03b4 \u00b7 share of developed land on the line",
+    "meaning": "fire through built-up land (houses as fuel) is off",
+    "physics": true,
+    "unit": ""
+   },
+   "canopy_cover": {
+    "formula": "b \u00b7 canopy cover on the line",
+    "meaning": "wind sheltering under canopy, or crown fire, is off",
+    "physics": true,
+    "unit": ""
+   },
+   "slope_run": {
+    "formula": "b \u00b7 tan\u00b2\u03c6 \u00b7 cos(upslope, run)",
+    "meaning": "the slope factor (Rothermel: \u221d tan\u00b2\u03c6) is off",
+    "physics": true,
+    "unit": ""
+   },
+   "slope_any": {
+    "formula": "b \u00b7 tan\u00b2\u03c6",
+    "meaning": "steep ground of any aspect (rolling material, terrain-channelled wind)",
+    "physics": true,
+    "unit": ""
+   },
+   "dead_moisture": {
+    "formula": "b \u00b7 1-h dead fuel moisture",
+    "meaning": "moisture damping is off",
+    "physics": true,
+    "unit": ""
+   },
+   "humidity": {
+    "formula": "b \u00b7 relative humidity",
+    "meaning": "humidity recovery is off",
+    "physics": true,
+    "unit": ""
+   },
+   "ember": {
+    "formula": "b \u00b7 \u03a3 canopy(x upwind) e^(\u2212x/L) / \u03a3 e^(\u2212x/L)",
+    "meaning": "spotting from canopy fuel within L upwind",
+    "physics": true,
+    "unit": "m"
+   },
+   "building_density": {
+    "formula": "b \u00b7 buildings within 100 m",
+    "meaning": "fire among houses moves differently than in wildland fuel",
+    "physics": true,
+    "unit": ""
+   },
+   "flank_spread": {
+    "formula": "b \u00b7 sin(wind, line from ignition)",
+    "meaning": "flanking fire: the model's flanks keep spreading where the real flanks went out or were held",
+    "physics": true,
+    "unit": ""
+   },
+   "backing_spread": {
+    "formula": "b \u00b7 [point is upwind of the ignition]",
+    "meaning": "backing fire: the model burns back against the wind where the real fire did not",
+    "physics": true,
+    "unit": ""
+   },
+   "late_arrival": {
+    "formula": "b \u00b7 (model arrival time / window)",
+    "meaning": "ground the model reaches late in the window: spread that should have slowed or stopped by then",
+    "physics": true,
+    "unit": ""
+   },
+   "burn_duration": {
+    "formula": "b \u00b7 hours from model arrival to the end of the window",
+    "meaning": "how long the modelled edge has been burning; the opposite sign to late arrival",
+    "physics": true,
+    "unit": ""
+   },
+   "slow_edge": {
+    "formula": "b \u00b7 [model spread rate < v]",
+    "meaning": "a slowly moving edge goes out or is held; the model lets it creep on",
+    "physics": true,
+    "unit": "m/min"
+   },
+   "held_edge": {
+    "formula": "b \u00b7 [model flame length < L]",
+    "meaning": "an edge weak enough to be worked directly is held; the model lets it burn on",
+    "physics": true,
+    "unit": "m"
+   },
+   "dry_crown": {
+    "formula": "b \u00b7 [I_surface,max > (CBH (460 + 25.9 m) / 100)^1.5]",
+    "meaning": "canopy that would light if its foliage were as dry as m (dead needles); the model holds foliage at 100 %",
+    "physics": true,
+    "unit": "%"
+   },
+   "held_after_event": {
+    "formula": "b \u00b7 [model flame length < L and arrival after the wind event]",
+    "meaning": "once the wind-driven run is over, an edge weak enough to be worked directly is held; the model lets it burn on",
+    "physics": true,
+    "unit": "m"
+   },
+   "ember_mass_gap": {
+    "formula": "b \u00b7 \u03a3_upwind ln(I_n,E2 / I_n,E1) e^(\u2212x/L) / \u03a3 e^(\u2212x/L)",
+    "meaning": "where counting embers by fuel mass (E2) would throw more upwind than counting by surface-rate intensity (E1), the model falls short (b<0)",
+    "physics": true,
+    "unit": "m"
+   }
+  },
+  "each_fire_alone": {
+   "Camp": {
+    "winner": [
+     "canopy_cover"
+    ],
+    "coef": {
+     "level": 4.461969326883437e-17,
+     "canopy_cover": 2.64769276150559
+    },
+    "alpha": {},
+    "bits_saved_per_reading": 0.5506878012343792,
+    "sd_before": 0.5,
+    "sd_after": 0.21875
+   },
+   "Tubbs": {
+    "winner": [],
+    "coef": {
+     "level": 1.0803305414932757e-17
+    },
+    "alpha": {},
+    "bits_saved_per_reading": 0.0,
+    "sd_before": 0.46875,
+    "sd_after": 0.46875
+   },
+   "EastTroublesome": {
+    "winner": [
+     "wind_run",
+     "ember"
+    ],
+    "coef": {
+     "level": 1.2395532392807111,
+     "wind_run": -0.21573372272409008,
+     "ember": -1.665735544809691
+    },
+    "alpha": {
+     "ember": 2999.9984643352755
+    },
+    "bits_saved_per_reading": 0.2611299896221646,
+    "sd_before": 0.5,
+    "sd_after": 0.28125
+   }
+  },
+  "rules": {
+   "wind_run": {
+    "group": "wind_run",
+    "physics": true,
+    "transfers_both_ways": false,
+    "bootstrap_share": 0.3,
+    "beats_every_null": true,
+    "planted_check": null,
+    "finding": false
+   },
+   "fuel_timber": {
+    "group": "fuel",
+    "physics": true,
+    "transfers_both_ways": false,
+    "bootstrap_share": 0.8,
+    "beats_every_null": true,
+    "planted_check": null,
+    "finding": false
+   },
+   "canopy_cover": {
+    "group": "canopy_cover",
+    "physics": true,
+    "transfers_both_ways": false,
+    "bootstrap_share": 0.9666666666666667,
+    "beats_every_null": true,
+    "planted_check": null,
+    "finding": false
+   }
+  },
+  "seconds": 60.0
+ }
+}
