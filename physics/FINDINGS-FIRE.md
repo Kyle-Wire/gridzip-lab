@@ -835,3 +835,34 @@ Troublesome needed; A27 already showed its gain came from embers. (2) East Troub
 ignition (distance -) and outside the C2 canopy cells, with ember reach at 3 km on T2o: the far reach of the 21 October
 run is missing, not the near crown run. (3) Night wind aloft goes with misses on Camp, not East Troublesome. So the next
 model test drops C2 and keeps the two pieces that helped everywhere (H3(2.44) and E1) on the R91 crown rate (A30).
+
+## A30 (model runs): R91 crown rate with H3(2.44) and E1, no C2 (28 Nov 2026)
+
+Runs (E0 priors, HRRR as analysed, 3 seeds, Tubbs 2; Camp R91+E1, no wind-event cut; outputs 7b1ca08, f502e80, 081659f,
+441d724).
+
+| | E0 | A24 H3(2.44) | A30 |
+|---|---|---|---|
+| Marshall ratio 2.95 / 15.27 h | 0.68 / 2.35 | 0.68 / 0.96 | 0.74 / 1.00 |
+| Marshall first-time overlap / A8 / houses (1,196) / AUC | 0.461 / 2.45 / 2,570 / 0.837 | 0.461 / 1.88 / 1,750 / 0.849 | 0.423 / 1.95 / 1,455 / 0.806 |
+| Tubbs ratio 35.25 / 40.9 / 42.98 h | 1.98 / 1.85 / 1.86 | 1.63 / 1.44 / 1.40 | 1.26 / 1.11 / 1.09 |
+| Tubbs overlap at 42.98 h / 5.5 h outside-share / A8 | 0.437 / 0.18 / 4.13 | 0.547 / 0.180, 0.163 / 3.28 | 0.555 / 0.084, 0.080 / 2.81 |
+| Tubbs houses (5,185) / AUC | 11,619 / 0.753 | 10,602 / 0.771 | 4,694 / 0.650 |
+| Camp ratio 3.35 / 6.95 / 9.45 / 20.08 h | 0.34 / 1.08 / 0.75 / 1.33 | (no cut: E0) | 0.07 / 0.65 / 0.50 / 1.13 |
+| Camp first overlap / A8 / houses (16,493) / AUC | 0.106 / 3.02 / 14,172 / 0.753 | | 0.044 / 3.03 / 13,716 / 0.737 |
+| East Troublesome ratio 12.3 / 23.7 / 36.8 h | 0.29 / 0.30 / 0.36 | 0.29 / 0.30 / 0.34 | 0.28 / 0.29 / 0.32 |
+| East Troublesome A8 / houses (618) | 3.49 / 74 | 3.51 / 68 | 3.57 / 66 |
+
+By A30's fixed rule M3+H3(2.44)+E1 is **not kept**: East Troublesome moves away from 1 at every mapped time (predicted),
+and the first mapped time's overlap falls by more than 0.02 on Marshall (-0.038) and Camp (-0.062) (not predicted). The
+last-time ratios move toward 1 on Marshall, Tubbs and Camp, and A8 improves on Marshall and Tubbs with none worse by more
+than 0.1. Predictions: Camp 1.05 to 1.30 right (1.13), Camp A8 right, Tubbs 1.0 to 1.4 right (1.09), East Troublesome
+0.30 to 0.36 right (0.32), Marshall within 0.05 of A24 wrong (first overlap 0.423 against 0.461, houses 1,455 against
+1,750).
+
+What it shows: at the last mapped time three of the four fires are now within 13 % of their real size (Marshall 1.00,
+Tubbs 1.09, Camp 1.13), the closest yet. The cost is the first hours: with crown embers counted at the surface rate the
+early ember-driven runs (Camp at 3.35 h, 0.07 of real; Marshall's first outline) start too slowly. So E1 is right late and
+too weak early. Two faults remain, both now clear: (1) East Troublesome's far reach on 21 October (0.32), untouched by any
+setting except crown-rate-inflated spotting; (2) the first hours of the wind-driven fires, which need the embers E1 removes.
+Tubbs's house AUC fell to 0.65 with houses at 4,694 against 5,185: fewer embers find the right houses less well.
