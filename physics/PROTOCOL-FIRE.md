@@ -918,3 +918,38 @@ scored points where the model crowned in the hour it arrived (Camp C2 0.48, East
   first-time overlap within 0.03 of 0.42; Tubbs 1.5 to 1.7 at 43 h; Marshall within 0.02 of C2+H3 on every number, so its
   first-time overlap stays about 0.415. So **not kept**, failing on Marshall's first-time overlap (C2's, untouched by E1)
   and on Camp's last ratio and A8.
+
+### A28 (28 Nov 2026, 4:35 PM ET): embers counted by the fuel mass a cell burns, with no rate in the count (E2), on C2+H3(2.44)
+
+Seen: every A27 result and its verdict (not kept, on Camp only; East Troublesome back to 0.38 at 36.8 h; FINDINGS-FIRE A27).
+- What A27's E1 still does (FireSim `firesim/landscape.py` lines 131-134, read): I_n = (H_surface + CFL · H · CFB) · R_surface / 60,
+  so the count still scales with the **surface** spread rate R_surface. Thompson et al. 2022 (A27's source, opened) give
+  production per kg of fuel consumed, with no rate in it. Under E1 a timber cell (slow litter surface rate, heavy canopy)
+  throws few embers however much canopy it burns, and a shrub or grass cell (fast surface rate) throws many. That is the
+  direction of both remaining misses: East Troublesome's timber under-spots, Camp's dry shrub and timber-understory
+  over-spots.
+- Setting E2 (`--ember-source mass`): I_n = (H_surface + CFL · H · CFB · torch) · R_ref / 60, the heat per unit area the
+  cell releases (its fuel mass consumed times H) at one fixed reference rate R_ref for every cell. So the count per burned
+  cell is proportional to the fuel mass it consumes, as the per-kg relation says. The fli_min gate (no embers under
+  500 kW/m) stays on the cell's actual intensity I, and throw distance still uses I, as in E0 and E1. gen, p_ign and the
+  throw constants stay E0's priors.
+- R_ref, fixed by rule before any E2 run and written below this amendment as a dated line: the median surface rate
+  R_surface over all burned cell-hours with I >= 500 kW/m in the four fires' E0 runs, each fire weighted equally. It is
+  a model quantity, not fitted to any observation; it makes a median surface cell throw what it throws in E0.
+- Compressor first: tables from the four A27 runs (suffix `_a28`) with `t12_ember_mass`: ln(I_n,E2 / I_n,E1) in the
+  cell's model arrival hour (0 under fli_min), summed upwind along the window-mean wind with weight e^(-x/L), L = 100,
+  300, 1000, 3000 m. Term `ember_mass_gap` = b · that sum (knots over L). T2 and T2o, A21's thinning, four fires, leave
+  one out, planted check first. Predicted: named on T2 with b < 0 (the model falls short where E2 would add embers
+  upwind, which is East Troublesome's timber) and b's sign holding on Camp (fewer embers there under E2); transfer not
+  expected (Marshall).
+- Runs (A27's command lines with `--ember-source mass`; 115-minute cap; partial results): East Troublesome, Tubbs,
+  Marshall C2+H3(2.44)+E2; Camp C2+E2.
+- Rule, fixed now, the same as A27's against E0: kept only if on every fire the area ratio at the last mapped time
+  moves toward 1 or does not move away by more than 0.1, East Troublesome's ratio moves toward 1 at every mapped time,
+  the first mapped time's overlap is not worse by more than 0.02 on every fire (Marshall E0 0.461; Tubbs's 5.5 h
+  outside-share not higher by more than 0.02), and A8 improves on at least two fires with none worse by more than 0.1.
+  Also read, not for the rule: each fire against its A27 run (what E2 does beyond E1).
+- Predicted: East Troublesome spot fires 3 to 10 times its A27 run and its 36.8 h ratio 0.5 to 0.9; Camp's last ratio
+  1.5 to 1.9; Tubbs 1.3 to 1.6; Marshall's grass runs fast at the surface, so its embers fall below E1's and its end
+  ratio lands 0.7 to 1.0, with a risk to its house count (most Marshall losses were ember-lit). So most likely **not
+  kept** again, on Camp's last ratio (above 1.43). If Camp passes, the rule decides on Marshall.
