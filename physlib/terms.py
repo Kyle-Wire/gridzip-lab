@@ -355,4 +355,16 @@ FIRE += [
          "where counting embers by fuel mass (E2) would throw more upwind than counting by surface-rate intensity (E1), the model falls short (b<0)",
          ("ember_mass", "ember_L"), lambda c: _knots(c, "ember_mass", "ember_L"), family=(100.0, 3000.0, True), group="embermass", unit="m"),
 ]
+# PROTOCOL-FIRE amendment A29 (compressor only), columns in the model's arrival hour at each point (FireSim
+# scripts/error_table.py): t12_c2 = 1 where the C2 rate (A26) set the spread; t12_cbd_lift = 0.19 ln(clip(CBD, 0.12, 0.48) / CBD)
+# there (the held CBD in Cruz et al. 2005 eq. 3); t12_night = sun below -0.833 deg (NOAA GML solar position equations);
+# t12_u850_ratio = ln(U850 / U10) from HRRR.
+FIRE += [
+    Term("c2_canopy", "fire", "b · canopy cover · [C2 set the rate]",
+         "under closed canopy the C2 crown rate runs too fast (b>0) or too slow (b<0)", ("c2cc",), lambda c: c["c2cc"], group="c2canopy"),
+    Term("cbd_lift", "fire", "b · 0.19 ln(clip(CBD, 0.12, 0.48) / CBD) where C2 set the rate",
+         "the held CBD floor speeds thin stands beyond what their own CBD gives", ("cbdlift",), lambda c: c["cbdlift"], group="cbdlift"),
+    Term("night_aloft", "fire", "b · [night] · ln(U850 / U10)",
+         "at night, strong wind aloft that HRRR's 10 m wind does not bring down drives the fire (b<0: model too slow)", ("nightal",), lambda c: c["nightal"], group="nightaloft"),
+]
 DOMAINS["fire"] = FIRE
