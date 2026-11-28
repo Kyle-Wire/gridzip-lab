@@ -954,3 +954,25 @@ Seen: every A27 result and its verdict (not kept, on Camp only; East Troublesome
   ratio lands 0.7 to 1.0, with a risk to its house count (most Marshall losses were ember-lit). So most likely **not
   kept** again, on Camp's last ratio (above 1.43). If Camp passes, the rule decides on Marshall.
 - A28 R_ref, fixed 28 Nov 2026 4:22 PM ET (21:22Z) before any E2 run: 10.55 m/min; per-fire medians Camp 3.51 / Tubbs 4.08 / Marshall 21.90 / East Troublesome 4.22 (cell-hours with I >= 500 kW/m, each seed in its arrival hour inside the run window; Tubbs E0 kept one arrival seed; FireSim results/a28_r_ref.json). The pooled median sits well above three fires' own medians because Marshall's grass rates are high and the timber fires' distributions are wide: under E2 a median surface cell in Camp, Tubbs or East Troublesome throws about 2.5 to 3 times its E0 count, and a median Marshall cell about half.
+
+### A29 (28 Nov 2026, 6:05 PM ET): compressor only, what separates Camp's canopy overrun from East Troublesome's timber miss under C2+H3+E1
+
+Seen: every A28 result and verdict; the A27-table searches (gzfire 0f54de0) pooled and per fire (Camp alone: T2o canopy
+cover b = +2.65, 0.55 bits per reading; T2 wind speed, wind aloft, canopy cover, backing spread. East Troublesome alone:
+T2 wind speed, wind aloft, distance, shrub, slope run; T2o wind run, ember. Tubbs alone: calm share on T2, nothing on
+T2o); the cruz_range files (1-h moisture under 7 % in 95 to 100 % of torching cell-hours on every fire; canopy bulk
+density under 0.12 in 45 % of Camp's and 90 % of East Troublesome's).
+No model run and no gate change in this amendment: a search for terms that differ in sign or size between Camp and
+East Troublesome, so the next model amendment targets the right physics.
+- New columns on the A27-run tables (suffix `_a29`), all at each point in the model's arrival hour: `t12_c2` (1 where the
+  C2 rate set the cell's spread, else 0), `t12_cbd_lift` = ln(rate at the held CBD / rate at the real CBD) under C2 (the
+  0.19 power, so ln(max(cbd, 0.12) / cbd) · 0.19, 0 outside C2), `t12_night` (1 between local sunset and sunrise),
+  `t12_u850_ratio` = ln(U850 / U10) in that hour.
+- Terms: `c2_canopy` = b · canopy cover · t12_c2 (C2's rate too fast or slow under closed canopy), `cbd_lift` = b · t12_cbd_lift
+  (the held CBD floor speeds thin stands), `night_aloft` = b · t12_night · t12_u850_ratio (wind aloft that HRRR's 10 m wind
+  does not bring down at night). Each gets a planted check first.
+- Searches: T2 and T2o, A21's thinning, each fire alone and pooled with leave one out, as in A27 and A28.
+- Predicted: Camp alone names `c2_canopy` with the canopy-cover sign seen (overrun), not `cbd_lift`; East Troublesome alone
+  names `night_aloft` (too slow where strong wind aloft sits over a night hour) and not `c2_canopy`; pooled, nothing
+  transfers. If both come true, A30 tests C2 limited by canopy cover on Camp's side and a night mixing-down wind on East
+  Troublesome's side, each against the fixed four-fire rule.

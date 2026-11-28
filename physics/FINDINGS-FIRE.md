@@ -803,7 +803,7 @@ choice of ember source fixes both. East Troublesome gains only about 0.06 for ea
 Camp gains about 0.6. Camp's overrun is the C2 rate in its dry fuel (1-h moisture under Cruz's 7 % floor everywhere),
 not its embers. East Troublesome's remaining miss is not ember numbers either: with C2's rate and no ember inflation
 it stays near 0.4, so the run it misses is spread, not spotting count. Leads, each under its own amendment, compressor
-first: (1) Camp: where C2 is used outside its moisture range, return to the R91 rate (a range limit, not a new fit);
+first: (1) Camp: ~~where C2 is used outside its moisture range, return to the R91 rate~~ (struck the same day: the runs' cruz_range files show 1-h moisture under 7 % in 95 to 100 % of torching cell-hours on all four fires, so that limit would undo C2 everywhere, not only on Camp; the single-fire searches on the A27 tables name canopy cover alone on Camp's T2o, so Camp's overrun sits in its canopy cells under C2);
 (2) East Troublesome: the overnight run (hours 12 to 27) under the wind aloft and the dry, warm night, which the T2
 search has named as wind every time (`wind_speed` +0.40 here); (3) keep E1 as the ember source for both, the only
 setting that moved every fire's house count toward observed.
