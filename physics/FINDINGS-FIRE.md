@@ -728,3 +728,43 @@ to 60. Tubbs and Marshall are their best yet with the after-wind hold. Camp is n
 1-h moisture is under Cruz's 7 % floor in every torching cell, so the held rate is the formula's edge everywhere,
 and its spotting is 2.3 times E0. The next lead (coordinator's, written in A26): the ember source tied to the
 crown fraction rather than to fireline intensity, compressor first, under its own amendment.
+
+## A27 (model runs): embers counted by the fuel a cell burns (E1), on C2+H3(2.44) (28 Nov 2026)
+
+Runs FireSim 676a12f (E0 priors, HRRR as analysed, 3 seeds, Tubbs 2; Camp C2+E1, no wind-event cut; outputs
+e6068ef, 0c5363c, 32fec61, 6c10b54). Compressor step on the A26 tables (`_a27`, 792b639): planted checks pass on
+T2 and T2o; `ember_rate_excess` is **named on T2** (reach) with b = +0.17 at L about 240 m, as signed, but is chosen
+in only 53 % of bootstraps and does not transfer (leave one out fails on three of four fires). It is **not named on
+T2o**, where it was predicted to be; the T2o winner is fuel, canopy cover, dead moisture (b = +13, not told from
+humidity) and late arrival, none transferring. So the term is a weak lead, not a finding.
+
+| | E0 | C2+H3 (A26) | C2+H3+E1 |
+|---|---|---|---|
+| East Troublesome ratio 12.3 / 23.7 / 36.8 h | 0.29 / 0.30 / 0.36 | 0.53 / 0.83 / 0.97 | 0.30 / 0.34 / 0.38 |
+| East Troublesome overlap 12.3 h / A8 / houses (618) | 0.272 / 3.49 / 74 | 0.441 / 3.10 / 671 | 0.278 / 3.38 / 129 |
+| Tubbs ratio at 42.98 h / overlap / A8 | 1.86 / 0.44 / 4.08 | 1.71 / 0.47 / 3.60 | 1.46 / 0.50 / 3.02 |
+| Tubbs 5.5 h outside-share (seeds) | 0.18 | 0.186 / 0.179 | 0.084 / 0.169 |
+| Marshall overlap 2.95 h / end ratio / A8 / houses (1,196) | 0.461 / 2.35 / 2.45 / 2,570 | 0.406 / 0.88 / 1.95 / 1,645 | 0.446 / 1.03 / 2.09 / 2,048 |
+| Camp ratio 20.08 h / overlap / A8 / houses (16,493) | 1.33 / . / 3.02 / 14,172 | 3.17 / . / 5.65 / 18,101 | 1.92 / 0.134 / 3.82 / 16,376 |
+| Spot fires, late hour (ET h43 / Camp h24) | 1,350 / 34,700 | 28,100 / 79,500 | 670 / 27,300 |
+
+(The A26 C2+H3 figures are those this file gave for A26; the run session's rescore gives East Troublesome 0.95 / 1.08
+and Marshall 0.96 for the same runs, which changes no verdict.)
+
+By A27's fixed rule C2+H3+E1 is **not kept**, on Camp alone: its last ratio moves from 1.33 to 1.92 (away from 1 by
+0.59, over the 0.1 allowed) and its A8 is worse by 0.80. Every other clause passes: East Troublesome moves toward 1
+at every time (barely, 0.36 to 0.38), first-time overlaps are within 0.02 (Marshall 0.446 against 0.461, Tubbs's
+outside-share lower), and A8 improves on East Troublesome, Tubbs and Marshall. Predictions: Camp 1.8 to 2.8 right;
+Camp and East Troublesome spot fires 0.5 to 1.5 times E0 right (0.79, 0.50); Tubbs 1.5 to 1.7 slightly wrong (1.46);
+Marshall's first-time overlap wrong (0.446, not 0.415: E1 did touch Marshall's early hours); East Troublesome 0.8 to
+1.05 at 36.8 h **wrong** (0.38).
+
+What it shows: E1 is right where crown embers were inflated (Camp's overrun halves, Marshall and Tubbs reach their
+best sizes and A8 yet, house counts on Marshall and Camp close in on observed), but it takes away all of C2's gain on
+East Troublesome. That gain came from rate-inflated spotting, not the crown rate itself: with embers counted by fuel,
+the timber fire again runs at E0's pace. So the two fires pull the ember count in opposite directions: Camp (dry
+conifer and shrub, 1-h moisture under 7 % everywhere) still overruns on the C2 rate, and East Troublesome needs long
+crown spotting that the fuel-burned count does not give it (its runs in the real fire were wind-driven crown runs with
+spotting kilometres ahead). Leads for a new amendment, compressor first: (1) on Camp, the dead-moisture term T2o named
+here (too far where it is driest) alongside the C2 rate held at its 7 % floor; (2) on East Troublesome, throw distance
+for crown embers lofted by the plume (Albini-style lofting height from crown flame length) rather than more embers.
