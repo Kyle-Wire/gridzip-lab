@@ -976,3 +976,21 @@ East Troublesome, so the next model amendment targets the right physics.
   names `night_aloft` (too slow where strong wind aloft sits over a night hour) and not `c2_canopy`; pooled, nothing
   transfers. If both come true, A30 tests C2 limited by canopy cover on Camp's side and a night mixing-down wind on East
   Troublesome's side, each against the fixed four-fire rule.
+
+### A30 (28 Nov 2026, 6:25 PM ET): R91 crown rate with H3(2.44) and E1 (no C2)
+
+Seen: every A29 result (FINDINGS-FIRE A29) and all earlier runs, including A24's H3(2.44) on R91 with E0 embers.
+- Setting M3+H3(2.44)+E1: FireSim's default crown rate (`--crown-rate r91`), `--hold-after-event` at 2.44 m as in A24,
+  `--ember-source fuel` (under R91, E1 counts a torching cell's embers at the surface rate R_surface instead of
+  R_final). No new constant.
+- Compressor step: none new; A29's search on the C2 tables is the evidence for dropping C2 (lead 1 there).
+- Runs (A24's H3 command lines plus `--ember-source fuel`; Camp with no wind-event cut, so R91+E1; 3 seeds, Tubbs 2;
+  115-minute cap, partial results).
+- Rule, fixed now, the same as A27 and A28 against E0: kept only if on every fire the area ratio at the last mapped time
+  moves toward 1 or does not move away by more than 0.1, East Troublesome's ratio moves toward 1 at every mapped time,
+  the first mapped time's overlap is not worse by more than 0.02 on every fire (Marshall E0 0.461; Tubbs's 5.5 h
+  outside-share not higher by more than 0.02), and A8 improves on at least two fires with none worse by more than 0.1.
+- Predicted: Camp 1.05 to 1.30 at 20.08 h (fewer crown embers than E0), A8 within 0.1 of 3.02 or better; Marshall within
+  0.05 of A24's H3(2.44) figures (few torching cells); Tubbs 1.0 to 1.4; East Troublesome 0.30 to 0.36 at 36.8 h, at or
+  below E0. So **not kept**, on East Troublesome's every-time clause, while being the best of the C2-free settings on the
+  other three; that would leave East Troublesome's far reach as the one open fault before the freeze.

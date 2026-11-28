@@ -807,3 +807,31 @@ first: (1) Camp: ~~where C2 is used outside its moisture range, return to the R9
 (2) East Troublesome: the overnight run (hours 12 to 27) under the wind aloft and the dry, warm night, which the T2
 search has named as wind every time (`wind_speed` +0.40 here); (3) keep E1 as the ember source for both, the only
 setting that moved every fire's house count toward observed.
+
+## A29 (compressor only): what separates Camp's overrun from East Troublesome's miss (28 Nov 2026)
+
+Tables FireSim d11cab4 from the four A27 runs (C2+H3+E1; Camp C2+E1); search gzfire 47ce901. Night is the sun below
+-0.833 degrees at the hour's midpoint (NOAA GML solar position equations, checked against Paradise on 8 Nov 2018).
+Planted checks pass for all three new terms (cbd_lift on T2 with wind beside it); the noise twin names nothing. Marshall
+has too few thinned points (7 and 11) for a fire-alone search. Signs: T2's y is model-burned minus observed-burned
+(+ is overrun), T2o's y is 1 where the model burned and the record did not; each fire's own mean is removed first.
+
+| Search | Named (coefficient) | Bits saved per reading |
+|---|---|---|
+| Camp alone, T2o | canopy cover (+2.65) | 0.55 |
+| Camp alone, T2 | wind speed (+1.94), wind aloft (+1.93), canopy cover (+2.11), night_aloft (-0.45) | 0.66 |
+| East Troublesome alone, T2o | wind run (-0.22), ember at 3 km (-1.67) | 0.26 |
+| East Troublesome alone, T2 | wind speed (+1.01), wind aloft (+0.48), distance (-0.23), shrub (+2.08), c2_canopy (+1.12) | 0.68 |
+| Tubbs alone | T2 calm share (-3.64); T2o nothing | 0.23 |
+| Pooled T2 | wind speed, distance (-0.26), canopy cover (+1.27), c2_canopy (+0.64, bootstrap 0.43), night_aloft (-0.20, 0.23) | 0.30, no transfer |
+| Pooled T2o | wind run, timber (-1.21), canopy cover (+2.89); new groups bootstrap 0.00 / 0.00 / 0.10 | 0.18, no transfer |
+
+Predictions: Camp naming c2_canopy, wrong (plain canopy cover is named; cbd_lift not, right); East Troublesome naming
+night_aloft and not c2_canopy, wrong on both; nothing transferring, right. No finding.
+
+What it shows, read as leads: (1) the C2 crown rate overruns under closed canopy on **both** Camp and East Troublesome
+(East Troublesome's c2_canopy is +, and pooled c2_canopy is + in 43 % of bootstraps), so C2 is not what East
+Troublesome needed; A27 already showed its gain came from embers. (2) East Troublesome's misses lie far from the
+ignition (distance -) and outside the C2 canopy cells, with ember reach at 3 km on T2o: the far reach of the 21 October
+run is missing, not the near crown run. (3) Night wind aloft goes with misses on Camp, not East Troublesome. So the next
+model test drops C2 and keeps the two pieces that helped everywhere (H3(2.44) and E1) on the R91 crown rate (A30).
