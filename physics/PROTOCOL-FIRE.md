@@ -1015,3 +1015,32 @@ first overlap 0.423); East Troublesome 0.32.
   weights). Terms `ember_far` and `crown_far` (knots over L), planted check first, East Troublesome alone and pooled, T2
   and T2o. Predicted: `crown_far` named on East Troublesome's T2 with b < 0 (misses downwind of kilometres of modelled
   crowning: the embers do not reach), at L of 3 km or more; nothing transfers.
+
+### A32 (29 Nov 2026, 12:10 PM ET): beetle-killed lodgepole in East Troublesome's fuels (F1), compressor first
+
+Seen: A31's findings; the input checks (FireSim 34a73ca, 8bd9b30): FireSim reads LANDFIRE LF2016 fuels, which carry no
+insect disturbance for this box; the USFS Insect and Disease Detection Survey (public domain, R2 all-years file) maps
+74 % of East Troublesome's run growth and 90 % of its lodgepole as mountain pine beetle mortality between 2000 and 2020,
+72 % first hit in 2003 to 2007, peak 2006; hit and unhit lodgepole carry identical LF2016 fuels (80 % TL3, CBD 0.08,
+CBH 1.0 m, CC 45 %). Controls: mountain pine beetle 1.6 % of Camp, 0 % of Tubbs and Marshall.
+- Compressor first (no run): on the four A30 tables add `t12_mpb_tpa` (ADS dead trees per acre summed over 2000 to the
+  fire year at the point) and `t12_mpb_up` (the same, upwind along the window-mean wind with weight e^(-x/L), L = 300,
+  1000, 3000 m). Terms `beetle_here` = b · ln(1 + tpa) and `beetle_up` (knots over L). These come from survey data, not
+  from the run, so they are not circular. Planted check first; T2 and T2o, East Troublesome alone and pooled.
+  Predicted: `beetle_here` or `beetle_up` named on East Troublesome's T2 with b < 0 (the model misses where the beetle
+  killed most); not on the other fires (almost no beetle there).
+- Setting F1 (`--fuel-disturbance ads`), defined only by published rules: LANDFIRE's own fuel rules for insect and
+  disease disturbance (the "disturbance fuel rules" LANDFIRE applies in its fuel products: a fuel model and canopy
+  multipliers by existing vegetation type, disturbance severity and time since disturbance), applied to cells the ADS
+  maps as mountain pine beetle mortality. Before any F1 run the run session opens those rules, cites the document and
+  version, and appends under this amendment one dated line giving the rule rows used for lodgepole and spruce-fir.
+  Fixed now: severity from ADS dead trees per acre summed to the fire year, under 5 low, 5 to 20 moderate, 20 or more
+  high; time since disturbance from the cell's peak ADS year to the fire year, put in LANDFIRE's oldest time class
+  where it exceeds the rules' range (and said so beside the result). No value is tuned to a fire.
+- Runs: East Troublesome R91+H3(2.44)+E3 (A31's command line) with F1; the other three fires are re-run only if F1
+  changes more than 0.5 % of their burnable cells (expected not).
+- Rule, fixed now, the same as A27 to A31 against E0, applied to M3+H3(2.44)+E3+F1.
+- Predicted: East Troublesome's 36.8 h ratio 0.45 to 0.8 (the grey-stage surface fuel runs faster; how much depends on
+  the rules' fuel model), its first-time overlap within 0.02; the other three fires as A31. If East Troublesome moves
+  toward 1 at every time, **kept**, and M3+H3(2.44)+E3+F1 becomes the candidate for the freeze; otherwise not kept, and
+  the reason (rule rows, crown or surface) decides the next step.
