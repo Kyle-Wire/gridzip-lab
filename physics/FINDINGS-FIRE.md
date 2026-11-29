@@ -866,3 +866,34 @@ early ember-driven runs (Camp at 3.35 h, 0.07 of real; Marshall's first outline)
 too weak early. Two faults remain, both now clear: (1) East Troublesome's far reach on 21 October (0.32), untouched by any
 setting except crown-rate-inflated spotting; (2) the first hours of the wind-driven fires, which need the embers E1 removes.
 Tubbs's house AUC fell to 0.65 with houses at 4,694 against 5,185: fewer embers find the right houses less well.
+
+## A31 (model runs and search): E3 on R91+H3(2.44), and East Troublesome's far reach (29 Nov 2026)
+
+Runs (cuts as H3: Marshall hour 6, Tubbs 17, East Troublesome 27; outputs 9467a88, 2af4229, 9d0f75c; Camp not re-run,
+E3 = E0 there). Search tables FireSim 5bd905e from the four A30 runs; gzfire 48d50c0.
+
+| | E0 | A30 (E1) | A31 (E3) |
+|---|---|---|---|
+| Marshall ratio 2.95 / 15.27 h, first overlap, A8, houses (1,196), AUC | 0.68 / 2.35, 0.461, 2.45, 2,570, 0.837 | 0.74 / 1.00, 0.423, 1.95, 1,455, 0.806 | 0.68 / 0.96, 0.461, 1.89, 1,759, 0.850 |
+| Tubbs ratio 42.98 h, 5.5 h outside-share, A8, houses (5,185), AUC | 1.86, 0.18, 4.13, 11,619, 0.753 | 1.09, 0.084 / 0.080, 2.81, 4,694, 0.650 | 1.40, 0.180 / 0.163, 3.30, 10,790, 0.769 |
+| Camp ratio 20.08 h, A8 | 1.33, 3.02 | 1.13, 3.03 | = E0 |
+| East Troublesome ratio 12.3 / 23.7 / 36.8 h, A8 | 0.29 / 0.30 / 0.36, 3.49 | 0.28 / 0.29 / 0.32, 3.57 | 0.29 / 0.30 / 0.34, 3.51 |
+
+By A31's fixed rule M3+H3(2.44)+E3 is **not kept**, on East Troublesome alone (its last ratio moves from 0.36 to 0.34);
+every other clause passes. All run predictions came true. Nearly all embers on Marshall, Tubbs and East Troublesome are
+thrown before the wind-event cut, so E3 reproduces A24's H3(2.44) almost exactly: E3 adds nothing over H3, and A30's late
+gains on Tubbs came from E1 acting inside the wind event.
+
+Far-reach search: planted checks pass except `ember_far` on T2o (it returns as timber share: canopy 1 to 10 km upwind is
+nearly the timber share on the thinned points). T2o names no far-reach term (bootstrap 0.00 for both). T2 names
+`crown_far` (+1.82 pooled at L about 1.1 km, bootstrap 1.00; East Troublesome alone +2.89 at L 1 km, 1.07 bits per
+reading), but the run session flagged, and I agree, that on T2 this term is partly circular: it is built from the run's
+own torched cells, and T2's record-only points (y = -1) by construction have little model crowning upwind. A positive b
+at the shortest knot is what that artefact gives. Prediction (b < 0 at 3 km or more) wrong. **No finding.**
+
+What A22 to A31 show together: ten settings (holds, two crown rates, three ember sources, far reach) leave East
+Troublesome between 0.32 and 0.44 at 36.8 h unless crown-rate-inflated spotting is on, which breaks Camp. Nothing in the
+model's physics as configured reaches East Troublesome's 21 October run, so the next suspect is its **inputs**: (1) the
+fuel map (LANDFIRE version and whether it carries the mountain pine beetle-killed lodgepole the fire ran through, as
+grey-stage dead canopy rather than live crown), and (2) the wind (HRRR's 10 m wind over the Never Summer and Front Range
+crest on the night of 21 October against RAWS records). Both are checks against data, not new settings.
