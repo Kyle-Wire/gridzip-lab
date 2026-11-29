@@ -59,3 +59,49 @@ INTENSITY = [
     Term("momentum", "intensity", "b · ΔV₁₂", "recent strengthening carries on more (or less) than modelled", ("dv12",), lambda c: c["dv12"] / 20),
 ]
 DOMAINS.update({"intensity": INTENSITY})
+
+
+# =================================================================== Part I-B (29 Nov 2026): inner core, ocean, growth
+# Extra inputs (all known at the forecast start, so every term is forecast-ready):
+#   ir_in    share of GridSat-B1 IR pixels within 100 km colder than −50 °C;  ir_min  coldest IR within 100 km (K)
+#   ir_asym  max − min over four 50-200 km quadrants of the share colder than −50 °C;  ir_eye  mean IR ≤ 25 km minus
+#            25-75 km (K, > 0 for a warm eye);  ir_d12  12 h change of ir_in
+#   ohc      heat above the 26 °C isotherm (kJ/cm², NG-GODAS daily analysis at the start, along the track);  d26  depth
+#            of the 26 °C isotherm (m);  t100_gap  empirical ceiling from the top-100 m mean temperature minus V₀ (kt)
+#   speed    storm translation speed at the start (km/h);  pi  our potential intensity along the track (kt)
+def _ratio(c): return np.clip(np.asarray(c["v0"], float) / np.maximum(np.asarray(c["pi"], float), 30.0), 0.05, 1.6)
+
+
+INTENSITY_B = [
+    # ------------------------------------------------------------- inner core (satellite IR)
+    Term("core_convection", "intensity", "b · cold share ≤ 100 km", "deep convection over the centre now means strengthening the environment does not show",
+         ("ir_in",), lambda c: (np.asarray(c["ir_in"]) - 0.5) / 0.3, group="core"),
+    Term("cold_tops", "intensity", "b · (200 K − coldest IR)", "very cold cloud tops at the core (vigorous updrafts)",
+         ("ir_min",), lambda c: (200.0 - np.asarray(c["ir_min"])) / 10, group="core"),
+    Term("lopsided_cloud", "intensity", "b · quadrant spread of cold cloud", "an asymmetric cloud shield (shear or dry air already acting) holds the storm back",
+         ("ir_asym",), lambda c: np.asarray(c["ir_asym"]) / 0.3, group="core_shape"),
+    Term("warm_eye", "intensity", "b · (T eye − T ring)", "a clear warm eye marks a mature core, near its ceiling",
+         ("ir_eye",), lambda c: np.asarray(c["ir_eye"]) / 20, group="core_shape"),
+    Term("core_trend", "intensity", "b · Δ12h cold share", "convection over the centre growing in the last 12 h",
+         ("ir_d12",), lambda c: np.asarray(c["ir_d12"]) / 0.3, group="core"),
+    Term("core_x_room", "intensity", "b · cold share · (1 − V₀/PI)", "core convection matters only when there is room to grow",
+         ("ir_in", "v0", "pi"), lambda c: (np.asarray(c["ir_in"]) - 0.5) / 0.3 * (1 - _ratio(c)), group="core"),
+    # ------------------------------------------------------------- ocean (daily analysis)
+    Term("ocean_heat", "intensity", "b · OHC₂₆", "deep warm water feeds the storm beyond what SST says", ("ohc",),
+         lambda c: (np.asarray(c["ohc"]) - 50) / 30, group="ocean"),
+    Term("warm_layer_depth", "intensity", "b · D26", "a deep warm layer resists the cold wake", ("d26",),
+         lambda c: (np.asarray(c["d26"]) - 60) / 30, group="ocean"),
+    Term("mixed_ceiling", "intensity", "b · (MPI(T100) − V₀)", "the ceiling set by the top-100 m temperature (mixing-aware) rather than SST",
+         ("t100_gap",), lambda c: np.asarray(c["t100_gap"]) / 50, group="ceiling"),
+    Term("slow_cold_wake", "intensity", "b · max(0, 60 − D26) / speed", "a slow storm over a shallow warm layer stirs up cold water under itself",
+         ("d26", "speed"), lambda c: np.maximum(60.0 - np.asarray(c["d26"]), 0.0) / 30 * 18.0 / np.maximum(np.asarray(c["speed"]), 7.0),
+         group="ocean"),
+    # ------------------------------------------------------------- growth law (LGEM-type)
+    Term("growth_brake", "intensity", "b · (V₀/PI)ⁿ · V₀", "growth slows as the storm nears its ceiling, with a power n (logistic growth)",
+         ("v0", "pi"), lambda c: (lambda n: _ratio(c) ** n * np.asarray(c["v0"], float) / 100), family=(0.5, 6.0, False),
+         group="ceiling", unit="n"),
+    Term("logistic_room", "intensity", "b · V₀ · (1 − V₀/PI)", "plain logistic growth: fastest halfway to the ceiling",
+         ("v0", "pi"), lambda c: np.asarray(c["v0"], float) * (1 - _ratio(c)) / 50, group="ceiling"),
+] + [t for t in INTENSITY if t.name in ("pot_squared", "shear_strength", "land_path", "latitude", "start_strength", "momentum",
+                                        "dry_ring", "dry_pocket")]
+DOMAINS.update({"intensity_b": INTENSITY_B})
