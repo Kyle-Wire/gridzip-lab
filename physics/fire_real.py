@@ -16,11 +16,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from physlib import engine as E, guards as Q, terms as T            # noqa: E402
 
-CONST = ("ember_far_L", "ember_L", "gap_d", "slow_v", "held_v", "dry_m", "cac_c")
+CONST = ("mpb_L", "ember_far_L", "ember_L", "gap_d", "slow_v", "held_v", "dry_m", "cac_c")
 SLOW_V = (0.5, 1.0, 2.0, 5.0, 10.0)
 A18 = "--a18" in sys.argv                                           # amendment A18: slow_edge on T2o only
 THIN = [1]                                                          # amendment A21: lattice thinning step (set in main)
 A25 = "--a25" in sys.argv                                           # amendment A25: Cruz crown-rate terms
+A32 = "--a32" in sys.argv                                           # amendment A32: beetle-killed lodgepole (USFS ADS)
 A31 = "--a31" in sys.argv                                           # amendment A31: far-reach canopy and crowning upwind
 A29 = "--a29" in sys.argv                                           # amendment A29: C2 under canopy, the CBD floor, night wind aloft
 A28 = "--a28" in sys.argv                                           # amendment A28: ember count by fuel mass (E2) against E1
@@ -29,7 +30,7 @@ A26 = "--a26" in sys.argv                                           # amendment 
 CONIFER_TIMBER = (161, 162, 163, 164, 165, 181, 183, 184, 185, 187, 188)   # TU1-TU5, TL1, TL3, TL4, TL5, TL7, TL8 (Scott and Burgan 2005)
 A16 = "--a16" in sys.argv                                           # amendment A16: tables T2 and T2o with the overrun inputs
 PLANT = {"wind": ("lnu", None), "lee": ("lee5", None), "calm": ("calm", None), "ember": ("ember", 1000.0), "houses": ("gap", 10.0), "flank": ("flank", None),
-         "late": ("late", None), "slow": ("slow", 2.0), "held": ("held", 2.44), "crown": ("dry", 30.0), "heldx": ("heldx", 1.22), "crownrate": ("crown_ln", None), "crownc2": ("crown_c2", None), "emberx": ("ember_xs", 1000.0), "embermass": ("ember_mass", 1000.0), "c2canopy": ("c2cc", None), "cbdlift": ("cbdlift", None), "nightaloft": ("nightal", None), "emberfar": ("ember_far", 6000.0), "crownfar": ("crown_far", 6000.0)}
+         "late": ("late", None), "slow": ("slow", 2.0), "held": ("held", 2.44), "crown": ("dry", 30.0), "heldx": ("heldx", 1.22), "crownrate": ("crown_ln", None), "crownc2": ("crown_c2", None), "emberx": ("ember_xs", 1000.0), "embermass": ("ember_mass", 1000.0), "c2canopy": ("c2cc", None), "cbdlift": ("cbdlift", None), "nightaloft": ("nightal", None), "emberfar": ("ember_far", 6000.0), "crownfar": ("crown_far", 6000.0), "beetlehere": ("mpbh", None), "beetleup": ("mpb_up", 1000.0)}
 GRIDS = {"T1": E.Grid(0.05, -8.0, 8.0), "T2": E.Grid(0.25, -3.0, 3.0), "T3": E.Grid(0.05, -2.0, 2.0), "T2o": E.Grid(0.25, -3.0, 3.0)}
 
 
@@ -114,6 +115,8 @@ def table(d, meta, which):
         c.update(c2cc=cc_ * d["t12_c2"][rows], cbdlift=d["t12_cbd_lift"][rows], nightal=d["t12_night"][rows] * d["t12_u850_ratio"][rows])
     if which in ("T2", "T2o") and A31 and "t12_ember_far" in d:  # A31: canopy and model crowning upwind, L = 1, 3, 6, 10 km
         c.update(ember_far=d["t12_ember_far"][rows], crown_far=d["t12_crown_far"][rows], ember_far_L=np.array(meta["ember_far_L"]))
+    if which in ("T2", "T2o") and A32 and "t12_mpb_tpa" in d:   # A32: ADS dead trees per acre at the point and upwind, ln(1 + tpa)
+        c.update(mpbh=np.log1p(d["t12_mpb_tpa"][rows]), mpb_up=np.log1p(d["t12_mpb_up"][rows]), mpb_L=np.array(meta["mpb_L"]))
     if which == "T3": c.update(gap=g("gap"), gap_d=np.array(meta["gap_d"]), mod=g("mod"))
     return c, y[rows], blk[rows]
 
@@ -149,7 +152,7 @@ def planted(ctx, y, blk, g, seed=0):
     rng = np.random.default_rng(seed); n = len(y); built = E.assemble(T.FIRE, ctx, n); L = E.library_info(built)
     by = {b.name: b for b in built}; out = {}
     names = {"wind": "wind_speed", "lee": "lee_descent_5km", "calm": "calm_share", "ember": "ember", "houses": "gap", "flank": "flank_spread",
-             "late": "late_arrival", "slow": "slow_edge", "held": "held_edge", "crown": "dry_crown", "heldx": "held_after_event", "crownrate": "cruz_crown", "crownc2": "cruz_conifer_held", "emberx": "ember_rate_excess", "embermass": "ember_mass_gap", "c2canopy": "c2_canopy", "cbdlift": "cbd_lift", "nightaloft": "night_aloft", "emberfar": "ember_far", "crownfar": "crown_far"}
+             "late": "late_arrival", "slow": "slow_edge", "held": "held_edge", "crown": "dry_crown", "heldx": "held_after_event", "crownrate": "cruz_crown", "crownc2": "cruz_conifer_held", "emberx": "ember_rate_excess", "embermass": "ember_mass_gap", "c2canopy": "c2_canopy", "cbdlift": "cbd_lift", "nightaloft": "night_aloft", "emberfar": "ember_far", "crownfar": "crown_far", "beetlehere": "beetle_here", "beetleup": "beetle_up"}
     noise = block_shuffle(y, blk, rng)
     w, _, _ = E.search(built, noise, g, library_size=L, robust=True)
     out["noise_only"] = {"named": w["terms"], "pass": not w["terms"]}

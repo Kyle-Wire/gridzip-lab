@@ -378,4 +378,16 @@ FIRE += [
          "downwind of kilometres of modelled crowning the record burned and the model did not: its embers do not reach (b<0)",
          ("crown_far", "ember_far_L"), lambda c: _knots(c, "crown_far", "ember_far_L"), family=(1000.0, 10000.0, True), group="crownfar", unit="m"),
 ]
+# PROTOCOL-FIRE amendment A32: beetle-killed lodgepole. USFS Insect and Disease Detection Survey (USDA Forest Service, Forest
+# Health Protection and its partners; public domain), mountain pine beetle mortality, dead trees per acre summed from 2000 to
+# the fire year at the point (t12_mpb_tpa) and upwind along the window-mean wind with weight e^(-x/L), L = 300, 1000, 3000 m
+# (t12_mpb_up; FireSim scripts/add_ads_columns.py). Survey data, not the run: not circular.
+FIRE += [
+    Term("beetle_here", "fire", "b · ln(1 + ADS dead trees per acre at the point)",
+         "where the beetle killed most, the model misses the fire (b<0 in T2: the record burned, the model did not)",
+         ("mpbh",), lambda c: c["mpbh"], group="beetlehere"),
+    Term("beetle_up", "fire", "b · ln(1 + Σ_upwind ADS dead trees per acre e^(−x/L) / Σ e^(−x/L)), L in 300-3000 m",
+         "downwind of beetle-killed stands the model misses the fire (b<0)",
+         ("mpb_up", "mpb_L"), lambda c: _knots(c, "mpb_up", "mpb_L"), family=(300.0, 3000.0, True), group="beetleup", unit="m"),
+]
 DOMAINS["fire"] = FIRE
