@@ -367,4 +367,15 @@ FIRE += [
     Term("night_aloft", "fire", "b · [night] · ln(U850 / U10)",
          "at night, strong wind aloft that HRRR's 10 m wind does not bring down drives the fire (b<0: model too slow)", ("nightal",), lambda c: c["nightal"], group="nightaloft"),
 ]
+# PROTOCOL-FIRE amendment A31: far reach. ember_far[:, j] = Σ upwind [canopy] e^(−x/L_j) / Σ e^(−x/L_j) and crown_far[:, j] the
+# same over cells the model torched (kind >= 2 in their arrival hour), along the window-mean wind, L = 1, 3, 6, 10 km
+# (FireSim scripts/error_table.py, EMBER_FAR).
+FIRE += [
+    Term("ember_far", "fire", "b · Σ_upwind [canopy] e^(−x/L) / Σ e^(−x/L), L in 1-10 km",
+         "spotting from canopy kilometres upwind that the model's ember throw does not reach (b<0: model too slow)",
+         ("ember_far", "ember_far_L"), lambda c: _knots(c, "ember_far", "ember_far_L"), family=(1000.0, 10000.0, True), group="emberfar", unit="m"),
+    Term("crown_far", "fire", "b · Σ_upwind [model torched] e^(−x/L) / Σ e^(−x/L), L in 1-10 km",
+         "downwind of kilometres of modelled crowning the record burned and the model did not: its embers do not reach (b<0)",
+         ("crown_far", "ember_far_L"), lambda c: _knots(c, "crown_far", "ember_far_L"), family=(1000.0, 10000.0, True), group="crownfar", unit="m"),
+]
 DOMAINS["fire"] = FIRE
