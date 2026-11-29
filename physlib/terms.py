@@ -136,6 +136,81 @@ def flood_terms(ctx):
     return out
 
 
+# ------------------------------------------------------------------------------------------- flood at real marks
+# Protocol 11 (flood wall check). Residual r = model minus mark (m) at USGS high-water marks, rule D's error. Context
+# comes from the run and its inputs only (CHI tools/gate2/walls_terms.py), never from other marks.
+FLOOD_WALL = [
+    Term("volume_scale", "flood", "b · h", "the miss grows with the model's depth: too much or too little water (rain "
+         "total, losses) or a roughness that scales every depth", ("h_model",), lambda c: c["h_model"]),
+    Term("depth_power", "flood", "b · ln(h + 0.1)", "shallow and deep water are off by different factors (a depth-"
+         "dependent roughness or infiltration error)", ("h_model",), lambda c: np.log(c["h_model"] + 0.1)),
+    Term("floodplain_height", "flood", "b · HAND", "the miss grows with height above the local low: the channel carries "
+         "too little (missing bathymetry under lidar water) or too much", ("hand",), lambda c: c["hand"], group="valley"),
+    Term("channel_distance", "flood", "b · ln(1 + d_ch / 10 m)", "the miss changes away from the main flow path "
+         "(overbank exchange, floodplain storage)", ("d_channel",), lambda c: np.log1p(c["d_channel"] / 10.0), group="valley"),
+    Term("edge_loss", "flood", "b · exp(−d_edge / L)", "water leaves or piles up at the model's edge within L of it "
+         "(boundary condition, box too small)", ("d_edge",), lambda c: (lambda L: np.exp(-c["d_edge"] / L)),
+         family=(30.0, 600.0, True), unit="m"),
+    Term("blockage", "flood", "b · building share within 30 m", "dense buildings raise or lower water more than the "
+         "model's walls do (conveyance, storage lost)", ("bld_frac",), lambda c: c["bld_frac"]),
+    Term("ground_slope", "flood", "b · S", "the miss tracks ground slope (steep, fast flow: friction or timing)",
+         ("slope",), lambda c: c["slope"]),
+    Term("velocity_head_wall", "flood", "b · V² / 2g", "marks on upstream faces record run-up the model's level omits",
+         ("V",), lambda c: c["V"] ** 2 / (2 * G0)),
+    Term("datum_kind", "flood", "b · [height-above-ground mark]", "marks read as height above ground and marks with a "
+         "NAVD88 level disagree: a datum or ground-reading error", ("kind_hag",), lambda c: c["kind_hag"]),
+    Term("on_building", "flood", "b · [mark on a building]", "marks on walls differ from open-ground marks (wall "
+         "treatment, local run-up or shelter)", ("at_building",), lambda c: c["at_building"]),
+    # protocol 15 (27 Nov 2026): after the thin-film fix, the Lumber marks still read ~0.6 m low
+    Term("storage_fill", "flood", "b · d_ch / (d_ch + L)", "the floodplain far from the river has not filled to the "
+         "river's level when the run stops (a steady run cut short, or too little volume reaching the swamp)",
+         ("d_channel",), lambda c: (lambda L: c["d_channel"] / (c["d_channel"] + L)), family=(30.0, 1000.0, True), unit="m",
+         group="valley"),
+    Term("spill_rise", "flood", "b · (spill − ground)", "water must climb over a ridge (road, railway, levee) to reach "
+         "the mark; the real flood got through culverts the model does not have", ("spill_rise",),
+         lambda c: c["spill_rise"]),
+    Term("town_offset", "flood", "per-town offset", "a whole town is off by one amount (its rain product or inflow)",
+         ("site_onehot",), lambda c: c["site_onehot"], group="offset", physics=False),
+]
+
+# Protocol 11, buildings: target = the model's depth at an observed-dry building's wall (should be 0). CHI
+# tools/gate2/walls_bld.py writes the context.
+FLOOD_WALL_BLD = [
+    Term("contributing_area", "flood", "b · ln(1 + A / 100 m²)", "uphill runoff piles against the walls: the model's "
+         "walls block flow the real ground lets past (gaps, yards, drains)", ("contrib",), lambda c: np.log1p(c["contrib"] / 100.0)),
+    Term("roof_drop", "flood", "b · footprint / ring area", "too much roof rain lands at the walls (FloodSim spreads "
+         "each roof's rain over the cells touching it)", ("roof_drop",), lambda c: c["roof_drop"]),
+    Term("bld_slope", "flood", "b · S", "water banks against walls on steep ground", ("slope",), lambda c: c["slope"]),
+    Term("bld_hand", "flood", "b · HAND", "houses high above the stream get wet (rain on the ground, not the river)",
+         ("hand",), lambda c: c["hand"]),
+    Term("bld_edge", "flood", "b · exp(−d_edge / L)", "water piles up or leaves near the model's edge", ("d_edge",),
+         lambda c: (lambda L: np.exp(-c["d_edge"] / L)), family=(30.0, 600.0, True), unit="m"),
+    Term("bld_footprint", "flood", "b · ln(footprint / 100 m²)", "big buildings collect more water (their own size)",
+         ("footprint",), lambda c: np.log(np.maximum(c["footprint"], 1.0) / 100.0)),
+]
+
+
+# ------------------------------------------------------------------------------------------- depth (protocol 12)
+# Planted FloodSim depth cases (FloodSim benchmarks/physics/depth). Target y = ln(h_model / h_true).
+FLOOD_DEPTH = [
+    Term("raster_width", "flood", "−0.6 · ln(Wm / W)", "the channel the model sees is wider or narrower than the real one "
+         "(cells snap to the footprint); depth ∝ width^−0.6 at a given flow", ("Wm", "W"),
+         lambda c: -0.6 * np.log(c["Wm"] / c["W"]), fixed=True),
+    Term("wall_friction", "flood", "b · ln(1 + 2h/W)", "walls drag on the flow and the 2D model has bed friction only "
+         "(expected b ≈ −0.4)", ("h", "W"), lambda c: np.log1p(2 * c["h"] / c["W"])),
+    Term("cells_across", "flood", "b · dx / Wm", "too few cells across the channel to carry the flow", ("Wm", "dx"),
+         lambda c: c["dx"] / c["Wm"]),
+    Term("edge_drawdown", "flood", "b · exp(−x_e / (λ·Lb))", "a free edge drains the river within λ backwater lengths",
+         ("x_e", "Lb"), lambda c: (lambda lam: np.exp(-c["x_e"] / (lam * c["Lb"]))), family=(0.05, 2.0, True)),
+    Term("froude", "flood", "b · Fr", "the miss grows with flow speed", ("Fr",), lambda c: c["Fr"]),
+    Term("sheet_scale", "flood", "b · ln x", "sheet-flow depth grows along the slope with the wrong power", ("x",),
+         lambda c: np.log(c["x"])),
+    Term("slope_term", "flood", "b · ln S", "the miss tracks slope", ("S",), lambda c: np.log(c["S"])),
+    Term("cell_size", "flood", "b · ln dx", "the miss tracks cell size", ("dx",), lambda c: np.log(c["dx"])),
+    Term("roughness", "flood", "b · ln n", "the miss tracks roughness", ("n",), lambda c: np.log(c["n"])),
+]
+
+
 # ============================================================================================================ ground
 def _span(c): t = np.asarray(c["t"]); return float(t.min()), float(t.max())
 
@@ -178,7 +253,7 @@ GROUND_RATE = [
     Term("distance", "ground", "b · distance to the house", "a smooth gradient across the area", ("dist",), lambda c: c["dist"]),
 ]
 
-DOMAINS = {"wind": WIND, "heat": HEAT, "flood": FLOOD, "ground": GROUND, "ground_rate": GROUND_RATE}
+DOMAINS = {"wind": WIND, "heat": HEAT, "flood": FLOOD, "flood_wall": FLOOD_WALL, "flood_wall_bld": FLOOD_WALL_BLD, "flood_depth": FLOOD_DEPTH, "ground": GROUND, "ground_rate": GROUND_RATE}
 
 
 # ============================================================================================================ v2 (PROTOCOL-7)
@@ -333,3 +408,7 @@ TRACK_WEST = [
 ]
 TRACK = TRACK + TRACK_WEST
 DOMAINS.update({"track": TRACK})
+
+# ============================================================================================================ InSAR (PROTOCOL-13)
+from .insar import INSAR_RATE  # noqa: E402
+DOMAINS["insar_rate"] = INSAR_RATE
