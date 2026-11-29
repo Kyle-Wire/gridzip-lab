@@ -994,3 +994,24 @@ Seen: every A29 result (FINDINGS-FIRE A29) and all earlier runs, including A24's
   0.05 of A24's H3(2.44) figures (few torching cells); Tubbs 1.0 to 1.4; East Troublesome 0.30 to 0.36 at 36.8 h, at or
   below E0. So **not kept**, on East Troublesome's every-time clause, while being the best of the C2-free settings on the
   other three; that would leave East Troublesome's far reach as the one open fault before the freeze.
+
+### A31 (29 Nov 2026, 10:20 AM ET): E0 embers during the wind event, E1 after it (E3), on R91+H3(2.44); and a long-reach ember search on East Troublesome
+
+Seen: every A30 result (FINDINGS-FIRE A30): E1 right late, too weak in the first hours (Camp 0.07 at 3.35 h, Marshall
+first overlap 0.423); East Troublesome 0.32.
+- Setting E3 (`--ember-source fuel-after-event`): E0's count (by I) before the run's own wind-event cut hour (A24's
+  rule, `scripts/wind_event.py`), E1's count (by I_n) from that hour on. The same cut H3 already uses; no new constant.
+  Camp has no cut inside its window, so Camp runs E0 embers throughout (R91+E0, which is E0).
+- Runs: Marshall, Tubbs, East Troublesome R91+H3(2.44)+E3 (A30's command lines with the new ember source). Camp is E0
+  under this setting and is not re-run; E0's figures stand for it.
+- Rule, fixed now, the same as A27 to A30 against E0.
+- Predicted: Marshall first overlap within 0.01 of 0.461 and end ratio 0.95 to 1.10; Tubbs 5.5 h outside-share within
+  0.02 of 0.18 and 42.98 h ratio 1.1 to 1.5; Camp unchanged (passes its clauses by standing still); East Troublesome at or
+  just below E0 (0.33 to 0.36 at 36.8 h). So **not kept**, on East Troublesome alone, which would leave M3+H3(2.44)+E3 the
+  candidate on three fires with East Troublesome's far reach the one open fault.
+- Compressor, East Troublesome's far reach (no run): A30's East Troublesome tables rebuilt with the ember column at
+  L = 1, 3, 6, 10 km (`t12_ember_far`: canopy upwind along the window-mean wind, weight e^(-x/L), as `ember`) and the
+  canopy column replaced by the **crowning** share upwind in the run (`t12_crown_far`, cells the model torched, same
+  weights). Terms `ember_far` and `crown_far` (knots over L), planted check first, East Troublesome alone and pooled, T2
+  and T2o. Predicted: `crown_far` named on East Troublesome's T2 with b < 0 (misses downwind of kilometres of modelled
+  crowning: the embers do not reach), at L of 3 km or more; nothing transfers.
