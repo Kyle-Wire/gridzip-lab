@@ -897,3 +897,48 @@ model's physics as configured reaches East Troublesome's 21 October run, so the 
 fuel map (LANDFIRE version and whether it carries the mountain pine beetle-killed lodgepole the fire ran through, as
 grey-stage dead canopy rather than live crown), and (2) the wind (HRRR's 10 m wind over the Never Summer and Front Range
 crest on the night of 21 October against RAWS records). Both are checks against data, not new settings.
+
+## A32 (search and model runs): beetle-killed lodgepole in East Troublesome's fuels (F1) (29 Nov 2026) — KEPT
+
+Inputs: USFS Insect and Disease Detection Survey (public domain; R2 and R5 all-years files) on the 30 m grid; LANDFIRE
+Fuel Rulesets Database for LF 2016 Remap (Master_Fuel_Models_Disturbance_Transition_Remap_Updated_3-22-2022.mdb, table
+Master_Rulesets, zone 28 rows recorded under A32 before any run: gz 775c424, 6e58eac). The rules set no canopy values, so
+F1 changes surface fuel models only; old moderate and high beetle mortality turns lodgepole TL3 and TU5 into GS1, TU1 or
+TL8. 90 % of East Troublesome's changed cells peaked more than 10 years before the fire and sit in the rules' oldest time
+class (over 5 to 10 years), as A32 fixed. F1 changes 38.8 % of East Troublesome's burnable cells (mostly TL3 to GS1),
+0.70 % of Camp's (re-run), 0.46 % of Marshall's (under 0.5 %, not re-run; approximate, Marshall reads LF 2020 fuels) and
+0 % of Tubbs's. Runs FireSim 4ce5f28 and on (outputs 066a77e, 854ac61).
+
+Compressor step (gz 9431757): pooled T2 names `beetle_up` with b = -0.17 at L about 2 km (the predicted sign: the record
+burned downwind of beetle-killed stands where the model did not), but bootstrap 0.33 and no transfer; East Troublesome
+alone names no beetle term, and its planted beetle checks fail (the beetle columns are confounded with timber and canopy
+there). No finding; the prediction held in sign only.
+
+| | E0 | A31 (H3+E3) | A32 (H3+E3+F1) |
+|---|---|---|---|
+| East Troublesome ratio 12.3 / 23.7 / 36.8 h | 0.29 / 0.30 / 0.36 | 0.29 / 0.30 / 0.34 | **0.39 / 0.46 / 0.52** |
+| East Troublesome overlap 12.3 / 23.7 / 36.8 h | 0.272 / 0.256 / 0.277 | 0.272 / 0.256 / 0.266 | 0.355 / 0.393 / 0.420 |
+| East Troublesome A8 / houses (618) / AUC | 3.49 / 74 / 0.498 | 3.51 / 68 / 0.498 | 3.10 / 91 / 0.519 |
+| Camp ratio 3.35 / 20.08 h, first overlap, A8, houses (16,493) | 0.34 / 1.33, 0.106, 3.02, 14,172 | = E0 | 0.37 / 1.38, 0.122, 3.11, 14,338 |
+| Marshall end ratio, first overlap, A8 (A31, not re-run) | 2.35, 0.461, 2.45 | 0.96, 0.461, 1.89 | as A31 |
+| Tubbs 42.98 h ratio, 5.5 h outside-share, A8 (A31, F1 changes nothing) | 1.86, 0.18, 4.13 | 1.40, 0.180 / 0.163, 3.30 | as A31 |
+
+By A32's fixed rule, applied to M3+H3(2.44)+E3+F1 against E0, the setting is **kept**, the first since A16:
+- last-time ratio: toward 1 on Marshall (0.96), Tubbs (1.40) and East Troublesome (0.52); Camp moves away by 0.05
+  (1.33 to 1.38), inside the 0.1 allowed;
+- East Troublesome moves toward 1 at every mapped time (0.39, 0.46, 0.52);
+- first-time overlap: Marshall 0.461 (equal), Tubbs outside-share 0.180 / 0.163 (not higher), Camp 0.122 and East
+  Troublesome 0.355 (better);
+- A8 improves on Marshall, Tubbs and East Troublesome; Camp is worse by 0.089, inside the 0.1 allowed.
+Predictions: East Troublesome 0.45 to 0.8 right (0.52); its first-time overlap within 0.02 wrong (better by 0.083); the
+other fires as A31 right except Camp's small F1 shift. The run session's expectation after reading the rules (F1 would slow
+East Troublesome) was wrong: GS1 grass-shrub spreads faster in wind than the TL3 litter it replaces.
+
+Limits stated now: East Troublesome is still about half its real size (383 against 741 km² at 36.8 h), and growth stops
+after the hour-27 hold (382.5 to 383.4 km²); Tubbs ends at 1.40; Marshall's F1 effect was not run; F1 rests on survey
+sketches with no accuracy assessment and on the rules' oldest time class for stands older than it covers.
+
+**Candidate M4 = M3 + H3(2.44) + E3 + F1** (FireSim flags `--hold-after-event`, `--hold-flame 2.44`, `--ember-source
+fuel-after-event`, `--fuel-disturbance ads`). Before the freeze, as planned: 8 or more seeds on all four fires, Marshall
+re-run with F1, the baselines (no model, observed-outline growth) on the same scores, then `physics/fire/FREEZE.json`, then
+the sealed blind fires.
