@@ -942,3 +942,27 @@ sketches with no accuracy assessment and on the rules' oldest time class for sta
 fuel-after-event`, `--fuel-disturbance ads`). Before the freeze, as planned: 8 or more seeds on all four fires, Marshall
 re-run with F1, the baselines (no model, observed-outline growth) on the same scores, then `physics/fire/FREEZE.json`, then
 the sealed blind fires.
+
+## A33 (model runs): M4 confirmed on 8 seeds (29 Nov 2026)
+
+Runs FireSim 9ea9f09 (results/a33/: seed_spread.txt, json, README); Tubbs and Camp split 4 + 4 seeds and merged
+(scripts/merge_seeds.py, checked on Marshall: the 4 + 4 merge gives exactly the 8-seed A8 and AUC); no run hit the cap;
+model code unchanged from A32. Brackets are min / median / max over single seeds.
+
+| Fire | Last-time ratio E0 → M4 | First-time overlap E0 → M4 | A8 E0 → M4 | Houses lit (destroyed) | AUC E0 → M4 |
+|---|---|---|---|---|---|
+| Marshall | 2.35 → 0.98 [0.93 0.97 1.07] | 0.461 → 0.445 | 2.45 → 1.66 | 2,570 → 1,739 (1,196) | 0.837 → 0.879 |
+| Tubbs | 1.86 → 1.41 [1.34 1.39 1.59] | outside-share 0.180 → 0.177 | 4.13 → 2.58 | 11,619 → 10,402 (5,185) | 0.753 → 0.811 |
+| Camp | 1.33 → 1.35 [1.30 1.35 1.40] | 0.106 → 0.127 | 3.02 → 2.75 | 14,172 → 14,225 (16,493) | 0.753 → 0.765 |
+| East Troublesome | 0.36 → 0.51 [0.49 0.50 0.54] (0.38, 0.45 earlier) | 0.272 → 0.342 | 3.49 → 3.02 | 74 → 103 (618) | 0.498 → 0.530 |
+
+By A33's fixed rule M4 is **confirmed**: every clause of A32's rule passes on the 8-seed figures (Marshall's first-time
+overlap is 0.016 under E0, inside 0.02; Camp's last ratio 0.025 further from 1, inside 0.1; East Troublesome toward 1 at
+every time; A8 better on all four). All four predicted ranges came true. No single seed passes the whole rule alone (0 of
+8): one seed's house and cell probabilities are 0 or 1, so a single seed's A8 is far worse than any ensemble's; without the
+A8 clauses 5 of 8 seeds pass, and three fail on Marshall's first-time overlap.
+
+Disclosure on the comparison: A33 fixed E0 at its recorded seeds (3; Tubbs 2), while M4 is scored on 8. A8 rewards a
+larger ensemble (smoother probabilities), so part of M4's A8 gain may be seed count, not physics. The area ratios and
+overlaps are not affected this way. A34 runs E0 on the same 8 seeds, reported beside M4 before the freeze; it does not
+change A33's verdict.

@@ -1058,3 +1058,18 @@ Seen: A32's result (M4 = M3+H3(2.44)+E3+F1 kept on 3 seeds, Tubbs 2, Marshall no
   Tubbs 1.3 to 1.5.
 - If confirmed, the next step writes `physics/fire/FREEZE.json` (FireSim commit, flags, priors, the four calibration
   scores and the A8 baselines) and only then opens the sealed blind fires under their own registration.
+
+### A34 (29 Nov 2026, 3:40 PM ET): fair baselines on 8 seeds, then the freeze
+
+Seen: A33's result (M4 confirmed, E0 on 3 seeds against M4 on 8).
+- Runs: E0 on all four fires, seeds 0 to 7 (split 4 + 4 where needed), scored exactly as M4.
+- Baselines on the same scores, no model: (a) "no fire spread" (only the start outline or ignition cell burned; houses
+  0.005); (b) "climatology" houses: every house in the scored box lit with the fire's own observed loss share (a constant
+  probability); (c) for area, a circle of the observed final area centred on the ignition, grown linearly in time. These
+  are reference rows, not gates.
+- Reported, not for any rule: M4 against E0 at equal seeds on every score. If M4's A8 is worse than E0's on equal seeds on
+  any fire, that is written beside A33's verdict, which stands.
+- Then `physics/fire/FREEZE.json`: FireSim commit, every flag and prior of M4, the input products and versions (LF2016,
+  ADS R2/R5 file dates, HRRR), the four calibration scores at 8 seeds, the E0 8-seed scores, the baselines, and this
+  amendment's id. Nothing in it changes after it is pushed. The sealed blind fires are opened only after it exists, under
+  their own registration (BLIND-FIRE protocol, written before any blind data is read).
