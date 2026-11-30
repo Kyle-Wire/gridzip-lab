@@ -1119,3 +1119,18 @@ person in this work; A3's per-fire destroyed totals (USGS summary table) were se
   beside M5 on every fire. Nothing in the gate changes after a blind result is seen.
 - Predicted, said now: G3 (median Jaccard >= 0.51) fails (calibration overlaps at the last outline were 0.41 to 0.54);
   G2 (median AUC >= 0.70) passes on the scored fires; G4 and G5 uncertain; overall result **fail** on G3 at least.
+
+### A37 (30 Nov 2026, 1:10 AM ET): blind-fire inputs that do not use the outcome
+
+Seen: A36 and the run session's list of expected gaps (no blind data opened or listed).
+- Domain box: a square centred 10 km downwind of the ignition point along the HRRR (or, without HRRR, station) mean
+  10 m wind direction over the first 12 hours, side 50 km, plus 5 km on every side; if the modelled fire reaches the box
+  edge in any seed, that fire's result says so and the box is not changed. No perimeter is used to draw it.
+- Buildings as model input: Overture footprints only (release 2026-11-18.0, as A1), which postdate every fire; damage
+  record points (DINS, USGS) are never model inputs, because where they lie reveals the damaged area. The share of
+  damage-record buildings with no footprint within 15 m is reported per fire at scoring (A1).
+- Weather where HRRR does not reach (Lahaina; any hour missing before HRRR's archive): station observations as section 2
+  allows, IDW as for the calibration fires; said beside the result.
+- F1: ADS years up to the fire year where the fire's Forest Service region is covered; where it is not (Hawaii), F1 changes
+  nothing and that is said.
+- Chimney Tops 2 runs only with pre-fire LANDFIRE fuels (A1, A36).
