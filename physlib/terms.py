@@ -211,6 +211,39 @@ FLOOD_DEPTH = [
 ]
 
 
+
+# ------------------------------------------------------------------------------------- river edge (flood rounds 2-3)
+# Terms for the downstream-edge problem (CHI FLOOD-WALLS-2/3; research brief library 03, 30 Nov 2026). Residual
+# r = model minus mark (m), as FLOOD_WALL. Lb = 0.7 D / S (Samuels 1989 backwater length, D bankfull depth, S slope).
+# x_up is the distance along the river from the box's downstream edge up to the mark. Context keys are optional:
+# a term is skipped when its inputs are missing.
+FLOOD_EDGE = [
+    Term("edge_backwater", "flood", "Δη_e · exp(−x_up / (λ·Lb))", "the edge level is wrong by Δη_e (edge rule minus the "
+         "gauge) and the error decays upstream over backwater lengths; coefficient 1 means the edge is the whole story",
+         ("edge_err", "x_up", "Lb"), lambda c: (lambda lam: c["edge_err"] * np.exp(-c["x_up"] / (lam * c["Lb"]))),
+         family=(0.1, 5.0, True), fixed=True, group="edge"),
+    Term("edge_reach", "flood", "b · exp(−x_up / Lb)", "marks within a backwater length of the edge miss together (edge "
+         "error of unknown size)", ("x_up", "Lb"), lambda c: np.exp(-c["x_up"] / c["Lb"]), group="edge"),
+    Term("conveyance_deficit", "flood", "b · ln(1 + A_bf / A_dem)", "the lidar sees the water surface, not the bed: the "
+         "channel below it (bankfull area A_bf from hydraulic geometry) is missing from the model's section A_dem",
+         ("A_bf", "A_dem"), lambda c: np.log1p(c["A_bf"] / c["A_dem"])),
+    Term("downstream_control", "flood", "b · exp(−x_c / Lb)", "a bridge, dam, weir or confluence x_c below the mark sets "
+         "the level; normal depth on the slope is the wrong law there", ("x_ctrl", "Lb"),
+         lambda c: np.exp(-c["x_ctrl"] / c["Lb"])),
+    Term("confluence_share", "flood", "b · Q_trib / (Q_trib + Q_main)", "a tributary or main stem below holds the river "
+         "up (backwater from the other branch)", ("q_trib", "q_main"), lambda c: c["q_trib"] / (c["q_trib"] + c["q_main"])),
+    Term("loop_rating", "flood", "b · dh/dt at peak", "rising and falling limbs carry different flow at one stage "
+         "(hysteresis); a single rating curve misses fast floods", ("dhdt",), lambda c: c["dhdt"]),
+    Term("rating_extrapolation", "flood", "b · ln max(1, Q / Q_meas,max)", "the peak is above the gauge's highest "
+         "measured flow, so the rating is extrapolated", ("q", "q_meas_max"),
+         lambda c: np.log(np.maximum(1.0, c["q"] / c["q_meas_max"]))),
+    Term("vertical_datum", "flood", "b · [gauge on NGVD29]", "an NGVD29 gauge converted to NAVD88 carries a datum error",
+         ("ngvd29",), lambda c: np.asarray(c["ngvd29"], np.float64)),
+    Term("tide_phase", "flood", "b · cos(2π (t_peak − t_HW) / 12.42 h)", "a tidal edge: the river peak meets high or low "
+         "water (M2 period)", ("t_lag_h",), lambda c: np.cos(2 * np.pi * np.asarray(c["t_lag_h"]) / 12.42)),
+]
+
+
 # ============================================================================================================ ground
 def _span(c): t = np.asarray(c["t"]); return float(t.min()), float(t.max())
 

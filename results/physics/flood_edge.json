@@ -1,0 +1,665 @@
+{
+ "protocol": "18 (post hoc; spent data; lead only)",
+ "A_lumber_edge_pair": {
+  "delta_edge_m": 0.35999999999999943,
+  "Lb_m": 8920,
+  "n_wet_both": 7,
+  "rows": [
+   {
+    "hwm_id": "17215",
+    "x_m": 3134,
+    "d_err_m": 0.105,
+    "kind": "level"
+   },
+   {
+    "hwm_id": "17220",
+    "x_m": 2221,
+    "d_err_m": 0.321,
+    "kind": "level"
+   },
+   {
+    "hwm_id": "17230",
+    "x_m": 2902,
+    "d_err_m": 0.163,
+    "kind": "level"
+   },
+   {
+    "hwm_id": "17253",
+    "x_m": 3469,
+    "d_err_m": 0.35,
+    "kind": "level"
+   },
+   {
+    "hwm_id": "17481",
+    "x_m": 2418,
+    "d_err_m": 0.156,
+    "kind": "depth"
+   },
+   {
+    "hwm_id": "17485",
+    "x_m": 2757,
+    "d_err_m": 1.397,
+    "kind": "depth"
+   },
+   {
+    "hwm_id": "17486",
+    "x_m": 2820,
+    "d_err_m": 0.266,
+    "kind": "depth"
+   }
+  ],
+  "mean_share_of_edge_change": 1.094,
+  "share_sd": 1.254,
+  "pred_mean_share": 0.73,
+  "rmse_vs_edge_backwater_m": 0.438,
+  "corr_share_x": -0.055,
+  "dry_in_one": [
+   "17218",
+   "17222",
+   "17479"
+  ]
+ },
+ "B_pooled": {
+  "n": 49,
+  "terms_offered": [
+   "edge_reach",
+   "datum_kind",
+   "on_building",
+   "town_offset"
+  ],
+  "winner": [
+   "town_offset"
+  ],
+  "coef": {
+   "level": -0.30979591836734693,
+   "town_offset": [
+    0.3879617224880381,
+    -0.8310584795321635,
+    0.817352631578947
+   ]
+  },
+  "bits_saved_per_reading": 0.9240901760108935,
+  "sd_before": 0.5625,
+  "sd_after": 0.15625,
+  "holdout": [
+   {
+    "fold": "leave out little-sioux-ia-2019",
+    "formula_bpr": 7.089430791133606,
+    "one_correction_bpr": 7.634033475228226,
+    "transfers": true
+   },
+   {
+    "fold": "leave out lumber-sc-2016",
+    "formula_bpr": 7.1323714295624425,
+    "one_correction_bpr": 7.584209370437912,
+    "transfers": true
+   },
+   {
+    "fold": "leave out meramec-mo-2015",
+    "formula_bpr": 14.455366034829833,
+    "one_correction_bpr": 12.375694602164051,
+    "transfers": false
+   },
+   {
+    "fold": "leave out san-lorenzo-ca-2023",
+    "formula_bpr": 12.438235428939759,
+    "one_correction_bpr": 9.354535075452812,
+    "transfers": false
+   }
+  ],
+  "transfers": false,
+  "verdict": [
+   [
+    "town_offset",
+    "group-level: can't be told from plain offsets over 4 groups"
+   ]
+  ],
+  "null_p": 0.05,
+  "inclusion": {
+   "offset": 0.9999999999998967
+  },
+  "group_confound": {
+   "town_offset": {
+    "within_group_share": 0.0,
+    "offsets_extra_bits": 0.0,
+    "group_level_saved_bits": 211.4,
+    "group_level_cost_bits": 6.58,
+    "flag": true,
+    "n_groups": 4
+   }
+  },
+  "by_site": {
+   "little-sioux-ia-2019": {
+    "n": 19,
+    "median_err_m": -0.365,
+    "x_km_range": [
+     0.91,
+     3.96
+    ],
+    "x_over_Lb_median": 0.189
+   },
+   "lumber-sc-2016": {
+    "n": 11,
+    "median_err_m": -0.042,
+    "x_km_range": [
+     2.22,
+     3.47
+    ],
+    "x_over_Lb_median": 0.315
+   },
+   "meramec-mo-2015": {
+    "n": 9,
+    "median_err_m": -1.155,
+    "x_km_range": [
+     1.67,
+     3.88
+    ],
+    "x_over_Lb_median": 0.076
+   },
+   "san-lorenzo-ca-2023": {
+    "n": 10,
+    "median_err_m": 0.454,
+    "x_km_range": [
+     0.79,
+     2.13
+    ],
+    "x_over_Lb_median": 0.095
+   }
+  },
+  "rows": [
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35370",
+    "err": -0.447,
+    "x": 3903.732234968338,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35377",
+    "err": -0.543,
+    "x": 3919.656227760046,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35380",
+    "err": -0.545,
+    "x": 3906.192672407948,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35382",
+    "err": 0.022,
+    "x": 3964.768768643113,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35419",
+    "err": -0.177,
+    "x": 2476.8421461326398,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35421",
+    "err": -0.21,
+    "x": 2364.0689529270867,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35422",
+    "err": -0.182,
+    "x": 2345.47696157498,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35423",
+    "err": -0.168,
+    "x": 2390.8401547168187,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35424",
+    "err": -0.177,
+    "x": 2392.6276335431007,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35427",
+    "err": -1.534,
+    "x": 908.6959718892803,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35428",
+    "err": -0.347,
+    "x": 1494.1526423611015,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35429",
+    "err": -0.338,
+    "x": 1445.5856165063944,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35430",
+    "err": -0.49,
+    "x": 1272.1378870001238,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35431",
+    "err": -0.287,
+    "x": 1493.6408992319837,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35432",
+    "err": -0.459,
+    "x": 1493.6408992319837,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35433",
+    "err": -0.429,
+    "x": 1510.962655158649,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35434",
+    "err": -0.365,
+    "x": 1545.325200430314,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35435",
+    "err": -0.679,
+    "x": 1749.4323660332059,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "little-sioux-ia-2019",
+    "hwm_id": "35436",
+    "err": -0.455,
+    "x": 1691.3772715990788,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16278",
+    "err": -1.105,
+    "x": 3882.941466791097,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16281",
+    "err": -1.141,
+    "x": 3600.54783543168,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16282",
+    "err": -1.141,
+    "x": 3598.181963851864,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16283",
+    "err": -1.155,
+    "x": 3600.767444406666,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16294",
+    "err": -1.341,
+    "x": 3036.822124734252,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16297",
+    "err": -1.818,
+    "x": 1666.8667723567178,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16302",
+    "err": -1.11,
+    "x": 2430.9039867452584,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16303",
+    "err": -1.174,
+    "x": 3036.350715936273,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "meramec-mo-2015",
+    "hwm_id": "16304",
+    "err": -1.194,
+    "x": 3027.8355137712847,
+    "Lb": 40083.733367958484,
+    "kind_hag": 0.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44695",
+    "err": 0.461,
+    "x": 814.7154073165474,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44697",
+    "err": 0.418,
+    "x": 858.3051403015778,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44698",
+    "err": 0.511,
+    "x": 907.7772682661996,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44700",
+    "err": 0.696,
+    "x": 1826.4060976025667,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44701",
+    "err": 0.068,
+    "x": 2128.851582292565,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44702",
+    "err": 0.147,
+    "x": 2090.697218096931,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44703",
+    "err": 0.399,
+    "x": 2050.332711728388,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44706",
+    "err": 0.456,
+    "x": 813.9174819777082,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44708",
+    "err": 0.452,
+    "x": 789.4081417317902,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "san-lorenzo-ca-2023",
+    "hwm_id": "44709",
+    "err": 0.455,
+    "x": 791.4707718157374,
+    "Lb": 9256.250712001423,
+    "kind_hag": 0.0,
+    "at_building": 1.0,
+    "Lb_note": "pooled median"
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17479",
+    "err": 0.064,
+    "x": 2483.5331895599575,
+    "Lb": 8919.917230848432,
+    "kind_hag": 1.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17215",
+    "err": -0.143,
+    "x": 3133.971476689295,
+    "Lb": 8919.917230848432,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17485",
+    "err": -0.17,
+    "x": 2756.5258189561573,
+    "Lb": 8919.917230848432,
+    "kind_hag": 1.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17222",
+    "err": -0.085,
+    "x": 2811.8529943481835,
+    "Lb": 8919.917230848432,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17218",
+    "err": -0.118,
+    "x": 3290.0760818982894,
+    "Lb": 8919.917230848432,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17228",
+    "err": 0.025,
+    "x": 2424.377914645244,
+    "Lb": 8919.917230848432,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17253",
+    "err": -0.084,
+    "x": 3468.6746615312636,
+    "Lb": 8919.917230848432,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17486",
+    "err": 0.155,
+    "x": 2819.99545903784,
+    "Lb": 8919.917230848432,
+    "kind_hag": 1.0,
+    "at_building": 0.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17481",
+    "err": -0.006,
+    "x": 2417.9607023456992,
+    "Lb": 8919.917230848432,
+    "kind_hag": 1.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17220",
+    "err": -0.042,
+    "x": 2220.581523113094,
+    "Lb": 8919.917230848432,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   },
+   {
+    "site": "lumber-sc-2016",
+    "hwm_id": "17230",
+    "err": 0.15,
+    "x": 2902.1200703199834,
+    "Lb": 8919.917230848432,
+    "kind_hag": 0.0,
+    "at_building": 1.0
+   }
+  ]
+ },
+ "C_round2_gauges": [
+  {
+   "name": "Lumber River at Boardman NC",
+   "miss_m": -1.298,
+   "reach_km": 10.5,
+   "Lb_km": 5.9,
+   "reach_over_Lb": 1.78,
+   "start_depth_m": 1.77,
+   "glass_sections": 29,
+   "implied_start_error_m": -7.71
+  },
+  {
+   "name": "Little Sioux River at Linn Grove IA",
+   "miss_m": -0.491,
+   "reach_km": 12.43,
+   "Lb_km": 9.3,
+   "reach_over_Lb": 1.34,
+   "start_depth_m": 4.45,
+   "glass_sections": 3,
+   "implied_start_error_m": -1.88
+  },
+  {
+   "name": "Meramec River near Eureka MO",
+   "miss_m": -3.369,
+   "reach_km": 40.0,
+   "Lb_km": 40.1,
+   "reach_over_Lb": 1.0,
+   "start_depth_m": 8.86,
+   "glass_sections": 30,
+   "implied_start_error_m": -9.14
+  },
+  {
+   "name": "Lumber box exit (A11 16.62 m)",
+   "miss_m": -1.589,
+   "reach_km": 18.14,
+   "Lb_km": 8.9,
+   "reach_over_Lb": 2.03,
+   "start_depth_m": 1.92,
+   "glass_sections": 31,
+   "implied_start_error_m": -12.14
+  }
+ ]
+}
