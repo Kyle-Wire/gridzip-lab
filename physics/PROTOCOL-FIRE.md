@@ -1134,3 +1134,33 @@ Seen: A36 and the run session's list of expected gaps (no blind data opened or l
 - F1: ADS years up to the fire year where the fire's Forest Service region is covered; where it is not (Hawaii), F1 changes
   nothing and that is said.
 - Chimney Tops 2 runs only with pre-fire LANDFIRE fuels (A1, A36).
+
+### A38 (30 Nov 2026): blind-fire run rules for the questions the input step raised, before any blind run
+
+Seen: FireSim 634a40a `results/a36/INPUTS.md` and `input_check.json` (inputs for Almeda, Lahaina AM and PM, Smokehouse
+Creek, Eaton and Palisades; Chimney Tops 2 not ready, no LANDFIRE 1.4.0). No blind run, perimeter, progression or damage
+record has been read. Two things in the inputs used the outcome and are disclosed here: (i) the station lists were
+picked by distance from each fire's final-perimeter centroid, and (ii) the Lahaina centroid's coordinates were seen in
+that step's log. No perimeter shape, area or damage was read.
+- **Stations re-picked without the outcome.** Every blind fire's station list is rebuilt by distance from the official
+  ignition point, with the same radius and count rule as the calibration fires; the old lists are kept beside the new
+  ones in `input_check.json` and not used. Domain boxes already follow A37 (ignition plus first-12 h wind) and stand.
+- **Run length.** Every blind fire runs 72 simulated hours from ignition under the frozen `--max-minutes 115` cap.
+  Scoring follows section 2: perimeter overlap at every mapped outline inside the first 24 h, and G3 read at the last
+  such outline. Where a fire has no mapped outline inside 24 h, the window extends to its first outline, at most 72 h;
+  only outline time stamps are read to apply this, at scoring. Buildings are scored on the whole record, with the share
+  inside the window reported, as section 2 says.
+- **Lahaina.** The morning ignition and the afternoon re-ignition (both official records, A3) run as two runs. Lahaina is
+  one fire at the gate: its burned area is the union of the two runs' burned cells and a building's loss probability is
+  1 - (1 - p_AM)(1 - p_PM), seed by seed.
+- **Big towns (Eaton, Palisades) and the time cap.** Seeds are split across runs with `--seed-start` (seed 0 alone first,
+  as a timing run that counts as seed 0; then the other 7 in groups sized so each run is expected under 100 minutes),
+  merged with `scripts/merge_seeds.py`. Every run stays under 2 h. A seed that hits the cap keeps its partial result,
+  and the fire's result says how many seeds stopped early and at what simulated hour. No seed is re-run or dropped.
+- **F1 cells with no rule** (fuel-and-disturbance pairs the LANDFIRE ruleset does not list, seen in Almeda and Eaton):
+  left at their pre-fire fuel, as F1 does on the calibration fires; their count and area are reported per fire.
+- **Box edge and offshore centre.** As A37: a box centred offshore (Palisades) or a fire reaching the edge in any seed
+  (Smokehouse Creek is expected to) is run as drawn; the result says how many seeds reached the edge and at what hour.
+- **Chimney Tops 2** stays dropped until pre-fire LANDFIRE 1.4.0 fuels are in hand (A1, A36); its house gates read "not
+  scored" and the gate is read on the fires that ran.
+- Predictions are A36's, unchanged.
