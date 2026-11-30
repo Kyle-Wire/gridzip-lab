@@ -1,4 +1,4 @@
-"""Protocol 18: what drives the LBM's contrast error across AIJ Case C, Tominaga 2021 (1H) and AIJ Case E.
+"""Protocol 20: what drives the LBM's contrast error across AIJ Case C, Tominaga 2021 (1H) and AIJ Case E.
 
 python physics/contrast_fields.py [--seeds 10]
 Reads results/physics/f3s6_R0_points.csv, t21_1H_points.csv, caseE_<N|E|S|W>_points.csv and caseE_heights.npz
@@ -147,7 +147,7 @@ def main():
     explained = bool(named) and abs(c1) <= 0.5 * abs(c0)
     print("n", n, "silent", silent, "base", base["winner"]["terms"], "full", res["winner"]["terms"], reading,
           "lp coef", round(c0, 3), "->", round(c1, 3), flush=True)
-    out = {"protocol": "physics/PROTOCOL-18.md", "n": n, "n_by_site": {s: int((site == s).sum()) for s in SITES},
+    out = {"protocol": "physics/PROTOCOL-20.md", "n": n, "n_by_site": {s: int((site == s).sum()) for s in SITES},
            "synthetic": {"silent": silent, "runs": syn, "passed": silent >= 9},
            "contrast_only": LF._sum(base), "with_geometry": LF._sum(res), "rule": rule, "reading": reading,
            "lp_coef": {"without_geometry": c0, "with_geometry": c1, "explained_by_geometry": explained},
