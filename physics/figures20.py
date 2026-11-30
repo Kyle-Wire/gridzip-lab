@@ -1,4 +1,4 @@
-"""Protocol 18 figure: the contrast error by distance from the nearest wall, in grid cells. python physics/figures18.py"""
+"""Protocol 20 figure: the contrast error by distance from the nearest wall, in grid cells. python physics/figures20.py"""
 import json
 from pathlib import Path
 import numpy as np

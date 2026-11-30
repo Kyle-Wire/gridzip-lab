@@ -1,6 +1,6 @@
-# Findings 18: the LBM's contrast error sits next to walls (30 Nov 2026)
+# Findings 20: the LBM's contrast error sits next to walls (30 Nov 2026)
 
-Protocol: `physics/PROTOCOL-18.md` (committed before the search, 38ae775). Code `physics/contrast_fields.py`, figure
+Protocol: `physics/PROTOCOL-20.md` (committed before the search, 38ae775). Code `physics/contrast_fields.py`, figure
 `physics/figures/contrast/contrast_by_wall.png`, results `results/physics/contrast_fields.json`. 545 points: AIJ C
 (120), Tominaga 2021 1H (105) and AIJ Case E blind (320, four directions).
 

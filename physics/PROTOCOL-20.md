@@ -1,4 +1,4 @@
-# Protocol 18: what drives the LBM's contrast error across three sites (AIJ C, Tominaga 2021, AIJ Case E) (written 30 Nov 2026, before any search below)
+# Protocol 20: what drives the LBM's contrast error across three sites (AIJ C, Tominaga 2021, AIJ Case E) (written 30 Nov 2026, before any search below)
 
 **Why.** WindSim F3 step 11 scored AIJ Case E (Niigata) blind with the LBM, and it failed: 50.0 % pooled against 66 %.
 Its level is close (×1.09), but FINDINGS-17's contrast error is back and stronger (β 0.47; C 0.37, T21 1H 0.37):
@@ -53,4 +53,8 @@ Outputs:
 - code: `physics/contrast_fields.py`;
 - figure: `physics/figures/contrast/`;
 - results: `results/physics/contrast_fields.json`;
-- write-up: `physics/FINDINGS-18.md`.
+- write-up: `physics/FINDINGS-20.md`.
+
+*Renumbered 30 Nov 2026 (bookkeeping only, nothing re-run): written and committed as Protocol 18 (38ae775), but main
+had meanwhile taken 18 and 19 for the FloodSim edge work, so this protocol and its findings are now 20. Text, terms
+and results are unchanged.*
