@@ -24,9 +24,12 @@ search, reported beside M's.
 left out (rule M starts from a measured level).
 
 **Fixed now:**
-- The search is physlib's MDL search with the costs of protocol 17, residuals coded at 1 cm.
-- A term **carries the error** if it is in the winner, it saves at least 3 bits over the constant alone, and the null
-  search (19 shuffles of that term's values across pairs) gives p ≤ 0.05.
+- The search is `LF.search` with these terms, grammar on, as in protocols 9, 14, 16 and 17, residuals coded at 1 cm.
+  The folds are east and west of 95° W (pairs split by the upper gauge's longitude).
+- A term **carries the error** with inclusion ≥ 0.8, a per-pair bootstrap ≥ 60 %, transfer on both folds, and null
+  p ≤ 0.05 (19 shuffles of that term's values across pairs).
+- Before the search, a synthetic check: pure noise at the residuals' sd must name no term in ≥ 9 of 10 seeds (seeds
+  1900 to 1909). Otherwise the search is reported as "untrustworthy".
 - If E4 passes and no term carries the error: reported as "no structure left", which supports rule M as it is.
 - If a term carries the error: it is a lead for a rule M revision, on new pairs only (plan A1 item 6 forbids reusing
   these 40).
