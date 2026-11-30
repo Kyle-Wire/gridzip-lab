@@ -1073,3 +1073,28 @@ Seen: A33's result (M4 confirmed, E0 on 3 seeds against M4 on 8).
   ADS R2/R5 file dates, HRRR), the four calibration scores at 8 seeds, the E0 8-seed scores, the baselines, and this
   amendment's id. Nothing in it changes after it is pushed. The sealed blind fires are opened only after it exists, under
   their own registration (BLIND-FIRE protocol, written before any blind data is read).
+
+### A35 (29 Nov 2026, 11:35 PM ET): calibrate the house part of M4 on the four calibration fires (owner's choice)
+
+Seen: A34's equal-seed table and FreeZE draft (not committed); FireSim 99a625b results/a34/houses_calibration: M4's house
+probabilities pile at 0 and 1; of houses inside the mapped final perimeter only 55 % (Marshall), 73 % (Tubbs), 51 % (East
+Troublesome) and 79 % (Camp) were lost, but the model has no survival once fire reaches a house; Brier skill against the
+constant-rate reference +0.15, -0.37, -0.17, +0.06; a leave-one-fire-out linear shrink brings the house part to 0.83,
+1.06, 1.02, 1.21. Owner's decision (Kyle, 30 Nov 2026, decision card): "Calibrate houses first" before the blind fires.
+- Compressor first (no run): on T3 (house blocks) of the four M4 8-seed runs, terms for loss given arrival: building
+  density within 100 m (`bld100`), canopy cover within 30 m of the house, the model's flame length and ember count at the
+  house in its arrival hour, and distance to the nearest unburnable wildland edge. Planted check first; pooled and each
+  fire alone; leave one out. Predicted: building density named (denser blocks lose more, house-to-house spread), ember count
+  named; nothing transfers across all four.
+- Setting S1 (house survival): the house layer's loss probability for a house the fire reaches becomes
+  P(loss | reached) = s · g(terms), with g the logistic of the terms the compressor names **and** that transfer in at least
+  three of four leave-one-out folds (none if none do: then g = 1 and S1 is a single survival share s). Its coefficients
+  and s are fitted by maximum likelihood on the four fires with each fire's houses weighted equally; the reported scores are
+  the leave-one-fire-out ones (each fire scored with values fitted on the other three). The house layer's existing priors
+  stay as they are; only the step from "reached" to "lost" changes. No spread setting changes.
+- Rule, fixed now: S1 is kept if, on the leave-one-fire-out scores, the house part of A8 improves on M4 on at least three
+  of four fires and beats the constant-rate reference (1.0) on at least two; and no fire's house AUC falls by more than
+  0.02. Area scores are unchanged by construction and reported for completeness.
+- Predicted: kept; house part Marshall 0.80 to 0.90, Tubbs 0.95 to 1.15, East Troublesome 0.95 to 1.10 (its loss is mostly
+  houses the model never reaches), Camp 1.05 to 1.25; beats 1.0 on Marshall and one of Tubbs or East Troublesome.
+- If kept, M5 = M4 + S1 with the all-four-fire fit, and the FREEZE draft is regenerated for M5 under A34's terms.
