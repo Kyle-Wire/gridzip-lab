@@ -34,6 +34,11 @@ The Las Vegas project folder was deleted on 26 Nov, so it has no harness grid ro
 - **(iv) split-half:** each cell's rate over the first half of the dates minus its rate over the second half, divided
   by √2. Straight-line motion cancels; noise and any change of rate between the halves remain. Houston's halves split
   at 2023-10, Pawnee's at 2023-09 and Las Vegas's at 2023-12.
+  - **Caveat:** it is not on the same scale as the full-span rate. A rate fitted over half the span carries about
+    2.8× the noise from date-to-date scatter, since a line's slope error goes as span^-1.5. The difference of two such
+    rates, divided by √2, keeps that 2.8×.
+  - So on noise alone, split-half reads higher than (i), and it can't be held to the 5 mm/yr requirement as it
+    stands. It is a check of what changes, not a fairer noise figure.
 - **(v), Pawnee only:** 1 km tiles of the method-1 table, a tile counted as moving when its median rate differs from
   the scene median (-0.09 mm/yr) by more than 2 mm/yr. That marks 371 of 556 tiles, and removes half the points.
   - Method 1 had no weather correction, so its own tile-to-tile noise is above 2 mm/yr.
@@ -43,11 +48,11 @@ The Las Vegas project folder was deleted on 26 Nov, so it has no harness grid ro
 - **Houston:** at tc ≥ 0.4 the short bins already sit near 4-5 mm/yr: that is low-coherence noise. The rise with
   distance to 10 mm/yr is the subsidence field.
   - At 0.7 everything up to 20 km meets 5. Only 20-50 km fails (6.1-6.5), which is the regional gradient.
-  - Split-half cuts the 20-50 km bin from 10.2 to 7.6. The steady part of the subsidence goes out, but the short
-    bins stay near 5 at the 0.4 floor.
+  - Split-half cuts the 20-50 km bin from 10.2 to 7.6, even with the noise inflation, so a steady subsidence field
+    is most of the long-bin figure.
 - **Pawnee:** the bins are nearly flat with distance (5.9 to 7.7). So this is not movement; it is noise in the
   0.4-0.7 cells.
   - At 0.7 every bin meets 5 (worst 4.5).
-  - Split-half is the worst variant (10.8): the Pawnee rates differ between the two halves well beyond noise from a
-    straight line. That fits the fading/sawtooth signal looked at in Protocol 13 part H.
+  - Split-half is the worst variant (10.8). Most of that is expected from the caveat above: the Pawnee noise is
+    large, and halving the span inflates it. It does not by itself show a change of rate.
 - **Las Vegas** meets 5 in every variant.
