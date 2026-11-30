@@ -1,0 +1,651 @@
+{
+ "protocol": "PROTOCOL-FIRE A35",
+ "table": "T3r",
+ "tables": {
+  "marshall_2021": {
+   "fire": "Marshall 2021",
+   "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "firesim_commit": "bad0184591828f3250cbada787b06af69244376a",
+   "seeds": 8,
+   "ember_source": "fuel-after-event",
+   "ember_cut": 6,
+   "embers_per_hour": 300000,
+   "houses": 14194,
+   "reached": 4188,
+   "blocks": 136,
+   "houses_in_blocks": 3979,
+   "lost_share_reached": 0.24832855778414517,
+   "mod_share_reached": 0.4152936962750716
+  },
+  "tubbs_2017": {
+   "fire": "Tubbs 2017",
+   "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "firesim_commit": "00b10233c2cba5adfde0df9860a62eff33ec7944",
+   "seeds": 8,
+   "ember_source": "fuel-after-event",
+   "ember_cut": 17,
+   "embers_per_hour": 300000,
+   "houses": 32832,
+   "reached": 18158,
+   "blocks": 689,
+   "houses_in_blocks": 16690,
+   "lost_share_reached": 0.2620332635752836,
+   "mod_share_reached": 0.5728810992400044
+  },
+  "east_troublesome_2020": {
+   "fire": "East Troublesome 2020 (run of 21-23 Oct)",
+   "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+   "firesim_commit": "ae47b04b13dcb42f1891360229f922ab59d81f33",
+   "seeds": 8,
+   "ember_source": "fuel-after-event",
+   "ember_cut": 27,
+   "embers_per_hour": 300000,
+   "houses": 5648,
+   "reached": 189,
+   "blocks": 9,
+   "houses_in_blocks": 62,
+   "lost_share_reached": 0.2857142857142857,
+   "mod_share_reached": 0.544973544973545
+  },
+  "camp_2018": {
+   "fire": "Camp 2018",
+   "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+   "firesim_commit": "42ae6dec88f9e7100ff91feca31ac0efd117aee6",
+   "seeds": 8,
+   "ember_source": "fli",
+   "ember_cut": null,
+   "embers_per_hour": 300000,
+   "houses": 29948,
+   "reached": 19834,
+   "blocks": 797,
+   "houses_in_blocks": 18123,
+   "lost_share_reached": 0.7649490773419381,
+   "mod_share_reached": 0.7171964807905616
+  }
+ },
+ "n": 1631,
+ "n_by_fire": {
+  "marshall_2021": 136,
+  "tubbs_2017": 689,
+  "east_troublesome_2020": 9,
+  "camp_2018": 797
+ },
+ "level": {
+  "marshall_2021": -0.1814833228300706,
+  "tubbs_2017": -0.33094834954029184,
+  "east_troublesome_2020": -0.1888888888888889,
+  "camp_2018": -0.08433115183061725
+ },
+ "spread": {
+  "marshall_2021": 0.336797625132835,
+  "tubbs_2017": 0.37797502192820004,
+  "east_troublesome_2020": 0.6523580210699651,
+  "camp_2018": 0.44942646668376185
+ },
+ "planted": {
+  "noise_only": {
+   "named": [
+    "house_flame",
+    "wildland_edge"
+   ],
+   "pass": false
+  },
+  "houses": {
+   "planted": "building_density",
+   "named": [
+    "building_density",
+    "wildland_edge"
+   ],
+   "pass": true,
+   "extra_groups": [
+    "wildedge"
+   ]
+  },
+  "housecanopy": {
+   "planted": "house_canopy",
+   "named": [
+    "house_canopy",
+    "house_embers"
+   ],
+   "pass": true,
+   "extra_groups": [
+    "houseember"
+   ]
+  },
+  "houseflame": {
+   "planted": "house_flame",
+   "named": [
+    "house_flame"
+   ],
+   "pass": true,
+   "extra_groups": []
+  },
+  "houseember": {
+   "planted": "house_embers",
+   "named": [
+    "house_embers"
+   ],
+   "pass": true,
+   "extra_groups": []
+  },
+  "wildedge": {
+   "planted": "wildland_edge",
+   "named": [
+    "wildland_edge"
+   ],
+   "pass": true,
+   "extra_groups": []
+  }
+ },
+ "winner": [
+  "building_density",
+  "house_canopy",
+  "house_flame",
+  "house_embers"
+ ],
+ "coef": {
+  "level": -6.312864642005977e-18,
+  "building_density": 0.008588535172895038,
+  "house_canopy": 1.0094992278529757,
+  "house_flame": -0.12384472460104298,
+  "house_embers": -0.30917001694321933
+ },
+ "bits_saved_per_reading": 0.2777273859314562,
+ "sd_before": 0.40625,
+ "sd_after": 0.34375,
+ "holdout": [
+  {
+   "fold": "fit the others, test marshall_2021",
+   "formula_bpr": 5.161089195946111,
+   "one_correction_bpr": 4.854199173240085,
+   "transfers": false
+  },
+  {
+   "fold": "fit the others, test tubbs_2017",
+   "formula_bpr": 5.033295543181941,
+   "one_correction_bpr": 4.990484104942069,
+   "transfers": false
+  },
+  {
+   "fold": "fit the others, test east_troublesome_2020",
+   "formula_bpr": 6.4156947940642235,
+   "one_correction_bpr": 6.123197236462848,
+   "transfers": false
+  },
+  {
+   "fold": "fit the others, test camp_2018",
+   "formula_bpr": 4.855589857801256,
+   "one_correction_bpr": 5.258837945865375,
+   "transfers": true
+  }
+ ],
+ "ranked": [
+  {
+   "terms": [
+    "building_density",
+    "house_canopy",
+    "house_flame",
+    "house_embers"
+   ],
+   "structure_bits": 33.266194298518435,
+   "param_bits": 54.0,
+   "residual_bits": 7786.877752998622,
+   "total_bits": 7874.143947297141,
+   "bits_per_reading": 4.827801316552508,
+   "n": 1631,
+   "sd": 0.34375,
+   "rho": null,
+   "code": "gauss",
+   "coef": {
+    "level": -6.312864642005977e-18,
+    "building_density": 0.008588535172895038,
+    "house_canopy": 1.0094992278529757,
+    "house_flame": -0.12384472460104298,
+    "house_embers": -0.30917001694321933
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "building_density",
+    "house_canopy",
+    "house_flame",
+    "house_embers",
+    "wildland_edge"
+   ],
+   "structure_bits": 38.880904142633646,
+   "param_bits": 56.0,
+   "residual_bits": 7786.877752998622,
+   "total_bits": 7881.758657141256,
+   "bits_per_reading": 4.832470053428115,
+   "n": 1631,
+   "sd": 0.34375,
+   "rho": null,
+   "code": "gauss",
+   "coef": {
+    "level": -6.312864642005978e-18,
+    "building_density": 0.010553359534328283,
+    "house_canopy": 0.9073299480719258,
+    "house_flame": -0.13270484180735845,
+    "house_embers": -0.32181745391576294,
+    "wildland_edge": -0.11992107288554935
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "house_canopy",
+    "house_flame",
+    "house_embers"
+   ],
+   "structure_bits": 27.651484454403228,
+   "param_bits": 42.0,
+   "residual_bits": 7834.691851282738,
+   "total_bits": 7904.343335737141,
+   "bits_per_reading": 4.846317189293158,
+   "n": 1631,
+   "sd": 0.34375,
+   "rho": null,
+   "code": "gauss",
+   "coef": {
+    "level": -6.3128646420059786e-18,
+    "house_canopy": 1.03069752578748,
+    "house_flame": -0.20566437194721726,
+    "house_embers": -0.27313354102976106
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "house_canopy",
+    "house_flame",
+    "house_embers",
+    "wildland_edge"
+   ],
+   "structure_bits": 33.266194298518435,
+   "param_bits": 44.0,
+   "residual_bits": 7834.691851282738,
+   "total_bits": 7911.958045581257,
+   "bits_per_reading": 4.850985926168765,
+   "n": 1631,
+   "sd": 0.34375,
+   "rho": null,
+   "code": "gauss",
+   "coef": {
+    "level": -6.312864642005978e-18,
+    "house_canopy": 1.1188920195151246,
+    "house_flame": -0.1806720103082305,
+    "house_embers": -0.26914314698808905,
+    "wildland_edge": 0.10867666211258546
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "building_density",
+    "house_canopy",
+    "house_embers"
+   ],
+   "structure_bits": 27.651484454403228,
+   "param_bits": 52.0,
+   "residual_bits": 7846.679051481286,
+   "total_bits": 7926.330535935689,
+   "bits_per_reading": 4.8597979987343285,
+   "n": 1631,
+   "sd": 0.34375,
+   "rho": null,
+   "code": "gauss",
+   "coef": {
+    "level": -6.3128646420059786e-18,
+    "building_density": 0.01634970739932889,
+    "house_canopy": 0.8227240587746543,
+    "house_embers": -0.31837559732545573
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "building_density",
+    "house_canopy",
+    "house_embers",
+    "wildland_edge"
+   ],
+   "structure_bits": 33.266194298518435,
+   "param_bits": 54.0,
+   "residual_bits": 7846.679051481286,
+   "total_bits": 7933.945245779804,
+   "bits_per_reading": 4.864466735609935,
+   "n": 1631,
+   "sd": 0.34375,
+   "rho": null,
+   "code": "gauss",
+   "coef": {
+    "level": -6.312864642005978e-18,
+    "building_density": 0.01628247056971391,
+    "house_canopy": 0.8258064972187038,
+    "house_embers": -0.31802058615746226,
+    "wildland_edge": 0.003199552349820836
+   },
+   "alpha": {}
+  }
+ ],
+ "verdict": [
+  [
+   "building_density",
+   "named; no look-alike within 10:1"
+  ],
+  [
+   "house_canopy",
+   "named; no look-alike within 10:1"
+  ],
+  [
+   "house_flame",
+   "named; no look-alike within 10:1"
+  ],
+  [
+   "house_embers",
+   "named; no look-alike within 10:1"
+  ]
+ ],
+ "bootstrap": {
+  "B": 30,
+  "selected": {
+   "houseember": 1.0,
+   "housecanopy": 1.0,
+   "houses": 1.0,
+   "houseflame": 0.9333333333333333,
+   "wildedge": 0.03333333333333333
+  },
+  "coef_90": {
+   "building_density": [
+    0.007285384002761591,
+    0.011960826562123321
+   ],
+   "house_canopy": [
+    0.7489149710147148,
+    1.2232946539219207
+   ],
+   "house_flame": [
+    -0.17485642322997652,
+    -0.0853588502560638
+   ],
+   "house_embers": [
+    -0.37119198346501325,
+    -0.24201474474512832
+   ]
+  }
+ },
+ "lookalikes": {
+  "building_density": [],
+  "house_canopy": [],
+  "house_flame": [],
+  "house_embers": []
+ },
+ "null_bits_saved": {
+  "max": 0.0316010720087234,
+  "mean": 0.004983966687386651,
+  "all": [
+   0.008583122446070507,
+   0.014018640494827032,
+   0.0068064352604518975,
+   0.0,
+   0.0,
+   0.0,
+   0.0105888744564907,
+   0.0,
+   0.0,
+   0.0037377595416388984,
+   0.004382036788725306,
+   0.0,
+   0.0,
+   0.0011847774747534606,
+   0.004836630732382384,
+   0.0030575100165880905,
+   0.0316010720087234,
+   0.0,
+   0.005898507839694708
+  ]
+ },
+ "library": [
+  "building_density",
+  "house_canopy",
+  "house_flame",
+  "house_embers",
+  "wildland_edge"
+ ],
+ "each_fire_alone": {
+  "marshall_2021": {
+   "winner": [
+    "house_embers"
+   ],
+   "coef": {
+    "level": -3.612206648408646e-18,
+    "house_embers": -0.07736431389985203
+   },
+   "bits_saved_per_reading": 0.015079430367387126,
+   "sd_before": 0.34375,
+   "sd_after": 0.15625
+  },
+  "tubbs_2017": {
+   "winner": [
+    "house_embers",
+    "wildland_edge"
+   ],
+   "coef": {
+    "level": 3.747736271446532e-17,
+    "house_embers": -0.2456345628316736,
+    "wildland_edge": 0.32608374129977213
+   },
+   "bits_saved_per_reading": 0.10046839467280222,
+   "sd_before": 0.375,
+   "sd_after": 0.34375
+  },
+  "east_troublesome_2020": {
+   "skipped": "9 blocks, fewer than 40"
+  },
+  "camp_2018": {
+   "winner": [
+    "building_density",
+    "house_canopy",
+    "house_flame",
+    "house_embers"
+   ],
+   "coef": {
+    "level": -2.4607478058342694e-17,
+    "building_density": 0.020709613337067667,
+    "house_canopy": 1.0458433885943286,
+    "house_flame": -0.1581541435556101,
+    "house_embers": -0.38036768900177553
+   },
+   "bits_saved_per_reading": 0.6816370452371707,
+   "sd_before": 0.4375,
+   "sd_after": 0.25
+  }
+ },
+ "leave_one_fire_out": {
+  "building_density": {
+   "folds": [
+    {
+     "test": "marshall_2021",
+     "formula_bpr": 4.9092173601363385,
+     "one_correction_bpr": 4.854199173240085,
+     "transfers": false
+    },
+    {
+     "test": "tubbs_2017",
+     "formula_bpr": 5.104020479181168,
+     "one_correction_bpr": 4.990484104942069,
+     "transfers": false
+    },
+    {
+     "test": "east_troublesome_2020",
+     "formula_bpr": 6.201151124804435,
+     "one_correction_bpr": 6.123197236462848,
+     "transfers": false
+    },
+    {
+     "test": "camp_2018",
+     "formula_bpr": 5.1893838993173045,
+     "one_correction_bpr": 5.258837945865375,
+     "transfers": true
+    }
+   ],
+   "transfers_in": 1
+  },
+  "house_canopy": {
+   "folds": [
+    {
+     "test": "marshall_2021",
+     "formula_bpr": 4.871736246360672,
+     "one_correction_bpr": 4.854199173240085,
+     "transfers": false
+    },
+    {
+     "test": "tubbs_2017",
+     "formula_bpr": 5.101136486836509,
+     "one_correction_bpr": 4.990484104942069,
+     "transfers": false
+    },
+    {
+     "test": "east_troublesome_2020",
+     "formula_bpr": 6.154727847463811,
+     "one_correction_bpr": 6.123197236462848,
+     "transfers": false
+    },
+    {
+     "test": "camp_2018",
+     "formula_bpr": 5.286217723723418,
+     "one_correction_bpr": 5.258837945865375,
+     "transfers": false
+    }
+   ],
+   "transfers_in": 0
+  },
+  "house_embers": {
+   "folds": [
+    {
+     "test": "marshall_2021",
+     "formula_bpr": 4.859977043892933,
+     "one_correction_bpr": 4.854199173240085,
+     "transfers": false
+    },
+    {
+     "test": "tubbs_2017",
+     "formula_bpr": 4.962355264682671,
+     "one_correction_bpr": 4.990484104942069,
+     "transfers": true
+    },
+    {
+     "test": "east_troublesome_2020",
+     "formula_bpr": 6.190777492052139,
+     "one_correction_bpr": 6.123197236462848,
+     "transfers": false
+    },
+    {
+     "test": "camp_2018",
+     "formula_bpr": 5.1976855811681775,
+     "one_correction_bpr": 5.258837945865375,
+     "transfers": true
+    }
+   ],
+   "transfers_in": 2
+  },
+  "house_flame": {
+   "folds": [
+    {
+     "test": "marshall_2021",
+     "formula_bpr": 4.922403542335985,
+     "one_correction_bpr": 4.854199173240085,
+     "transfers": false
+    },
+    {
+     "test": "tubbs_2017",
+     "formula_bpr": 5.087226329753533,
+     "one_correction_bpr": 4.990484104942069,
+     "transfers": false
+    },
+    {
+     "test": "east_troublesome_2020",
+     "formula_bpr": 6.169976630662623,
+     "one_correction_bpr": 6.123197236462848,
+     "transfers": false
+    },
+    {
+     "test": "camp_2018",
+     "formula_bpr": 5.1855867589528195,
+     "one_correction_bpr": 5.258837945865375,
+     "transfers": true
+    }
+   ],
+   "transfers_in": 1
+  },
+  "wildland_edge": {
+   "folds": [
+    {
+     "test": "marshall_2021",
+     "formula_bpr": 4.919526860593702,
+     "one_correction_bpr": 4.854199173240085,
+     "transfers": false
+    },
+    {
+     "test": "tubbs_2017",
+     "formula_bpr": 4.958902883296515,
+     "one_correction_bpr": 4.990484104942069,
+     "transfers": true
+    },
+    {
+     "test": "east_troublesome_2020",
+     "formula_bpr": 6.172244262428461,
+     "one_correction_bpr": 6.123197236462848,
+     "transfers": false
+    },
+    {
+     "test": "camp_2018",
+     "formula_bpr": 5.2627504329659835,
+     "one_correction_bpr": 5.258837945865375,
+     "transfers": false
+    }
+   ],
+   "transfers_in": 1
+  }
+ },
+ "rules": {
+  "building_density": {
+   "group": "houses",
+   "transfers_in": 1,
+   "bootstrap_share": 1.0,
+   "beats_every_null": true,
+   "planted_check": true,
+   "named": false,
+   "transfers_3_of_4": false
+  },
+  "house_canopy": {
+   "group": "housecanopy",
+   "transfers_in": 0,
+   "bootstrap_share": 1.0,
+   "beats_every_null": true,
+   "planted_check": true,
+   "named": false,
+   "transfers_3_of_4": false
+  },
+  "house_flame": {
+   "group": "houseflame",
+   "transfers_in": 1,
+   "bootstrap_share": 0.9333333333333333,
+   "beats_every_null": true,
+   "planted_check": true,
+   "named": false,
+   "transfers_3_of_4": false
+  },
+  "house_embers": {
+   "group": "houseember",
+   "transfers_in": 2,
+   "bootstrap_share": 1.0,
+   "beats_every_null": true,
+   "planted_check": true,
+   "named": false,
+   "transfers_3_of_4": false
+  }
+ },
+ "seconds": 47.3
+}

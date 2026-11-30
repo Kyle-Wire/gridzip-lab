@@ -390,4 +390,18 @@ FIRE += [
          "downwind of beetle-killed stands the model misses the fire (b<0)",
          ("mpb_up", "mpb_L"), lambda c: _knots(c, "mpb_up", "mpb_L"), family=(300.0, 3000.0, True), group="beetleup", unit="m"),
 ]
+# PROTOCOL-FIRE amendment A35: loss given arrival (house survival, S1). Read at houses the model reaches, from FireSim
+# scripts/house_table.py: canopy cover in the 3 x 3 cells of 30 m around the house; the model's largest flame length there
+# in the hour the house lit; the model's expected effective embers landing in the house's cell in that hour (its own ember
+# law and house brands); the distance to the nearest burnable wildland cell. building_density (bld100) is the A14 term.
+FIRE += [
+    Term("house_canopy", "fire", "b · canopy cover within about 30 m of the house",
+         "houses under trees are lost more (b>0) or less than the model says once fire reaches them", ("cc30",), lambda c: c["cc30"], group="housecanopy"),
+    Term("house_flame", "fire", "b · ln(model flame length next to the house in the hour it lit)",
+         "the model's flame at the wall says more (b>0) or less about loss than its all-or-nothing lighting", ("lnflame",), lambda c: c["lnflame"], group="houseflame"),
+    Term("house_embers", "fire", "b · ln(1 + model embers landing at the house in the hour it lit)",
+         "ember load at the house sets loss given arrival (b>0: heavier ember fall, more lost)", ("lnember",), lambda c: c["lnember"], group="houseember"),
+    Term("wildland_edge", "fire", "b · ln(30 m + distance to the nearest burnable wildland cell)",
+         "houses deep inside the built-up area survive (b<0) or are lost differently from those at the wildland edge", ("lnwild",), lambda c: c["lnwild"], group="wildedge"),
+]
 DOMAINS["fire"] = FIRE
