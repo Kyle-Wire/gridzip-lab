@@ -33,8 +33,9 @@ tables.
   -UH01, -ZHU1, -MEPD and -THSU. TXTG's pairs follow at about 7 mm/yr. The failure is not bridged ground.
 
 ## A6, post-hoc (30 Nov 2026, written after run A's grades were read)
-**Rule:** a station whose antenna is on a borehole extensometer or other deep anchor, by public mount metadata, is not
-a rate station. Such a station measures the anchor, not the surface the radar sees. A station whose mount is unknown
+**Rule:** a station whose antenna is on a borehole extensometer, by public mount metadata, is not a rate station.
+This is the wording agreed on 30 Nov; the first draft said "or other deep anchor", which would have caught Pawnee's
+OK07. Such a station measures the anchor, not the surface the radar sees. A station whose mount is unknown
 stays. The as-fixed grades above remain the grades of record, and both versions are reported.
 - **NETP: removed.** Its antenna is on the Northeast borehole extensometer. The Harris-Galveston Subsidence District
   says it "operates five CORS (ADKS, LKHU, NETP, TXEX, and P096) installed on the extensometers" (2019 AGR, Appendix
@@ -68,5 +69,5 @@ bridged.
 - **Pawnee:** OK02 to OK06 are "shallow foundation mast". OK07 is "deep-driven rod braced", the standard braced
   geodetic monument (about 10 m), not an extensometer. Read literally as "deep anchor", the rule would remove OK07.
   As a sensitivity run only, removing it leaves 4 testable stations: RMSE 4.98 pass, pairs 3/6 fail, bias +0.52 pass,
-  calibration 3/4 fail, noise 7.75 fail. That is worse, and it is under the 5-station minimum. So the rule should say
-  "borehole extensometer", which keeps OK07.
+  calibration 3/4 fail, noise 7.75 fail. That is worse, and it is under the 5-station minimum. So the rule says
+  "borehole extensometer", which keeps OK07, and nothing changes at Pawnee.
