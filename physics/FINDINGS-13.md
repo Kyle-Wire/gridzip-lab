@@ -129,3 +129,13 @@ stations (e.g. batch 9 about -6 mm, batch 12 about +5 to +7 mm), so the ministac
   modest (about 2.5 mm/yr spread) and not named by any term we have; the pair failures hang on OK04/OK05/OK07, one with
   a short GNSS record and one earlier suspected of monument drift. V2 is spent data and is not tuned on further;
   Houston (fresh, with real bridged ground) is the test that counts.
+
+## Part I, Houston BR1 run A (26 Nov run, read 30 Nov; data/insar_hou, figure p13_houston.png)
+- Run A fails: pairs 17/28, uncertainty 6/8, noise 9.86 fail; RMSE 5.61 marginal; bias −0.97 and CHI A12 pass.
+- Only 901 bridged valid cells (0.16 %), none at a station: Houston cannot test the bridged fix either (A3 stop rule;
+  B and C not run). The fix is so far shown only at Pawnee OK02.
+- Seven of eight stations sit within about 2.5 mm/yr of the satellite (relative to the station median). NETP is the
+  outlier: GPS says it sinks about 6 mm/yr less than the station middle, the radar says its 2 km surroundings sink a
+  little more (rings 0.2/0.5/1/2 km: 2.6, 4.5, 5.1, 5.6 against about 7 to 8 at the central stations). TXTG (79 GPS
+  dates) is next at about 4. A disagreement that spans the whole 2 km ring is not a radar speckle effect; the
+  station's mount (for example an anchor below the compacting layers) and its record are the first thing to check.
