@@ -136,6 +136,81 @@ def flood_terms(ctx):
     return out
 
 
+# ------------------------------------------------------------------------------------------- flood at real marks
+# Protocol 11 (flood wall check). Residual r = model minus mark (m) at USGS high-water marks, rule D's error. Context
+# comes from the run and its inputs only (CHI tools/gate2/walls_terms.py), never from other marks.
+FLOOD_WALL = [
+    Term("volume_scale", "flood", "b · h", "the miss grows with the model's depth: too much or too little water (rain "
+         "total, losses) or a roughness that scales every depth", ("h_model",), lambda c: c["h_model"]),
+    Term("depth_power", "flood", "b · ln(h + 0.1)", "shallow and deep water are off by different factors (a depth-"
+         "dependent roughness or infiltration error)", ("h_model",), lambda c: np.log(c["h_model"] + 0.1)),
+    Term("floodplain_height", "flood", "b · HAND", "the miss grows with height above the local low: the channel carries "
+         "too little (missing bathymetry under lidar water) or too much", ("hand",), lambda c: c["hand"], group="valley"),
+    Term("channel_distance", "flood", "b · ln(1 + d_ch / 10 m)", "the miss changes away from the main flow path "
+         "(overbank exchange, floodplain storage)", ("d_channel",), lambda c: np.log1p(c["d_channel"] / 10.0), group="valley"),
+    Term("edge_loss", "flood", "b · exp(−d_edge / L)", "water leaves or piles up at the model's edge within L of it "
+         "(boundary condition, box too small)", ("d_edge",), lambda c: (lambda L: np.exp(-c["d_edge"] / L)),
+         family=(30.0, 600.0, True), unit="m"),
+    Term("blockage", "flood", "b · building share within 30 m", "dense buildings raise or lower water more than the "
+         "model's walls do (conveyance, storage lost)", ("bld_frac",), lambda c: c["bld_frac"]),
+    Term("ground_slope", "flood", "b · S", "the miss tracks ground slope (steep, fast flow: friction or timing)",
+         ("slope",), lambda c: c["slope"]),
+    Term("velocity_head_wall", "flood", "b · V² / 2g", "marks on upstream faces record run-up the model's level omits",
+         ("V",), lambda c: c["V"] ** 2 / (2 * G0)),
+    Term("datum_kind", "flood", "b · [height-above-ground mark]", "marks read as height above ground and marks with a "
+         "NAVD88 level disagree: a datum or ground-reading error", ("kind_hag",), lambda c: c["kind_hag"]),
+    Term("on_building", "flood", "b · [mark on a building]", "marks on walls differ from open-ground marks (wall "
+         "treatment, local run-up or shelter)", ("at_building",), lambda c: c["at_building"]),
+    # protocol 15 (27 Nov 2026): after the thin-film fix, the Lumber marks still read ~0.6 m low
+    Term("storage_fill", "flood", "b · d_ch / (d_ch + L)", "the floodplain far from the river has not filled to the "
+         "river's level when the run stops (a steady run cut short, or too little volume reaching the swamp)",
+         ("d_channel",), lambda c: (lambda L: c["d_channel"] / (c["d_channel"] + L)), family=(30.0, 1000.0, True), unit="m",
+         group="valley"),
+    Term("spill_rise", "flood", "b · (spill − ground)", "water must climb over a ridge (road, railway, levee) to reach "
+         "the mark; the real flood got through culverts the model does not have", ("spill_rise",),
+         lambda c: c["spill_rise"]),
+    Term("town_offset", "flood", "per-town offset", "a whole town is off by one amount (its rain product or inflow)",
+         ("site_onehot",), lambda c: c["site_onehot"], group="offset", physics=False),
+]
+
+# Protocol 11, buildings: target = the model's depth at an observed-dry building's wall (should be 0). CHI
+# tools/gate2/walls_bld.py writes the context.
+FLOOD_WALL_BLD = [
+    Term("contributing_area", "flood", "b · ln(1 + A / 100 m²)", "uphill runoff piles against the walls: the model's "
+         "walls block flow the real ground lets past (gaps, yards, drains)", ("contrib",), lambda c: np.log1p(c["contrib"] / 100.0)),
+    Term("roof_drop", "flood", "b · footprint / ring area", "too much roof rain lands at the walls (FloodSim spreads "
+         "each roof's rain over the cells touching it)", ("roof_drop",), lambda c: c["roof_drop"]),
+    Term("bld_slope", "flood", "b · S", "water banks against walls on steep ground", ("slope",), lambda c: c["slope"]),
+    Term("bld_hand", "flood", "b · HAND", "houses high above the stream get wet (rain on the ground, not the river)",
+         ("hand",), lambda c: c["hand"]),
+    Term("bld_edge", "flood", "b · exp(−d_edge / L)", "water piles up or leaves near the model's edge", ("d_edge",),
+         lambda c: (lambda L: np.exp(-c["d_edge"] / L)), family=(30.0, 600.0, True), unit="m"),
+    Term("bld_footprint", "flood", "b · ln(footprint / 100 m²)", "big buildings collect more water (their own size)",
+         ("footprint",), lambda c: np.log(np.maximum(c["footprint"], 1.0) / 100.0)),
+]
+
+
+# ------------------------------------------------------------------------------------------- depth (protocol 12)
+# Planted FloodSim depth cases (FloodSim benchmarks/physics/depth). Target y = ln(h_model / h_true).
+FLOOD_DEPTH = [
+    Term("raster_width", "flood", "−0.6 · ln(Wm / W)", "the channel the model sees is wider or narrower than the real one "
+         "(cells snap to the footprint); depth ∝ width^−0.6 at a given flow", ("Wm", "W"),
+         lambda c: -0.6 * np.log(c["Wm"] / c["W"]), fixed=True),
+    Term("wall_friction", "flood", "b · ln(1 + 2h/W)", "walls drag on the flow and the 2D model has bed friction only "
+         "(expected b ≈ −0.4)", ("h", "W"), lambda c: np.log1p(2 * c["h"] / c["W"])),
+    Term("cells_across", "flood", "b · dx / Wm", "too few cells across the channel to carry the flow", ("Wm", "dx"),
+         lambda c: c["dx"] / c["Wm"]),
+    Term("edge_drawdown", "flood", "b · exp(−x_e / (λ·Lb))", "a free edge drains the river within λ backwater lengths",
+         ("x_e", "Lb"), lambda c: (lambda lam: np.exp(-c["x_e"] / (lam * c["Lb"]))), family=(0.05, 2.0, True)),
+    Term("froude", "flood", "b · Fr", "the miss grows with flow speed", ("Fr",), lambda c: c["Fr"]),
+    Term("sheet_scale", "flood", "b · ln x", "sheet-flow depth grows along the slope with the wrong power", ("x",),
+         lambda c: np.log(c["x"])),
+    Term("slope_term", "flood", "b · ln S", "the miss tracks slope", ("S",), lambda c: np.log(c["S"])),
+    Term("cell_size", "flood", "b · ln dx", "the miss tracks cell size", ("dx",), lambda c: np.log(c["dx"])),
+    Term("roughness", "flood", "b · ln n", "the miss tracks roughness", ("n",), lambda c: np.log(c["n"])),
+]
+
+
 
 # ------------------------------------------------------------------------------------- river edge (flood rounds 2-3)
 # Terms for the downstream-edge problem (CHI FLOOD-WALLS-2/3; research brief library 03, 30 Nov 2026). Residual
@@ -211,4 +286,162 @@ GROUND_RATE = [
     Term("distance", "ground", "b · distance to the house", "a smooth gradient across the area", ("dist",), lambda c: c["dist"]),
 ]
 
-DOMAINS = {"wind": WIND, "heat": HEAT, "flood": FLOOD, "ground": GROUND, "ground_rate": GROUND_RATE}
+DOMAINS = {"wind": WIND, "heat": HEAT, "flood": FLOOD, "flood_wall": FLOOD_WALL, "flood_wall_bld": FLOOD_WALL_BLD, "flood_depth": FLOOD_DEPTH, "ground": GROUND, "ground_rate": GROUND_RATE}
+
+
+# ============================================================================================================ v2 (PROTOCOL-7)
+# Convective and stability terms for storm gusts, r = ln(measured gust / model gust). Standard forms written from
+# memory (density-current speed, Bernoulli pressure-jump speed, downdraft speed from DCAPE, Businger-Dyer psi_m);
+# the source papers were not opened, so every constant is a free coefficient.
+G_H = G0 * 1000.0        # g times a nominal 1 km cold-pool depth; the depth's error goes into the coefficient
+RHO = 1.2
+
+
+def psi_m(zl):
+    """Businger-Dyer stability correction for momentum: unstable (z/L < 0) and stable (z/L >= 0, -5 z/L)."""
+    zl = np.asarray(zl, np.float64); x = np.power(np.maximum(1 - 16 * np.minimum(zl, 0), 1e-12), 0.25)
+    un = 2 * np.log((1 + x) / 2) + np.log((1 + x ** 2) / 2) - 2 * np.arctan(x) + np.pi / 2
+    return np.where(zl < 0, un, -5 * np.minimum(zl, 2.0))
+
+
+CONVECTIVE = [
+    Term("cold_pool", "wind", "b · √(g·h·ΔT⁺/T) / U_model", "the storm's cold pool pushes the gust beyond the model (density current)",
+         ("dT", "Tk", "u_model"), lambda c: np.sqrt(G_H * np.maximum(c["dT"], 0) / c["Tk"]) / c["u_model"], group="outflow"),
+    Term("pressure_jump", "wind", "b · √(2Δp⁺/ρ) / U_model", "a mesohigh pressure jump drives the outflow", ("dp", "u_model"),
+         lambda c: np.sqrt(2 * np.maximum(c["dp"], 0) / RHO) / c["u_model"], group="mesohigh"),
+    Term("downdraft", "wind", "b · √(2·DCAPE) / U_model", "downdraft strength (downdraft CAPE) adds to the gust", ("dcape", "u_model"),
+         lambda c: np.sqrt(2 * np.maximum(c["dcape"], 0)) / c["u_model"], group="downdraft"),
+    Term("instability", "wind", "b · √(2·CAPE) / U_model", "updraft instability (CAPE) organises stronger storms", ("cape", "u_model"),
+         lambda c: np.sqrt(2 * np.maximum(c["cape"], 0)) / c["u_model"], group="instability"),
+    Term("lapse_rate", "wind", "b · Γ₀₋₃ₖₘ", "steep low-level lapse rates mix momentum down", ("lapse",), lambda c: c["lapse"]),
+    Term("dry_aloft", "wind", "b · (T − T_d)₇₀₀", "dry air aloft evaporates rain and drives the downdraft", ("dd700",), lambda c: c["dd700"]),
+    Term("rain_loading", "wind", "b · ln(1 + rain rate)", "precipitation drag loads the downdraft", ("rain_mmh",), lambda c: np.log1p(c["rain_mmh"])),
+    Term("mo_stability", "wind", "b · ψ_m(z/L) / ln(z/z0)", "surface-layer stability (Monin-Obukhov) changes the profile", ("zL", "z", "z0"),
+         lambda c: psi_m(c["zL"]) / np.log(c["z"] / c["z0"]), group="stability"),
+    Term("richardson", "wind", "b · Ri_b", "bulk stability (Richardson number) damps or frees the gust", ("ri_b",), lambda c: c["ri_b"], group="stability"),
+    Term("storm_motion", "wind", "b · U_storm / U_model", "the storm's own motion adds to the outflow", ("u_storm", "u_model"),
+         lambda c: c["u_storm"] / c["u_model"]),
+    Term("convective_velocity", "wind", "b · w* / U_model", "boundary-layer convection (Deardorff w*) drives the gusts", ("w_star", "u_model"),
+         lambda c: c["w_star"] / c["u_model"]),
+]
+
+# Tropical cyclone terms, r = ln(measured / model wind). Kaplan-DeMaria-style decay after landfall, written from memory.
+TROPICAL = [
+    Term("land_decay", "wind", "b · e^(−α·t_land)", "the storm weakens after landfall at a rate α the model has wrong", ("t_land",),
+         lambda c: (lambda a: np.exp(-a * np.maximum(c["t_land"], 0.0))), family=(0.01, 0.5, True), group="decay", unit="1/h"),
+    Term("radial_shape", "wind", "b · ln(r / R_max) for r > R_max", "the wind falls off with radius faster or slower than modelled",
+         ("r_rmax",), lambda c: np.log(np.maximum(c["r_rmax"], 1.0)), group="radial"),
+    Term("inner_core", "wind", "δ · [r < R_max]", "inside the eyewall radius the model is off", ("r_rmax",), lambda c: (c["r_rmax"] < 1).astype(float)),
+    Term("motion_asymmetry", "wind", "b · cos(θ − θ_motion) · U_storm / U_model", "the right-front quadrant is stronger (storm motion)",
+         ("theta_rel", "u_storm", "u_model"), lambda c: np.cos(np.radians(c["theta_rel"])) * c["u_storm"] / c["u_model"]),
+    Term("sea_land", "wind", "b · f_land upwind", "friction over land upwind cuts the wind more than modelled", ("land_frac",), lambda c: c["land_frac"]),
+]
+
+HEAT_V2 = [
+    Term("mixed_layer", "heat", "a · sin(e)⁺ / z_i", "a shallow daytime mixed layer heats more", ("sun", "zi"), lambda c: c["sun"] / c["zi"]),
+    Term("advection", "heat", "a · U·∂T/∂x", "warm or cold air carried in by the wind", ("adv",), lambda c: c["adv"]),
+    Term("soil_moisture", "heat", "a · sin(e)⁺ · (θ − θ̄)", "wet soil evaporates and cools the day", ("sun", "swc"), lambda c: c["sun"] * _c(c["swc"])),
+]
+
+WIND_FULL = WIND + CONVECTIVE + TROPICAL
+DOMAINS.update({"wind_full": WIND_FULL, "heat_full": HEAT + HEAT_V2})
+
+# ============================================================================================================ nwp
+# Errors of a learned (or any gridded) weather model, r = (forecast − analysis) / spread for one variable at one point
+# and lead. Inputs are known at the start or fixed: lat, land (0-1), height_km, sun (cos zenith at valid time),
+# msl_anom (hPa, from the zonal mean), msl_curv (hPa per cell², discrete Laplacian), spin850 (1e-5 s⁻¹),
+# wind850 (m/s), q850 (g/kg), tend (the variable's last 6 h change). Added 24 Nov 2026 for WindSim Part F.
+OMEGA = 7.2921e-5
+NWP = [
+    Term("diffusion", "nwp", "κ · ∇²x₀", "the model smooths highs and lows like extra diffusion (κ>0 fills lows, flattens highs)",
+         ("msl_curv",), lambda c: c["msl_curv"], group="smoothing"),
+    Term("vortex_spin_down", "nwp", "b · ζ₈₅₀ · max(0, U₈₅₀ − U₀)", "strong, windy vortices (storms) are spun down",
+         ("spin850", "wind850"), lambda c: (lambda u0: c["spin850"] * np.maximum(c["wind850"] - u0, 0.0)),
+         family=(0.0, 15.0, False), group="vortex", unit="m/s"),
+    Term("vortex_abs", "nwp", "b · |ζ₈₅₀|", "errors grow with spin of either sign (cyclones and anticyclones)", ("spin850",),
+         lambda c: np.abs(c["spin850"]), group="vortex"),
+    Term("coriolis", "nwp", "b · f,  f = 2Ω sin φ", "wind-pressure balance is off by latitude", ("lat",),
+         lambda c: 2 * OMEGA * np.sin(np.radians(c["lat"])) * 1e4, group="latitude"),
+    Term("polar", "nwp", "b · max(0, |φ| − 60°)", "the lat-lon grid converges near the poles", ("lat",),
+         lambda c: np.maximum(np.abs(c["lat"]) - 60.0, 0.0), group="latitude"),
+    Term("terrain_reduction", "nwp", "b · [land] · z_s · p′", "sea-level pressure reduced over high ground is off", ("land", "height_km", "msl_anom"),
+         lambda c: c["land"] * c["height_km"] * c["msl_anom"], group="land"),
+    Term("land_anomaly", "nwp", "b · [land] · p′", "highs and lows behave differently over land", ("land", "msl_anom"),
+         lambda c: c["land"] * c["msl_anom"], group="land"),
+    Term("extrapolation", "nwp", "b · Δx₋₆ₕ", "the model carries the last change on too far (b>0) or too little (b<0)", ("tend",),
+         lambda c: c["tend"]),
+    Term("diurnal", "nwp", "b · cos Z⁺", "daytime heating is out of phase or too strong", ("sun",), lambda c: c["sun"]),
+    Term("latent_heating", "nwp", "b · q₈₅₀ · max(ζ₈₅₀ · sign φ, 0)", "moist cyclones deepen from latent heat the model lacks",
+         ("q850", "spin850", "lat"), lambda c: c["q850"] * np.maximum(c["spin850"] * np.sign(c["lat"] + 1e-9), 0.0)),
+]
+DOMAINS.update({"nwp": NWP})
+
+# ============================================================================================================ track
+# Errors of a hurricane track forecast at one lead, split along and across the storm's real path: r = error · axis (km,
+# along > 0 = forecast too fast, cross > 0 = forecast right of the real path), scaled by its spread. Inputs: lat (°),
+# r34 (mean 34 kt wind radius, nm, floored at 50), vmax (kt), nw (the north-west unit vector projected on the target
+# axis: the direction beta drift pushes a northern-hemisphere vortex), speed (start motion, km/h), u200 and shr (start
+# environment, m/s, from our own model), deficit (model's central pressure minus the real one at 6 h, hPa), land (share
+# of the real path over land), and two hindsight inputs flagged as such: turn (signed change of heading over the
+# forecast, degrees, right > 0) and accel (real speed late / early − 1). Added 28 Nov 2026 for WindSim hurricane Test 2.
+BETA0 = 2 * OMEGA / 6.371e6
+TRACK = [
+    Term("beta_drift", "track", "b · (β/β₀) · R₃₄ · (n̂w · ê),  β = 2Ω cos φ / a", "the model misses the vortex's own north-west drift from Earth's curvature (beta effect), more for big storms",
+         ("lat", "r34", "nw"), lambda c: np.cos(np.radians(c["lat"])) * c["r34"] / 100 * c["nw"], group="beta"),
+    Term("beta_drift_strength", "track", "b · (β/β₀) · V_max · (n̂w · ê)", "the missed beta drift scales with storm strength",
+         ("lat", "vmax", "nw"), lambda c: np.cos(np.radians(c["lat"])) * c["vmax"] / 100 * c["nw"], group="beta"),
+    Term("coriolis_f", "track", "b · f,  f = 2Ω sin φ", "errors change with latitude through Earth's spin", ("lat",),
+         lambda c: 2 * OMEGA * np.sin(np.radians(c["lat"])) * 1e4, group="latitude"),
+    Term("poleward", "track", "b · max(0, φ − 25°)", "north of the subtropical ridge (westerlies, transition) the model goes wrong", ("lat",),
+         lambda c: np.maximum(c["lat"] - 25.0, 0.0) / 10, group="latitude"),
+    Term("start_speed", "track", "b · |c₀|", "fast-moving storms are forecast too slow or too fast", ("speed",), lambda c: c["speed"] / 20),
+    Term("westerlies", "track", "b · u₂₀₀", "an upper-level trough / westerlies at the start (recurvature setup) is handled badly", ("u200",),
+         lambda c: c["u200"] / 10, group="steering"),
+    Term("shear", "track", "b · |V₂₀₀ − V₈₅₀|", "sheared storms: the steering layer the model uses is the wrong depth", ("shr",),
+         lambda c: c["shr"] / 10, group="steering"),
+    Term("unresolved_core", "track", "b · V_max", "intense storms have a core far smaller than the 165 km grid", ("vmax",),
+         lambda c: c["vmax"] / 100, group="vortex"),
+    Term("vortex_too_weak", "track", "b · (p_model − p_real)", "the model's vortex is too shallow, so it is steered at the wrong level", ("deficit",),
+         lambda c: c["deficit"] / 20, group="vortex"),
+    Term("small_storm", "track", "b · 50 / R₃₄", "small storms are barely resolved at all", ("r34",), lambda c: 50.0 / c["r34"], group="vortex"),
+    Term("land", "track", "b · land share", "storms over land: friction and terrain break the vortex in the model", ("land",), lambda c: c["land"]),
+    Term("recurvature", "track", "b · Δθ (hindsight)", "the real storm turned (right > 0) and the forecast did not follow", ("turn",),
+         lambda c: c["turn"] / 90, group="turn"),
+    Term("turn_size", "track", "b · |Δθ| (hindsight)", "errors grow wherever the real path bends", ("turn",), lambda c: np.abs(c["turn"]) / 90, group="turn"),
+    Term("acceleration", "track", "b · (c_late / c_early − 1) (hindsight)", "the real storm sped up (often in recurvature) and the forecast did not", ("accel",),
+         lambda c: np.clip(c["accel"], -1, 3)),
+]
+DOMAINS.update({"track": TRACK})
+
+# ---------------------------------------------------------------------------------------- track: westerlies (Part N)
+# Added 29 Nov 2026 for WindSim hurricane Part N (turns near the westerlies). Same residual convention as TRACK. New
+# inputs: dridge (storm latitude minus the subtropical ridge axis, the latitude north of the storm where 500 hPa u
+# turns from easterly to westerly at the storm's longitude, deg; > 0 = already in the westerlies), u500p (strongest
+# 500 hPa westerly 5-20 deg poleward of the storm, m/s), east (the east unit vector projected on the target axis),
+# north (the same for north), and three hindsight inputs from ERA5 along the forecast: dz500 (500 hPa height change
+# over the first 48 h in the box 10-25 deg west and 0-15 deg north of the storm, m; < 0 = a trough digging in),
+# sdev (our storm's 6 h motion minus ERA5's 850-200 hPa deep-layer-mean wind at our storm's own position, averaged
+# over the lead and projected on the target axis, km/h), and sdev_real (the same for the real storm and its real
+# motion: propagation the steering flow does not explain, e.g. beta drift).
+TRACK_WEST = [
+    Term("ridge_side", "track", "b · tanh(Δφ_ridge / 5°) · (ê_east · ê)", "once north of the ridge axis the westerlies take over; the model hands over too early or late",
+         ("dridge", "east"), lambda c: np.tanh(c["dridge"] / 5.0) * c["east"], group="ridge"),
+    Term("ridge_poleward", "track", "b · tanh(Δφ_ridge / 5°) · (ê_north · ê)", "near the ridge axis the poleward turn comes early or late",
+         ("dridge", "north"), lambda c: np.tanh(c["dridge"] / 5.0) * c["north"], group="ridge"),
+    Term("jet_push", "track", "b · u₅₀₀,poleward · (ê_east · ê)", "strong westerlies poleward of the storm: the model under- or over-accelerates it east",
+         ("u500p", "east"), lambda c: c["u500p"] / 20.0 * c["east"], group="jet"),
+    Term("trough_dig", "track", "b · Δz₅₀₀(48 h, upstream) · (ê_east · ê) (hindsight)", "an upstream trough digs in and the forecast misses its timing",
+         ("dz500", "east"), lambda c: -c["dz500"] / 60.0 * c["east"], group="trough"),
+    Term("steering_error", "track", "b · ⟨c_model − V_DLM⟩ · ê (hindsight)", "our storm does not move with the (real) deep-layer steering flow at its own place",
+         ("sdev",), lambda c: c["sdev"] / 10.0, group="steer"),
+    Term("propagation", "track", "b · ⟨c_real − V_DLM⟩ · ê (hindsight)", "the real storm drifts off its steering flow (beta drift, vortex-flow interaction) and the model does not",
+         ("sdev_real",), lambda c: c["sdev_real"] / 10.0, group="prop"),
+    Term("shallow_in_shear", "track", "b · (p_model − p_real) · |V₂₀₀ − V₈₅₀|", "a too-shallow vortex in strong shear is steered by too low a layer",
+         ("deficit", "shr"), lambda c: c["deficit"] / 20.0 * c["shr"] / 10.0, group="vortex"),
+]
+TRACK = TRACK + TRACK_WEST
+DOMAINS.update({"track": TRACK})
+
+# ============================================================================================================ InSAR (PROTOCOL-13)
+from .insar import INSAR_RATE  # noqa: E402
+DOMAINS["insar_rate"] = INSAR_RATE
