@@ -1,0 +1,1637 @@
+{
+ "id": "FIRE-FREEZE-1",
+ "protocol": "gridzip-lab physics/PROTOCOL-FIRE.md A34, model M5 per A35",
+ "status": "FROZEN",
+ "rule": "Nothing in this file changes after it is pushed. The sealed blind fires are opened only after it exists, under their own registration (BLIND-FIRE protocol).",
+ "model": {
+  "name": "M5",
+  "definition": "M4 + S1. M4 = M3 + R91 (Rothermel 1991 crown rate) + H3(2.44 m, after the wind event) + E3 (embers by fireline intensity before the wind-event cut, by fuel consumed from it on) + F1 (LANDFIRE insect-and-disease fuel rules on USFS ADS mountain pine beetle mortality). S1 (A35) = a house the model lights is lost with probability s = 0.7121 (lighting, neighbour spread and brands unchanged)",
+  "house_survival": {
+   "s": 0.7121,
+   "protocol": "A35",
+   "fit": "maximum likelihood (A8 bits) on the four calibration fires, each fire's houses weighted equally; no house term transferred in 3 of 4 folds, so one share",
+   "fit_values": {
+    "a": 0.905625000000001,
+    "b": [],
+    "s_at_mean": 0.7121040688117487,
+    "z_mean": [],
+    "z_sd": [],
+    "in_sample": {
+     "marshall_2021": {
+      "house_part": 0.6710571930113972,
+      "auc": 0.8788869177712445,
+      "brier": 0.0543242852612952,
+      "lit_expected": 1238.5270016808338
+     },
+     "tubbs_2017": {
+      "house_part": 0.9105726351177641,
+      "auc": 0.8110288933645795,
+      "brier": 0.12514238507012715,
+      "lit_expected": 7407.573562805614
+     },
+     "east_troublesome_2020": {
+      "house_part": 1.6220934284658732,
+      "auc": 0.5302630817039511,
+      "brier": 0.10955244423131183,
+      "lit_expected": 73.34671908761011
+     },
+     "camp_2018": {
+      "house_part": 1.1402217016142304,
+      "auc": 0.7654588279211637,
+      "brier": 0.24324853818075176,
+      "lit_expected": 10129.591365838523
+     }
+    }
+   },
+   "source": "FireSim results/a35/s1.json"
+  },
+  "firesim": {
+   "repo": "FireSim",
+   "branch": "claude/project-thread-duioh2",
+   "code_commit": "52a2c69744d817d916e5601eeb0389461c490668",
+   "head_at_draft": "52a2c69744d817d916e5601eeb0389461c490668",
+   "version": "0.1.0",
+   "note": "code_commit = the last commit touching firesim/, scripts/run_fire.py or scripts/wind_event.py; the A33/A34 M4 runs ran at commits whose model code differs from this only by saved bookkeeping (lit_seed, --seed-start) and S1 (52a2c69 adds --house-survival, which changes no part of the run before the house loss probability)"
+  },
+  "command": "python scripts/run_fire.py fires/<fire>.json <data_root> <out_dir> --candidate M3 --wind hrrr --gust-share 0 --road-cross 0 --ember-wind surface --max-minutes 115 --hold-flame 2.44 --hold-after-event --ember-source fuel-after-event --fuel-disturbance ads --house-survival 0.7121 --seeds 8",
+  "flags": [
+   "--candidate",
+   "M3",
+   "--wind",
+   "hrrr",
+   "--gust-share",
+   "0",
+   "--road-cross",
+   "0",
+   "--ember-wind",
+   "surface",
+   "--max-minutes",
+   "115",
+   "--hold-flame",
+   "2.44",
+   "--hold-after-event",
+   "--ember-source",
+   "fuel-after-event",
+   "--fuel-disturbance",
+   "ads",
+   "--house-survival",
+   "0.7121",
+   "--seeds",
+   "8"
+  ],
+  "cell_m": 10.0,
+  "seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "seed_split": "any run expected over 115 min: --seeds 4 --seed-start 0 and 4, joined by scripts/merge_seeds.py",
+  "wind_event_rule": "scripts/wind_event.py cut_hour on the HRRR box-mean 20 ft wind (3 h running mean; first hour after the peak after which every value stays under half the peak)",
+  "priors": {
+   "embers": {
+    "gen": 2e-05,
+    "fli_min": 500.0,
+    "d_med": 150.0,
+    "a_i": 0.4,
+    "b_u": 1.0,
+    "sigma": 0.9,
+    "sig_theta": 0.2,
+    "p_ign": 0.3,
+    "loft_min": 1.0
+   },
+   "houses": {
+    "k_s": 1.5,
+    "d_s": 10.0,
+    "r_s": 50.0,
+    "tau_s": 15.0,
+    "k_f": 0.5,
+    "d_f": 10.0,
+    "r_f": 40.0,
+    "p_e": 0.05,
+    "tau_e": 10.0,
+    "brands": 20.0,
+    "i_b": 5.0,
+    "tau_b": 60.0,
+    "u_ref": 0.0,
+    "p_u": 2.0
+   },
+   "note": "the uncalibrated starting guesses in firesim/embers.py and firesim/structures.py; no --params file"
+  },
+  "fuel_disturbance": {
+   "severity_tpa": [
+    5.0,
+    20.0
+   ],
+   "tsd_classes": "1 <= 1 yr, 2 <= 5 yr, 3 > 5 yr; over 10 yr put in class 3 (counted)",
+   "agent": "mountain pine beetle",
+   "years": "2000 to the fire year",
+   "canopy": "rules set no canopy (9999): kept"
+  }
+ },
+ "inputs": {
+  "products": {
+   "fuels": "LANDFIRE LF 2016 Remap (LF 2.0.0) FBFM40, CC, CH, CBH, CBD for Camp, Tubbs, East Troublesome; LF 2020 (LF 2.2.0) for Marshall",
+   "topography": "LANDFIRE LF 2020 Elev",
+   "vegetation_for_F1": "LANDFIRE LF 2016 Remap EVT, EVC, EVH",
+   "fuel_rules": "LANDFIRE Fuel Rulesets Database, LF 2016 Remap, Master_Fuel_Models_Disturbance_Transition_Remap_Updated_3-22-2022.mdb, table Master_Rulesets (https://landfire.gov/fuel/fuel_rulesets_db)",
+   "insects": "USDA Forest Service FHP IDS damage areas, all years, Region 2 and Region 5 (server Last-Modified 22 Apr 2026, downloaded 29 Nov 2026)",
+   "wind": "NOAA HRRR f00 analyses, 10 m wind (/1.15 to 20 ft), gust share 0",
+   "buildings": "USGS CONUS building loss points 2002-2022 (ScienceBase, CC0); labels read only after the model has finished"
+  },
+  "national": [
+   {
+    "path": "_national/usfs_ids/CONUS_Region2_AllYears.gdb.zip",
+    "sha256": "fe4cfbf0479689f1b48a01a764454ef3da6a6db397b755b55ef93baff4540a96",
+    "bytes": 304177828,
+    "source_url": "https://www.fs.usda.gov/foresthealth/docs/IDS_Data_for_Download/CONUS_Region2_AllYears.gdb.zip",
+    "date_fetched": "2026-11-29T17:00:19+00:00",
+    "licence_id": "US-Gov-PD",
+    "note": "USFS FHP Insect and Disease Detection Survey, all years; cite USDA Forest Service, Forest Health Protection and its partners; no accuracy assessment (dataset disclaimer); see _national/usfs_ids/README.md"
+   },
+   {
+    "path": "_national/usfs_ids/CONUS_Region5_AllYears.gdb.zip",
+    "sha256": "d37366f5a99a979a72fb3d9367831ae11763cd7a81973b727d95b83e1aa81bc4",
+    "bytes": 166329732,
+    "source_url": "https://www.fs.usda.gov/foresthealth/docs/IDS_Data_for_Download/CONUS_Region5_AllYears.gdb.zip",
+    "date_fetched": "2026-11-29T17:00:20+00:00",
+    "licence_id": "US-Gov-PD",
+    "note": "USFS FHP Insect and Disease Detection Survey, all years; cite USDA Forest Service, Forest Health Protection and its partners; no accuracy assessment (dataset disclaimer); see _national/usfs_ids/README.md"
+   },
+   {
+    "path": "_national/landfire_frdb/FRDB2016_Master_Rulesets_zones_3_5_6_28_33_dist0_5xx.csv",
+    "sha256": "110791c555b5467468840c13709088da6c0b85c9f80113d61b8976cad5bcb0a2",
+    "bytes": 950756,
+    "source_url": "derived: table Master_Rulesets of the .mdb in Fuel_Rulesets_Database_2016.zip (read with access_parser)",
+    "date_fetched": "2026-11-29T17:14:58+00:00",
+    "licence_id": "USGS-PD",
+    "note": "rows for map zones 3, 5, 6, 28, 33 and disturbance codes 0 and 5xx; read by firesim/fuel_disturbance.py (A32 F1)"
+   },
+   {
+    "path": "_national/landfire_frdb/LF16_EVT_200.csv",
+    "sha256": "940c1a53d60f88689aac7ee6af5b1042435aa20fc1248794e86fb08def5808e0",
+    "bytes": 310488,
+    "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVT_CONUS/ImageServer (LANDFIRE LF 2016 Remap EVT attribute table)",
+    "date_fetched": "2026-11-29T17:14:51+00:00",
+    "licence_id": "USGS-PD",
+    "note": "copy of data/east_troublesome_2020/landfire/legends/LF16_EVT_200.csv: EVT VALUE to EVT_FUEL, read by firesim/fuel_disturbance.py"
+   },
+   {
+    "path": "_national/landfire_frdb/Fuel_Rulesets_Database_2016.zip",
+    "sha256": "b90f45e0748704c287aac0f80fbd96411f1c602d84e51ecf4cc9ed9156720d4d",
+    "bytes": 74441901,
+    "source_url": "https://landfire.gov/data-downloads/zip/Fuel_Rulesets_Database_2016.zip",
+    "date_fetched": "2026-11-29T17:05:29+00:00",
+    "licence_id": "USGS-PD",
+    "note": "LANDFIRE Fuel Rulesets Database, LF 2016 Remap (page https://landfire.gov/fuel/fuel_rulesets_db); holds Master_Fuel_Models_Disturbance_Transition_Remap_Updated_3-22-2022.mdb (extracted to x2016/)"
+   },
+   {
+    "path": "_national/landfire_mapzones/map_zones_3_5_6_28_33.geojson",
+    "sha256": "0f6156fb535f7db303338f9017db20e2f43d0685fe32039b73331e02479e44de",
+    "bytes": 262192,
+    "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_map_zones/MapServer/0/query?where=ZONE_NUM IN (3,5,6,28,33)&outFields=ZONE_NUM,ZONE_NAME&outSR=4326&f=geojson",
+    "date_fetched": "2026-11-29T17:13:12+00:00",
+    "licence_id": "USGS-PD",
+    "note": "LANDFIRE map zones of the four calibration fires; read by firesim/fuel_disturbance.py"
+   }
+  ]
+ },
+ "fires": {
+  "camp_2018": {
+   "config": "fires/camp_2018.json",
+   "config_sha256": "d634bcd7e55c6f34469b99aa8acd823bacd0bc03549c28b0dc6b6722cfd764e9",
+   "role": "calibration",
+   "window_hours": 24,
+   "ignition_utc": "2018-11-08T14:33:00Z",
+   "fuels": "landfire/LF2016_FBFM40.tif",
+   "wind_event_cut_hour": 24,
+   "cut_note": "no cut inside the window (cut = window end): H3 and E3 have no effect, the run is E0+F1",
+   "inputs": [
+    {
+     "path": "_national/usgs_building_destruction/CONUS_bldg_loss_pts_2002_2022.zip",
+     "sha256": "70d19e329496f9105c66e8dff36b6885108b0866ef5607f9d2aa664786daea63",
+     "bytes": 40967408,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/68a75d18d4be02616520f4e0?f=__disk__62%2F24%2Fe9%2F6224e98376d24369be78fee24e575e119c1c3967",
+     "date_fetched": "2026-11-23T18:40:22+00:00",
+     "licence_id": "CC0-1.0"
+    },
+    {
+     "path": "camp_2018/landfire/LF2016_CBD.tif",
+     "sha256": "eb56a1be8802d43fd002a03f06d497eef06f5083a45eb31b30ea3967584588c8",
+     "bytes": 1717337,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CBD_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:47:52+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CBD_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 0..34"
+    },
+    {
+     "path": "camp_2018/landfire/LF2016_CBH.tif",
+     "sha256": "b178a6427a95e86d226a7b42a057de35fb5ac60e79a2edd70c8b167ef664db89",
+     "bytes": 2391213,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CBH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:47:28+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CBH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 0..100"
+    },
+    {
+     "path": "camp_2018/landfire/LF2016_CC.tif",
+     "sha256": "40a052d472abef5093aaf9f30c71ea7725e8b78638c3954c7a3508d13143b723",
+     "bytes": 1421060,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CC_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:46:36+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CC_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 0..85"
+    },
+    {
+     "path": "camp_2018/landfire/LF2016_CH.tif",
+     "sha256": "35bff5cb946acadf6f75b704fb27401a931c2ef09092249eca3111ec0977d277",
+     "bytes": 1823914,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:47:03+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 0..430"
+    },
+    {
+     "path": "camp_2018/landfire/LF2016_EVC.tif",
+     "sha256": "c2ff7a7718c883433395afbeb605f0a51f390f34b7c6e80c329ad465147004ad",
+     "bytes": 4332495,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVC_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:12:55+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVC_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 11..399"
+    },
+    {
+     "path": "camp_2018/landfire/LF2016_EVH.tif",
+     "sha256": "884efa15f5ca6f27db4c95481bf2094e0299a487aa4ef268a3c73da3bf150a93",
+     "bytes": 3607425,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:12:58+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 11..309"
+    },
+    {
+     "path": "camp_2018/landfire/LF2016_EVT.tif",
+     "sha256": "8b569242b57088942744215e470f2d25b576dc57d7fc4a4071a8e9ad05ab8cd7",
+     "bytes": 1723431,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVT_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:12:52+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVT_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 7011..9829"
+    },
+    {
+     "path": "camp_2018/landfire/LF2016_FBFM40.tif",
+     "sha256": "bbbcd6ac3be5969b85750e4eaed3aacc8ee5d198353bde1353697c9c6e2e27d8",
+     "bytes": 1639942,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_FBFM40_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:46:21+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_FBFM40_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 91..189"
+    },
+    {
+     "path": "camp_2018/landfire/LF2020_Elev.tif",
+     "sha256": "29c06464afa3441be06de5d0c8f3bd0718d48d0f9270cff677381b8c240529dd",
+     "bytes": 2706804,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_Topo/LF2020_Elev_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:47:56+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_Topo/LF2020_Elev_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2275x2221 px; valid 1.000; range 21..2188"
+    },
+    {
+     "path": "camp_2018/perimeters/final.geojson",
+     "sha256": "8deef31457c37bb3ef187e9d0893830baa12d48aaf97785ab034e6f083f157d5",
+     "bytes": 1224004,
+     "source_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=UPPER%28INCIDENT%29%3D%27CAMP%27+AND+FIRE_YEAR%3D%272018%27&geometry=-122.1%2C39.18%2C-120.9%2C40.38&outSR=4326&f=geojson&outFields=%2A",
+     "date_fetched": "2026-11-23T17:35:10+00:00",
+     "licence_id": "NIFC-OpenData-PD",
+     "note": "largest matching record from InterAgencyFirePerimeterHistory_All_Years_View"
+    },
+    {
+     "path": "camp_2018/perimeters/progression_Historic_Geomac_Perimeters_2018.geojson",
+     "sha256": "ee2bf9863a4e6c90b8abeb173a163730400953af51a72a366a83f06a92ab9e2f",
+     "bytes": 30462877,
+     "source_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Historic_Geomac_Perimeters_2018/FeatureServer/0/query?where=UPPER%28incidentname%29%3D%27CAMP%27&geometry=-122.1%2C39.18%2C-120.9%2C40.38&outSR=4326&f=geojson&outFields=%2A",
+     "date_fetched": "2026-11-23T17:35:20+00:00",
+     "licence_id": "NIFC-OpenData-PD",
+     "note": "dated perimeters; date fields converted from epoch ms to ISO UTC"
+    },
+    {
+     "path": "camp_2018/perimeters/progression_NASA_FEDS_passtimes.geojson",
+     "sha256": "c3617ff6551d1cb324742cca9f92d0a413c3b0d22f220805897db78cb2a3b041",
+     "bytes": 3455997,
+     "source_url": "derived from camp_2018/perimeters/progression_NASA_FEDS_archive.geojson and viirs/viirs_375m_detections.csv",
+     "date_fetched": "2026-11-25T13:46:53+00:00",
+     "licence_id": "NASA-FEDS-PD",
+     "note": "FEDS fire F17028 outlines with t_pass_utc = last VIIRS pass over the outline in its half-day (protocol A19); original label kept as t_label; outlines with no pass have t_pass_utc null and are not scored; made by data/_scripts/feds_pass_times.py"
+    },
+    {
+     "path": "camp_2018/weather/asos_BAB_main.csv",
+     "sha256": "7b92ace083d0514b7cbf3b7aff2440fc7a5fb7fb42a04a72eb13752f0b04e3a4",
+     "bytes": 22059,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=BAB&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2018-11-08T11%3A33Z&ets=2018-11-11T14%3A33Z",
+     "date_fetched": "2026-11-23T17:44:42+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS BAB main window; routine+special METARs, UTC; 94 rows"
+    },
+    {
+     "path": "camp_2018/weather/asos_CIC_main.csv",
+     "sha256": "89118d2280c938d34247babfa5b0df28bc5e0c6f360af588640884f7235f0bd7",
+     "bytes": 29213,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=CIC&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2018-11-08T11%3A33Z&ets=2018-11-11T14%3A33Z",
+     "date_fetched": "2026-11-23T17:44:29+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS CIC main window; routine+special METARs, UTC; 142 rows"
+    },
+    {
+     "path": "camp_2018/weather/asos_OVE_main.csv",
+     "sha256": "641ddc688dc9084407903f8c990f21fa6b305573a8e380b5586ed0978d2f26e9",
+     "bytes": 25001,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=OVE&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2018-11-08T11%3A33Z&ets=2018-11-11T14%3A33Z",
+     "date_fetched": "2026-11-23T17:44:41+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS OVE main window; routine+special METARs, UTC; 110 rows"
+    },
+    {
+     "path": "camp_2018/weather/hrrr_f00.npz",
+     "sha256": "8853d4e472b542a0b8cc42f90215249dfc218507b2b20114084f275d2056a7da",
+     "bytes": 1619113,
+     "source_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20181108/conus/hrrr.t14z.wrfsfcf00.grib2 ... hrrr.20181109/conus/hrrr.t15z.wrfsfcf00.grib2 (byte ranges via .idx)",
+     "date_fetched": "2026-11-26T14:59:16+00:00",
+     "licence_id": "NOAA-ODP-AWS-HRRR",
+     "note": "HRRR f00 analysis, 26 hours from 2018-11-08 14Z; UGRD/VGRD 10 m rotated to true east/north, GUST surface, TMP/RH 2 m; UGRD/VGRD 80 m above ground and 850 hPa, rotated the same way (protocol A10); cropped to fires/camp_2018.json box + 0.15 deg; made by FireSim scripts/fetch_hrrr.py at 999d7d4; modifi"
+    },
+    {
+     "path": "camp_2018/weather/raws_CICC1_main.csv",
+     "sha256": "f76ebfb63df666d520eea27881730e94e458cd5cbe96183b616c89d46e9f3b97",
+     "bytes": 11503,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=CICC1&network=CA_DCP&sts=2018-11-08T11%3A33Z&ets=2018-11-11T14%3A33Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T17:44:58+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS CICC1 main window; SHEF codes, UTC; 150 rows"
+    },
+    {
+     "path": "camp_2018/weather/raws_CSTC1_main.csv",
+     "sha256": "e4ddb6cf1f843ec730ed8e36cf4234901efc8bcd579a0c5c00856b084c937dd9",
+     "bytes": 11460,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=CSTC1&network=CA_DCP&sts=2018-11-08T11%3A33Z&ets=2018-11-11T14%3A33Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T17:45:04+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS CSTC1 main window; SHEF codes, UTC; 150 rows"
+    },
+    {
+     "path": "camp_2018/weather/raws_JBGC1_main.csv",
+     "sha256": "53e687e925dd8cd141b6b1dddad87093049a5e1c8a7339fe01a78c94bf38c3fa",
+     "bytes": 11440,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=JBGC1&network=CA_DCP&sts=2018-11-08T11%3A33Z&ets=2018-11-11T14%3A33Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T17:44:46+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS JBGC1 main window; SHEF codes, UTC; 150 rows"
+    }
+   ]
+  },
+  "tubbs_2017": {
+   "config": "fires/tubbs_2017.json",
+   "config_sha256": "477cbd0e029a6d19668b1f906ace79d63042de17ae31efe531c317b8371b4690",
+   "role": "calibration",
+   "window_hours": 44,
+   "ignition_utc": "2017-10-09T04:45:00Z",
+   "fuels": "landfire/LF2016_FBFM40.tif",
+   "wind_event_cut_hour": 17,
+   "cut_note": null,
+   "inputs": [
+    {
+     "path": "_national/usgs_building_destruction/CONUS_bldg_loss_pts_2002_2022.zip",
+     "sha256": "70d19e329496f9105c66e8dff36b6885108b0866ef5607f9d2aa664786daea63",
+     "bytes": 40967408,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/68a75d18d4be02616520f4e0?f=__disk__62%2F24%2Fe9%2F6224e98376d24369be78fee24e575e119c1c3967",
+     "date_fetched": "2026-11-23T18:40:22+00:00",
+     "licence_id": "CC0-1.0"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2016_CBD.tif",
+     "sha256": "ba74a39358b9f1c9ee37f007f00dc99f7ec4dc4647753bb648943b1df941f16d",
+     "bytes": 874089,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CBD_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:48:22+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CBD_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 0..45"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2016_CBH.tif",
+     "sha256": "0c72ef1c84a9191cda89e2d07644e801abaacdde75c22821d4a3fae4e02de4ff",
+     "bytes": 1251559,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CBH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:48:21+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CBH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 0..100"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2016_CC.tif",
+     "sha256": "2fe0c3b52e6806bbe2400b663eef63ddd033fb8b65b8024cbe092325a3e12b6f",
+     "bytes": 696598,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CC_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:48:17+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CC_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 0..85"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2016_CH.tif",
+     "sha256": "f67a894ccf7594620d40447bff43728ffdb9d0f7f134fae18027b77fdfce2bf7",
+     "bytes": 839172,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:48:19+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 0..510"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2016_EVC.tif",
+     "sha256": "15650ce480170fd9760f4ab0d90981c2ebf82fc4e38714f06cb21fb644f36274",
+     "bytes": 2342931,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVC_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:13:01+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVC_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 11..399"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2016_EVH.tif",
+     "sha256": "b6e18fb5ae7999b9aadc3228004f6c14e5af7f0e0260590d6392c95613219eac",
+     "bytes": 1872031,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:13:02+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 11..309"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2016_EVT.tif",
+     "sha256": "9dcb45f95a967a6c9b0eb5f74c59f74e4ea1607d09e1e183a8d0ebb1aaec5486",
+     "bytes": 1402527,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVT_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:12:59+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVT_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 7015..9829"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2016_FBFM40.tif",
+     "sha256": "3c018332a877c262ba2ec2f6000d793b4ffc5240eb6b8cfa4514d84d4bcb0eff",
+     "bytes": 1165254,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_FBFM40_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:48:06+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_FBFM40_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 91..202"
+    },
+    {
+     "path": "tubbs_2017/landfire/LF2020_Elev.tif",
+     "sha256": "d90a668bd45e57867ef08064675a4d89b56eae5aca829d0d88e2e7a786839cac",
+     "bytes": 1672634,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_Topo/LF2020_Elev_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:48:24+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_Topo/LF2020_Elev_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1525x1684 px; valid 1.000; range 7..1318"
+    },
+    {
+     "path": "tubbs_2017/perimeters/final.geojson",
+     "sha256": "2dd8c4d5378a30214bc89fe233f553d32d34bbdc073472f0614e1687fe3f5b74",
+     "bytes": 170182,
+     "source_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/InterAgencyFirePerimeterHistory_All_Years_View/FeatureServer/0/query?where=UPPER%28INCIDENT%29%3D%27TUBBS%27+AND+FIRE_YEAR%3D%272017%27&geometry=-123.10000000000001%2C38.120000000000005%2C-122.3%2C38.92&outSR=4326&f=geojson&outFields=%2A",
+     "date_fetched": "2026-11-23T17:35:20+00:00",
+     "licence_id": "NIFC-OpenData-PD",
+     "note": "largest matching record from InterAgencyFirePerimeterHistory_All_Years_View"
+    },
+    {
+     "path": "tubbs_2017/perimeters/progression_Historic_Geomac_Perimeters_2017.geojson",
+     "sha256": "e46fd05a1d89572bab3761235cd553f546a3e7d79a163cdf2567ed8afb40e135",
+     "bytes": 4250589,
+     "source_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/Historic_Geomac_Perimeters_2017/FeatureServer/0/query?where=UPPER%28incidentname%29%3D%27TUBBS%27&geometry=-123.10000000000001%2C38.120000000000005%2C-122.3%2C38.92&outSR=4326&f=geojson&outFields=%2A",
+     "date_fetched": "2026-11-23T17:35:22+00:00",
+     "licence_id": "NIFC-OpenData-PD",
+     "note": "dated perimeters; date fields converted from epoch ms to ISO UTC"
+    },
+    {
+     "path": "tubbs_2017/weather/asos_DVO_main.csv",
+     "sha256": "bbdf46e9a71fc49a37e66032f1349bd6bb40ed546eb566067fab76c061c4144c",
+     "bytes": 44044,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=DVO&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2017-10-09T01%3A43Z&ets=2017-10-12T04%3A43Z",
+     "date_fetched": "2026-11-23T17:43:18+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS DVO main window; routine+special METARs, UTC; 219 rows"
+    },
+    {
+     "path": "tubbs_2017/weather/asos_O69_main.csv",
+     "sha256": "c75bffce66ae8d75e0adcdd0bdae8aaa30d4afa84b5863882632936d0a75f230",
+     "bytes": 45246,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=O69&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2017-10-09T01%3A43Z&ets=2017-10-12T04%3A43Z",
+     "date_fetched": "2026-11-23T17:43:07+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS O69 main window; routine+special METARs, UTC; 225 rows"
+    },
+    {
+     "path": "tubbs_2017/weather/asos_STS_main.csv",
+     "sha256": "91c3a456c294dc247531c3f602b1d147af3bb76ac1035edd6f00c790e6629e40",
+     "bytes": 19026,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=STS&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2017-10-09T01%3A43Z&ets=2017-10-12T04%3A43Z",
+     "date_fetched": "2026-11-23T17:43:05+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS STS main window; routine+special METARs, UTC; 95 rows"
+    },
+    {
+     "path": "tubbs_2017/weather/hrrr_f00.npz",
+     "sha256": "ca94f6823174ed545608197608ea62399a4cec9db2cda4d6a49b05ad5ceeb066",
+     "bytes": 2481821,
+     "source_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.20171009/conus/hrrr.t04z.wrfsfcf00.grib2 ... hrrr.20171011/conus/hrrr.t01z.wrfsfcf00.grib2 (byte ranges via .idx)",
+     "date_fetched": "2026-11-26T14:59:16+00:00",
+     "licence_id": "NOAA-ODP-AWS-HRRR",
+     "note": "HRRR f00 analysis, 46 hours from 2017-10-09 04Z; UGRD/VGRD 10 m rotated to true east/north, GUST surface, TMP/RH 2 m; UGRD/VGRD 80 m above ground and 850 hPa, rotated the same way (protocol A10); cropped to fires/tubbs_2017.json box + 0.15 deg; made by FireSim scripts/fetch_hrrr.py at 999d7d4; modif"
+    },
+    {
+     "path": "tubbs_2017/weather/raws_BGGC1_main.csv",
+     "sha256": "b8e8295afc1cc197d4722a24fcee7f4c116bc1362208b7af74dd9beca7fb5ffc",
+     "bytes": 6707,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=BGGC1&network=CA_DCP&sts=2017-10-09T01%3A43Z&ets=2017-10-12T04%3A43Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T17:44:18+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS BGGC1 main window; SHEF codes, UTC; 78 rows"
+    },
+    {
+     "path": "tubbs_2017/weather/raws_HWKC1_main.csv",
+     "sha256": "e7532626825c33fb22087c98359103b0323f847a4be74c128bf8cc642061d3b9",
+     "bytes": 11984,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=HWKC1&network=CA_DCP&sts=2017-10-09T01%3A43Z&ets=2017-10-12T04%3A43Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T17:43:55+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS HWKC1 main window; SHEF codes, UTC; 150 rows"
+    },
+    {
+     "path": "tubbs_2017/weather/raws_RSAC1_main.csv",
+     "sha256": "328620ca89fbc3c4ca55b166498084b652d7db63a51f6b064d0e7babd29ee7d8",
+     "bytes": 5960,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=RSAC1&network=CA_DCP&sts=2017-10-09T01%3A43Z&ets=2017-10-12T04%3A43Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T17:43:23+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS RSAC1 main window; SHEF codes, UTC; 78 rows"
+    }
+   ]
+  },
+  "marshall_2021": {
+   "config": "fires/marshall_2021.json",
+   "config_sha256": "490fe6583d40b65005336ae7742b29942023080a5af8719093bcb1b5e8770c1c",
+   "role": "calibration",
+   "window_hours": 14,
+   "ignition_utc": "2021-12-30T18:08:00Z",
+   "fuels": "landfire/LF2020_FBFM40.tif",
+   "wind_event_cut_hour": 6,
+   "cut_note": null,
+   "inputs": [
+    {
+     "path": "_national/usgs_building_destruction/CONUS_bldg_loss_pts_2002_2022.zip",
+     "sha256": "70d19e329496f9105c66e8dff36b6885108b0866ef5607f9d2aa664786daea63",
+     "bytes": 40967408,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/68a75d18d4be02616520f4e0?f=__disk__62%2F24%2Fe9%2F6224e98376d24369be78fee24e575e119c1c3967",
+     "date_fetched": "2026-11-23T18:40:22+00:00",
+     "licence_id": "CC0-1.0"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2016_EVC.tif",
+     "sha256": "c0563d62753d9f7fb8a7c14ce9d5d82d05a194a7af458422ca824770ecdd95ed",
+     "bytes": 846573,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVC_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:13:04+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVC_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1031x973 px; valid 1.000; range 11..391"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2016_EVH.tif",
+     "sha256": "30162bac7e6ef5d9ddd60f9597ddfc46759b6c40514c8d843deba81e0e7690b1",
+     "bytes": 612759,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:13:05+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1031x973 px; valid 1.000; range 11..305"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2016_EVT.tif",
+     "sha256": "7fd92c42b1ab6d87f475bc1d99fc3b2d04c0d66a19e860686ad5f899d5dd688b",
+     "bytes": 488385,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVT_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:13:03+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVT_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1031x973 px; valid 1.000; range 7011..9829"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2020_CBD.tif",
+     "sha256": "cfdf6ae276b4ed1073d775d611c473e9236d3680720178619ae2f228888fe383",
+     "bytes": 190818,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/6a15f874b66b01e66c9c2e6e?name=LF2020_CBD_CONUS_20260522.zip",
+     "date_fetched": "2026-11-23T18:34:56+00:00",
+     "licence_id": "USGS-PD",
+     "note": "LANDFIRE 2020 (LF 2.2.0) CBD CONUS, ScienceBase item 6a15f874b66b01e66c9c2e6e, zip streamed and unzipped in memory, member LF2020_CBD_CONUS.tif clipped then deleted; CRS EPSG:5070; 1031x973 px @ 30 m; valid 1.000; range 0..38"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2020_CBH.tif",
+     "sha256": "c14dedf9becafc345bb4f2bbcea13187f8b4261f869f185f287cc43ba16553c1",
+     "bytes": 152414,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/6a15f8e4b66b01e66c9c2ef7?name=LF2020_CBH_CONUS_20260522.zip",
+     "date_fetched": "2026-11-23T18:32:50+00:00",
+     "licence_id": "USGS-PD",
+     "note": "LANDFIRE 2020 (LF 2.2.0) CBH CONUS, ScienceBase item 6a15f8e4b66b01e66c9c2ef7, zip streamed and unzipped in memory, member LF2020_CBH_CONUS.tif clipped then deleted; CRS EPSG:5070; 1031x973 px @ 30 m; valid 1.000; range 0..100"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2020_CC.tif",
+     "sha256": "af6fd246a9ec5c191c1d004572a7c7e149987f399b17afa1a9a5479b8cc24089",
+     "bytes": 161512,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/6a15f914b66b01e66c9c2f39?name=LF2020_CC_CONUS_20260522.zip",
+     "date_fetched": "2026-11-23T18:27:10+00:00",
+     "licence_id": "USGS-PD",
+     "note": "LANDFIRE 2020 (LF 2.2.0) CC CONUS, ScienceBase item 6a15f914b66b01e66c9c2f39, zip streamed and unzipped in memory, member LF2020_CC_CONUS.tif clipped then deleted; CRS EPSG:5070; 1031x973 px @ 30 m; valid 1.000; range 0..85"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2020_CH.tif",
+     "sha256": "6c6d09e436dff38ef36d920b4950ad4e06464ee3b42b5362fddb59bded083c47",
+     "bytes": 161138,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/6a16003fb66b013d45990b4b?name=LF2020_CH_CONUS_20260522.zip",
+     "date_fetched": "2026-11-23T18:29:51+00:00",
+     "licence_id": "USGS-PD",
+     "note": "LANDFIRE 2020 (LF 2.2.0) CH CONUS, ScienceBase item 6a16003fb66b013d45990b4b, zip streamed and unzipped in memory, member LC22_CH_220.tif clipped then deleted; CRS EPSG:5070; 1031x973 px @ 30 m; valid 1.000; range 0..390"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2020_Elev.tif",
+     "sha256": "865a907ff4183d83b984fa63a8bf7df7ec197cbbdd44de5eda8235bba7b73d73",
+     "bytes": 477774,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_Topo/LF2020_Elev_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:45:32+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_Topo/LF2020_Elev_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 1031x973 px; valid 1.000; range 1498..2864"
+    },
+    {
+     "path": "marshall_2021/landfire/LF2020_FBFM40.tif",
+     "sha256": "99e6246f1c2ad15f361a5b30c50b4b86513139239e8a8ce698edd656509ee3a5",
+     "bytes": 332646,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/6a1602c7b66b013d45990b82?name=LF2020_FBFM40_CONUS_20260522.zip",
+     "date_fetched": "2026-11-23T18:23:27+00:00",
+     "licence_id": "USGS-PD",
+     "note": "LANDFIRE 2020 (LF 2.2.0) FBFM40 CONUS, ScienceBase item 6a1602c7b66b013d45990b82, zip streamed and unzipped in memory, member LF2020_FBFM40_CONUS.tif clipped then deleted; CRS EPSG:5070; 1031x973 px @ 30 m; valid 1.000; range 91..189"
+    },
+    {
+     "path": "marshall_2021/perimeters/final.geojson",
+     "sha256": "8b229c0cf16ffe61248ab643ca8d2b8f1d83437f12fbd36e87794ff6d8b39588",
+     "bytes": 32509,
+     "source_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0/query?where=UPPER%28poly_IncidentName%29%3D%27MARSHALL%27&geometry=-105.5%2C39.650000000000006%2C-104.9%2C40.25&outSR=4326&f=geojson&outFields=%2A",
+     "date_fetched": "2026-11-23T17:35:22+00:00",
+     "licence_id": "NIFC-OpenData-PD",
+     "note": "largest matching record from WFIGS_Interagency_Perimeters"
+    },
+    {
+     "path": "marshall_2021/perimeters/progression_NASA_FEDS_passtimes.geojson",
+     "sha256": "644c3facf0bc401a06c33b2488fadc4902dcdd1bf793f5c81f1883c5c0f234aa",
+     "bytes": 24007,
+     "source_url": "derived from marshall_2021/perimeters/progression_NASA_FEDS_archive.geojson and viirs/viirs_375m_detections.csv",
+     "date_fetched": "2026-11-25T13:46:51+00:00",
+     "licence_id": "NASA-FEDS-PD",
+     "note": "FEDS fire F2391 outlines with t_pass_utc = last VIIRS pass over the outline in its half-day (protocol A19); original label kept as t_label; outlines with no pass have t_pass_utc null and are not scored; made by data/_scripts/feds_pass_times.py"
+    },
+    {
+     "path": "marshall_2021/weather/asos_BDU_main.csv",
+     "sha256": "c0700b5f36c788157595768686d1b18bdd0260dd66c61b3b3b5d70f829db8d39",
+     "bytes": 43789,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=BDU&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2021-12-30T14%3A30Z&ets=2022-01-02T17%3A30Z",
+     "date_fetched": "2026-11-23T18:06:47+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS BDU main window; routine+special METARs, UTC; 222 rows"
+    },
+    {
+     "path": "marshall_2021/weather/asos_BJC_main.csv",
+     "sha256": "a636d8108ea9caa1f30f898e135da17a2b22859d7036c876a8df889b1fedc2d3",
+     "bytes": 24093,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=BJC&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2021-12-30T14%3A30Z&ets=2022-01-02T17%3A30Z",
+     "date_fetched": "2026-11-23T18:06:46+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS BJC main window; routine+special METARs, UTC; 118 rows"
+    },
+    {
+     "path": "marshall_2021/weather/asos_EIK_main.csv",
+     "sha256": "c11e84ece9fe6dd0910bd2ad53217ea7f7e5a8d54363f31a717b13ae6e32920d",
+     "bytes": 45495,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=EIK&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2021-12-30T14%3A30Z&ets=2022-01-02T17%3A30Z",
+     "date_fetched": "2026-11-23T18:07:19+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS EIK main window; routine+special METARs, UTC; 208 rows"
+    },
+    {
+     "path": "marshall_2021/weather/hrrr_f00.npz",
+     "sha256": "b101eef6cc575c6a42db1916377fcc78c16c88a66aceed0c912b8f4b8f93dd0f",
+     "bytes": 321722,
+     "source_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.YYYYMMDD/conus/hrrr.tHHz.wrfsfcf00.grib2 (byte ranges via .idx), from 2021-12-30T18:00:00Z",
+     "date_fetched": "2026-11-26T14:59:16+00:00",
+     "licence_id": "NOAA-ODP-AWS-HRRR",
+     "note": "HRRR f00 analysis, 16 hours from 2021-12-30T18:00:00Z; 10 m wind rotated to true east/north, gust, 2 m T/RH, 80 m and 850 hPa wind, HGT surface; cropped to repo/fires/marshall_2021.json box + 0.15 deg; made by FireSim scripts/fetch_hrrr.py (protocol A18); modified NOAA data; A24 (26 Nov 2026): UGRD/"
+    },
+    {
+     "path": "marshall_2021/weather/raws_BTAC2_main.csv",
+     "sha256": "28304546d9ee27a8de8f7a61a19449cef0deca8e65cb51bf194b8bd9d6114e5b",
+     "bytes": 5692,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=BTAC2&network=CO_DCP&sts=2021-12-30T14%3A30Z&ets=2022-01-02T17%3A30Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T18:07:38+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS BTAC2 main window; SHEF codes, UTC; 78 rows"
+    },
+    {
+     "path": "marshall_2021/weather/raws_CEKC2_main.csv",
+     "sha256": "656089202c88380f4f9bb6bd9aabe5c7622a31eb0efeb9d256977bbae7d6d92b",
+     "bytes": 5768,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=CEKC2&network=CO_DCP&sts=2021-12-30T14%3A30Z&ets=2022-01-02T17%3A30Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T18:09:57+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS CEKC2 main window; SHEF codes, UTC; 78 rows"
+    },
+    {
+     "path": "marshall_2021/weather/raws_ESPC2_main.csv",
+     "sha256": "e983ef8584ff8a7342a40da9f33ddd87de5590bace1740f695fb1a4ce14305fb",
+     "bytes": 5760,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=ESPC2&network=CO_DCP&sts=2021-12-30T14%3A30Z&ets=2022-01-02T17%3A30Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-23T18:11:27+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS ESPC2 main window; SHEF codes, UTC; 78 rows"
+    }
+   ]
+  },
+  "east_troublesome_2020": {
+   "config": "fires/east_troublesome_2020.json",
+   "config_sha256": "75d0e432a9c8552ddc0f601e7a8cee9575ff29a873f2ae0aae5614457aa0ef06",
+   "role": "calibration",
+   "window_hours": 43,
+   "ignition_utc": "2020-10-21T21:10:00Z",
+   "fuels": "landfire/LF2016_FBFM40.tif",
+   "wind_event_cut_hour": 27,
+   "cut_note": null,
+   "inputs": [
+    {
+     "path": "_national/usgs_building_destruction/CONUS_bldg_loss_pts_2002_2022.zip",
+     "sha256": "70d19e329496f9105c66e8dff36b6885108b0866ef5607f9d2aa664786daea63",
+     "bytes": 40967408,
+     "source_url": "https://www.sciencebase.gov/catalog/file/get/68a75d18d4be02616520f4e0?f=__disk__62%2F24%2Fe9%2F6224e98376d24369be78fee24e575e119c1c3967",
+     "date_fetched": "2026-11-23T18:40:22+00:00",
+     "licence_id": "CC0-1.0"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2016_CBD.tif",
+     "sha256": "39c4085419340c2e434f618c000b3f2b9fa17c753850abfc77e21feb74b6542e",
+     "bytes": 2078409,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CBD_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:54:31+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CBD_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 0..38"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2016_CBH.tif",
+     "sha256": "f11b3d087883868f9aa5932e1a0c2ec2aede6137a7138dca48e9c361a7b93b97",
+     "bytes": 2501319,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CBH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:54:25+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CBH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 0..100"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2016_CC.tif",
+     "sha256": "fd1ced386b371249e354f08c1a42780d22371c408fe534d03828fb17cc04a174",
+     "bytes": 1706730,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CC_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:54:07+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CC_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 0..85"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2016_CH.tif",
+     "sha256": "7dd1924154f2d0f21138a9d095362d894d8a00c420264b2140a2c65574b31f86",
+     "bytes": 1599940,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_CH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:54:17+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_CH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 0..390"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2016_EVC.tif",
+     "sha256": "1a09976b690b0ed697f5ec11ec9c5d35fba3327fb85d2f170c8676d990f073c5",
+     "bytes": 4730953,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVC_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:12:04+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVC_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 11..386"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2016_EVH.tif",
+     "sha256": "d5517a9b815edbc43779b6b94285e421752a70c0458015772076d40f2043586b",
+     "bytes": 3533471,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVH_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T17:12:27+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVH_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 11..307"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2016_EVT.tif",
+     "sha256": "ea77217420a5beb64ec94a922b716e44ee7e5a399d429fb99f96785f1e8da100",
+     "bytes": 1803723,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_EVT_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-29T16:31:53+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_EVT_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 7011..9829"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2016_FBFM40.tif",
+     "sha256": "de5a1dd0f2096dece868dca064ab3315db204814bba64eb4c61ea9b5ebd97a5f",
+     "bytes": 1907664,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_LF2016/LF2016_FBFM40_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:54:00+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_LF2016/LF2016_FBFM40_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 91..189"
+    },
+    {
+     "path": "east_troublesome_2020/landfire/LF2020_Elev.tif",
+     "sha256": "05fd6aab0d587882425eb36d28cf8e4ded5a814b65cc77129cfeea09d8ee51fb",
+     "bytes": 3412676,
+     "source_url": "https://lfps.usgs.gov/arcgis/rest/services/Landfire_Topo/LF2020_Elev_CONUS/ImageServer/exportImage",
+     "date_fetched": "2026-11-23T17:54:37+00:00",
+     "licence_id": "USGS-PD",
+     "note": "Landfire_Topo/LF2020_Elev_CONUS; exportImage nearest-neighbour at native 30 m, bbox snapped to the service grid; CRS EPSG:5070; 2743x1953 px; valid 1.000; range 2156..4345"
+    },
+    {
+     "path": "east_troublesome_2020/perimeters/final.geojson",
+     "sha256": "3a33bd5c3e9114fc4e662c1b39c53e8ae70a8782ff4e1dd192fbef15f57376b5",
+     "bytes": 174451,
+     "source_url": "https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/WFIGS_Interagency_Perimeters/FeatureServer/0/query?where=UPPER%28poly_IncidentName%29%3D%27EAST+TROUBLESOME%27&geometry=-106.5%2C39.65%2C-105.30000000000001%2C40.85&outSR=4326&f=geojson&outFields=%2A",
+     "date_fetched": "2026-11-23T17:35:50+00:00",
+     "licence_id": "NIFC-OpenData-PD",
+     "note": "largest matching record from WFIGS_Interagency_Perimeters"
+    },
+    {
+     "path": "east_troublesome_2020/perimeters/progression_NASA_FEDS_passtimes.geojson",
+     "sha256": "9503b059ea2d8b0ffa14fa834e6b63b75ce75c570189a2e377f5308752c99992",
+     "bytes": 1615055,
+     "source_url": "derived from east_troublesome_2020/perimeters/progression_NASA_FEDS_archive.geojson and viirs/viirs_375m_detections.csv, viirs/viirs_375m_detections_20201021T1826Z_20201027T0000Z.csv",
+     "date_fetched": "2026-11-25T13:47:02+00:00",
+     "licence_id": "NASA-FEDS-PD",
+     "note": "FEDS fire F15118 outlines with t_pass_utc = last VIIRS pass over the outline in its half-day (protocol A19); original label kept as t_label; outlines with no pass have t_pass_utc null and are not scored; made by data/_scripts/feds_pass_times.py"
+    },
+    {
+     "path": "east_troublesome_2020/weather/hrrr_f00.npz",
+     "sha256": "5ae64cbfe6f8a5144521852c035d4758efda49a19b8734ddbb576675287a7d48",
+     "bytes": 2704961,
+     "source_url": "https://noaa-hrrr-bdp-pds.s3.amazonaws.com/hrrr.YYYYMMDD/conus/hrrr.tHHz.wrfsfcf00.grib2 (byte ranges via .idx), from 2020-10-21T21:00:00Z",
+     "date_fetched": "2026-11-26T14:59:16+00:00",
+     "licence_id": "NOAA-ODP-AWS-HRRR",
+     "note": "HRRR f00 analysis, 45 hours from 2020-10-21T21:00:00Z; 10 m wind rotated to true east/north, gust, 2 m T/RH, 80 m and 850 hPa wind, HGT surface; cropped to repo/fires/east_troublesome_2020.json box + 0.15 deg; made by FireSim scripts/fetch_hrrr.py (protocol A18); modified NOAA data; A24 (26 Nov 2026"
+    },
+    {
+     "path": "east_troublesome_2020/weather_wide/asos_0CO.csv",
+     "sha256": "06bb53048e6783dbbb44714fe74a53f78f53526590ebe03819ddeae0164259fd",
+     "bytes": 29143,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=0CO&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2020-10-21T18%3A10Z&ets=2020-10-23T16%3A10Z",
+     "date_fetched": "2026-11-25T13:56:59+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS 0CO (CO_ASOS), fire window ignition-3 h to +43 h; protocol A13 wide station set (box+0.75 deg); 138 rows"
+    },
+    {
+     "path": "east_troublesome_2020/weather_wide/asos_20V.csv",
+     "sha256": "90b66268d48d154d56e0ed9e86c04093f2558dc6258441b6d309251cd86a390c",
+     "bytes": 27847,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=20V&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2020-10-21T18%3A10Z&ets=2020-10-23T16%3A10Z",
+     "date_fetched": "2026-11-25T13:57:30+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS 20V (CO_ASOS), fire window ignition-3 h to +43 h; protocol A13 wide station set (box+0.75 deg); 138 rows"
+    },
+    {
+     "path": "east_troublesome_2020/weather_wide/asos_GNB.csv",
+     "sha256": "761702d156b82e82dbfac9de249d569ddec3bf8c3a91f34cf0e8c091d65d76a8",
+     "bytes": 29427,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=GNB&data=all&tz=Etc%2FUTC&format=onlycomma&latlon=yes&elev=yes&missing=M&trace=T&direct=no&report_type=3&report_type=4&sts=2020-10-21T18%3A10Z&ets=2020-10-23T16%3A10Z",
+     "date_fetched": "2026-11-25T14:01:00+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM ASOS GNB (CO_ASOS), fire window ignition-3 h to +43 h; protocol A13 wide station set (box+0.75 deg); 137 rows"
+    },
+    {
+     "path": "east_troublesome_2020/weather_wide/raws_ESPC2.csv",
+     "sha256": "0787a873b16113908f22f751ae2f968daa33c13056dffa9b489be6611f6dbdf6",
+     "bytes": 3535,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=ESPC2&network=CO_DCP&sts=2020-10-21T18%3A10Z&ets=2020-10-23T16%3A10Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-25T14:05:29+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS ESPC2 (CO_DCP; name contains RAWS), fire window; protocol A13 wide station set (box+0.75 deg); SHEF codes, UTC; 48 rows"
+    },
+    {
+     "path": "east_troublesome_2020/weather_wide/raws_PCPC2.csv",
+     "sha256": "dba471d1531599ca57b627c168e6238bba37dd8a914f9cf7d7e7ebbf0889ca37",
+     "bytes": 3634,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=PCPC2&network=CO_DCP&sts=2020-10-21T18%3A10Z&ets=2020-10-23T16%3A10Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-25T14:09:48+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS PCPC2 (CO_DCP; name contains RAWS), fire window; protocol A13 wide station set (box+0.75 deg); SHEF codes, UTC; 48 rows"
+    },
+    {
+     "path": "east_troublesome_2020/weather_wide/raws_WICC2.csv",
+     "sha256": "ce07260400f3c699a0650443f4720f8df255ef06c2cefea543d4379263f3f36c",
+     "bytes": 3807,
+     "source_url": "https://mesonet.agron.iastate.edu/cgi-bin/request/hads.py?stations=WICC2&network=CO_DCP&sts=2020-10-21T18%3A10Z&ets=2020-10-23T16%3A10Z&what=txt&delim=comma",
+     "date_fetched": "2026-11-25T14:12:02+00:00",
+     "licence_id": "IEM-PD",
+     "note": "IEM HADS/DCP RAWS WICC2 (CO_DCP; name contains RAWS), fire window; protocol A13 wide station set (box+0.75 deg); SHEF codes, UTC; 48 rows"
+    }
+   ]
+  }
+ },
+ "scores": {
+  "note": "8 seeds each; area ratio = model / mapped; overlap = Jaccard; A8 = building bits / own-rate bits + cell bits / mapped-share bits (2 = no skill, lower is better)",
+  "M4_8_seeds": {
+   "marshall_2021": {
+    "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "seeds": 8,
+    "perimeters": [
+     {
+      "source": "NASA FEDS",
+      "hours": 2.95,
+      "after_window": false,
+      "ratio": 0.7088225294650952,
+      "overlap": 0.44536033244290235
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 15.27,
+      "after_window": true,
+      "ratio": 0.9778500178126114,
+      "overlap": 0.47475713575806333
+     }
+    ],
+    "a8": {
+     "score": 1.6562714320884222,
+     "building": 0.9068077089746722,
+     "area": 0.7494637231137499,
+     "fit_hours": 2.95
+    },
+    "houses": {
+     "n": 14194,
+     "destroyed_observed": 1196,
+     "lit_mean": 1739.25,
+     "auc": 0.8788869177712445
+    }
+   },
+   "tubbs_2017": {
+    "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "seeds": 8,
+    "perimeters": [
+     {
+      "source": "GeoMAC",
+      "hours": 35.25,
+      "after_window": false,
+      "ratio": 1.6349724609863971,
+      "overlap": 0.470225535864925
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 40.9,
+      "after_window": false,
+      "ratio": 1.441579384810015,
+      "overlap": 0.5757220888502341
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 42.98,
+      "after_window": false,
+      "ratio": 1.4098367278054664,
+      "overlap": 0.5439537914692516
+     }
+    ],
+    "a8": {
+     "score": 2.575462036367449,
+     "building": 1.700024387446682,
+     "area": 0.8754376489207669,
+     "fit_hours": 42.983333333333334
+    },
+    "houses": {
+     "n": 32832,
+     "destroyed_observed": 5185,
+     "lit_mean": 10402.375,
+     "auc": 0.8110288933645795
+    },
+    "outside_5h5": 0.17730007535191925
+   },
+   "east_troublesome_2020": {
+    "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+    "seeds": 8,
+    "perimeters": [
+     {
+      "source": "NASA FEDS",
+      "hours": 12.32,
+      "after_window": false,
+      "ratio": 0.37929190566843124,
+      "overlap": 0.34218778676191913
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 23.68,
+      "after_window": false,
+      "ratio": 0.4468524330371014,
+      "overlap": 0.38022687016997914
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 36.83,
+      "after_window": false,
+      "ratio": 0.5050035884121611,
+      "overlap": 0.40663342625348126
+     }
+    ],
+    "a8": {
+     "score": 3.02394323130865,
+     "building": 1.7249600561071985,
+     "area": 1.2989831752014516,
+     "fit_hours": 36.833333333333336
+    },
+    "houses": {
+     "n": 5648,
+     "destroyed_observed": 618,
+     "lit_mean": 103.0,
+     "auc": 0.5302630817039511
+    }
+   },
+   "camp_2018": {
+    "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+    "seeds": 8,
+    "perimeters": [
+     {
+      "source": "GeoMAC",
+      "hours": 3.35,
+      "after_window": false,
+      "ratio": 0.3483915790071981,
+      "overlap": 0.1265587270325368
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 6.95,
+      "after_window": false,
+      "ratio": 1.071552969219158,
+      "overlap": 0.2842053306706015
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 9.45,
+      "after_window": false,
+      "ratio": 0.7459092329496134,
+      "overlap": 0.24386336320228902
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 20.08,
+      "after_window": false,
+      "ratio": 1.354578508128092,
+      "overlap": 0.4322566646350504
+     }
+    ],
+    "a8": {
+     "score": 2.745332796461805,
+     "building": 1.4004377148681453,
+     "area": 1.3448950815936596,
+     "fit_hours": 20.083333333333332
+    },
+    "houses": {
+     "n": 29948,
+     "destroyed_observed": 16493,
+     "lit_mean": 14224.875,
+     "auc": 0.7654588279211637
+    }
+   }
+  },
+  "E0_8_seeds": {
+   "marshall_2021": {
+    "run": "marshall_M3_14h_hrrr_g0_road0_E0_ens8",
+    "seeds": 8,
+    "perimeters": [
+     {
+      "source": "NASA FEDS",
+      "hours": 2.95,
+      "after_window": false,
+      "ratio": 0.7088225294650952,
+      "overlap": 0.44536033244290235
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 15.27,
+      "after_window": true,
+      "ratio": 2.3396063412896333,
+      "overlap": 0.2730426124362876
+     }
+    ],
+    "a8": {
+     "score": 1.9939594746121783,
+     "building": 1.2444957514984285,
+     "area": 0.7494637231137499,
+     "fit_hours": 2.95
+    },
+    "houses": {
+     "n": 14194,
+     "destroyed_observed": 1196,
+     "lit_mean": 2487.5,
+     "auc": 0.8706221075431724
+    }
+   },
+   "tubbs_2017": {
+    "run": "tubbs_M3_44h_hrrr_g0_road0_E0_ens8",
+    "seeds": 8,
+    "perimeters": [
+     {
+      "source": "GeoMAC",
+      "hours": 35.25,
+      "after_window": false,
+      "ratio": 2.0135900859551032,
+      "overlap": 0.3964342242130371
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 40.9,
+      "after_window": false,
+      "ratio": 1.878766788272849,
+      "overlap": 0.46597977112210776
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 42.98,
+      "after_window": false,
+      "ratio": 1.9004944486735706,
+      "overlap": 0.43129493673179986
+     }
+    ],
+    "a8": {
+     "score": 3.26605756863366,
+     "building": 1.826163257249985,
+     "area": 1.4398943113836753,
+     "fit_hours": 42.983333333333334
+    },
+    "houses": {
+     "n": 32832,
+     "destroyed_observed": 5185,
+     "lit_mean": 11101.0,
+     "auc": 0.8022201581942675
+    },
+    "outside_5h5": 0.17730007535191925
+   },
+   "east_troublesome_2020": {
+    "run": "et_M3_43h_hrrr_g0_road0_E0_ens8",
+    "seeds": 8,
+    "perimeters": [
+     {
+      "source": "NASA FEDS",
+      "hours": 12.32,
+      "after_window": false,
+      "ratio": 0.28888731371883114,
+      "overlap": 0.27271609184262047
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 23.68,
+      "after_window": false,
+      "ratio": 0.3060572680380336,
+      "overlap": 0.2582901252457779
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 36.83,
+      "after_window": false,
+      "ratio": 0.36581023432149257,
+      "overlap": 0.2800588961124002
+     }
+    ],
+    "a8": {
+     "score": 3.4297517342380233,
+     "building": 1.8017304040774578,
+     "area": 1.6280213301605655,
+     "fit_hours": 36.833333333333336
+    },
+    "houses": {
+     "n": 5648,
+     "destroyed_observed": 618,
+     "lit_mean": 71.5,
+     "auc": 0.5004799680879126
+    }
+   },
+   "camp_2018": {
+    "run": "camp_M3_24h_hrrr_g0_road0_E0_ens8",
+    "seeds": 8,
+    "perimeters": [
+     {
+      "source": "GeoMAC",
+      "hours": 3.35,
+      "after_window": false,
+      "ratio": 0.33960702439578905,
+      "overlap": 0.12122865202795387
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 6.95,
+      "after_window": false,
+      "ratio": 1.0720239937450116,
+      "overlap": 0.2866727630704665
+     },
+     {
+      "source": "GeoMAC",
+      "hours": 9.45,
+      "after_window": false,
+      "ratio": 0.7507918759133994,
+      "overlap": 0.24741175870077106
+     },
+     {
+      "source": "NASA FEDS",
+      "hours": 20.08,
+      "after_window": false,
+      "ratio": 1.3179072880987333,
+      "overlap": 0.43401365401407765
+     }
+    ],
+    "a8": {
+     "score": 2.7096865186356585,
+     "building": 1.3538091783086412,
+     "area": 1.3558773403270172,
+     "fit_hours": 20.083333333333332
+    },
+    "houses": {
+     "n": 29948,
+     "destroyed_observed": 16493,
+     "lit_mean": 14175.25,
+     "auc": 0.7718035643782799
+    }
+   }
+  },
+  "baselines": {
+   "marshall_2021": {
+    "fire": "marshall_2021",
+    "fit_hours": 2.95,
+    "start_cells": 1,
+    "final_km2": 24.6222,
+    "run_window_h": 14.0,
+    "baselines": {
+     "a_no_spread": {
+      "perimeters": [
+       {
+        "source": "NASA FEDS",
+        "hours": 2.95,
+        "ratio": 4.533091568449683e-05,
+        "overlap": 4.533091568449683e-05
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 15.27,
+        "ratio": 3.562522265764161e-05,
+        "overlap": 3.562522265764161e-05
+       }
+      ],
+      "a8_area": 1.3872227010896592,
+      "a8_building": 1.560367112014575,
+      "houses_lit": 70.97,
+      "auc": 0.5,
+      "a8": 2.9475898131042344
+     },
+     "c_circle": {
+      "perimeters": [
+       {
+        "source": "NASA FEDS",
+        "hours": 2.95,
+        "ratio": 0.2615593834995467,
+        "overlap": 0.06828912517753637
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 15.27,
+        "ratio": 0.9739935874599216,
+        "overlap": 0.1241631162507608
+       }
+      ],
+      "a8_area": 1.5240143330705926,
+      "a8_building": 1.0,
+      "houses_lit": 1196.0,
+      "auc": 0.5,
+      "a8": 2.5240143330705926
+     },
+     "b_climatology_houses": {
+      "a8_building": 1.0,
+      "houses_lit": 1196.0,
+      "auc": 0.5
+     }
+    },
+    "houses": {
+     "n": 14194,
+     "destroyed_observed": 1196
+    }
+   },
+   "tubbs_2017": {
+    "fire": "tubbs_2017",
+    "fit_hours": 42.983333333333334,
+    "start_cells": 1,
+    "final_km2": 148.9509,
+    "run_window_h": 44.0,
+    "baselines": {
+     "a_no_spread": {
+      "perimeters": [
+       {
+        "source": "GeoMAC",
+        "hours": 35.25,
+        "ratio": 8.345155637152633e-06,
+        "overlap": 8.345155637152633e-06
+       },
+       {
+        "source": "GeoMAC",
+        "hours": 40.9,
+        "ratio": 7.3552126391973994e-06,
+        "overlap": 7.3552126391973994e-06
+       },
+       {
+        "source": "GeoMAC",
+        "hours": 42.98,
+        "ratio": 7.181534837625497e-06,
+        "overlap": 7.181534837625497e-06
+       }
+      ],
+      "a8_area": 1.385975865985089,
+      "outside_5h5": 0.0,
+      "a8_building": 1.9278612610790673,
+      "houses_lit": 164.16,
+      "auc": 0.5,
+      "a8": 3.313837127064156
+     },
+     "c_circle": {
+      "perimeters": [
+       {
+        "source": "GeoMAC",
+        "hours": 35.25,
+        "ratio": 1.1064591504631562,
+        "overlap": 0.1320772487531843
+       },
+       {
+        "source": "GeoMAC",
+        "hours": 40.9,
+        "ratio": 1.1315700436899632,
+        "overlap": 0.1779453307590692
+       },
+       {
+        "source": "GeoMAC",
+        "hours": 42.98,
+        "ratio": 1.1610818264079399,
+        "overlap": 0.18087352352548758
+       }
+      ],
+      "a8_area": 2.0658163784120247,
+      "outside_5h5": 0.2544944906243959,
+      "a8_building": 1.0,
+      "houses_lit": 5185.0,
+      "auc": 0.5,
+      "a8": 3.0658163784120247
+     },
+     "b_climatology_houses": {
+      "a8_building": 1.0,
+      "houses_lit": 5185.0,
+      "auc": 0.5
+     }
+    },
+    "houses": {
+     "n": 32832,
+     "destroyed_observed": 5185
+    }
+   },
+   "east_troublesome_2020": {
+    "fire": "east_troublesome_2020",
+    "fit_hours": 36.833333333333336,
+    "start_cells": 136669,
+    "final_km2": 784.3545,
+    "run_window_h": 43.0,
+    "baselines": {
+     "a_no_spread": {
+      "perimeters": [
+       {
+        "source": "NASA FEDS",
+        "hours": 12.32,
+        "ratio": 0.21291123622461855,
+        "overlap": 0.21291123622461855
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 23.68,
+        "ratio": 0.16987011372817104,
+        "overlap": 0.16987011372817104
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 36.83,
+        "ratio": 0.16596436603504136,
+        "overlap": 0.16596436603504136
+       }
+      ],
+      "a8_area": 1.8447034262771635,
+      "a8_building": 1.6918708397701665,
+      "houses_lit": 28.240000000000002,
+      "auc": 0.5,
+      "a8": 3.53657426604733
+     },
+     "c_circle": {
+      "perimeters": [
+       {
+        "source": "NASA FEDS",
+        "hours": 12.32,
+        "ratio": 0.5408081557112724,
+        "overlap": 0.32287839412133706
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 23.68,
+        "ratio": 0.6729252377105214,
+        "overlap": 0.3923953467922557
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 36.83,
+        "ratio": 0.9303763036075989,
+        "overlap": 0.42707707721187277
+       }
+      ],
+      "a8_area": 1.7147633148902222,
+      "a8_building": 1.0,
+      "houses_lit": 618.0,
+      "auc": 0.5,
+      "a8": 2.714763314890222
+     },
+     "b_climatology_houses": {
+      "a8_building": 1.0,
+      "houses_lit": 618.0,
+      "auc": 0.5
+     }
+    },
+    "houses": {
+     "n": 5648,
+     "destroyed_observed": 618
+    }
+   },
+   "camp_2018": {
+    "fire": "camp_2018",
+    "fit_hours": 20.083333333333332,
+    "start_cells": 1,
+    "final_km2": 620.4726,
+    "run_window_h": 24.0,
+    "baselines": {
+     "a_no_spread": {
+      "perimeters": [
+       {
+        "source": "GeoMAC",
+        "hours": 3.35,
+        "ratio": 4.05987503704636e-06,
+        "overlap": 4.05987503704636e-06
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 6.95,
+        "ratio": 5.429677531451407e-06,
+        "overlap": 5.429677531451407e-06
+       },
+       {
+        "source": "GeoMAC",
+        "hours": 9.45,
+        "ratio": 3.156456057396997e-06,
+        "overlap": 3.156456057396997e-06
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 20.08,
+        "ratio": 2.718425487957375e-06,
+        "overlap": 2.718425487957375e-06
+       }
+      ],
+      "a8_area": 1.676797584868373,
+      "a8_building": 4.244444158060807,
+      "houses_lit": 149.74,
+      "auc": 0.5,
+      "a8": 5.92124174292918
+     },
+     "c_circle": {
+      "perimeters": [
+       {
+        "source": "GeoMAC",
+        "hours": 3.35,
+        "ratio": 0.3906574155647489,
+        "overlap": 0.06801174841920156
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 6.95,
+        "ratio": 1.0840025410890848,
+        "overlap": 0.1305560628464715
+       },
+       {
+        "source": "GeoMAC",
+        "hours": 9.45,
+        "ratio": 0.8568073709561852,
+        "overlap": 0.09773402029920711
+       },
+       {
+        "source": "NASA FEDS",
+        "hours": 20.08,
+        "ratio": 1.5682786929810253,
+        "overlap": 0.17612780504079492
+       }
+      ],
+      "a8_area": 3.0048659962310684,
+      "a8_building": 1.0,
+      "houses_lit": 16493.0,
+      "auc": 0.5,
+      "a8": 4.004865996231068
+     },
+     "b_climatology_houses": {
+      "a8_building": 1.0,
+      "houses_lit": 16493.0,
+      "auc": 0.5
+     }
+    },
+    "houses": {
+     "n": 29948,
+     "destroyed_observed": 16493
+    }
+   }
+  },
+  "M5_8_seeds": {
+   "marshall_2021": {
+    "note": "S1 applied to the saved M4 8-seed houses (S1 does not feed back into the run, so this equals an M5 run of the same seeds); area scores are M4's",
+    "a8_building_in_sample": 0.6710571930113972,
+    "a8": 1.420520916125147,
+    "a8_area": 0.7494637231137499,
+    "auc": 0.8788869177712445,
+    "brier": 0.0543242852612952,
+    "houses_lost_expected": 1238.5270016808338,
+    "a8_building_leave_one_fire_out": 0.6727267184096835,
+    "brier_leave_one_fire_out": 0.05450996920723622,
+    "brier_constant_rate": 0.07716104673956922
+   },
+   "tubbs_2017": {
+    "note": "S1 applied to the saved M4 8-seed houses (S1 does not feed back into the run, so this equals an M5 run of the same seeds); area scores are M4's",
+    "a8_building_in_sample": 0.9105726351177641,
+    "a8": 1.786010284038531,
+    "a8_area": 0.8754376489207669,
+    "auc": 0.8110288933645795,
+    "brier": 0.12514238507012715,
+    "houses_lost_expected": 7407.573562805614,
+    "a8_building_leave_one_fire_out": 0.9909230731357941,
+    "brier_leave_one_fire_out": 0.1392807989656465,
+    "brier_constant_rate": 0.1329848277375351
+   },
+   "east_troublesome_2020": {
+    "note": "S1 applied to the saved M4 8-seed houses (S1 does not feed back into the run, so this equals an M5 run of the same seeds); area scores are M4's",
+    "a8_building_in_sample": 1.6220934284658732,
+    "a8": 2.921076603667325,
+    "a8_area": 1.2989831752014516,
+    "auc": 0.5302630817039511,
+    "brier": 0.10955244423131183,
+    "houses_lost_expected": 73.34671908761011,
+    "a8_building_leave_one_fire_out": 1.6225357771097506,
+    "brier_leave_one_fire_out": 0.10961922252725198,
+    "brier_constant_rate": 0.09744668824081729
+   },
+   "camp_2018": {
+    "note": "S1 applied to the saved M4 8-seed houses (S1 does not feed back into the run, so this equals an M5 run of the same seeds); area scores are M4's",
+    "a8_building_in_sample": 1.1402217016142304,
+    "a8": 2.48511678320789,
+    "a8_area": 1.3448950815936596,
+    "auc": 0.7654588279211637,
+    "brier": 0.24324853818075176,
+    "houses_lost_expected": 10129.591365838523,
+    "a8_building_leave_one_fire_out": 1.3249783095834162,
+    "brier_leave_one_fire_out": 0.2949338648850397,
+    "brier_constant_rate": 0.2474273547815011
+   }
+  }
+ },
+ "sources_of_scores": [
+  "FireSim results/a33/seed_spread.json",
+  "FireSim results/a34/seed_spread_m4_e0_ens8.json",
+  "FireSim results/a34/baselines.json",
+  "FireSim results/a35/s1.json"
+ ],
+ "scoring": {
+  "commit": "52a2c69744d817d916e5601eeb0389461c490668",
+  "files": {
+   "scripts/rescore.py": "ec22bb6539cadff3b2c7694569af94c272253ab8fe23a36babde13e881d78fe3",
+   "scripts/seed_spread.py": "9888e433fe3e3a14bd64b568206f92b6f11da2176589f87af607d10cd518e002",
+   "scripts/merge_seeds.py": "eb42b0c4d80163def9a244ffa78938b29937b34c4764f56fec46cfa8143a2190",
+   "scripts/baselines.py": "6b4353e1a749aa74f1340dba4bd0290003a0cf59764b2f85157297de86bb50a1",
+   "scripts/error_table.py": "f9cb530d68bf32d56544ca2070c965fb5530771c529c16511788f9c5f913c14b",
+   "scripts/s1_fit.py": "23b1f750ceec429738db8620bf756aedf22a39bcbd191b47fc440e7e8a3051d8",
+   "scripts/house_table.py": "5c286f4516a93a0cd038ffd927e311e2101784597aab0a6d5d5c49814d6aa2a4"
+  },
+  "note": "commit = the last commit touching these files; sha256 of each file as committed at FireSim head_at_draft"
+ },
+ "date": "2026-11-30",
+ "disclosures": [
+  "(a) A33 compared M4 on 8 seeds with E0 on 3. At equal seeds (A34, 8 each) M4's A8 is better on Marshall (1.656 vs 1.994), Tubbs (2.575 vs 3.266) and East Troublesome (3.024 vs 3.430) and worse on Camp by 0.035 (2.745 vs 2.710), inside A32's 0.1.",
+  "(b) Baseline (c) uses the observed final area (it knows the answer), and its timing (final area at the window end) was chosen at A34 without being fixed beforehand. It beats both models' A8 on East Troublesome (2.715 vs M4 3.024), so on that fire M4 has no A8 skill over this reference.",
+  "(c) East Troublesome reaches 0.51 of the mapped size at 36.8 h and stops growing after the hour-27 hold; Tubbs ends at 1.41 of the mapped size.",
+  "(d) F1 rests on ADS sketch maps (no accuracy assessment in the data) and puts stands whose peak mortality is over 10 years before the fire in the rules' oldest class (over 5 to 10 years).",
+  "(e) The ember and house priors are the uncalibrated defaults in firesim/embers.py and firesim/structures.py.",
+  "(f) Camp's wind-event cut is at hour 24, the window end, so under the common command line H3 and E3 do nothing there and the run is E0+F1.",
+  "(g) House part: a constant probability equal to each fire's observed loss share scores 1.0; M4 scores 1.700 Tubbs, 1.725 East Troublesome, 1.400 Camp, 0.907 Marshall, so M4's house probabilities beat that reference only on Marshall; M4's A8 gain comes from the area part (M4 figures; M5's are in scores.M5_8_seeds).",
+  "(h) S1 is one loss share (0.7121) fitted across towns whose loss share among reached houses differs: Camp 0.77 against 0.25 to 0.29 on Marshall, Tubbs and East Troublesome.",
+  "(i) Camp's Brier score gets worse under S1 (leave one fire out 0.295 against M4 0.234 and the constant rate 0.247; in sample with the all-four fit 0.243).",
+  "(j) The A35 compressor's noise-only twin failed (it named house_flame and wildland_edge on shuffled errors), so no house term could be a finding; with none transferring in 3 of 4 folds either, S1 has no terms."
+ ]
+}
