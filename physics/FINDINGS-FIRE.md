@@ -966,3 +966,38 @@ Disclosure on the comparison: A33 fixed E0 at its recorded seeds (3; Tubbs 2), w
 larger ensemble (smoother probabilities), so part of M4's A8 gain may be seed count, not physics. The area ratios and
 overlaps are not affected this way. A34 runs E0 on the same 8 seeds, reported beside M4 before the freeze; it does not
 change A33's verdict.
+
+## A34 and A35: equal-seed comparison, baselines, and house survival S1 — KEPT (30 Nov 2026)
+
+A34 (FireSim ee78a61, results/a34/TABLE.md): at equal seeds (8) M4's A8 beats E0 on Marshall (1.656 vs 1.994), Tubbs
+(2.575 vs 3.266) and East Troublesome (3.024 vs 3.430) and is worse on Camp (2.745 vs 2.710; house part 1.400 vs 1.354).
+A33's verdict stands. Baselines: the circle of the observed final area (it knows the answer; its timing was chosen at A34)
+beats both models on East Troublesome (2.715); a constant house probability at each fire's observed loss share scores 1.0
+on the house part and beats M4 there on Tubbs (1.700), East Troublesome (1.725) and Camp (1.400), not on Marshall (0.907).
+House calibration (FireSim 99a625b): probabilities pile at 0 and 1; of houses inside the mapped perimeter 55 %, 73 %, 51 %
+and 79 % were lost, but M4 has no survival once fire reaches a house. Owner's decision (Kyle, 30 Nov, card): calibrate
+houses before the blind fires.
+
+A35 (gz 89884f7, FireSim 050816e). Compressor on 300 m blocks of reached houses: **nothing named**; the noise-only twin
+named terms (house_flame, wildland_edge), so this search's names are not read. Within fires, more model embers at a house
+goes with the model overstating loss more (Marshall, Tubbs, Camp), the opposite sign to the prediction; building density
+not named (prediction wrong). No term transfers in three of four folds, so S1 is a single survival share:
+P(loss | the model lights the house) = s.
+
+| Fire | House part M4 | S1 (s fitted on the other three) | s used | Brier M4 / S1 / constant | AUC |
+|---|---|---|---|---|---|
+| Marshall | 0.907 | **0.673** | 0.723 | 0.066 / 0.055 / 0.077 | 0.879 |
+| Tubbs | 1.700 | **0.991** | 0.805 | 0.183 / 0.139 / 0.133 | 0.811 |
+| East Troublesome | 1.725 | 1.623 | 0.718 | 0.114 / 0.110 / 0.097 | 0.530 |
+| Camp | 1.400 | 1.325 | 0.493 | 0.234 / 0.295 / 0.247 | 0.765 |
+
+All four fires: s = 0.712. By A35's fixed rule S1 is **kept**: the house part improves on M4 on all four fires, beats the
+constant reference on two (Marshall, Tubbs, the latter by 0.009), and AUC is unchanged. Predictions: Tubbs right; Marshall
+better than predicted; East Troublesome (1.62) and Camp (1.33) worse than predicted.
+
+Stated with it: the loss share among reached houses differs a lot between towns (Camp 0.77; the other three 0.25 to 0.29),
+so one share is a compromise, and Camp's Brier gets worse under the share fitted elsewhere (expected loss 7,010 against
+16,493). East Troublesome stays poor because 557 of its losses are houses the model never reaches (spread, not the house
+layer). What sets a town's share (building age and code, defensible space, suppression) is not in open data the model has.
+
+**M5 = M4 + S1 (s = 0.712).** FREEZE.json is regenerated for M5 under A34's terms with these disclosures added.

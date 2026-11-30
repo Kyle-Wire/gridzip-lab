@@ -1098,3 +1098,24 @@ constant-rate reference +0.15, -0.37, -0.17, +0.06; a leave-one-fire-out linear 
 - Predicted: kept; house part Marshall 0.80 to 0.90, Tubbs 0.95 to 1.15, East Troublesome 0.95 to 1.10 (its loss is mostly
   houses the model never reaches), Camp 1.05 to 1.25; beats 1.0 on Marshall and one of Tubbs or East Troublesome.
 - If kept, M5 = M4 + S1 with the all-four-fire fit, and the FREEZE draft is regenerated for M5 under A34's terms.
+
+### A36 (30 Nov 2026, 12:30 AM ET): blind-fire registration for M5, before any blind outcome is read
+
+Seen: every calibration result through A35 and the owner's go (Kyle, 30 Nov, decision card: calibrate houses first, then
+lock the model and open the blind fires). No blind perimeter, damage point or progression has been read by any code or
+person in this work; A3's per-fire destroyed totals (USGS summary table) were seen on 23 Nov and are said beside G4.
+- Model: M5 exactly as `physics/fire/FREEZE.json` (FireSim commit, flags, priors, s = 0.712, scoring-code commit). The
+  scoring script refuses any blind fire whose run commit differs from the freeze (section 1, Seal). 8 seeds per fire.
+- Fires: section 1's six blind fires, with A1 to A3's data rules (fuels: LANDFIRE version preceding each fire; F1 uses
+  the USFS ADS years up to the fire year where the fire's region is covered; buildings and damage per A1 to A3; DINS for
+  scoring only). Chimney Tops 2 runs only if pre-fire LANDFIRE 1.4.0 fuels are in hand; otherwise it is dropped from G3
+  and its house gates read "not scored", as A1 and A3 say. Ignition times from the cited official records (A3).
+- Order of work, fixed: (1) inputs for each blind fire are prepared from pre-fire data only (fuels, terrain, HRRR
+  weather, buildings without any damage label, ignition point and time); (2) every run finishes and its outputs are
+  committed; (3) only then does the scoring code read perimeters and damage records, once per fire, and write the results.
+  Perimeter outline times use A19's VIIRS-pass rule where FEDS is the source.
+- Scores and gate: section 3's scores and section 5's gate G1 to G5 exactly as written, with A1 to A3's "not scored"
+  conditions; the A34 baselines (no spread, constant house rate, circle of the observed final area) and E0 reported
+  beside M5 on every fire. Nothing in the gate changes after a blind result is seen.
+- Predicted, said now: G3 (median Jaccard >= 0.51) fails (calibration overlaps at the last outline were 0.41 to 0.54);
+  G2 (median AUC >= 0.70) passes on the scored fires; G4 and G5 uncertain; overall result **fail** on G3 at least.
