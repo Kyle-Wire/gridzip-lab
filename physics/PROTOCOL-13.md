@@ -182,3 +182,6 @@ over 0.1 to 50 km.
    GNSS in the window; some ground with no known deformation for VA2; water or other gaps likely to split snaphu
    components; public data only, nothing from Kleinfelder; not Pawnee, Las Vegas or Houston.
 7. **Pass:** every graded row passes on run A. One look; no tuning on the site afterwards.
+8. **Pair rule (Kyle, decision card 30 Nov 2026, 2:17 PM ET: "Switch to OPERA's rule"):** the graded pair row is OPERA
+   VA1 (station-pair double differences within 50 km, 5 km bins, about 68 % under 5 mm/yr per bin; arXiv 2511.12051
+   v2 Sec. V). The old pair_share is reported only. GPS rates are step-corrected (NGL steps file) first, as OPERA does.
