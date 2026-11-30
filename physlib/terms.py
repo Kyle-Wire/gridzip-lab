@@ -343,6 +343,71 @@ NWP = [
 ]
 DOMAINS.update({"nwp": NWP})
 
+# ============================================================================================================ track
+# Errors of a hurricane track forecast at one lead, split along and across the storm's real path: r = error · axis (km,
+# along > 0 = forecast too fast, cross > 0 = forecast right of the real path), scaled by its spread. Inputs: lat (°),
+# r34 (mean 34 kt wind radius, nm, floored at 50), vmax (kt), nw (the north-west unit vector projected on the target
+# axis: the direction beta drift pushes a northern-hemisphere vortex), speed (start motion, km/h), u200 and shr (start
+# environment, m/s, from our own model), deficit (model's central pressure minus the real one at 6 h, hPa), land (share
+# of the real path over land), and two hindsight inputs flagged as such: turn (signed change of heading over the
+# forecast, degrees, right > 0) and accel (real speed late / early − 1). Added 28 Nov 2026 for WindSim hurricane Test 2.
+BETA0 = 2 * OMEGA / 6.371e6
+TRACK = [
+    Term("beta_drift", "track", "b · (β/β₀) · R₃₄ · (n̂w · ê),  β = 2Ω cos φ / a", "the model misses the vortex's own north-west drift from Earth's curvature (beta effect), more for big storms",
+         ("lat", "r34", "nw"), lambda c: np.cos(np.radians(c["lat"])) * c["r34"] / 100 * c["nw"], group="beta"),
+    Term("beta_drift_strength", "track", "b · (β/β₀) · V_max · (n̂w · ê)", "the missed beta drift scales with storm strength",
+         ("lat", "vmax", "nw"), lambda c: np.cos(np.radians(c["lat"])) * c["vmax"] / 100 * c["nw"], group="beta"),
+    Term("coriolis_f", "track", "b · f,  f = 2Ω sin φ", "errors change with latitude through Earth's spin", ("lat",),
+         lambda c: 2 * OMEGA * np.sin(np.radians(c["lat"])) * 1e4, group="latitude"),
+    Term("poleward", "track", "b · max(0, φ − 25°)", "north of the subtropical ridge (westerlies, transition) the model goes wrong", ("lat",),
+         lambda c: np.maximum(c["lat"] - 25.0, 0.0) / 10, group="latitude"),
+    Term("start_speed", "track", "b · |c₀|", "fast-moving storms are forecast too slow or too fast", ("speed",), lambda c: c["speed"] / 20),
+    Term("westerlies", "track", "b · u₂₀₀", "an upper-level trough / westerlies at the start (recurvature setup) is handled badly", ("u200",),
+         lambda c: c["u200"] / 10, group="steering"),
+    Term("shear", "track", "b · |V₂₀₀ − V₈₅₀|", "sheared storms: the steering layer the model uses is the wrong depth", ("shr",),
+         lambda c: c["shr"] / 10, group="steering"),
+    Term("unresolved_core", "track", "b · V_max", "intense storms have a core far smaller than the 165 km grid", ("vmax",),
+         lambda c: c["vmax"] / 100, group="vortex"),
+    Term("vortex_too_weak", "track", "b · (p_model − p_real)", "the model's vortex is too shallow, so it is steered at the wrong level", ("deficit",),
+         lambda c: c["deficit"] / 20, group="vortex"),
+    Term("small_storm", "track", "b · 50 / R₃₄", "small storms are barely resolved at all", ("r34",), lambda c: 50.0 / c["r34"], group="vortex"),
+    Term("land", "track", "b · land share", "storms over land: friction and terrain break the vortex in the model", ("land",), lambda c: c["land"]),
+    Term("recurvature", "track", "b · Δθ (hindsight)", "the real storm turned (right > 0) and the forecast did not follow", ("turn",),
+         lambda c: c["turn"] / 90, group="turn"),
+    Term("turn_size", "track", "b · |Δθ| (hindsight)", "errors grow wherever the real path bends", ("turn",), lambda c: np.abs(c["turn"]) / 90, group="turn"),
+    Term("acceleration", "track", "b · (c_late / c_early − 1) (hindsight)", "the real storm sped up (often in recurvature) and the forecast did not", ("accel",),
+         lambda c: np.clip(c["accel"], -1, 3)),
+]
+DOMAINS.update({"track": TRACK})
+
+# ---------------------------------------------------------------------------------------- track: westerlies (Part N)
+# Added 29 Nov 2026 for WindSim hurricane Part N (turns near the westerlies). Same residual convention as TRACK. New
+# inputs: dridge (storm latitude minus the subtropical ridge axis, the latitude north of the storm where 500 hPa u
+# turns from easterly to westerly at the storm's longitude, deg; > 0 = already in the westerlies), u500p (strongest
+# 500 hPa westerly 5-20 deg poleward of the storm, m/s), east (the east unit vector projected on the target axis),
+# north (the same for north), and three hindsight inputs from ERA5 along the forecast: dz500 (500 hPa height change
+# over the first 48 h in the box 10-25 deg west and 0-15 deg north of the storm, m; < 0 = a trough digging in),
+# sdev (our storm's 6 h motion minus ERA5's 850-200 hPa deep-layer-mean wind at our storm's own position, averaged
+# over the lead and projected on the target axis, km/h), and sdev_real (the same for the real storm and its real
+# motion: propagation the steering flow does not explain, e.g. beta drift).
+TRACK_WEST = [
+    Term("ridge_side", "track", "b · tanh(Δφ_ridge / 5°) · (ê_east · ê)", "once north of the ridge axis the westerlies take over; the model hands over too early or late",
+         ("dridge", "east"), lambda c: np.tanh(c["dridge"] / 5.0) * c["east"], group="ridge"),
+    Term("ridge_poleward", "track", "b · tanh(Δφ_ridge / 5°) · (ê_north · ê)", "near the ridge axis the poleward turn comes early or late",
+         ("dridge", "north"), lambda c: np.tanh(c["dridge"] / 5.0) * c["north"], group="ridge"),
+    Term("jet_push", "track", "b · u₅₀₀,poleward · (ê_east · ê)", "strong westerlies poleward of the storm: the model under- or over-accelerates it east",
+         ("u500p", "east"), lambda c: c["u500p"] / 20.0 * c["east"], group="jet"),
+    Term("trough_dig", "track", "b · Δz₅₀₀(48 h, upstream) · (ê_east · ê) (hindsight)", "an upstream trough digs in and the forecast misses its timing",
+         ("dz500", "east"), lambda c: -c["dz500"] / 60.0 * c["east"], group="trough"),
+    Term("steering_error", "track", "b · ⟨c_model − V_DLM⟩ · ê (hindsight)", "our storm does not move with the (real) deep-layer steering flow at its own place",
+         ("sdev",), lambda c: c["sdev"] / 10.0, group="steer"),
+    Term("propagation", "track", "b · ⟨c_real − V_DLM⟩ · ê (hindsight)", "the real storm drifts off its steering flow (beta drift, vortex-flow interaction) and the model does not",
+         ("sdev_real",), lambda c: c["sdev_real"] / 10.0, group="prop"),
+    Term("shallow_in_shear", "track", "b · (p_model − p_real) · |V₂₀₀ − V₈₅₀|", "a too-shallow vortex in strong shear is steered by too low a layer",
+         ("deficit", "shr"), lambda c: c["deficit"] / 20.0 * c["shr"] / 10.0, group="vortex"),
+]
+TRACK = TRACK + TRACK_WEST
+DOMAINS.update({"track": TRACK})
 
 # ============================================================================================================ InSAR (PROTOCOL-13)
 from .insar import INSAR_RATE  # noqa: E402
