@@ -61,3 +61,23 @@ def sawtooth_amplitude(Y, t, ministack, ref_rows=None):
     return amp, P
 
 
+
+
+# GNSS-side terms for station-pair checks (PROTOCOL-20 part G). Target: pair error e_ab = radar double difference minus
+# GNSS double difference. OPERA DISP-S1 VA1 corrects GNSS "for step anomalies such as those associated with antenna
+# changes" (arXiv:2511.12051); A6 (NETP) showed a deep-anchored monument follows its anchor, not the ground surface.
+# ctx keys (per pair): s_a, s_b (station index), steps_a/b (equipment or antenna changes in the window), span_a/b (years
+# of GNSS), mount_a/b (1 = building or deep-anchored mount, 0 = ground monument), km (pair distance).
+INSAR_GNSS = [
+    Term("station_offset", "ground_pairs", "s_a − s_b", "a station-side rate error (monument, antenna change, local motion "
+         "the 200 m radar cell does not share)", ("s_a", "s_b"),
+         lambda c: (lambda S: (np.eye(S)[np.asarray(c["s_a"], int)] - np.eye(S)[np.asarray(c["s_b"], int)])[:, 1:])(int(max(np.max(c["s_a"]), np.max(c["s_b"])) + 1))),
+    Term("gnss_steps", "ground_pairs", "b · (steps_a − steps_b)", "uncorrected equipment or antenna steps", ("steps_a", "steps_b"),
+         lambda c: np.asarray(c["steps_a"], float) - np.asarray(c["steps_b"], float)),
+    Term("gnss_span", "ground_pairs", "b · (1/span_a − 1/span_b)", "short GNSS records carry larger rate error (coloured noise)",
+         ("span_a", "span_b"), lambda c: 1 / np.asarray(c["span_a"], float) - 1 / np.asarray(c["span_b"], float)),
+    Term("mount", "ground_pairs", "b · (mount_a − mount_b)", "building or deep-anchored mounts do not follow the ground surface",
+         ("mount_a", "mount_b"), lambda c: np.asarray(c["mount_a"], float) - np.asarray(c["mount_b"], float)),
+    Term("pair_distance", "ground_pairs", "b · km · sign", "a radar-side error growing with distance (troposphere, ramp)", ("km",),
+         lambda c: np.asarray(c["km"], float)),
+]

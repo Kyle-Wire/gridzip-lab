@@ -286,7 +286,21 @@ GROUND_RATE = [
     Term("distance", "ground", "b · distance to the house", "a smooth gradient across the area", ("dist",), lambda c: c["dist"]),
 ]
 
-DOMAINS = {"wind": WIND, "heat": HEAT, "flood": FLOOD, "flood_wall": FLOOD_WALL, "flood_wall_bld": FLOOD_WALL_BLD, "flood_depth": FLOOD_DEPTH, "ground": GROUND, "ground_rate": GROUND_RATE}
+# Near-wall LBM failure modes from the literature (PROTOCOL-20 part W). ctx: n = unit vector to the nearest solid
+# cell in the flow frame (wind +x), w = e^(-wall_cells/4); side_wall = w|n_y|, lee_wall = w max(0,-n_x), front_wall = w max(0,n_x).
+WIND_WALL = [
+    Term("side_wall", "wind", "b · e^(−wall_cells/4) · |n_y|", "the nearest wall runs along the flow: bounce-back misses "
+         "its shear drag on a coarse grid (Han, Ooka & Kikumoto 2020), so flow beside it runs too fast", ("side_wall",),
+         lambda c: c["side_wall"]),
+    Term("lee_wall", "wind", "b · e^(−wall_cells/4) · max(0, −n_x)", "the nearest wall is upwind: the point sits in its "
+         "lee, where too little mixing leaves the wake too slow (Yoshie 2007 via Blocken 2018; SimScale AIJ D)",
+         ("lee_wall",), lambda c: c["lee_wall"]),
+    Term("front_wall", "wind", "b · e^(−wall_cells/4) · max(0, n_x)", "the nearest wall is downwind (windward face)",
+         ("front_wall",), lambda c: c["front_wall"]),
+]
+
+
+DOMAINS = {"wind": WIND, "heat": HEAT, "flood": FLOOD, "flood_wall": FLOOD_WALL, "flood_wall_bld": FLOOD_WALL_BLD, "flood_depth": FLOOD_DEPTH, "ground": GROUND, "ground_rate": GROUND_RATE, "wind_wall": WIND_WALL}
 
 
 # ============================================================================================================ v2 (PROTOCOL-7)
@@ -445,3 +459,5 @@ DOMAINS.update({"track": TRACK})
 # ============================================================================================================ InSAR (PROTOCOL-13)
 from .insar import INSAR_RATE  # noqa: E402
 DOMAINS["insar_rate"] = INSAR_RATE
+from .insar import INSAR_GNSS  # noqa: E402
+DOMAINS["ground_pairs"] = INSAR_GNSS
