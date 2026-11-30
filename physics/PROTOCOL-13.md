@@ -156,3 +156,29 @@ within each ministack keep only its straight-line part (a ramp per ministack, th
   3,000-point samples, B = 10, N = 9. Named by the usual rule (both samples, bootstrap ≥ 0.6, ≥ 3 of 4 folds).
 - H2, stations (described, 5 stations, no test): each station's 200 m mean `sawtooth` against its radar − GNSS
   residual rate minus the five-station mean.
+
+## A6 (post hoc, 30 Nov 2026): stations on a borehole extensometer are not rate stations
+Written after Houston A was graded. NETP's antenna is on an HGSD borehole extensometer (USGS SIR 2012-5211 Table 1;
+HGSD 2019 Annual Groundwater Report, Appendix B), so it follows the deep anchor, not the ground surface. Houston A is
+reported both ways (data/insar_hou README "A6, post-hoc"); the as-fixed grades stay the grades of record.
+
+## A7, the next fresh site (30 Nov 2026, written before that site is chosen or any of its data is read)
+Seen by then: Houston A (fails, NETP), its A6 regrade, and the noise-row variants (data/insar_m2/noise_variants,
+c209b2a), including the OPERA DISP-S1 VA2 text (github.com/OPERA-Cal-Val/calval-DISP README): VA2 is defined on
+negligibly deforming ground, with deforming areas and cells of average coherence ≤ 0.7 masked first; threshold 5 mm/yr
+over 0.1 to 50 km.
+1. **Stations:** A6 applies from the start: a station whose antenna is on a borehole extensometer, by public
+   metadata read before the run, is not a rate station. Mount unknown means the station stays.
+2. **Noise row (VA2 as OPERA defines it):** cells with coherence ≥ 0.7, on ground outside a deformation mask fixed
+   before the run from public, independent sources (a published subsidence or landslide map, or none if the site
+   has no known deformation; never from our own rates). If the run has no average interferometric coherence layer,
+   temporal coherence ≥ 0.7 is used and the report says so.
+3. **No hiding cells:** the product still delivers every cell above its delivery floor (0.4). Cells between the
+   delivery floor and 0.7 carry a "low coherence" label and their own stated sigma; the uncertainty-calibration row
+   covers every delivered cell, so the noisier cells are graded by whether their error bars hold.
+4. **Deforming ground:** graded by the GNSS rows (pair share, RMSE, bias, calibration), as OPERA does with VA1.
+5. **Bridged:** as in insar_pipeline PR #22 (labelled, own sigma, out of grading unless tied).
+6. **Site choice criteria (picked by these, then fixed):** at least 6 rate stations after rule 1, with ≥ 2 years of
+   GNSS in the window; some ground with no known deformation for VA2; water or other gaps likely to split snaphu
+   components; public data only, nothing from Kleinfelder; not Pawnee, Las Vegas or Houston.
+7. **Pass:** every graded row passes on run A. One look; no tuning on the site afterwards.
