@@ -139,3 +139,32 @@ stations (e.g. batch 9 about -6 mm, batch 12 about +5 to +7 mm), so the ministac
   little more (rings 0.2/0.5/1/2 km: 2.6, 4.5, 5.1, 5.6 against about 7 to 8 at the central stations). TXTG (79 GPS
   dates) is next at about 4. A disagreement that spans the whole 2 km ring is not a radar speckle effect; the
   station's mount (for example an anchor below the compacting layers) and its record are the first thing to check.
+
+## Part J. Long Beach, run A (protocol BR2, one look, 1 Dec 2026)
+
+Rules fixed beforehand (insar_pipeline PR #23, protocol_BR2.yaml sha256 5685d94b...9136; deformation mask from
+Govorcin et al. 2025, Zenodo 10.5281/zenodo.11154177, CC-BY 4.0, sha256 cc2afa4a...a6f3). Sentinel-1 ascending
+track 137, 148 dates, 8 public NGL GPS stations. Data: `data/insar_lb/` (written by the run chain itself, cd57dc3).
+Figure: `physics/figures/p13_long_beach.png` (`figures13g.py`).
+
+| row | result | grade |
+|---|---|---|
+| rate RMSE | 1.83 mm/yr | pass |
+| OPERA VA1 station pairs | 28/28, both bins | pass |
+| bias | +0.06 mm/yr | pass |
+| uncertainty calibration | 8/8 | pass |
+| VA2 noise (coh >= 0.7, mask) | 7 of 8 bins; worst 5.045 at 20-50 km | **fail** |
+| old pair_share (report only) | 28/28 | - |
+| CHI A12 pair (LBCH/HBCO) | not computed | - |
+
+**Verdict: fail on the record** (every graded row must pass on run A). 38,128 bridged cells, none at a station;
+14.2 % of delivered cells are low-coherence (0.4-0.7, labelled). LBC2 is flagged by the GPS step check (1.03 mm/yr).
+
+**Artifact found after the look (post hoc, not a regrade).** 8,589 of 200,000 exported points (4.3 %) carry temporal
+coherence >= 0.999 yet show a median 64 jump dates and a 17.5 mm series spread. Real coherence-1 cells would be
+smooth; these are fake "perfect quality" scores, most likely a phase-linking fallback that writes 1.0 when the
+estimate fails. They concentrate on a striped east edge (columns 727-762) but appear across columns 136-762, and the
+coherence >= 0.7 rule cannot remove them. An unmasked approximation of the noise row gives 20-50 km p68 = 5.25 with
+them and 4.50 without (about -0.75). Removing a GNSS plane made the approximation worse, but it includes masked
+ground, so that is not conclusive. Next: root-cause and fix in insar_pipeline with a test, pre-register the fix, and
+run one fresh site.
