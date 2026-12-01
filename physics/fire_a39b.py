@@ -109,6 +109,19 @@ def main():
                                                 bootstrap_by_term={k: v / 30 for k, v in sel.items()}, each_fire_alone=alone, terms=terms,
                                                 winner_heldout=dict(zip(names, wf)))
         save(); print(key, "winner", w["terms"], {k: round(v, 3) for k, v in w["coef"].items()}, "leads", [t for t, v in terms.items() if v["lead"]], flush=True)
+    if "spacing_only" not in st:                                      # as fire_a39.py: no offset, fire constants + the named terms
+        nm = [t for t, v in st["passes"]["no_offset"]["terms"].items() if v["named"]]; strict = [t for t in nm if t not in A.MODEL_TERMS]
+        so = A.lofo_bits(F, nm, False); ss = A.lofo_bits(F, strict, False); rows = {}
+        for i, f in enumerate(F):
+            rows[f["name"]] = dict(spacing_only=so[i], spacing_only_no_model_terms=ss[i], M5=A.bits(f["y"], f["p"]), B0=A.bits(f["y"], np.full(len(f["y"]), A.B0)),
+                                   B1=(A.bits(f["y"], f["b1"]) if np.all(np.isfinite(f["b1"])) else None), B2=A.bits(f["y"], f["b2"]), n=int(len(f["y"])))
+        beat = lambda k: sum(1 for r in rows.values() if r[k] is not None and r["spacing_only"] < r[k])
+        st["spacing_only"] = dict(terms=nm, terms_no_model=strict, per_fire=rows, beats_M5_on=beat("M5"), beats_B0_on=beat("B0"), beats_B1_on=beat("B1"),
+                                  B1_fires=sum(1 for r in rows.values() if r["B1"] is not None), beats_B2_on=beat("B2"),
+                                  note="leave-one-fire-out logistic (fire_a39.lofo_bits), bits clipped to [0.005, 0.995] as A39")
+        save(); print("spacing_only", json.dumps({k: v for k, v in st["spacing_only"].items() if k != "per_fire"}), flush=True)
+    st["tables"] = {f["name"]: dict(n=int(len(f["y"])), destroyed=int(f["y"].sum()), ssd_median_m=float(np.median(f["ctx"]["ssd_m"])),
+                                    ssd_close_share=float(np.mean(f["ctx"]["ssd_m"] < 9.6)), meta=f["meta"]) for f in F}
     st["seconds_last"] = round(time.time() - t0, 1); save(); print("wrote", outp, flush=True)
 
 
