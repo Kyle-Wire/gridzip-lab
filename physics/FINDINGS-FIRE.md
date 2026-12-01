@@ -1044,3 +1044,50 @@ Seven fires, population B: Marshall, Tubbs, East Troublesome, Camp, plus the spe
 - Noise twin (the planted column shuffled): not named on **20 of 20**; on y with no term at all, nothing was named on **20 of 20**. Pass.
 - Gaussian unchanged: `engine.py` is byte-identical to 34832fc, and `engine.search` on 10 Gaussian sets gives the same winners and bits with or without the module loaded. Pass.
 - Nulls and limits: no failure seen in 20 sets, so the miss rate below 30 % size error has not been measured more finely than "under 1 in 20". The parameter cost is the engine's approximate rule, not the exact rounded code. Held-out bits are unclipped.
+
+## A40: house spacing re-measured on outlines mapped before each fire (1 Dec 2026)
+
+Five fires: Marshall, East Troublesome, Almeda, Eaton, Palisades. **Tubbs and Camp: no pre-fire outlines, left out.** Every Microsoft outline in their boxes comes from imagery captured after the fire (Camp 12 Dec 2018, Tubbs 2019-2020), the June 2018 release-1 files are no longer public, and no Overture release predates them. Search: `physics/fire_a39b.py`, which is A39 unchanged but with the Bernoulli code; the code passed its own checks first (see the section above). Results: FireSim `results/a40/` (TABLE.md, search.json, a39_outlines_5fires.json, a40.png, DOWNLOADS.jsonl).
+
+- **Outlines.**
+  - Eaton and Palisades: Overture 2024-12-18.0, from the Fused mirror on Source Cooperative (Overture's buckets keep two months). The newest source update is 2024-11-29/30, before the 7 Jan 2025 ignition.
+  - Marshall and Almeda: Microsoft US Building Footprints release 2, captured 2018-10 to 2019-10, plus release-1 outlines.
+  - East Troublesome: Microsoft release 1 only (June 2018, imagery undated).
+  - Microsoft outlines were kept only if the capture range ends before ignition, or if they are release 1 (released before every one of these fires).
+  - All are ODbL 1.0, and every download is logged with its licence.
+  - Change from A40 as written: it named the 2018 Microsoft release, whose files are no longer public. The legacy release-2 files keep the release-1 outlines, so those were used.
+- **Joined share (damage points with an outline within 15 m), A40 vs A39.** Marshall 97.1 % vs 99.9 %; East Troublesome 90.0 % vs 94.8 %; Almeda 98.5 % vs 98.1 %; Eaton 99.7 % vs 99.6 %; Palisades 99.4 % vs 94.9 %.
+  - Predicted: at least 90 % on every fire. **Met** (East Troublesome is exactly 90.0 %).
+  - More telling: A39's gap in loss rate between records without an outline and records with one (30-91 % vs 8-20 %) is gone. With pre-fire outlines it is 7-28 % vs 9-24 %.
+- **Checks: pass.**
+  - Planted ssd -0.8 on Eaton: ssd named, -0.81 refit on the fire alone.
+  - Noise twin: shuffled ssd not named in either pass.
+- **ssd turns negative.** Offset pass -0.451 (closer houses lose more than M5 says); no-offset pass -0.361.
+  - On the same five fires, with the same code and A39's 2026 outlines, it is +0.525 and a lead.
+  - The outline source alone flips the sign. **A39's positive sign was the post-fire outline artifact.**
+  - Predicted "turns negative and stays a lead": the sign is met. **The lead is not.** Pre-fire ssd keeps its sign on 3 of 5 fires alone and lowers held-out bits on 2 of 5.
+  - So closer-houses-lose-more is the pooled direction, but it does not hold fire by fire yet.
+- **Leads.** Thresholds are A39's 6 of 7 and 5 of 7, scaled to five fires: 5 and 4. This was fixed after a first run that used the 7-fire counts, kept in `run1_fixed_thresholds/`; that run's lead column was all "no" for that reason.
+  - Offset pass: **house_embers (negative)** is a lead: where M5 drops many embers, fewer houses are lost than M5 says. It keeps its sign on 5 of 5 and lowers held-out bits on 4 of 5. It is a lead on both outline sets.
+  - No-offset pass: no leads. The model's neighbours-lost is named, positive, with its sign on 5 of 5, but lowers held-out bits on only 3 of 5.
+- **Held-out bits per building, spacing-only (fire constants + building_density, ssd, model neighbours-lost) / M5 / B0:**
+
+  | Fire | Spacing-only | M5 | B0 |
+  |---|---|---|---|
+  | Marshall | 0.426 | 0.280 | 0.595 |
+  | East Troublesome | 0.533 | 0.808 | 0.628 |
+  | Almeda | 0.694 | 0.808 | 0.696 |
+  | Eaton | 0.608 | 1.458 | 0.675 |
+  | Palisades | 0.840 | 1.134 | 0.800 |
+
+  - Spacing-only beats M5 on 4 of 5, B0 on 4 of 5, B1 on 2 of 3 and B2 on 4 of 5.
+  - It does better than with the 2026 outlines on Eaton, Almeda and Palisades, and worse on East Troublesome.
+- **The sandbox and this result.**
+  - Sandbox H6 (FireSim 0c1e9e5) found that deleting destroyed houses' outlines flips the slope only near 80 % missing. Here the flip happens on fires with 0.1-8 % missing.
+  - So the post-fire outline sets differ from the pre-fire ones in more than deleted houses: rebuilt or redrawn neighbours, cleared lots, and outlines merged or re-traced by the source.
+  - The direction is decided by the pre-fire outlines. The mechanism is wider than H6's model.
+- **Nulls and limits.**
+  - Two fires are lost (Tubbs, Camp).
+  - SSD levels differ by source: Microsoft traces from imagery, OSM is hand-drawn. Each fire uses one source.
+  - The Bernoulli null permutes y inside each fire, a weaker null than A39's block shuffle.
+  - A40 changes no model.
