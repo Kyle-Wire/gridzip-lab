@@ -1235,3 +1235,23 @@ on pre-fire outlines closer houses lose more (-0.45), not a lead on five fires; 
   split rule written before any outcome is read).
 - Predicted: H7 passes; H8's own-neighbour correlation turns positive (>= 0.3); on the fires N1 is kept, with the
   biggest gains on Eaton and Palisades (dense towns) and little change on East Troublesome.
+
+### A42 (1 Dec 2026, 1:15 AM ET): a fresh blind set for the next frozen candidate, chosen by rule before any outcome is read
+
+Seen: the A36 blind score (the six section-1 blind fires are spent or, for Chimney Tops 2, unrun); A2's USGS release
+(doi.org/10.5066/P1QX6UXD, CC0) and its per-fire summary table of exposed and destroyed counts (seen 23 Nov, A3). No
+building point, perimeter or raster of any fire named below by the rule has been opened.
+- Pool: every fire in the USGS release with at least 50 buildings destroyed, ignition 2016 or later (so pre-fire
+  LANDFIRE 2014 or 2016 fuels exist; a fire after 2020 takes LANDFIRE 2020, after 2022 is outside the release), outside
+  the ten fires of section 1, and with HRRR weather for its first 72 h (2016-08-23 on). Fires in the pool are listed by
+  code from the summary table's identifiers and dates only, and the list is committed before any of their data is
+  downloaded.
+- Draw: from the pool, 10 fires by a seeded draw (seed 20261201, numpy default_rng, `choice` without replacement over the
+  pool sorted by the release's fire identifier), stratified so that at least 3 fall outside California if the pool has
+  them. The draw's code and output are committed with the list. These are the blind set for the next frozen candidate
+  (M6 or later); nothing is tuned on them, and they open only after that candidate's FREEZE.json exists, as A36 did.
+- Damage record: the USGS release itself (burned / unburned), population A and B as A3; DINS where it exists is
+  scored beside it. With ten fires, three or more outside California, A1's "not scored" condition lifts.
+- Gate: section 5 unchanged (G1 to G5), with A38's run rules (72 h, stations from the ignition point, box per A37) and
+  pre-fire building outlines per A40 where they exist (the share without is said).
+- This amendment chooses fires only. It changes no model and no gate.
