@@ -185,3 +185,22 @@ over 0.1 to 50 km.
 8. **Pair rule (Kyle, decision card 30 Nov 2026, 2:17 PM ET: "Switch to OPERA's rule"):** the graded pair row is OPERA
    VA1 (station-pair double differences within 50 km, 5 km bins, about 68 % under 5 mm/yr per bin; arXiv 2511.12051
    v2 Sec. V). The old pair_share is reported only. GPS rates are step-corrected (NGL steps file) first, as OPERA does.
+
+## A8, the San Francisco site (1 Dec 2026, written after Long Beach part J and before any San Francisco data is read)
+
+Kyle, 1 Dec 2026, 2:36 PM ET: "Please start the InSAR San Francisco run when you have time and after compaction."
+Rules 1-8 of A7 hold, with these changes. Each is fixed by what Long Beach showed, not by San Francisco.
+1. **Code:** insar_pipeline at the head of PR #24 (fake coherence-1 fix: no-data pixels count 0 in the block
+   average, PS pixels are left out, and a cell made only of PS pixels is NaN and not graded), pinned by commit in the
+   protocol file.
+2. **A12 pair (both offsets from GNSS over the radar's dates):** each station's GNSS rate is fitted to its
+   step-corrected line-of-sight series over the radar's first to last date (line + annual), as VA1 already does.
+   NGL MIDAS whole-record rates are reported alongside, not graded. The tolerance prints each sigma it uses, GNSS
+   included.
+3. **A12 runs at grading, from the run's own chain,** and its CHI commit is recorded.
+4. **Fake-coherence guard (report only):** the share of delivered cells with coherence >= 0.999 and more than 56 jump
+   dates is printed. A share above 0.5 % is called out on the chart. It does not change a grade.
+5. **Site:** San Francisco Bay, one Sentinel-1 track, picked by A7.6 from public data only. The track, box, stations
+   (A6 applied), the public deformation mask and its source (it must allow commercial use) are written into
+   insar_pipeline review_2026-12-01/protocol_BR3.yaml. Its sha256 is recorded here before the first SLC is downloaded.
+6. **Pass:** every graded row passes on run A. One look.
