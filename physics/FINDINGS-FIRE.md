@@ -1001,3 +1001,24 @@ so one share is a compromise, and Camp's Brier gets worse under the share fitted
 layer). What sets a town's share (building age and code, defensible space, suppression) is not in open data the model has.
 
 **M5 = M4 + S1 (s = 0.712).** FREEZE.json is regenerated for M5 under A34's terms with these disclosures added.
+
+## A36 blind score of M5 (1 Dec 2026): FAIL
+
+One-time score under A36 to A38, FireSim cdeb124 (spec 3ade862, code 0d44045; `results/a38/TABLE.md`, `score.json`).
+- **G3 fails**: median Jaccard 0.201 over five fires (needs 0.51), as A36 predicted. Per fire at the G3 outline (area
+  ratio, Jaccard; circle baseline Jaccard): Almeda 3.10, 0.013 (0.000); Lahaina AM+PM 0.51, 0.208 (0.072); Smokehouse
+  Creek 0.11, 0.070 (0.053, box edge reached in all 8 seeds); Eaton 3.17, 0.201 (0.000); Palisades 0.33, 0.325 (0.279).
+- **House gates not scored** (A1/A3: three blind fires with open damage records, all needing a fourth outside
+  California). Read for information only, they would fail G1 (M5 1.28 bits per building pooled against B0 0.71 and
+  B2 0.69; against B1 1.36 vs 0.67 on Eaton and Palisades), G2 (median AUC 0.46, below a coin flip on Almeda 0.40 and
+  Eaton 0.46) and G4 (count ratio Almeda 0.23, Eaton 1.12, Palisades 0.62); G5 would pass (0.529 observed vs 0.616 mean p).
+- A36's prediction that G2 passes was wrong: the house part does not transfer. Calibration AUCs (0.53 to 0.88) did not
+  carry to new towns; the model ranks houses no better than chance where it lights them.
+- First scoring pass timed NIFC ODA outlines by an edit field (DateCurrent) against SCORING.md; kept in
+  `results/a38/pass1_superseded/` (e6fe0c2); only the time field was fixed; verdict unchanged (G3 0.208 then 0.201).
+- These five fires are now SPENT for any later blind claim. A new model needs a new, untouched blind set (A2's USGS
+  release has 362 fires; using them needs its own amendment naming the split rule before outcomes are read).
+- Leads for the next amendment (compressor first, per the 24 Nov directive): house spacing (structure separation, NIST
+  IR 8436 radiation reach 9.6 m) and neighbours lost, from the research thread's terms (gridzip-lab PR 29); the
+  early-outline overshoot (Almeda, Eaton) against the late undershoot (Smokehouse Creek, Palisades) as a growth-rate
+  term over time.
