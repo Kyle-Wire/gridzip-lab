@@ -1091,3 +1091,23 @@ Five fires: Marshall, East Troublesome, Almeda, Eaton, Palisades. **Tubbs and Ca
   - SSD levels differ by source: Microsoft traces from imagery, OSM is hand-drawn. Each fire uses one source.
   - The Bernoulli null permutes y inside each fire, a weaker null than A39's block shuffle.
   - A40 changes no model.
+
+### A40 correction: the model's neighbours-lost, untimed (1 Dec 2026)
+
+A39 and A40 defined the model's neighbours-lost two ways: for a house the model lit, the share of neighbours it lit *earlier*; for a standing house, the share lit at all. The record's version is untimed (the share of neighbours lost at all). Sandbox H5 (FireSim `sandbox/REPORT.md`) shows the timed form gives a low signal to the first houses of a cascade and a high signal to standing houses ringed by burned ones. So A39's 0.04 to 0.53 diagnostic mixed two definitions.
+
+Recomputed untimed: the share of model buildings within 30 m that the model lit at all, seed mean, on the saved M5 runs. Table: FireSim `results/a40/NEIGHBOURS_UNTIMED.md`; script `scripts/a40_neighbours_untimed.py`. The outline source changes only SSD, not these columns.
+
+| Fire | Untimed model vs record | Timed (A39) vs record | Untimed model vs loss | Timed vs loss |
+|---|---|---|---|---|
+| Marshall | +0.58 | +0.47 | +0.51 | +0.42 |
+| Tubbs | +0.42 | +0.33 | +0.26 | +0.20 |
+| East Troublesome | +0.05 | +0.04 | +0.02 | +0.02 |
+| Camp | +0.71 | +0.53 | +0.41 | +0.31 |
+| Almeda | +0.07 | +0.09 | +0.04 | +0.08 |
+| Eaton | +0.00 | +0.05 | -0.02 | +0.04 |
+| Palisades | +0.29 | +0.24 | +0.24 | +0.21 |
+
+- Untimed is higher on the four calibration fires and Palisades (by 0.05 to 0.18).
+- It is near zero on East Troublesome, Almeda and Eaton: there, M5's lit clusters are not where the real losses clustered. The timing definition does not explain that.
+- The A39 and A40 searches used the timed column. A rerun of the house search with the untimed column was not done here (not asked); it is the obvious next check.
