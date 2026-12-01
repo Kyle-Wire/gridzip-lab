@@ -1164,3 +1164,32 @@ that step's log. No perimeter shape, area or damage was read.
 - **Chimney Tops 2** stays dropped until pre-fire LANDFIRE 1.4.0 fuels are in hand (A1, A36); its house gates read "not
   scored" and the gate is read on the fires that ran.
 - Predictions are A36's, unchanged.
+
+### A39 (30 Nov 2026, 8:30 PM ET): compressor on which houses burn, with house spacing, after the blind score
+
+Seen: the A36 blind score (FINDINGS-FIRE, FireSim cdeb124): M5's house ranking is near chance on Almeda, Eaton and
+Palisades (AUC 0.40, 0.46, 0.50) and a flat rate beats it everywhere; the research review's terms (gridzip-lab main,
+`physlib/fire_research.py`, PROTOCOL-20 part F). The five blind fires are now spent (FINDINGS-FIRE) and may be used for
+exploration; no claim from this search is a blind result. No new fire run: only saved M5 runs are read. CPU only.
+- Data: T3 house tables (population B) for the seven fires with damage records: Marshall, Tubbs, East Troublesome, Camp
+  (calibration) and Almeda, Eaton, Palisades (spent blind), from the saved M5 8-seed runs. y = destroyed (1) or not.
+  Offset: M5's log-odds per house (clipped at 1e-4), so terms explain what M5 misses; a second pass with no offset (a
+  constant per fire) asks what explains loss on its own.
+- Terms: the existing house terms (`bld100`, canopy within 30 m, model flame length and ember count at the house,
+  distance to wildland edge) plus, from the research file, `ssd` and `ssd_close` (SSD = edge-to-edge distance from each
+  Overture footprint to the nearest other footprint; damage points without a footprint within 15 m use the point's
+  distance to the nearest footprint) and `house_neighbours_lost` computed from the **model** (share of footprints within
+  30 m that the model lit earlier, seed-mean). The same term computed from the record's outcomes is shown as a diagnostic
+  only, never as a lead, because it uses the outcome. `year_built` is not available from open data (Overture carries no
+  year) and is left out; that is said. Spread terms of the research file wait for their own amendment.
+- Checks first: a planted check (y drawn from M5 plus a known ssd coefficient of -0.8 per ln unit on one fire's houses;
+  the search must name ssd with the right sign and within 30 % of the size), and a noise twin (a shuffled ssd within
+  each fire must not be named).
+- Search: `physlib.guards.analyse` MDL, `--thin=5`, pooled and each fire alone; leave-one-fire-out over seven folds.
+- Rule, fixed now: a term is a **lead** if it is named pooled, keeps its sign on at least 6 of 7 fires alone, and lowers
+  held-out bits per building in at least 5 of 7 folds. A lead goes to a later model amendment; nothing here changes M5.
+  Also reported: held-out bits of a spacing-only model (constant per fire + named terms, no fire model) against B0, B1,
+  B2 and M5 on each fire.
+- Predicted: `ssd` (negative: closer houses lose more) and the model's `house_neighbours_lost` are leads; `ssd_close`
+  named but not a lead (it duplicates ssd); the spacing-only model beats M5 on held-out bits on at least 5 of 7 fires and
+  beats B0 on at least 4.
