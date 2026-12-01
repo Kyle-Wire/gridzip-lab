@@ -1,0 +1,177 @@
+{
+ "REPORT_ONLY": "post hoc, written 1 Dec 2026 after run A was graded; the graded noise row and the route verdict stay FAIL. Not a grade, not evidence for any tier.",
+ "what": "BR2 Long Beach run A noise row (OPERA VA2-style) with the fake coherence-1 cells left out",
+ "cause": "MiaplPy writes temporal coherence 1.0 as a flag (PS pixels; pixels with no data), not a measurement; the phase-linked route block-averaged it into the graded coherence (insar_pipeline branch fake-coh1)",
+ "flag": {
+  "rule": "temporal coherence >= 0.999 and jump dates > K",
+  "jump_definition": "dates where |LOS step from the previous date| > lambda/4 (13.87 mm), as export_lb.py",
+  "K": 56,
+  "K_from": "95th percentile of jump dates over cells with 0.7 <= temporal coherence < 0.999, outside the deformation mask, on the geocoded grid (the cells the benchmark uses that are not suspect)",
+  "reference_cells": 1414921,
+  "reference_jumps_median": 28.0,
+  "tc1_cells_in_benchmark_ground": 118541,
+  "tc1_jumps_median": 64.0,
+  "flagged_geocoded_cells": 118012,
+  "flagged_points_of_200000": 8554,
+  "points_tc1": 8589
+ },
+ "settings": {
+  "coherence_floor": 0.7,
+  "deformation_mask": "$INSAR_PIPELINE/review_2026-11-30/longbeach_deformation.geojson",
+  "seed": 20261130,
+  "limit_mm_yr": 5,
+  "testable_to_km": 10
+ },
+ "rerun_reproduces_graded": true,
+ "graded": {
+  "grade": "fail",
+  "metrics": {
+   "worst_p68_mm_yr": 5.045,
+   "bins_tested": 8,
+   "bins_over": 1,
+   "cells": 1533462
+  },
+  "bins": [
+   {
+    "from_km": 0.1,
+    "to_km": 0.2,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.171,
+    "share_within_requirement": 0.9757,
+    "reading": "meets"
+   },
+   {
+    "from_km": 0.2,
+    "to_km": 0.5,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.311,
+    "share_within_requirement": 0.9675,
+    "reading": "meets"
+   },
+   {
+    "from_km": 0.5,
+    "to_km": 1.0,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.49,
+    "share_within_requirement": 0.9527,
+    "reading": "meets"
+   },
+   {
+    "from_km": 1.0,
+    "to_km": 2.0,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.773,
+    "share_within_requirement": 0.9284,
+    "reading": "meets"
+   },
+   {
+    "from_km": 2.0,
+    "to_km": 5.0,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 2.042,
+    "share_within_requirement": 0.9099,
+    "reading": "meets"
+   },
+   {
+    "from_km": 5.0,
+    "to_km": 10.0,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 2.435,
+    "share_within_requirement": 0.8986,
+    "reading": "meets"
+   },
+   {
+    "from_km": 10.0,
+    "to_km": 20.0,
+    "pairs": 37865,
+    "residual_p68_mm_yr": 3.326,
+    "share_within_requirement": 0.8591,
+    "reading": "meets"
+   },
+   {
+    "from_km": 20.0,
+    "to_km": 50.0,
+    "pairs": 3920,
+    "residual_p68_mm_yr": 5.045,
+    "share_within_requirement": 0.6755,
+    "reading": "does_not_meet"
+   }
+  ]
+ },
+ "fake_coh1_removed": {
+  "grade_if_it_were_graded": "pass",
+  "metrics": {
+   "worst_p68_mm_yr": 3.957,
+   "bins_tested": 8,
+   "bins_over": 0,
+   "cells": 1415450
+  },
+  "bins": [
+   {
+    "from_km": 0.1,
+    "to_km": 0.2,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.213,
+    "share_within_requirement": 0.9762,
+    "reading": "meets"
+   },
+   {
+    "from_km": 0.2,
+    "to_km": 0.5,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.309,
+    "share_within_requirement": 0.9703,
+    "reading": "meets"
+   },
+   {
+    "from_km": 0.5,
+    "to_km": 1.0,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.407,
+    "share_within_requirement": 0.9632,
+    "reading": "meets"
+   },
+   {
+    "from_km": 1.0,
+    "to_km": 2.0,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.567,
+    "share_within_requirement": 0.9531,
+    "reading": "meets"
+   },
+   {
+    "from_km": 2.0,
+    "to_km": 5.0,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 1.817,
+    "share_within_requirement": 0.9411,
+    "reading": "meets"
+   },
+   {
+    "from_km": 5.0,
+    "to_km": 10.0,
+    "pairs": 50000,
+    "residual_p68_mm_yr": 2.225,
+    "share_within_requirement": 0.9289,
+    "reading": "meets"
+   },
+   {
+    "from_km": 10.0,
+    "to_km": 20.0,
+    "pairs": 36971,
+    "residual_p68_mm_yr": 3.113,
+    "share_within_requirement": 0.8948,
+    "reading": "meets"
+   },
+   {
+    "from_km": 20.0,
+    "to_km": 50.0,
+    "pairs": 2748,
+    "residual_p68_mm_yr": 3.957,
+    "share_within_requirement": 0.8311,
+    "reading": "meets"
+   }
+  ]
+ },
+ "made": "2026-12-01T13:00:46Z"
+}

@@ -116,13 +116,44 @@
   },
   "chi_a12_pair": {
    "graded": true,
-   "grade": null,
-   "metrics": {},
+   "grade": "fail",
+   "metrics": {
+    "difference_mm_yr": 4.121924054225868,
+    "tolerance_mm_yr": 1.7213927456858782,
+    "pair": "LBCH/HBCO"
+   },
    "why": null,
    "every_cell_counted": {
-    "grade": null,
-    "metrics": null
-   }
+    "grade": "fail",
+    "metrics": {
+     "difference_mm_yr": 4.121922417784017,
+     "tolerance_mm_yr": 1.7213944948295872,
+     "pair": "LBCH/HBCO"
+    }
+   },
+   "stations": [
+    {
+     "station": "LBCH",
+     "distance_km": 2.8,
+     "cells": 2991,
+     "insar_rate_mm_yr": -0.4231782853603363,
+     "station_rate_mm_yr": 25.92798351748904,
+     "offset_mm_yr": 26.351161802849376,
+     "sigma_mm_yr": 0.6504195422433908
+    },
+    {
+     "station": "HBCO",
+     "distance_km": 4.8,
+     "cells": 3393,
+     "insar_rate_mm_yr": 2.594374179840088,
+     "station_rate_mm_yr": 24.823611928463595,
+     "offset_mm_yr": 22.229237748623508,
+     "sigma_mm_yr": 0.5901676590451224
+    }
+   ],
+   "chi_commit": "not recorded",
+   "rule": "Climate Inspection GROUND-POC-PLAN.md A12 (tools/gate4/gnss_c1.pair), BR1 amendment A1",
+   "when": "computed by the run's chain at grading (scripts/br1_pair_a12.py), not post hoc"
   }
  },
  "opera_va1_bins": [
