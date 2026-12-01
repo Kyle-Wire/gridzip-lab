@@ -1193,3 +1193,21 @@ exploration; no claim from this search is a blind result. No new fire run: only 
 - Predicted: `ssd` (negative: closer houses lose more) and the model's `house_neighbours_lost` are leads; `ssd_close`
   named but not a lead (it duplicates ssd); the spacing-only model beats M5 on held-out bits on at least 5 of 7 fires and
   beats B0 on at least 4.
+
+### A40 (1 Dec 2026, 12:00 AM ET): re-measure house spacing on outlines mapped before each fire
+
+Seen: A39's result (FINDINGS-FIRE A39): spacing named with a positive sign, opposite to the research; damage records
+with no Overture outline within 15 m were lost at 30 to 96 % against 8 to 28 % with one. FireSim sandbox case H6 tests
+whether deleting lost houses' outlines flips the sign (answers fixed in `sandbox/CASES.md` before it ran).
+- Pre-fire outlines, open and allowing commercial use: Overture Maps buildings, the latest release dated before each
+  fire's ignition (Eaton and Palisades: a release before 7 Jan 2025); for the 2017 to 2021 fires, Microsoft US Building
+  Footprints (ODbL 1.0, released 2018; imagery dates vary and are reported per fire where the data carries them). Where
+  no outline set predates a fire (Tubbs, Camp if the Microsoft imagery postdates them), that fire is reported as "no
+  pre-fire outlines" and left out of the spacing terms, not filled.
+- SSD and `ssd_close` are re-measured exactly as A39 defines them on these outlines; damage points are joined within
+  15 m and the joined share is reported per fire, next to A39's.
+- The A39 search is re-run unchanged except for the outline source (same terms, offset, thinning, folds and lead rule),
+  with the Bernoulli code if it has passed its own planted check first (else the A39 Gaussian code, said beside it).
+- Predicted: the joined share rises to at least 90 % on every fire with pre-fire outlines, and `ssd` turns negative
+  (closer houses lose more) and stays a lead; if it stays positive, the A39 sign is not the footprint artifact and that
+  is reported as such.
