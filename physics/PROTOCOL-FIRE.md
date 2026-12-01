@@ -1211,3 +1211,27 @@ whether deleting lost houses' outlines flips the sign (answers fixed in `sandbox
 - Predicted: the joined share rises to at least 90 % on every fire with pre-fire outlines, and `ssd` turns negative
   (closer houses lose more) and stays a lead; if it stays positive, the A39 sign is not the footprint artifact and that
   is reported as such.
+
+### A41 (1 Dec 2026, 1:00 AM ET): a research-shaped house-to-house step (N1), sandbox first, then the seven fires
+
+Seen: FireSim sandbox H1 to H6 (`sandbox/REPORT.md`, 0c1e9e5): M5's neighbour step is too weak within 6 m (0.55 to
+0.70) and too far-reaching (0.28 at 15 m, 0.07 at 30 m), has no wind term, and in a town fire M5's own neighbour
+signal anti-correlates with its losses (-0.26), so its town losses do not come from the cascade. A40 (FINDINGS-FIRE):
+on pre-fire outlines closer houses lose more (-0.45), not a lead on five fires; model embers are a negative lead.
+- Setting N1 (`--neighbour-kernel nist`), taken from research with no fitted number: when house i lights, an unlit
+  house j at edge distance d lights `tau_s` later with chance p0 exp(-(d / d_r)^4), p0 = 0.95, d_r = 9.6 m (NIST IR 8436:
+  a burning wall's radiant reach at 4 m/s, embers excluded). Downwind of i (bearing within 90 degrees of the 20-ft
+  wind at i), d_r = 9.6 (1 + max(U - 4, 0) / 4) m, with U the 20-ft wind in m/s; elsewhere 9.6 m. Cutoff 3 d_r.
+  Brands, flame and ember lighting and S1 stay as M5. The exponent 4 and the downwind growth are stated choices, not
+  sourced constants; they are said beside every result.
+- Sandbox first (FireSim `sandbox/CASES.md` H7, H8, fixed before the code runs). Only if H7 passes does N1 go to the
+  fires.
+- Fires: the seven fires with damage records (four calibration, three spent blind) rerun with M5 + N1, 8 seeds, the
+  frozen command otherwise, CPU only, 115-minute cap. These fires are all spent: the result is exploration, never a
+  blind claim.
+- Rule, fixed now: N1 is kept as a candidate if, against M5 on the same fires, the house part of A8 improves on at least
+  5 of 7 fires, median house AUC rises by at least 0.05, and median Jaccard at each fire's scored outline falls by no
+  more than 0.02. If kept, a new candidate M6 is frozen only after a fresh blind set is registered (A2's USGS release,
+  split rule written before any outcome is read).
+- Predicted: H7 passes; H8's own-neighbour correlation turns positive (>= 0.3); on the fires N1 is kept, with the
+  biggest gains on Eaton and Palisades (dense towns) and little change on East Troublesome.
