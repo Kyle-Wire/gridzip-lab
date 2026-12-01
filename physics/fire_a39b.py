@@ -9,7 +9,7 @@ bits all come from one model. Differences from A39, said in the output:
 - the null: y permuted inside each fire (19 times), as the 0/1 code cannot take block-shuffled real values;
 - held-out bits per building are unclipped Bernoulli bits (fit on six fires, c_test = mean of the six constants).
 """
-import json, sys, time
+import json, math, sys, time
 from pathlib import Path
 
 import numpy as np
@@ -73,6 +73,8 @@ def main():
     if "checks" not in st:
         st["checks"] = checks(F, names, thin); save(); print("checks", json.dumps(st["checks"]), flush=True)
     ok = st["checks"]["planted"]["pass_"] and st["checks"]["noise_twin"]["pass_"]
+    global KEEP, LOW                                                  # A39 6 of 7 and 5 of 7, scaled to the fires given
+    KEEP, LOW = math.ceil(6 * len(F) / 7), math.ceil(5 * len(F) / 7); st["lead_rule"] = dict(keeps_sign_at_least=KEEP, lowers_heldout_at_least=LOW, fires=len(F))
     # full-row arrays for held-out bits
     for key, use_off in (("offset", True), ("no_offset", False)):
         if key in st.get("passes", {}): continue
@@ -103,7 +105,7 @@ def main():
             share = sel.get(t, 0) / 30; named = bool(t in w["terms"] and share >= 0.5 and saved > max(nb) and ok)
             keep = int(sum(np.sign(v) == ps for v in sg)); low = int(sum(f_["transfers"] for f_ in folds))
             terms[t] = dict(in_winner=t in w["terms"], bootstrap_share=share, named=named, pooled_sign=int(ps), keeps_sign_on=keep, lowers_heldout_on=low,
-                            heldout=dict(zip(names, folds)), lead=bool(named and keep >= 6 and low >= 5), model_derived=t in A.MODEL_TERMS)
+                            heldout=dict(zip(names, folds)), lead=bool(named and keep >= KEEP and low >= LOW), model_derived=t in A.MODEL_TERMS)
         wf = [B.holdout(bf, w["terms"], yf, of, gf, np.where(gf != i)[0], np.where(gf == i)[0]) for i in range(len(F))] if w["terms"] else []
         st.setdefault("passes", {})[key] = dict(winner=w["terms"], coef=w["coef"], bits_saved_per_reading=saved, null_bits_saved=dict(max=max(nb), mean=float(np.mean(nb))),
                                                 bootstrap_by_term={k: v / 30 for k, v in sel.items()}, each_fire_alone=alone, terms=terms,
