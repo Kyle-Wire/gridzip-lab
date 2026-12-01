@@ -75,14 +75,21 @@ def column(name, ctx):
 
 
 # ------------------------------------------------------------------------------------------------ logistic refits
-def logit_fit(X, y, off, ridge=1e-6, it=60):
-    """Newton IRLS; X carries its own constant columns. Returns coefficients."""
-    b = np.zeros(X.shape[1])
+def logit_fit(X, y, off, ridge=1e-6, it=100):
+    """Newton IRLS with step halving (the penalised log-likelihood must not fall); X carries its own constant columns."""
+    def ll(b):
+        eta = off + X @ b; return float(np.sum(y * eta - np.logaddexp(0.0, eta)) - 0.5 * ridge * b @ b)
+    b = np.zeros(X.shape[1]); cur = ll(b)
     for _ in range(it):
         eta = off + X @ b; p = lg(eta); w = np.maximum(p * (1 - p), 1e-9)
         H = X.T @ (X * w[:, None]) + ridge * np.eye(X.shape[1]); gr = X.T @ (y - p) - ridge * b
-        st = np.linalg.solve(H, gr); b = b + st
-        if np.max(np.abs(st)) < 1e-8: break
+        st = np.linalg.solve(H, gr); t = 1.0
+        while t > 1e-6:
+            new = ll(b + t * st)
+            if new >= cur - 1e-12: break
+            t *= 0.5
+        b = b + t * st; done = abs(new - cur) < 1e-9 * (1 + abs(cur)); cur = new
+        if done or np.max(np.abs(t * st)) < 1e-8: break
     return b
 
 
