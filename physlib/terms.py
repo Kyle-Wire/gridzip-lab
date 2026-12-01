@@ -300,7 +300,27 @@ WIND_WALL = [
 ]
 
 
-DOMAINS = {"wind": WIND, "heat": HEAT, "flood": FLOOD, "flood_wall": FLOOD_WALL, "flood_wall_bld": FLOOD_WALL_BLD, "flood_depth": FLOOD_DEPTH, "ground": GROUND, "ground_rate": GROUND_RATE, "wind_wall": WIND_WALL}
+# PROTOCOL-21 (1 Dec 2026): heat x wind. Street-to-street air temperature departures (observed minus model, each
+# from the network's hourly median) against one 10 m wind per city-hour. Wind can only act through wind x site terms.
+# ctx: md (model departure, K), md_calm (md / U10), md_lnU (md ln U10), ex_calm (model urban excess departure / U10),
+# down (sensor position along the wind from the network centre, km), down_calm (down / U10), md_night, md_cos, md_sin.
+def _ht(n, f, m, physics=True):
+    return Term(n, "heat-wind", f, m, (n,), lambda c, n=n: c[n], physics=physics)
+
+
+HEAT_WIND = [
+    _ht("md", "b · ΔT_model", "the model's street-to-street contrast is too weak or too strong overall (control)", False),
+    _ht("md_night", "b · ΔT_model · [night]", "contrast wrong at night only (control, not wind)", False),
+    _ht("md_cos", "b · ΔT_model · cos(2πh/24)", "contrast wrong with time of day (control, not wind)", False),
+    _ht("md_sin", "b · ΔT_model · sin(2πh/24)", "contrast wrong with time of day (control, not wind)", False),
+    _ht("md_calm", "b · ΔT_model / U10", "real streets pull apart more in calm air than modelled: ventilation too strong or too uniform"),
+    _ht("md_lnU", "b · ΔT_model · ln U10", "contrast should shrink with wind faster or slower than modelled (log law)"),
+    _ht("ex_calm", "b · (T_model − T_open)_dep / U10", "the urban excess should grow more in calm air (street ventilation)"),
+    _ht("down", "b · s_down", "sensors downwind of the network centre are warmer or cooler than modelled (plume, any wind)"),
+    _ht("down_calm", "b · s_down / U10", "the downwind plume is stronger or weaker than the model's transport carries"),
+]
+
+DOMAINS = {"wind": WIND, "heat": HEAT, "flood": FLOOD, "flood_wall": FLOOD_WALL, "flood_wall_bld": FLOOD_WALL_BLD, "flood_depth": FLOOD_DEPTH, "ground": GROUND, "ground_rate": GROUND_RATE, "wind_wall": WIND_WALL, "heat_wind": HEAT_WIND}
 
 
 # ============================================================================================================ v2 (PROTOCOL-7)
