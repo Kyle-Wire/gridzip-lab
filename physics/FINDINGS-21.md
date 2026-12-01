@@ -56,3 +56,24 @@ Air temperature: leave as is. PET street layer: a one-way couple (WindSim ratio 
 direction) changes a house's PET by about 2-3 K on calm hot afternoons, but it should not ship until (a) a
 still-air floor is set from a measurement (ASU MaRTy or similar, unread, clean) and (b) WindSim passes its street
 gate. Full two-way coupling (heat making its own breeze) is not justified by anything found here.
+
+## S4 (post hoc, added the same day): could street-level wind explain the missing street-to-street spread?
+
+Kyle (1 Dec): "I feel like that matters for the air temp." S3 tested only how the error changes with the city's wind.
+S4 asks if particular streets behave differently in calm air (`physics/heatwind/s4_shelter.py`,
+`results/physics/s4_heatwind_shelter.json`). New York only (the one network with site geometry), 421-423 sensors,
+spent data. Per sensor: error in calm hours (10 m wind < 2 m/s) minus error in windy hours (>= 4 m/s).
+
+| | calm-minus-windy sd | same with wind shuffled | held-out R^2 from site geometry |
+|---|---|---|---|
+| night | 0.32 K | 0.09 K | 0.27 |
+| day | 0.44 K | 0.14 K | 0.07 |
+| all hours | 0.34 K | 0.11 K | 0.13 |
+
+There is a wind-specific signature: some streets are warmer than modelled in calm air, more than in wind, by about
+three times what chance gives. At night street geometry (building and paved cover, trees, enclosure) predicts a
+quarter of it on unseen sensors. That is what poor ventilation would do, so the answer to "does wind matter for air
+temperature" is a small yes. Two limits: it is about 0.3 K against a missing spread of about 1 K (the static part,
+sd 0.44 K at night and 0.79 K by day, is larger and not wind-specific), and calm nights are clear nights, so part of
+it may be radiation from enclosed streets rather than ventilation. Next: repeat with ERA5 cloud held fixed (the
+forcing cache on THE-COW has it), and on a clean network with geometry.
