@@ -1,0 +1,189 @@
+{
+ "n": 499701,
+ "sensors": 1094,
+ "networks": [
+  "Amsterdam",
+  "Basel",
+  "Berlin",
+  "Bern",
+  "Biel",
+  "Birmingham",
+  "Freiburg",
+  "NewYork",
+  "NoviSad",
+  "Rennes",
+  "Turku",
+  "Zurich"
+ ],
+ "sd_y_K": 1.0558556477923553,
+ "winner": {
+  "terms": [
+   "md",
+   "md_night",
+   "down",
+   "down_calm"
+  ],
+  "structure_bits": 39.134884567735675,
+  "param_bits": 70.0,
+  "residual_bits": 3152993.20080817,
+  "total_bits": 3153102.3356927377,
+  "bits_per_reading": 6.309978038252351,
+  "n": 499701,
+  "sd": 0.75,
+  "rho": null,
+  "code": "mix0.1",
+  "coef": {
+   "level": 1.2564325243194695e-18,
+   "md": -0.7276738858269833,
+   "md_night": 0.3257023072300989,
+   "down": 0.02485449562427344,
+   "down_calm": -0.02066492868457918
+  },
+  "alpha": {}
+ },
+ "transfers": false,
+ "holdout": [
+  {
+   "fold": "leave out Amsterdam",
+   "formula_bpr": 5.875557363660861,
+   "one_correction_bpr": 6.012232616752213,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Basel",
+   "formula_bpr": 6.160994496651882,
+   "one_correction_bpr": 6.214112427732621,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Berlin",
+   "formula_bpr": 6.441140769677888,
+   "one_correction_bpr": 6.446004698738817,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Bern",
+   "formula_bpr": 6.032989941443198,
+   "one_correction_bpr": 6.072301030854362,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Biel",
+   "formula_bpr": 6.00408890042028,
+   "one_correction_bpr": 6.026522153869199,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Birmingham",
+   "formula_bpr": 5.892980758709162,
+   "one_correction_bpr": 5.922953328828619,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Freiburg",
+   "formula_bpr": 6.206064530402089,
+   "one_correction_bpr": 6.237528637928861,
+   "transfers": true
+  },
+  {
+   "fold": "leave out NewYork",
+   "formula_bpr": 6.566058436547283,
+   "one_correction_bpr": 6.545243011511225,
+   "transfers": false
+  },
+  {
+   "fold": "leave out NoviSad",
+   "formula_bpr": 6.192349017407066,
+   "one_correction_bpr": 6.207694673155708,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Rennes",
+   "formula_bpr": 6.012343512325759,
+   "one_correction_bpr": 6.061267415559411,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Turku",
+   "formula_bpr": 5.970803042853391,
+   "one_correction_bpr": 6.00089079424358,
+   "transfers": true
+  },
+  {
+   "fold": "leave out Zurich",
+   "formula_bpr": 6.603267127069824,
+   "one_correction_bpr": 6.6491376112679745,
+   "transfers": true
+  }
+ ],
+ "sd_controls_only_K": 1.041216847395356,
+ "coef_controls": {
+  "md": -0.57,
+  "md_night": 0.1291,
+  "md_cos": 0.1586,
+  "md_sin": 0.0561
+ },
+ "sd_controls_plus_wind_K": 1.0380322249042895,
+ "coef_all": {
+  "md": -0.7037,
+  "md_night": 0.1299,
+  "md_cos": 0.1655,
+  "md_sin": 0.077,
+  "down": 0.024,
+  "down_calm": -0.0185,
+  "ex_calm": 0.2668,
+  "md_calm": -0.1695,
+  "md_lnU": 0.1211
+ },
+ "wind_share_of_variance": 0.006107761936723022,
+ "by_wind": [
+  {
+   "ub": "[0, 1)",
+   "n": 60287.0,
+   "obs_spread": 1.3573130064446688,
+   "model_spread": 0.5619007586584093,
+   "dep_err": 1.381278117919858,
+   "slope": 0.3960660537660995
+  },
+  {
+   "ub": "[1, 2)",
+   "n": 167915.0,
+   "obs_spread": 1.2439095859919107,
+   "model_spread": 0.49128987773349875,
+   "dep_err": 1.2528441195047184,
+   "slope": 0.45378936279712967
+  },
+  {
+   "ub": "[2, 3)",
+   "n": 144532.0,
+   "obs_spread": 1.1774369120899972,
+   "model_spread": 0.39728115912386613,
+   "dep_err": 1.1730637915543394,
+   "slope": 0.532563111711212
+  },
+  {
+   "ub": "[3, 4)",
+   "n": 83972.0,
+   "obs_spread": 1.2073984244394869,
+   "model_spread": 0.38964185656820965,
+   "dep_err": 1.215177457536708,
+   "slope": 0.43793570809431687
+  },
+  {
+   "ub": "[4, 6)",
+   "n": 37551.0,
+   "obs_spread": 0.9737123569465054,
+   "model_spread": 0.3631389356830261,
+   "dep_err": 0.9790230383840347,
+   "slope": 0.4606795915160798
+  },
+  {
+   "ub": "[6, 99)",
+   "n": 5444.0,
+   "obs_spread": 0.6961969737474096,
+   "model_spread": 0.2809688838369918,
+   "dep_err": 0.7053559458415806,
+   "slope": 0.41869639771606354
+  }
+ ]
+}
