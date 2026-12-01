@@ -129,3 +129,46 @@ stations (e.g. batch 9 about -6 mm, batch 12 about +5 to +7 mm), so the ministac
   modest (about 2.5 mm/yr spread) and not named by any term we have; the pair failures hang on OK04/OK05/OK07, one with
   a short GNSS record and one earlier suspected of monument drift. V2 is spent data and is not tuned on further;
   Houston (fresh, with real bridged ground) is the test that counts.
+
+## Part I, Houston BR1 run A (26 Nov run, read 30 Nov; data/insar_hou, figure p13_houston.png)
+- Run A fails: pairs 17/28, uncertainty 6/8, noise 9.86 fail; RMSE 5.61 marginal; bias −0.97 and CHI A12 pass.
+- Only 901 bridged valid cells (0.16 %), none at a station: Houston cannot test the bridged fix either (A3 stop rule;
+  B and C not run). The fix is so far shown only at Pawnee OK02.
+- Seven of eight stations sit within about 2.5 mm/yr of the satellite (relative to the station median). NETP is the
+  outlier: GPS says it sinks about 6 mm/yr less than the station middle, the radar says its 2 km surroundings sink a
+  little more (rings 0.2/0.5/1/2 km: 2.6, 4.5, 5.1, 5.6 against about 7 to 8 at the central stations). TXTG (79 GPS
+  dates) is next at about 4. A disagreement that spans the whole 2 km ring is not a radar speckle effect; the
+  station's mount (for example an anchor below the compacting layers) and its record are the first thing to check.
+
+## Part J. Long Beach, run A (protocol BR2, one look, 1 Dec 2026)
+
+Rules fixed beforehand (insar_pipeline PR #23, protocol_BR2.yaml sha256 5685d94b...9136; deformation mask from
+Govorcin et al. 2025, Zenodo 10.5281/zenodo.11154177, CC-BY 4.0, sha256 cc2afa4a...a6f3). Sentinel-1 ascending
+track 137, 148 dates, 8 public NGL GPS stations. Data: `data/insar_lb/` (written by the run chain itself, cd57dc3).
+Figure: `physics/figures/p13_long_beach.png` (`figures13g.py`).
+
+| row | result | grade |
+|---|---|---|
+| rate RMSE | 1.83 mm/yr | pass |
+| OPERA VA1 station pairs | 28/28, both bins | pass |
+| bias | +0.06 mm/yr | pass |
+| uncertainty calibration | 8/8 | pass |
+| VA2 noise (coh >= 0.7, mask) | 7 of 8 bins; worst 5.045 at 20-50 km | **fail** |
+| old pair_share (report only) | 28/28 | - |
+| CHI A12 pair (LBCH/HBCO) | 4.12 vs tolerance 1.72 (computed by the run's chain at grading) | **fail** |
+
+**Verdict: fail on the record** (every graded row must pass on run A). 38,128 bridged cells, none at a station;
+14.2 % of delivered cells are low-coherence (0.4-0.7, labelled). LBC2 is flagged by the GPS step check (1.03 mm/yr).
+
+**Artifact found after the look (post hoc, not a regrade).** 8,589 of 200,000 exported points (4.3 %) carry temporal
+coherence >= 0.999 yet show a median 64 jump dates and a 17.5 mm series spread. Real coherence-1 cells would be
+smooth; these are fake "perfect quality" scores, most likely a phase-linking fallback that writes 1.0 when the
+estimate fails. They concentrate on a striped east edge (columns 727-762) but appear across columns 136-762, and the
+coherence >= 0.7 rule cannot remove them. An unmasked approximation of the noise row gives 20-50 km p68 = 5.25 with
+them and 4.50 without (about -0.75). Removing a GNSS plane made the approximation worse, but it includes masked
+ground, so that is not conclusive. Next: root-cause and fix in insar_pipeline with a test, pre-register the fix, and
+run one fresh site.
+
+**Follow-up, 1 Dec (all post hoc, report only; the verdict stays fail).**
+- Fake coherence cause (THE-COW session, insar_pipeline PR #24, 4 tests that fail on main and pass with the fix): MiaplPy writes temporal coherence 1.0 as a flag for PS pixels and for no-data pixels (1.07 M zero-amplitude pixels east of the IW3 swath); our route block-averaged those flags into the graded coherence. Fix: no-data counts 0, PS pixels left out, PS-only cells NaN. Flag `fake_coh1` (coh >= 0.999 and > 56 jump dates, the 95th percentile elsewhere) in `data/insar_lb/br2_a_points_fake_coh1.npz`. Noise row rerun with the protocol's own settings and those cells removed (`posthoc_fake_coh1.json`): every bin under 5.0, 20-50 km 3.957 (was 5.045).
+- A12 cause (this session, from `br2_a_points.npz`): the radar side matches (500 m medians -0.44 and 2.59, as A12 read). The GNSS side uses NGL MIDAS rates over each station's whole record (LBCH 25.93, HBCO 24.82 LOS), while the radar covers 2021-10 to 2025-11. Over the radar's own dates (step-corrected LOS series, line + annual fit) the GNSS rates are LBCH 22.85 and HBCO 26.48. That flips the GNSS difference from +1.10 to -3.63, so D = -3.02 - (-3.63) = about 0.6, inside 1.72. Both stations sit on producing oil fields (Wilmington, Huntington Beach), where rates change over years, so a whole-record rate is the wrong comparison. Proposed for the next site, before data: A12 reads GNSS over the radar's dates, as VA1 already does, and the tolerance states the GNSS sigma explicitly.
