@@ -1,0 +1,319 @@
+{
+ "run": "BR2-A",
+ "protocol_sha256": "5685d94b11d7a4f479a9d0a52d82240013e3a3bd7c13d0593f657ec2ddc89136",
+ "verdict": {
+  "grade": "fail",
+  "text": "any graded row FAILS, chi_a12_pair included"
+ },
+ "rows": {
+  "rate_rmse_dd": {
+   "graded": true,
+   "grade": "pass",
+   "metrics": {
+    "rmse": 1.8282601646422796,
+    "n": 28
+   },
+   "why": null,
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "rmse": 1.8282601646422796,
+     "n": 28
+    }
+   }
+  },
+  "opera_va1": {
+   "graded": true,
+   "grade": "pass",
+   "metrics": {
+    "n": 28,
+    "bins_failing": 0,
+    "pairs_beyond_km": 0
+   },
+   "why": null,
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "n": 28,
+     "bins_failing": 0,
+     "pairs_beyond_km": 0
+    }
+   }
+  },
+  "rate_bias_loo": {
+   "graded": true,
+   "grade": "pass",
+   "metrics": {
+    "abs_bias": 0.059881987296745987,
+    "bias": 0.059881987296745987,
+    "n": 8
+   },
+   "why": null,
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "abs_bias": 0.059881987296745987,
+     "bias": 0.059881987296745987,
+     "n": 8
+    }
+   }
+  },
+  "uncertainty_calibration": {
+   "graded": true,
+   "grade": "pass",
+   "metrics": {
+    "share_inside": 1.0,
+    "n_outside": 0,
+    "n": 8
+   },
+   "why": null,
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "share_inside": 1.0,
+     "n_outside": 0,
+     "n": 8
+    }
+   }
+  },
+  "noise_benchmark": {
+   "graded": true,
+   "grade": "fail",
+   "metrics": {
+    "worst_p68_mm_yr": 5.045,
+    "bins_tested": 8,
+    "bins_over": 1,
+    "cells": 1533462
+   },
+   "why": "over the requirement at 20-50 km",
+   "every_cell_counted": {
+    "grade": "fail",
+    "metrics": {
+     "worst_p68_mm_yr": 5.045,
+     "bins_tested": 8,
+     "bins_over": 1,
+     "cells": 1533462
+    }
+   }
+  },
+  "pair_share": {
+   "graded": false,
+   "grade": "report_only",
+   "metrics": {
+    "share_pairs": 1.0,
+    "n": 28,
+    "n_inside": 28
+   },
+   "why": null,
+   "every_cell_counted": {
+    "grade": "report_only",
+    "metrics": {
+     "share_pairs": 1.0,
+     "n": 28,
+     "n_inside": 28
+    }
+   }
+  },
+  "chi_a12_pair": {
+   "graded": true,
+   "grade": null,
+   "metrics": {},
+   "why": null,
+   "every_cell_counted": {
+    "grade": null,
+    "metrics": null
+   }
+  }
+ },
+ "opera_va1_bins": [
+  {
+   "km": [
+    0.0,
+    10.0
+   ],
+   "n": 12,
+   "under_limit": 12,
+   "share": 1.0,
+   "meets": true,
+   "pairs": [
+    "CSDH-HBCO",
+    "CSDH-LBCH",
+    "CSDH-TORP",
+    "HBCO-LBCH",
+    "HBCO-PVRS",
+    "HBCO-TORP",
+    "HBCO-VTIS",
+    "LBC1-LBC2",
+    "LBC1-LBCH",
+    "LBC2-LBCH",
+    "PVRS-TORP",
+    "PVRS-VTIS"
+   ]
+  },
+  {
+   "km": [
+    10.0,
+    50.0
+   ],
+   "n": 16,
+   "under_limit": 16,
+   "share": 1.0,
+   "meets": true,
+   "pairs": [
+    "CSDH-LBC1",
+    "CSDH-LBC2",
+    "CSDH-PVRS",
+    "CSDH-VTIS",
+    "HBCO-LBC1",
+    "HBCO-LBC2",
+    "LBC1-PVRS",
+    "LBC1-TORP",
+    "LBC1-VTIS",
+    "LBC2-PVRS",
+    "LBC2-TORP",
+    "LBC2-VTIS",
+    "LBCH-PVRS",
+    "LBCH-TORP",
+    "LBCH-VTIS",
+    "TORP-VTIS"
+   ]
+  }
+ ],
+ "step_check": {
+  "CSDH": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "HBCO": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.987,
+    "n": -1.623,
+    "u": 1.063
+   },
+   "los_change_mm_yr": 0.253,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "LBC1": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 1.272,
+    "n": -1.171,
+    "u": -0.106
+   },
+   "los_change_mm_yr": -0.835,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "LBC2": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": -1.04,
+    "n": -0.017,
+    "u": 0.422
+   },
+   "los_change_mm_yr": 1.03,
+   "flagged": true,
+   "flag_mm_yr": 1.0
+  },
+  "LBCH": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "PVRS": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.02,
+    "n": -0.079,
+    "u": 0.326
+   },
+   "los_change_mm_yr": 0.226,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "TORP": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "VTIS": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  }
+ },
+ "bridged_cells_logged": 38128,
+ "bridged": {
+  "layer": "/home/kylew/insar_projects/exp_br2_longbeach_asc137/mintpy/geo/geo_bridged.h5",
+  "cells": 38128,
+  "far_field_cells": 28142,
+  "threshold": 0.5,
+  "measured": true,
+  "all": {
+   "n": 28142,
+   "formal_median_mm_yr": 0.857,
+   "ar1_median_mm_yr": 1.308,
+   "lag1_autocorrelation_median": 0.402,
+   "split_half_robust_sd_mm_yr": 18.13,
+   "empirical_mm_yr": 9.065
+  },
+  "stated_by_class": {
+   "0": 11.246,
+   "1": 7.297,
+   "2": 6.125,
+   "3": 4.668,
+   "4": 3.823
+  },
+  "basis": "bridged far-field pixels (analysis.bridged: outside the reference pixel's snaphu component in most kept pairs) whose series is finite on every date; empirical = robust sd of (second-half rate - first-half rate) / 2, as for every cell",
+  "rule": "a bridged cell's stated 1-sigma is max(its class's figure, the bridged figure); docs/BRIDGED_PLAN.md"
+ },
+ "low_coherence": {
+  "range": [
+   0.4,
+   0.7
+  ],
+  "cells": 322115,
+  "delivered_cells": 2266772,
+  "share": 0.1421,
+  "stated_by_class": {
+   "0.4-0.6": 7.108,
+   "0.6-0.7": 4.074
+  },
+  "label_layer": "quality_temporal_coherence.tif below 0.7",
+  "rule": "a delivered cell (temporal coherence at or above the delivery floor) below 0.7 is labelled low coherence; it keeps its reading and its class's stated 1-sigma, is left out of the noise row (OPERA VA2) and is graded by the uncertainty-calibration row like every delivered cell (docs/BRIDGED_PLAN.md A4)"
+ },
+ "warnings": [
+  "LBC2: its GNSS steps move its LOS rate by 1.03 mm/yr (over 1; step-corrected less plain fit)"
+ ],
+ "attempts_started_utc": [
+  "2026-11-30T23:29:21Z",
+  "2026-12-01T02:16:30Z"
+ ]
+}
