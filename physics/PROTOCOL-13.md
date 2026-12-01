@@ -204,3 +204,10 @@ Rules 1-8 of A7 hold, with these changes. Each is fixed by what Long Beach showe
    (A6 applied), the public deformation mask and its source (it must allow commercial use) are written into
    insar_pipeline review_2026-12-01/protocol_BR3.yaml. Its sha256 is recorded here before the first SLC is downloaded.
 6. **Pass:** every graded row passes on run A. One look.
+
+**A8.5 fixed (1 Dec 2026, before any SLC download):** insar_pipeline branch br3-sf (on PR #24 head ef7427b),
+`review_2026-12-01/protocol_BR3.yaml` sha256 85c95f9b5af0ffb05c2e272de50c284428f053b4846924b9dc839e0806689869.
+Sentinel-1 ascending track 35 IW2, box [-122.535, 37.6564, -122.2538, 37.9209], 2021-10-01 to 2025-11-15 (144 dates).
+Rate stations CADY, CCSF, EBMD, SBRB, TIBB, UCSF (MHDL dropped by A6: borehole casing per its SOPAC site log; CADY
+and CCSF have no site log and stay). A12 pair CCSF/UCSF. Mask: Govorcin et al. 2025 CA_VLM.tif (Zenodo
+10.5281/zenodo.11154177, CC-BY 4.0), |VLM| > 2 mm/yr grown 300 m. CPU only.
