@@ -481,3 +481,23 @@ from .insar import INSAR_RATE  # noqa: E402
 DOMAINS["insar_rate"] = INSAR_RATE
 from .insar import INSAR_GNSS  # noqa: E402
 DOMAINS["ground_pairs"] = INSAR_GNSS
+
+
+# ------------------------------------------------------------------------------------- river reach (flood round 4 E4)
+# Terms for a 1D reach built from lidar sections (CHI walls_e4.mjs; E4 failed 1 Dec 2026). Residual r = predicted minus
+# gauged level (m). Context: frac_wide (share of the reach's sections that had to widen to the 4.8 km half-width cap),
+# glass_share (sections still overtopped at the end), crit_share (sections where the step fell to critical depth),
+# reach_over_Lb (gauge spacing over the backwater length), ln_q (log peak flow, m³/s).
+FLOOD_REACH = [
+    Term("section_overreach", "flood", "b · [sections at the width cap]", "sections widened to the cap count low ground "
+         "beyond ridges (neighbouring valleys) as flowing water, so the step runs low (edge sandbox B9; HEC-RAS "
+         "ineffective flow areas)", ("frac_wide",), lambda c: np.asarray(c["frac_wide"], np.float64)),
+    Term("overtopped_share", "flood", "b · glass sections / sections", "water stands above both section ends: the "
+         "section cannot hold the flow and its area is open-ended", ("glass_share",), lambda c: np.asarray(c["glass_share"], np.float64)),
+    Term("critical_share", "flood", "b · critical sections / sections", "steep water (rapids, falls) passes critical "
+         "depth, so the downstream level cannot reach upstream (edge sandbox B10)", ("crit_share",),
+         lambda c: np.asarray(c["crit_share"], np.float64)),
+    Term("reach_length", "flood", "b · ln(1 + L / Lb)", "the longer the reach in backwater lengths, the more section "
+         "error accumulates", ("reach_over_Lb",), lambda c: np.log1p(np.asarray(c["reach_over_Lb"], np.float64))),
+    Term("small_river", "flood", "b · ln Q", "small rivers sit in lidar noise and steep ground", ("ln_q",), lambda c: np.asarray(c["ln_q"], np.float64)),
+]
