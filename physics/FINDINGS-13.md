@@ -155,7 +155,7 @@ Figure: `physics/figures/p13_long_beach.png` (`figures13g.py`).
 | uncertainty calibration | 8/8 | pass |
 | VA2 noise (coh >= 0.7, mask) | 7 of 8 bins; worst 5.045 at 20-50 km | **fail** |
 | old pair_share (report only) | 28/28 | - |
-| CHI A12 pair (LBCH/HBCO) | not computed | - |
+| CHI A12 pair (LBCH/HBCO) | 4.12 vs tolerance 1.72 (computed by the run's chain at grading) | **fail** |
 
 **Verdict: fail on the record** (every graded row must pass on run A). 38,128 bridged cells, none at a station;
 14.2 % of delivered cells are low-coherence (0.4-0.7, labelled). LBC2 is flagged by the GPS step check (1.03 mm/yr).
@@ -168,3 +168,7 @@ coherence >= 0.7 rule cannot remove them. An unmasked approximation of the noise
 them and 4.50 without (about -0.75). Removing a GNSS plane made the approximation worse, but it includes masked
 ground, so that is not conclusive. Next: root-cause and fix in insar_pipeline with a test, pre-register the fix, and
 run one fresh site.
+
+**Follow-up, 1 Dec (all post hoc, report only; the verdict stays fail).**
+- Fake coherence cause (THE-COW session, insar_pipeline PR #24, 4 tests that fail on main and pass with the fix): MiaplPy writes temporal coherence 1.0 as a flag for PS pixels and for no-data pixels (1.07 M zero-amplitude pixels east of the IW3 swath); our route block-averaged those flags into the graded coherence. Fix: no-data counts 0, PS pixels left out, PS-only cells NaN. Flag `fake_coh1` (coh >= 0.999 and > 56 jump dates, the 95th percentile elsewhere) in `data/insar_lb/br2_a_points_fake_coh1.npz`. Noise row rerun with the protocol's own settings and those cells removed (`posthoc_fake_coh1.json`): every bin under 5.0, 20-50 km 3.957 (was 5.045).
+- A12 cause (this session, from `br2_a_points.npz`): the radar side matches (500 m medians -0.44 and 2.59, as A12 read). The GNSS side uses NGL MIDAS rates over each station's whole record (LBCH 25.93, HBCO 24.82 LOS), while the radar covers 2021-10 to 2025-11. Over the radar's own dates (step-corrected LOS series, line + annual fit) the GNSS rates are LBCH 22.85 and HBCO 26.48. That flips the GNSS difference from +1.10 to -3.63, so D = -3.02 - (-3.63) = about 0.6, inside 1.72. Both stations sit on producing oil fields (Wilmington, Huntington Beach), where rates change over years, so a whole-record rate is the wrong comparison. Proposed for the next site, before data: A12 reads GNSS over the radar's dates, as VA1 already does, and the tolerance states the GNSS sigma explicitly.

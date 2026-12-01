@@ -18,7 +18,7 @@ def main(out):
     lat0, lon0 = float(np.nanmean(d["lat"])), float(np.nanmean(d["lon"]))
     e = (d["lon"] - lon0) * 111.32 * np.cos(np.radians(lat0)); n = (d["lat"] - lat0) * 110.57; r = d["rate_mm_yr"]
     fig = plt.figure(figsize=(15, 8.6), facecolor="#fcfcfb")
-    fig.suptitle("Long Beach: our own processing passes every GPS check. It misses the noise check by 0.05 mm/yr at the longest range",
+    fig.suptitle("Long Beach: our own processing passes 4 of 6 graded checks. Both misses trace to fixable causes outside the ground signal",
                  fontsize=13.5, color=INK, x=0.02, ha="left", y=0.975)
     ax = fig.add_axes([0.03, 0.12, 0.30, 0.76]); ok = np.isfinite(r)
     sc = ax.scatter(e[ok], n[ok], c=r[ok] - np.nanmedian(r), s=0.3, cmap=cmap, vmin=-8, vmax=8, rasterized=True)
@@ -48,7 +48,7 @@ def main(out):
             ("Bias", f"+{rw['rate_bias_loo']['metrics']['bias']:.2f} mm/yr  PASS"),
             ("Error bars hold the truth", "8 of 8  PASS"),
             ("Noise (OPERA rule, 8 ranges)", "7 of 8 pass;\n20-50 km 5.045 vs 5.0  FAIL"),
-            ("Our two-station GPS check", "not computed yet"),
+            ("Two-station GPS check\n(LBCH vs HBCO)", "4.1 vs 1.7 allowed  FAIL\nGPS rates from another period"),
             ("Stitched ground", "38,128 points, none at a station")]
     for i, row in enumerate(rows):
         y = 1 - i * 0.12
@@ -56,9 +56,10 @@ def main(out):
             col = INK if i == 0 or j == 0 else (ORANGE if "FAIL" in txt else (INK2 if "not" in txt or "none" in txt else BLUE))
             ax.text(x, y, txt, fontsize=10.2, color=col, weight="bold" if i == 0 or "PASS" in txt or "FAIL" in txt else "normal", va="top", transform=ax.transAxes)
         ax.plot([0, 1], [y - 0.09, y - 0.09], color=GRID_C, lw=0.8, transform=ax.transAxes)
-    fig.text(0.68, 0.24, "One look, rules fixed beforehand, so this\ncounts as a fail on the record.\n"
-             "Cause found: 4 % of cells carry a fake\n'perfect' quality score (a pipeline bug).\n"
-             "Without them the 20-50 km figure drops\nby about 0.75 mm/yr (checked after the\nfact, not a regrade). The bug gets fixed\nbefore the next site.",
+    fig.text(0.68, 0.24, "One look, rules fixed beforehand: a fail on the record.\n"
+             "Checked after the fact (not a regrade):\n"
+             "- Noise: 4 % of cells had a fake 'perfect' score (bug,\n  fixed in insar_pipeline PR 24). Without them the\n  20-50 km figure is 3.96, under 5.0 in every range.\n"
+             "- Two-station check: it used GPS rates over the\n  stations' whole records. Over the radar's own dates\n  (2021-25) the gap is about 0.6, inside the 1.7 allowed.",
              fontsize=9.2, color=INK, va="top")
     fig.text(0.02, 0.01, "Method 2 = insar_pipeline's own processing, Sentinel-1 ascending track 137, 148 dates, 8 public NGL GPS stations; moving ground masked from Govorcin et al. 2025 "
              "(Zenodo 10.5281/zenodo.11154177, CC-BY 4.0) before the run. Protocol BR2 sha256 5685d94b.", fontsize=7.6, color=INK2)
