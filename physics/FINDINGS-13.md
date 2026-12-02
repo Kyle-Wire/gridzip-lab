@@ -172,3 +172,44 @@ run one fresh site.
 **Follow-up, 1 Dec (all post hoc, report only; the verdict stays fail).**
 - Fake coherence cause (THE-COW session, insar_pipeline PR #24, 4 tests that fail on main and pass with the fix): MiaplPy writes temporal coherence 1.0 as a flag for PS pixels and for no-data pixels (1.07 M zero-amplitude pixels east of the IW3 swath); our route block-averaged those flags into the graded coherence. Fix: no-data counts 0, PS pixels left out, PS-only cells NaN. Flag `fake_coh1` (coh >= 0.999 and > 56 jump dates, the 95th percentile elsewhere) in `data/insar_lb/br2_a_points_fake_coh1.npz`. Noise row rerun with the protocol's own settings and those cells removed (`posthoc_fake_coh1.json`): every bin under 5.0, 20-50 km 3.957 (was 5.045).
 - A12 cause (this session, from `br2_a_points.npz`): the radar side matches (500 m medians -0.44 and 2.59, as A12 read). The GNSS side uses NGL MIDAS rates over each station's whole record (LBCH 25.93, HBCO 24.82 LOS), while the radar covers 2021-10 to 2025-11. Over the radar's own dates (step-corrected LOS series, line + annual fit) the GNSS rates are LBCH 22.85 and HBCO 26.48. That flips the GNSS difference from +1.10 to -3.63, so D = -3.02 - (-3.63) = about 0.6, inside 1.72. Both stations sit on producing oil fields (Wilmington, Huntington Beach), where rates change over years, so a whole-record rate is the wrong comparison. Proposed for the next site, before data: A12 reads GNSS over the radar's dates, as VA1 already does, and the tolerance states the GNSS sigma explicitly.
+
+## Part K. San Francisco, run A (protocol BR3, one look, 2 Dec 2026)
+
+Rules: PROTOCOL-13 A7 + A8 (insar_pipeline br3-sf on PR #24, protocol_BR3.yaml sha256 85c95f9b...9869). Sentinel-1
+ascending track 35 IW2, 144 dates, 6 NGL stations, Govorcin 2025 mask. CPU only, started 1 Dec 8:47 PM ET. Data
+`data/insar_sf/` (written by the run chain, ef751eb). Figure `physics/figures/p13_san_francisco.png` (`figures13h.py`).
+
+**Verdict: not reached (no pass).** The bay split the land into separately unwrapped pieces: Marin (reference, TIBB),
+San Francisco (CADY, CCSF, SBRB, UCSF) and the East Bay (EBMD), plus small ones. 1,854,788 of 2,273,479 delivered
+cells are bridged. Rule A7.5 (from Pawnee, PR #22) keeps bridged cells out of grading unless tied, so only TIBB had a
+gradeable value and the GPS rows (RMSE, VA1 pairs, bias, calibration, A12) were all "not testable".
+
+| row | graded | every cell counted (report only) |
+|---|---|---|
+| VA1 pairs | not testable (0) | 15/15 pass |
+| rate RMSE | not testable | 1.82 pass |
+| bias | not testable | -0.28 pass |
+| calibration | not testable | 5/6 marginal |
+| VA2 noise | **pass**, worst 2.30 | pass |
+| A12 CCSF/UCSF | not testable | -0.50 vs 1.60 pass |
+| fake coherence guard | 0.000 % (PR #24 fix works) | - |
+
+GPS step check flags CADY (-1.61) and EBMD (-4.02); SBRB's record ends 2023-10-31. Low-coherence cells 27.8 %.
+
+**Research before any change (Kyle's fix loop, 2 Dec):**
+- OPERA picks the reference in "the largest unwrapping connected component with γt > 0.95" (Staniewicz et al.,
+  arXiv 2511.12051 Sec. III-E; DISP-S1 ATBD JPL D-108765 Rev A Sec. 2.13). MintPy's bridging tree starts "from the
+  largest reliable region" (Yunjun et al. 2019, Comput. Geosci. 133, Sec. 3.1.1). Our reference landed in the
+  third-largest piece (Marin, about 18 % of cells), against both.
+- MintPy bridging assumes the jump between neighbouring pieces is under half a cycle and calls it "well suited for
+  ... islands". Its GNSS check covered only the unbridged reference island, so whether bridges hold is not shown there.
+- OPERA's validation masks by water, coherence and phase similarity; it does not say pieces are excluded.
+- A bridge error is one integer-cycle offset per piece per interferogram, so it is constant in space within a piece.
+  Station pairs inside one piece are therefore free of it. Here, A12 (CCSF/UCSF) and 6 of 15 VA1 pairs lie inside
+  the San Francisco piece, yet the rule set them aside.
+
+**Proposed for the sandbox (not adopted):** (1) the reference goes in the largest piece (OPERA/MintPy), with the most
+rate stations used to break ties; (2) station pairs inside one piece are graded whatever the piece; (3) pairs across
+pieces form a separate "bridge" row, so a wrong bridge fails out loud instead of being hidden. Sandbox first: a
+synthetic bay with three pieces and a planted one-cycle bridge error must fail row 3 and pass rows 1-2; a correct
+bridge must pass all three. Only then a fresh real site.
