@@ -213,3 +213,12 @@ rate stations used to break ties; (2) station pairs inside one piece are graded 
 pieces form a separate "bridge" row, so a wrong bridge fails out loud instead of being hidden. Sandbox first: a
 synthetic bay with three pieces and a planted one-cycle bridge error must fail row 3 and pass rows 1-2; a correct
 bridge must pass all three. Only then a fresh real site.
+
+**Compressor, part K (report only).** New physlib term `bridge` (physlib/insar.py, INSAR_GNSS): one rate offset per
+water-split piece, p_a − p_b. On San Francisco's 15 station pairs (radar 200 m mean minus step-corrected GNSS LOS over
+the radar's dates, `data/insar_sf/br3_a_station_gnss.npz`), it takes the residual sum of squares from 119.4 to 25.9.
+The fitted offsets are +4.37 (San Francisco piece) and +4.10 (East Bay piece) mm/yr against the Marin piece. The two
+non-reference pieces agree within 0.3 mm/yr, so the bridge across the bay between them holds. Marin holds one station
+(TIBB, residual −4.06 from the median), so a Marin bridge error and a TIBB station error cannot be told apart. With
+the reference moved to the largest piece (the sandbox rule, insar_pipeline PR #25), TIBB's pairs would form the bridge
+row and sit near 4.4 mm/yr, inside VA1's 5 mm/yr but close to it.
