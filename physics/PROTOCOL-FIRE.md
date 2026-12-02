@@ -1309,3 +1309,19 @@ Steps, in this order; each is written up before the next starts:
    of 7 fires. If kept, M6 is frozen and scored on A42's blind set.
 - Predicted: U1 fixes Almeda's dead seeds, raises Marshall and Eaton Jaccard, does little for East Troublesome (that miss
   is timber spread, A25 to A32), and the keep rule is met.
+
+### A44 (2 Dec 2026, 7:40 PM ET): U1 fails its sandbox; U1b keeps embers off town cells, sandbox first
+
+Seen: A43 step 1 (FireSim `results/a43/almeda_diagnosis.md`, c42dbfe): Almeda's ignition point sits in town (FBFM 91 is
+94 % of cells within 100 m); its 15 m circle lights one 91 cell and a two-cell TL3 patch; seeds 1 and 4 throw embers
+in hour 1 and run away, the other six never throw one in 72 h, identically under M5 and N1. A43 step 4 (FireSim
+`sandbox/CASES.md`, results_town_u1.json, c294598 + this commit): U1 passes U1, U3, U4 and **fails U2** (survives 8 of 8
+seeds but 0.66 to 0.69 km2 against a 1 km2 bar); in U3 the town front runs at about 2.7 km/h, three times the 0.81 km/h
+research pace, because embers start spot fires on every burnable town cell. Under A43, U1 does not go to the fires.
+- Setting U1b (`--urban-fuel fm9n`): U1's fuel, but embers cannot light FM9 town cells (FlamMap's convention, Moran et
+  al. 2025). Houses and wildland cells still take embers; a burning house still lights its cell. No fitted number.
+- Sandbox U5 and U6 (FireSim `sandbox/CASES.md`, fixed before U1b runs). Only if both pass does U1b go to the fires.
+- Fires: as A43 step 5 with U1b in place of U1; A43's keep rule unchanged. Before that, A43 step 2 (compressor) runs on
+  the saved M5 runs as written.
+- Predicted: U5 and U6 pass; on the fires U1b fixes Almeda's dead seeds only where the fire can reach FM9 cells from its
+  first cells (it can: the ignition circle touches a 91 cell that U1b makes FM9 if its EVT is Developed-Low/-Medium/-Open).
