@@ -1255,3 +1255,55 @@ building point, perimeter or raster of any fire named below by the rule has been
 - Gate: section 5 unchanged (G1 to G5), with A38's run rules (72 h, stations from the ignition point, box per A37) and
   pre-fire building outlines per A40 where they exist (the share without is said).
 - This amendment chooses fires only. It changes no model and no gate.
+
+### A43 (2 Dec 2026, 3:30 PM ET): after N1 fails, the fire does not reach the houses that burned; burnable urban fuel (U1), research, compressor and sandbox first
+
+Seen: A41 on five of seven fires (FireSim `results/a41/TABLE.md`, b2ba7e9): N1 improves the house part on 1 of 5
+(Marshall), so A41's keep rule cannot be met whatever Eaton and Palisades show; N1 is not kept. Per-seed burned area
+(`results/a41/*/result_s*.json`): Almeda is bimodal, 6 of 8 seeds burn 0.00 km2 (the fire dies at ignition) and 2 burn
+594 and 835 km2 against 23 km2 mapped at 17 h. East Troublesome's modelled front stops 10 to 15 km short of the
+lost-house clusters on the east side (map.png), model expected losses 66 against 618 recorded. Camp expects 9,556
+against 16,493. Where the front reaches the houses (Marshall, Tubbs, Camp) house AUC is 0.76 to 0.89; where it does
+not (East Troublesome, Almeda) it is 0.43 to 0.53.
+
+Research opened (2 Dec):
+- Zamanialaei et al. 2025, Nat. Commun. 16:8041 (PMC12394485): XGBoost on DINS 2017-22 with construction, spacing,
+  flame and ember exposure; per-fire AUC 0.635 (Kincade) to 0.841 (Glass), 0.833 pooled; split by stratified 80/20,
+  no fire held out. Structure separation distance ranks first overall, flame length first on Tubbs.
+- Troy et al. 2022, IJWF 31:586 (Camp): construction, year built and defensive action dominate; spacing not analysed.
+- Moran et al. 2025, IJWF 34 WF24132: Rothermel systems treat urban cells as nonburnable (FBFM 91); a burnable urban
+  fuel model (BU1, or the stock FM9 hardwood litter as its nearest match, RMSE 0.14 km/h against BU0) targets the
+  0.81 km/h mean urban spread of seven fires; on Marshall in FlamMap, low and medium urban as BU1 moved the
+  agreement coefficient from 0.48 (all urban nonburnable) to 0.60.
+- Almeda (Next City, quoting Ashland Fire and Rescue): the fire "hopscotched between wildland vegetation, the
+  Greenway, adjacent fields, and neighborhoods", embers up to a mile ahead.
+- East Troublesome (Wikipedia, citing NCAR 2022): over 40,000 ha in one day, beetle mortality 70 to 90 %, models
+  "vastly" underpredicted; NCAR's updated dead-fuel map improved WRF-Fire's burned-area forecast by 38 % (the NCAR study
+  itself not yet opened, so the number is not used).
+Reading: the published house-level ceiling with construction data is AUC about 0.64 to 0.84 per fire; FireSim already
+reaches 0.76 to 0.89 where its front reaches the town. The house rules are not the binding limit. The fire's reach is:
+it never gets to the burned towns (East Troublesome), or it dies or runs away in an urban-field mosaic (Almeda).
+
+Steps, in this order; each is written up before the next starts:
+1. Diagnose Almeda's knife-edge (no model change): fuel codes within 500 m of the ignition point, the seeds' first
+   hour (cells lit, embers, spot fires), and the share of FBFM 91 along the mapped Bear Creek corridor. Recorded in
+   FINDINGS-FIRE.
+2. Compressor: add terms to `physlib/terms.py` (one Term each, formula, plain meaning, source): developed-cell share
+   between ignition and building (FBFM 91 path share), distance to the nearest burnable non-urban cell, and the
+   Moran BU1 / FM9 spread rate at the run's wind and moisture. Planted check and noise twin as A21; search
+   leave-one-fire-out on the seven fires against M5's house errors with the untimed neighbour metric and the Bernoulli
+   code. A term that pays is a lead, not a fitted correction.
+3. Setting U1 (`--urban-fuel fm9`): FBFM 91 cells inside NLCD developed low and medium intensity (classes 22, 23) burn as
+   FM9; developed open space (21) as FM9 only where LANDFIRE gives it no other fuel; high intensity (24), water, roads
+   and buildings stay nonburnable. No fitted number: FM9 is a stock model and the class rule is stated here.
+4. Sandbox (FireSim `sandbox/CASES.md` U1 to U3, answers fixed before the code runs): U1 a flat grid of developed-low
+   cells at 15 m/s wind and very low moisture, head rate within 0.81 km/h +- 50 %; U2 an ignition in a field next to a
+   greenway corridor surviving in >= 7 of 8 seeds; U3 a grass-to-town edge where the front enters the town (M5 stalls).
+   Only if U1 to U3 pass does U1 go to the fires.
+5. Fires: the seven fires with M5 + U1, 8 seeds, the frozen command otherwise, CPU only, 115-minute cap, no new seeds
+   inside another job's memory window. Exploration only (all spent). Rule, fixed now: U1 is kept as a candidate if the
+   median Jaccard at each fire's scored outline rises by at least 0.03, Almeda burns more than 0 km2 in at least 6 of
+   8 seeds with median area ratio between 0.33 and 3 at its scored outline, and the house part improves on at least 4
+   of 7 fires. If kept, M6 is frozen and scored on A42's blind set.
+- Predicted: U1 fixes Almeda's dead seeds, raises Marshall and Eaton Jaccard, does little for East Troublesome (that miss
+  is timber spread, A25 to A32), and the keep rule is met.
