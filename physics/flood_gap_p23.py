@@ -57,6 +57,8 @@ def main():
     ap.add_argument("--navd88-only", action="store_true", help="A1: leave out NGVD29 upper gauges")
     a = ap.parse_args(); chi = Path(a.chi)
     datum = json.loads((chi / a.datum).read_text()) if a.datum else None
+    if datum is not None and "sites" in datum:
+        datum = datum["sites"]
     r4, g4 = rows_for(chi, "e4", ["pairs-draw.json"], datum)
     r6, g6 = rows_for(chi, "e6", ["pairs-draw-e6.json"], datum)
     rows = r4 + r6

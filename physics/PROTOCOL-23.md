@@ -47,3 +47,11 @@ so the datum term cannot hide a physical one. Same guards.
 - Step 1b (NAVD88 only, n 62): null. No term pays beyond a level (robust −1.3 m); steep roughness, end gap and
   bankfull depth all stay out. The steep-reach low bias is real in the split but too noisy here to name a cause.
 - Step 2 waits on `gauge-datum-quality.json` from THE-COW.
+- Step 2 (n 75, with `gauge-datum-quality.json`, THE-COW commit 854fb09): winner `datum_accuracy` alone, −0.83 m
+  per foot of USGS's stated altitude accuracy, inclusion 1.00, named with no look-alike within 10:1, null p 0.05,
+  transfers both ways; sd 1.75 → 1.25 m, 0.36 bit per reading. By altitude method: map-read (M, n 10) median −5.4 m,
+  DEM-read (N, n 4) −5.1 m, levelled (L, n 13) −0.1 m. All 16 gauges with stated accuracy worse than 1 ft miss by
+  more than 0.6 m (median −5.4 m). A likely reading, not tested here: for map-read sites `alt_va` is the land at the
+  gauge, not the gauge's zero, so the bank height is counted twice.
+- On gauges with stated accuracy ≤ 1 ft, the connected step (E6, the current rule) has median |r| 0.67 m, bias
+  +0.08 m, 52 % over 0.60 m (n 29). The low bias was the gauges; the scatter is the model's open problem.
