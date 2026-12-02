@@ -1111,3 +1111,79 @@ Recomputed untimed: the share of model buildings within 30 m that the model lit 
 - Untimed is higher on the four calibration fires and Palisades (by 0.05 to 0.18).
 - It is near zero on East Troublesome, Almeda and Eaton: there, M5's lit clusters are not where the real losses clustered. The timing definition does not explain that.
 - The A39 and A40 searches used the timed column. A rerun of the house search with the untimed column was not done here (not asked); it is the obvious next check.
+
+## A43 step 2: the fire's reach through towns, compressor (2 Dec 2026)
+
+Exploration on the seven fires' saved M5 runs. No model change. Search: `physics/fire_a43.py`, which is
+`fire_a39b.py`'s method unchanged: Bernoulli code, offset and no-offset passes, 19 within-fire permutation nulls, 30
+block-bootstrap re-searches, leave-one-fire-out held-out bits, and A39's lead rule (sign kept on at least 6 of 7 fires,
+held-out bits lowered on at least 5 of 7).
+
+Results are in FireSim `results/a43/compressor/` (TABLE.md, search.json, a43_terms.png). The tables come from FireSim
+`scripts/a43_terms_tables.py`: the A40-correction tables plus the new readings.
+
+**New terms** (`physlib/terms.py` URBAN_FIRE, each with its formula, meaning and source):
+- **urban_path:** share of FBFM 91 cells on the straight line from the ignition to the house. Source: Moran et al. 2025,
+  IJWF 34 WF24132 (Rothermel systems treat towns as non-burnable).
+- **urban_path_u1:** the same share, counting only the cells U1 would burn as FM9.
+- **fm9_crossing:** ln(1 + hours an FM9 front needs to cross those cells). FM9 head rate at the fire's first-12-hour mean
+  wind and dead moisture: Marshall 5.7, Tubbs 7.8, East Troublesome 1.8, Camp 3.4, Almeda 6.2, Eaton 6.1,
+  Palisades 4.7 m/min.
+- **house_neighbours_any:** the model's untimed neighbours-lost (the A40 correction), in place of the timed column.
+- The distance to the nearest burnable non-urban cell is **A35's wildland_edge**, already in the library. Recomputed, it
+  equals the table value on every calibration building, and agrees within 1 m on 89 to 96 % of blind-fire buildings.
+  The blind tables read the nearest Overture point's cell.
+
+**Checks: pass.**
+- Planted check: +0.8 per sd of urban_path on Eaton. urban_path is named; refit on the fire alone gives 0.79 per sd.
+- Noise twin: no urban term is named in either pass.
+
+**Offset pass (what M5 misses): nothing named.**
+- The real winner saves 0.144 bits per reading. The 19 nulls save up to 0.397.
+- Cause: permuting y inside a fire breaks y's alignment with M5's offset, so a null search recovers more than the real
+  one. In this pass the null cannot certify anything. That is a property of the method; I did not change it after
+  seeing the result.
+- Read as diagnostics only:
+  - urban_path_u1 sits in the winner (bootstrap 0.90) with a **negative** coefficient.
+  - urban_path lowers held-out bits on 6 of 7 fires (East Troublesome −0.11, Almeda −0.07, Eaton −0.12, Camp −0.08 bits
+    per house). It keeps its sign on only 5 of 7, so even without the null problem it would not be a lead.
+- **The direction is the opposite of a reach shortfall:** where more town lies between the ignition and the house, fewer
+  houses were lost than M5 says. That fits A40's negative house_embers (M5 over-loses town interiors). It does not fit
+  M5 failing to reach houses behind towns.
+
+**No-offset pass (which houses burn, from these readings alone).**
+- Named: building_density, ssd_close (−), urban_path_u1 (−4.4), house_neighbours_any (+2.1).
+- **Lead: house_neighbours_any only.** Sign kept on 6 of 7, held-out bits lowered on 6 of 7; Eaton is the miss, at
+  +0.36 bits per house.
+- urban_path_u1 keeps its sign on 5 of 7 and lowers held-out bits on 5 of 7. It misses the lead by one fire on sign.
+  - It helps most on Camp (−0.24).
+  - It hurts Palisades (+0.43) and East Troublesome (+0.09).
+- fm9_crossing is not named in either pass. It lowers held-out bits on 3 of 7 (offset) and 4 of 7 (no offset).
+- wildland_edge is not named in either pass, on 4 of 7 in both.
+- The named terms together, fitted on six fires and scored on the seventh, beat M5 on 5 of 7 fires (East Troublesome,
+  Almeda, Tubbs, Eaton, Palisades) and B0 on 4 of 7.
+
+**Fires that matter most.**
+- East Troublesome: almost no town on its lines (mean FBFM 91 share 0.008). The urban terms help with the offset
+  (−0.08 to −0.11) and hurt without it. With so little town, the path share here is mostly a proxy for direction and
+  distance from the start outline's centroid.
+- Almeda: half of each line is town (mean 0.50). urban_path helps a little with the offset (−0.07); urban_path_u1 hurts
+  (+0.16). Almeda's M5 errors are dominated by the dead-or-runaway seeds (A43 step 1), not by house-level readings.
+- Eaton: urban_path −0.12 with the offset. Untimed neighbours help most there with the offset (−0.86) and hurt without
+  it (+0.36).
+
+**Reading.**
+- **No urban reach term pays as a lead.**
+- The house errors do not say that M5 under-reaches houses behind towns. Where they lean, they say the opposite.
+- U1b's case therefore rests on its sandbox (U5 and U6) and on Almeda's dead seeds (reach), not on the house errors.
+- The untimed model neighbours-lost becomes a lead on its own (no offset). That is the first search with the A40 correction,
+  and it passes A39's lead rule on the seven fires.
+
+**Nulls and limits.**
+- The offset-pass null is unusable (above).
+- Straight lines are not fire paths: the fire runs with the wind and around barriers.
+- East Troublesome's line starts at the centroid of its start outline.
+- The FM9 rate is one number per fire, at the ignition cell.
+- On the Tubbs fold, some single-term offset fits diverge (held-out bits +19 and +25 for building_density and ssd);
+  these are shown, not removed.
+- EVT is LANDFIRE 2016 on every fire.

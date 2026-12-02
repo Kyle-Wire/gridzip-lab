@@ -405,3 +405,26 @@ FIRE += [
          "houses deep inside the built-up area survive (b<0) or are lost differently from those at the wildland edge", ("lnwild",), lambda c: c["lnwild"], group="wildedge"),
 ]
 DOMAINS["fire"] = FIRE
+
+# PROTOCOL-FIRE amendment A43 step 2: the fire's reach through towns. Read per building from FireSim
+# scripts/a43_terms_tables.py on the fuels as the model ran them (LANDFIRE FBFM40 after F1). Rothermel systems treat
+# urban cells as non-burnable (FBFM 91); Moran et al. 2025 (Int. J. Wildland Fire 34, WF24132) give a burnable urban
+# fuel model and Anderson / Albini FM9 (hardwood litter) as its nearest stock match (FireSim firesim/data/urban_fuels.csv,
+# sources in docs/sources/fuels/). The distance to the nearest burnable non-urban cell asked for here is the A35 term
+# wildland_edge (the same quantity, recomputed and checked equal per building), so it is not added twice.
+URBAN_FIRE = [
+    Term("urban_path", "fire", "b · share of FBFM 91 cells on the line from the ignition to the house",
+         "the more town (non-burnable to the model) lies between the fire's start and a house, the more the model "
+         "under-reaches it (b>0: lost more than M5 says); Moran et al. 2025: urban cells treated as non-burnable",
+         ("path91",), lambda c: _c(c["path91"]), group="urbanpath"),
+    Term("urban_path_u1", "fire", "b · share of FBFM 91 cells with EVT Developed-Low/-Medium/-Open Space on that line",
+         "the same, counting only the town cells A43's U1 would burn as FM9 (b>0: M5 misses losses behind burnable town)",
+         ("pathU1",), lambda c: _c(c["pathU1"]), group="urbanpath"),
+    Term("fm9_crossing", "fire", "b · ln(1 + t₉ / 60 min), t₉ = U1 length on the line / FM9 head rate (12 h mean wind, dead moisture)",
+         "hours a burnable-town (FM9) front would need to cross the town between start and house: short crossings that "
+         "M5 cannot make at all are where it misses (b<0)", ("t9_min",), lambda c: _c(np.log1p(np.asarray(c["t9_min"], float) / 60.0)),
+         group="fm9cross"),
+    Term("house_neighbours_any", "fire", "b · share of buildings within 30 m the model lit at all (seed mean)",
+         "house-to-house spread once inside the town, untimed (A40 correction): the record's version is untimed too",
+         ("nbr_any",), lambda c: _c(c["nbr_any"]), group="house"),
+]

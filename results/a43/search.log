@@ -1,0 +1,7 @@
+checks {"planted": {"fire": "eaton_2025", "true_coef_per_sd": 0.8, "pooled_winner": ["urban_path", "fm9_crossing"], "pooled_coef": {"urban_path": 1.9952003905331341}, "fire_alone_coef_per_sd": 0.790923551007836, "pass_": true}, "noise_twin": {"offset": {"pooled_winner": ["building_density", "house_canopy", "house_flame", "house_embers", "wildland_edge"], "pass_": true}, "no_offset": {"pooled_winner": ["building_density", "house_canopy", "ssd", "ssd_close", "house_neighbours_any"], "pass_": true}, "pass_": true}}
+/home/kylew/firesim_ws/gzfire-bern/physlib/bernoulli.py:25: RuntimeWarning: overflow encountered in exp
+  def _lg(z): return 1.0 / (1.0 + np.exp(-z))
+offset winner ['house_flame', 'house_embers', 'wildland_edge', 'ssd_close', 'urban_path_u1'] {'house_flame': -1.078, 'house_embers': -1.161, 'wildland_edge': -0.822, 'ssd_close': -0.798, 'urban_path_u1': -7.243} leads []
+no_offset winner ['building_density', 'house_canopy', 'ssd_close', 'urban_path_u1', 'house_neighbours_any'] {'building_density': -0.007, 'house_canopy': 1.201, 'ssd_close': -0.842, 'urban_path_u1': -4.388, 'house_neighbours_any': 2.064} leads ['house_neighbours_any']
+spacing_only {"terms": ["building_density", "ssd_close", "urban_path_u1", "house_neighbours_any"], "terms_no_model": ["building_density", "ssd_close", "urban_path_u1"], "beats_M5_on": 5, "beats_B0_on": 4, "beats_B1_on": 1, "B1_fires": 3, "beats_B2_on": 3, "note": "leave-one-fire-out logistic (fire_a39.lofo_bits), bits clipped to [0.005, 0.995] as A39"}
+wrote results/a43/search.json
