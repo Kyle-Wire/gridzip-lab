@@ -1,0 +1,716 @@
+{
+ "run": "BR3-A",
+ "fake_coherence_guard": {
+  "rule": "PROTOCOL-13 A8.4: delivered cells (temporal coherence >= 0.4) with coherence >= 0.999 and more than 56 jump dates (|LOS step between consecutive dates| > lambda/4); report only, called out above 0.5%",
+  "delivered_cells": 291461,
+  "cells_coh_0999": 0,
+  "flagged_cells": 0,
+  "share": 0.0,
+  "called_out": false,
+  "jumps_median_delivered": 38.0
+ },
+ "a12_gnss_rate": "radar_window",
+ "a12_radar_window": {
+  "first_date": "20211001",
+  "last_date": "20251109",
+  "stations": {
+   "CADY": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 909,
+    "span_yr": 4.107,
+    "enu_mm_yr": [
+     -33.93138531667876,
+     17.263530041469192,
+     -2.135417486388923
+    ],
+    "enu_sigma_mm_yr": [
+     0.07638238722029302,
+     0.06925217809549794,
+     0.1861269354689009
+    ],
+    "midas_enu_mm_yr": [
+     -33.351,
+     16.912,
+     -0.6489999999999999
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "a24c944aa2733fb610f1433e788543b27f0648ecdaeb44f597ca05781fa06940"
+   },
+   "CAP1": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 891,
+    "span_yr": 4.107,
+    "enu_mm_yr": [
+     -32.19498663825836,
+     12.995507950016973,
+     -2.443303170028761
+    ],
+    "enu_sigma_mm_yr": [
+     0.09617033166219044,
+     0.07313346118843157,
+     0.16885498639535498
+    ],
+    "midas_enu_mm_yr": [
+     -31.624,
+     12.649000000000001,
+     -0.848
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "7d97ce9207af1978d6f2da55592b06fff9247e55b6215a92183da2bc5bb560a4"
+   },
+   "CCSF": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 886,
+    "span_yr": 4.107,
+    "enu_mm_yr": [
+     -32.60326588779134,
+     15.144804195233665,
+     -2.6252964454868497
+    ],
+    "enu_sigma_mm_yr": [
+     0.08010063022994851,
+     0.06792213635415086,
+     0.2228783237285216
+    ],
+    "midas_enu_mm_yr": [
+     -32.301,
+     14.652999999999999,
+     -0.496
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "74b6366b9dcfc05dde9bc03bcf7dc18528e5aec24cb585e083c8047eadde9bc6"
+   },
+   "EBMD": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 1466,
+    "span_yr": 4.107,
+    "enu_mm_yr": [
+     -31.665010150314608,
+     12.822206499068583,
+     -1.7132295557802402
+    ],
+    "enu_sigma_mm_yr": [
+     0.058327762249102355,
+     0.06148593302504106,
+     0.1363179346253515
+    ],
+    "midas_enu_mm_yr": [
+     -30.892,
+     12.708,
+     -0.14100000000000001
+    ],
+    "steps_removed": 1,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "1b096634a7d5146ef22c228d600821aa5366a1d816a5cbc0d2cfebd5af5e8a7d"
+   },
+   "LRA1": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2012-01-13 .. 2021-04-27)"
+   },
+   "LRA2": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 632,
+    "span_yr": 1.903,
+    "enu_mm_yr": [
+     -28.048805837261014,
+     3.6201715545040143,
+     -3.139053797223197
+    ],
+    "enu_sigma_mm_yr": [
+     0.320858880864646,
+     1.4607586684173741,
+     0.7097387731044682
+    ],
+    "midas_enu_mm_yr": [
+     -27.864,
+     4.392,
+     0.5569999999999999
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "cc855531f2efb51d538000a013d947f58c144dddff2dca595913a5031dd45e47"
+   },
+   "LRA3": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 632,
+    "span_yr": 1.903,
+    "enu_mm_yr": [
+     -29.98852407059605,
+     3.7629500244031933,
+     -3.592659912944989
+    ],
+    "enu_sigma_mm_yr": [
+     0.921511486742689,
+     0.3292207340572942,
+     0.6986855007288213
+    ],
+    "midas_enu_mm_yr": [
+     -31.775,
+     1.656,
+     -0.14300000000000002
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "02f4940faf11bfc5a6bbd4f6d708283d3dfba5f2dd770e4e4bce7433c805fc09"
+   },
+   "LRA4": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2012-02-10 .. 2018-09-20)"
+   },
+   "LRA5": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2012-01-14 .. 2018-06-13)"
+   },
+   "LRA6": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2012-01-25 .. 2019-10-24)"
+   },
+   "MHDL": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 894,
+    "span_yr": 2.445,
+    "enu_mm_yr": [
+     -33.36227754189348,
+     15.004968814472745,
+     -1.0826433811360638
+    ],
+    "enu_sigma_mm_yr": [
+     0.15075652818435648,
+     0.1488020993342713,
+     0.5206420292947939
+    ],
+    "midas_enu_mm_yr": [
+     -32.753,
+     14.447,
+     -0.161
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "177756305908608b552da6b2809681a9e2195f7c12f44412e52a40d346c6d5f4"
+   },
+   "MHLD": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 604,
+    "span_yr": 1.654,
+    "enu_mm_yr": [
+     -33.17142734699635,
+     16.78484576949775,
+     0.078775501203931
+    ],
+    "enu_sigma_mm_yr": [
+     0.21558064439619648,
+     0.2383376724433819,
+     0.5554356732803637
+    ],
+    "midas_enu_mm_yr": [
+     -32.814,
+     15.228,
+     -2.702
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "b7e371a20e88d2df3f943073b3f404822b59b427fd91436d288b1a9b0196465c"
+   },
+   "MOLA": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 1994-01-06 .. 2002-04-04)"
+   },
+   "P181": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 712,
+    "span_yr": 1.952,
+    "enu_mm_yr": [
+     -31.773321230394252,
+     12.6447279899606,
+     -3.9731546872839254
+    ],
+    "enu_sigma_mm_yr": [
+     0.2192059999538801,
+     0.19230180925543897,
+     0.4936128202294087
+    ],
+    "midas_enu_mm_yr": [
+     -31.136,
+     12.656,
+     -0.805
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "e5ed369925a9b175670acd3e27e0d311ce85ffa15f08838a03be1e2930d8026b"
+   },
+   "P224": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 1500,
+    "span_yr": 4.107,
+    "enu_mm_yr": [
+     -28.22689727020498,
+     6.951773195033877,
+     4.332498417572939
+    ],
+    "enu_sigma_mm_yr": [
+     0.09073371524410155,
+     0.07837310877850574,
+     0.21010448759591333
+    ],
+    "midas_enu_mm_yr": [
+     -27.581999999999997,
+     7.2909999999999995,
+     0.23
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "6c920b1d23515a09ae3c94d6b37bbc19c29dd74c971000379de6a3f64d98621e"
+   },
+   "PBL1": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 1995-07-12 .. 2004-03-08)"
+   },
+   "PBL2": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 1995-09-01 .. 2004-03-08)"
+   },
+   "POAK": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2008-03-25 .. 2011-01-17)"
+   },
+   "SBRB": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 761,
+    "span_yr": 2.081,
+    "enu_mm_yr": [
+     -33.15341709653723,
+     15.28369259292094,
+     -3.179341857048856
+    ],
+    "enu_sigma_mm_yr": [
+     0.3619201371279163,
+     0.22685172055801336,
+     0.9979905402089642
+    ],
+    "midas_enu_mm_yr": [
+     -32.842000000000006,
+     16.143,
+     -0.17200000000000001
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "9d9a947926640f3c744f6d26dfa4e48daaa5bddfb63834c8cf825c3e0b43012e"
+   },
+   "SBRN": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2003-03-06 .. 2011-02-28)"
+   },
+   "SBRU": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 731,
+    "span_yr": 2.015,
+    "enu_mm_yr": [
+     -33.572430126642296,
+     17.98067796127396,
+     -4.198851051510868
+    ],
+    "enu_sigma_mm_yr": [
+     0.17607927654087865,
+     0.22725276097599112,
+     0.6687180274802516
+    ],
+    "midas_enu_mm_yr": [
+     -33.49,
+     16.556,
+     -2.0439999999999996
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "1cb616044f0771a72f1509214654c69e60496ebc3b2ecf2932cc8cf2a3a911a5"
+   },
+   "SRB1": {
+    "used": false,
+    "why": "0.65 yr of data in the window (under 1 yr): compare the displacement between matched dates, not a rate; 0.65 yr of data in the window (under 1 yr): compare the displacement between matched dates, not a rate; 0.65 yr of data in the window (under 1 yr): compare the displacement between matched dates, not a rate"
+   },
+   "SRB2": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 1259,
+    "span_yr": 3.452,
+    "enu_mm_yr": [
+     -30.97065177625857,
+     13.013099547685442,
+     -2.109259264703764
+    ],
+    "enu_sigma_mm_yr": [
+     0.0664582194399758,
+     0.10998460118809986,
+     0.19502816449846003
+    ],
+    "midas_enu_mm_yr": [
+     -30.823,
+     12.1,
+     -1.871
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "e0915ede7beba88ea5c2bf2b638285c40e1bbc64fb0c269d2c3df796b7e1f83b"
+   },
+   "TIBB": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 1497,
+    "span_yr": 4.107,
+    "enu_mm_yr": [
+     -32.49841519868543,
+     14.224341536422983,
+     -2.5463320246448142
+    ],
+    "enu_sigma_mm_yr": [
+     0.05612955199853158,
+     0.061043678823478116,
+     0.13865397373386656
+    ],
+    "midas_enu_mm_yr": [
+     -31.79,
+     13.419,
+     -0.962
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "7fd1d706260b9c057132df6ac482698d4a409f07478a87d5cc2019ff2835ff23"
+   },
+   "UCSF": {
+    "used": true,
+    "window": [
+     "2021-10-01",
+     "2025-11-09"
+    ],
+    "n_days": 1395,
+    "span_yr": 4.107,
+    "enu_mm_yr": [
+     -33.1743800794394,
+     15.804226816554483,
+     -1.9922830903023314
+    ],
+    "enu_sigma_mm_yr": [
+     0.06024287050842276,
+     0.06796699087067304,
+     0.1311599035123613
+    ],
+    "midas_enu_mm_yr": [
+     -32.455999999999996,
+     15.2,
+     -0.55
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 1,
+    "step_method": "rate_fit",
+    "source_sha256": "bb23e5673b4dc6519a42c5f0a62cf4d1b30c0f902335c85ed68fc6901389f735"
+   }
+  }
+ },
+ "a12_midas_reported": null,
+ "protocol_sha256": "85c95f9b5af0ffb05c2e272de50c284428f053b4846924b9dc839e0806689869",
+ "verdict": {
+  "grade": "not_reached",
+  "text": "no route verdict: rate_rmse_dd, opera_va1, rate_bias_loo, uncertainty_calibration not graded"
+ },
+ "rows": {
+  "rate_rmse_dd": {
+   "graded": true,
+   "grade": "not_testable",
+   "metrics": {
+    "rmse": null,
+    "n": 0
+   },
+   "why": "1 rate station(s) with an InSAR value: a double difference needs two",
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "rmse": 1.8223443219912454,
+     "n": 15
+    }
+   }
+  },
+  "opera_va1": {
+   "graded": true,
+   "grade": "not_testable",
+   "metrics": {
+    "n": 0,
+    "bins_failing": 0,
+    "pairs_beyond_km": 0
+   },
+   "why": "0 pair residual(s) within 50 km; the rule needs 5",
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "n": 15,
+     "bins_failing": 0,
+     "pairs_beyond_km": 0
+    }
+   }
+  },
+  "rate_bias_loo": {
+   "graded": true,
+   "grade": "not_testable",
+   "metrics": {
+    "abs_bias": null,
+    "bias": null,
+    "n": 0
+   },
+   "why": "no station could be scored leave-one-out: 0 calibration station(s) with values; at least 2 are needed",
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "abs_bias": 0.2756112329341465,
+     "bias": -0.2756112329341465,
+     "n": 6
+    }
+   }
+  },
+  "uncertainty_calibration": {
+   "graded": true,
+   "grade": "not_testable",
+   "metrics": {
+    "share_inside": null,
+    "n_outside": null,
+    "n": 0
+   },
+   "why": "no station could be scored leave-one-out: 0 calibration station(s) with values; at least 2 are needed",
+   "every_cell_counted": {
+    "grade": "marginal",
+    "metrics": {
+     "share_inside": 0.8333333333333334,
+     "n_outside": 1,
+     "n": 6
+    }
+   }
+  },
+  "noise_benchmark": {
+   "graded": true,
+   "grade": "pass",
+   "metrics": {
+    "worst_p68_mm_yr": 2.298,
+    "bins_tested": 8,
+    "bins_over": 0,
+    "cells": 1396120
+   },
+   "why": null,
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "worst_p68_mm_yr": 2.298,
+     "bins_tested": 8,
+     "bins_over": 0,
+     "cells": 1396120
+    }
+   }
+  },
+  "pair_share": {
+   "graded": false,
+   "grade": "report_only",
+   "metrics": {
+    "share_pairs": null,
+    "n": 0,
+    "n_inside": 0
+   },
+   "why": null,
+   "every_cell_counted": {
+    "grade": "report_only",
+    "metrics": {
+     "share_pairs": 1.0,
+     "n": 15,
+     "n_inside": 15
+    }
+   }
+  },
+  "chi_a12_pair": {
+   "graded": true,
+   "grade": null,
+   "metrics": {
+    "difference_mm_yr": null,
+    "tolerance_mm_yr": null,
+    "pair": ""
+   },
+   "why": null,
+   "every_cell_counted": {
+    "grade": "pass",
+    "metrics": {
+     "difference_mm_yr": -0.5039409792072824,
+     "tolerance_mm_yr": 1.5958164351855986,
+     "pair": "CCSF/UCSF"
+    }
+   },
+   "stations": null,
+   "chi_commit": "42a94d34f9bfecfc94418aeae3c27824fdb1804e",
+   "rule": "Climate Inspection GROUND-POC-PLAN.md A12 (tools/gate4/gnss_c1.pair), BR1 amendment A1",
+   "when": "computed by the run's chain at grading (scripts/br1_pair_a12.py), not post hoc"
+  }
+ },
+ "opera_va1_bins": [],
+ "step_check": {
+  "CADY": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.045,
+    "n": -0.244,
+    "u": -2.057
+   },
+   "los_change_mm_yr": -1.614,
+   "flagged": true,
+   "flag_mm_yr": 1.0
+  },
+  "CCSF": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": -0.304,
+    "n": -0.597,
+    "u": -0.944
+   },
+   "los_change_mm_yr": -0.481,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "EBMD": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 5.936,
+    "n": -2.555,
+    "u": -0.751
+   },
+   "los_change_mm_yr": -4.02,
+   "flagged": true,
+   "flag_mm_yr": 1.0
+  },
+  "SBRB": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "TIBB": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.077,
+    "n": -0.553,
+    "u": -0.207
+   },
+   "los_change_mm_yr": -0.148,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "UCSF": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": -0.049,
+    "n": -0.556,
+    "u": -0.357
+   },
+   "los_change_mm_yr": -0.188,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  }
+ },
+ "bridged_cells_logged": 1854788,
+ "bridged": {},
+ "low_coherence": {
+  "range": [
+   0.4,
+   0.7
+  ],
+  "cells": 631025,
+  "delivered_cells": 2273479,
+  "share": 0.2776,
+  "stated_by_class": {
+   "0.4-0.6": 7.415,
+   "0.6-0.7": 2.743
+  },
+  "label_layer": "quality_temporal_coherence.tif below 0.7",
+  "rule": "a delivered cell (temporal coherence at or above the delivery floor) below 0.7 is labelled low coherence; it keeps its reading and its class's stated 1-sigma, is left out of the noise row (OPERA VA2) and is graded by the uncertainty-calibration row like every delivered cell (docs/BRIDGED_PLAN.md A4)"
+ },
+ "warnings": [
+  "SBRB (ngl): the record ends 2023-10-31, before the window does; its comparisons stop there",
+  "CADY: no SAR date meets the sampling minimum at the primary floor (no InSAR value)",
+  "CCSF: no SAR date meets the sampling minimum at the primary floor (no InSAR value)",
+  "EBMD: no SAR date meets the sampling minimum at the primary floor (no InSAR value)",
+  "SBRB: no SAR date meets the sampling minimum at the primary floor (no InSAR value)",
+  "UCSF: no SAR date meets the sampling minimum at the primary floor (no InSAR value)",
+  "CADY: its GNSS steps move its LOS rate by -1.614 mm/yr (over 1; step-corrected less plain fit)",
+  "EBMD: its GNSS steps move its LOS rate by -4.02 mm/yr (over 1; step-corrected less plain fit)"
+ ],
+ "attempts_started_utc": [
+  "2026-12-02T01:47:39Z"
+ ]
+}
