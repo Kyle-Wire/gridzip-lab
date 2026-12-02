@@ -30,3 +30,20 @@ datum lead goes to a pre-registered gauge-quality rule for E8 (CHI plan amendmen
 the model. A null means the miss is not in these terms.
 
 **Script:** `physics/flood_gap_p23.py <CHI checkout> [--datum docs/validation/walls-4/gauge-datum-quality.json]`.
+
+## A1 (2 Dec 2026, after step 1 was read)
+
+Step 1 (n 75): the winner is `ngvd29_gauge` alone, −4.7 m, inclusion 1.00, null p 0.05, transfers both ways. NGVD29
+upper gauges miss by median −5.4 m (E4) and −4.7 m (E6); NAVD88 gauges by −1.1 m (E4) and −0.07 m (E6). The NCAT
+shifts used were 0 to 1.3 m, so the conversion itself cannot make −5 m: the lead is the gauges' old datums, which
+step 2 tests. Seen before writing this: the NAVD88-only slope split (E6 below 2 m/km median |r| 0.4 to 0.8 m; above
+2 m/km biased −0.9 to −1.9 m). Step 1b, added here: the same search on NAVD88 upper gauges only (`--navd88-only`),
+so the datum term cannot hide a physical one. Same guards.
+
+## Results so far (2 Dec 2026)
+
+- Step 1 (n 75; gross: E4 MI 04150800 +156 m, E4 AZ 09484580 −30 m, E6 NV 10310500 −33 m): `ngvd29_gauge` −4.7 m,
+  inclusion 1.00, null p 0.05, transfers both ways. sd 1.75 → 1.38 m. A lead about the truth, not the model.
+- Step 1b (NAVD88 only, n 62): null. No term pays beyond a level (robust −1.3 m); steep roughness, end gap and
+  bankfull depth all stay out. The steep-reach low bias is real in the split but too noisy here to name a cause.
+- Step 2 waits on `gauge-datum-quality.json` from THE-COW.
