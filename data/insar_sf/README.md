@@ -24,3 +24,9 @@ Protocol `review_2026-12-01/protocol_BR3.yaml` (insar_pipeline branch br3-sf, on
 **Fake-coherence guard (report only):** 0 of 291461 delivered cells (0.000%) have coherence >= 0.999 and more than 56 jump dates (PROTOCOL-13 A8.4).
 
 Files: `br3_a_grades.json` (this table, with the bins, step check and warnings), `br3_a_points.npz` and `br3_a_meta.json` (export_sf.py), written by the run's chain when grading ended.
+
+**Station GNSS for the compressor (added 2 Dec 2026, report only):** `br3_a_station_gnss.npz`, written by
+`export_station_gnss.py`. Each station's step-corrected GNSS LOS series at the radar's dates, with the land piece it
+stands on: San Francisco's 6 (TIBB piece 0, the reference's; CADY, CCSF, SBRB, UCSF piece 1; EBMD piece 2), from
+the every-cell-counted grading so all six have a series; and Long Beach's 8 (BR2-A, all piece 0), from
+`data/insar_lb/br2_a_points.npz`, since the Long Beach project folder is gone.
