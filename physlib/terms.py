@@ -501,3 +501,26 @@ FLOOD_REACH = [
          "error accumulates", ("reach_over_Lb",), lambda c: np.log1p(np.asarray(c["reach_over_Lb"], np.float64))),
     Term("small_river", "flood", "b · ln Q", "small rivers sit in lidar noise and steep ground", ("ln_q",), lambda c: np.asarray(c["ln_q"], np.float64)),
 ]
+
+# Protocol 23 (2 Dec 2026): the ~1 m low miss left after the E5/E6 tool faults were fixed. Context adds S (reach slope),
+# end_gap_m (metres from the last 200 m section to the upper gauge), d_bf (bankfull depth at the upper gauge, m),
+# ngvd29 (upper gauge on NGVD29), and, once fetched, map_datum (upper gauge's altitude interpolated from a topographic
+# map, USGS alt_meth_cd M) and datum_acy_m (USGS alt_acy_va, m).
+FLOOD_REACH2 = [
+    Term("steep_roughness", "flood", "b · ln max(1, S / 0.002)", "high-gradient streams (S > 0.002) carry far more "
+         "resistance than a fixed channel n of 0.035 (Jarrett 1984, cited in USGS WRI 85-4317), and their mean Froude "
+         "number sits near 1 (Grant 1997, WRR 33(2)), so the step runs shallow there", ("S",),
+         lambda c: np.log(np.maximum(1.0, np.asarray(c["S"], np.float64) / 0.002))),
+    Term("end_gap", "flood", "b · S · gap", "the last section sits up to 200 m below the gauge, so the level is read "
+         "S·gap low; coefficient -1 means that is the whole story", ("S", "end_gap_m"),
+         lambda c: np.asarray(c["S"], np.float64) * np.asarray(c["end_gap_m"], np.float64)),
+    Term("bankfull_depth", "flood", "b · d_bf", "the carve's size: a wrong bankfull depth moves the level by a share of "
+         "it", ("d_bf",), lambda c: np.asarray(c["d_bf"], np.float64)),
+    Term("ngvd29_gauge", "flood", "b · [NGVD29]", "an NGVD29 gauge converted to NAVD88 carries a datum error",
+         ("ngvd29",), lambda c: np.asarray(c["ngvd29"], np.float64)),
+    Term("map_datum", "flood", "b · [datum from a topographic map]", "the gauge's own altitude was read off a "
+         "topographic map (USGS alt_meth_cd M), so the measured level itself is off", ("map_datum",),
+         lambda c: np.asarray(c["map_datum"], np.float64)),
+    Term("datum_accuracy", "flood", "b · stated datum accuracy", "the larger the gauge's stated altitude accuracy "
+         "(USGS alt_acy_va), the larger the miss", ("datum_acy_m",), lambda c: np.asarray(c["datum_acy_m"], np.float64)),
+]
