@@ -185,3 +185,43 @@ over 0.1 to 50 km.
 8. **Pair rule (Kyle, decision card 30 Nov 2026, 2:17 PM ET: "Switch to OPERA's rule"):** the graded pair row is OPERA
    VA1 (station-pair double differences within 50 km, 5 km bins, about 68 % under 5 mm/yr per bin; arXiv 2511.12051
    v2 Sec. V). The old pair_share is reported only. GPS rates are step-corrected (NGL steps file) first, as OPERA does.
+
+## A8, the San Francisco site (1 Dec 2026, written after Long Beach part J and before any San Francisco data is read)
+
+Kyle, 1 Dec 2026, 2:36 PM ET: "Please start the InSAR San Francisco run when you have time and after compaction."
+Rules 1-8 of A7 hold, with these changes. Each is fixed by what Long Beach showed, not by San Francisco.
+1. **Code:** insar_pipeline at the head of PR #24 (fake coherence-1 fix: no-data pixels count 0 in the block
+   average, PS pixels are left out, and a cell made only of PS pixels is NaN and not graded), pinned by commit in the
+   protocol file.
+2. **A12 pair (both offsets from GNSS over the radar's dates):** each station's GNSS rate is fitted to its
+   step-corrected line-of-sight series over the radar's first to last date (line + annual), as VA1 already does.
+   NGL MIDAS whole-record rates are reported alongside, not graded. The tolerance prints each sigma it uses, GNSS
+   included.
+3. **A12 runs at grading, from the run's own chain,** and its CHI commit is recorded.
+4. **Fake-coherence guard (report only):** the share of delivered cells with coherence >= 0.999 and more than 56 jump
+   dates is printed. A share above 0.5 % is called out on the chart. It does not change a grade.
+5. **Site:** San Francisco Bay, one Sentinel-1 track, picked by A7.6 from public data only. The track, box, stations
+   (A6 applied), the public deformation mask and its source (it must allow commercial use) are written into
+   insar_pipeline review_2026-12-01/protocol_BR3.yaml. Its sha256 is recorded here before the first SLC is downloaded.
+6. **Pass:** every graded row passes on run A. One look.
+
+**A8.5 fixed (1 Dec 2026, before any SLC download):** insar_pipeline branch br3-sf (on PR #24 head ef7427b),
+`review_2026-12-01/protocol_BR3.yaml` sha256 85c95f9b5af0ffb05c2e272de50c284428f053b4846924b9dc839e0806689869.
+Sentinel-1 ascending track 35 IW2, box [-122.535, 37.6564, -122.2538, 37.9209], 2021-10-01 to 2025-11-15 (144 dates).
+Rate stations CADY, CCSF, EBMD, SBRB, TIBB, UCSF (MHDL dropped by A6: borehole casing per its SOPAC site log; CADY
+and CCSF have no site log and stay). A12 pair CCSF/UCSF. Mask: Govorcin et al. 2025 CA_VLM.tif (Zenodo
+10.5281/zenodo.11154177, CC-BY 4.0), |VLM| > 2 mm/yr grown 300 m. CPU only.
+
+## A9, the Seattle site (2 Dec 2026, recorded before the first SLC download)
+
+Kyle, 2 Dec 2026, 12:23 PM ET: "go for it and please clear storage where needed."
+Fix loop followed (Kyle, 2 Dec): San Francisco's no-verdict (part K) -> research (OPERA, MintPy) -> sandbox bay test
+(insar_pipeline PR #25, 9 tests) -> this real site. Rules A7 and A8 hold, plus PR #25 switched on:
+`reference_largest_component` (the reference sits in the largest unwrapped piece) and `bridged_grading: components`
+(station pairs graded within each piece, plus a graded bridge row across pieces with VA1's limit; a failing bridge
+fails the route).
+- insar_pipeline branch br4-seattle (f07e6b2), `protocol_BR4.yaml` sha256
+  cc3c88ecba27e43b5bda10920070334488c4f345da6f06ca1c7f891111ee546c.
+- Run config `exp_br4_seattle_asc137_a.yaml` sha256 ced92106865eb89a00f5eac953e0742aee6ba310d89764a3578685b4094bbbef.
+- Mask `seattle_deformation.geojson` sha256 082c71c86e1e7ca4bbccf1dba931964438e45ab60066c5db72c196b5dbce1e93.
+Pass: every graded row passes on run A, one look. Site and station details are in the protocol file.

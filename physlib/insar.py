@@ -80,4 +80,11 @@ INSAR_GNSS = [
          ("mount_a", "mount_b"), lambda c: np.asarray(c["mount_a"], float) - np.asarray(c["mount_b"], float)),
     Term("pair_distance", "ground_pairs", "b · km · sign", "a radar-side error growing with distance (troposphere, ramp)", ("km",),
          lambda c: np.asarray(c["km"], float)),
+    # PROTOCOL-13 part K (San Francisco): a wrong bridge between unwrapped pieces is one integer-cycle offset per
+    # piece per interferogram, so in rates it is one constant per piece (Yunjun et al. 2019 Sec. 3.1). piece_a/b are
+    # the connected-component labels of the two stations, 0 = the reference's piece. Not identifiable where a piece
+    # holds a single station (then it equals that station's offset).
+    Term("bridge", "ground_pairs", "p_a − p_b", "a bridging (unwrapping) error between water-split pieces: one rate "
+         "offset per piece", ("piece_a", "piece_b"),
+         lambda c: (lambda S: (np.eye(S)[np.asarray(c["piece_a"], int)] - np.eye(S)[np.asarray(c["piece_b"], int)])[:, 1:])(int(max(np.max(c["piece_a"]), np.max(c["piece_b"])) + 1))),
 ]

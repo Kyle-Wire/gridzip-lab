@@ -1,0 +1,102 @@
+# ============================================================================
+# EXPERIMENT BR3 San Francisco run A (gridzip-lab PROTOCOL-13 A8; insar_pipeline
+# protocol review_2026-12-01/protocol_BR3.yaml): the route at a fourth fresh
+# site, from public facts only.
+# Box = the NGL stations within 15 km of (37.7749, -122.4194) with >= 2 yr in
+# the window, + 0.03 deg. Track 35 ASCENDING, IW2 (035_073250 to 073252).
+# Window 2021-10-01 .. 2025-11-15 (V2's, BR1's, BR2's). Phase-linked route.
+#
+# A VALIDATION RUN, NOT A CLIENT PROJECT.
+#
+# SETTINGS: every line is exp_br2_longbeach_asc137_a.yaml as run, except the
+# lines that name the site (project, box, track, sub-swath), the protocol path,
+# and miaplpy_gpu off: the run is CPU only and never holds the GPU (wind and
+# flood have it). The SLC stack is not kept.
+# Code: insar_pipeline branch br3-sf (PR #24's head + the A12 radar-window rate).
+# ============================================================================
+
+backend: miaplpy
+project_dir: $INSAR_PROJECTS/exp_br3_sanfrancisco_asc35
+project_title: "Experiment BR3 - San Francisco Bay, ascending track 35 (validation run)"
+project_location: "San Francisco, California"
+purpose: experiment
+validation_protocol: $INSAR_PIPELINE/review_2026-12-01/protocol_BR3.yaml
+bbox: [-122.535, 37.6564, -122.2538, 37.9209]
+start_date: "2021-10-01"
+end_date: "2025-11-15"
+track: 35
+orbit_direction: ascending
+stack_swaths: "2"
+stack_polarization: vv
+stack_reference_date: ""
+stack_num_connections: 3
+stack_num_overlap_connections: 3
+max_perp_baseline: 350.0
+max_temp_baseline: 120
+stack_range_looks: 11
+stack_azimuth_looks: 3
+stack_filter_strength: 0.4
+stack_unw_method: snaphu
+stack_unw_full_cost: true
+stack_unw_defomax: 4.0
+stack_unw_engine: snaphu2
+stack_unw_cost_mode: DEFO
+stack_unw_max_components: 64
+stack_unw_min_component_fraction: 0.001
+stack_ionosphere: false
+stack_cleanup_burst_igrams: true
+stack_crop_unwrap: true
+stack_unwrap_timeout_min: 240
+stack_use_burst2safe: true
+burst2safe_env: burst2safe
+stack_delete_safes_after_coreg: true
+stack_keep_recent_safes: 6
+stack_virtual_merge: "False"
+stack_use_gpu: false
+stack_conda_env: ""
+stack_cleanup_offsets: true
+stack_cleanup_misreg_inputs: true
+stack_cleanup_coreg_after_filter: false
+stack_cleanup_unfiltered_igrams: false
+stack_cleanup_burst_geometry: true
+reference_lalo: ""
+mintpy_deramp: "no"
+mintpy_unwrap_error_method: bridging+phase_closure
+mintpy_geocode_lalo_step: "-0.000135,0.000167"
+mintpy_tropo_method: raider
+weather_model: HRRR
+raider_env: raider-env
+min_temporal_coherence: 0.4
+min_spatial_coherence: 0.4
+do_esd: true
+esd_coherence_threshold: 0.7
+skip_existing: true
+mintpy_closure_correction: false
+mintpy_num_workers: 16
+miaplpy_env: miaplpy
+miaplpy_gpu: "off"                    # CPU only (PROTOCOL-13 A8 brief): never holds the GPU
+miaplpy_ministack_size: 10
+miaplpy_range_window: 15
+miaplpy_azimuth_window: 15
+miaplpy_phase_linking_method: sequential_EMI
+miaplpy_time_lag: 3
+miaplpy_network_connections: 3
+miaplpy_pair_coherence: phasor
+miaplpy_num_processors: 20
+miaplpy_delete_slc_stack_after_concatenate: true
+display_units: mm
+control_ground_label: "open ground"
+max_plausible_velocity_mm_yr: 1200.0   # a COUNT only; the QA measures the real limit
+deforming_threshold: 10.0              # mm/yr, summary count only
+graph_center_lalo: ""
+graph_n_points: 126
+report_areas:
+  - "San Francisco box:full"
+points_full_csv: false
+full_timeseries_kmz: false
+gnss_tie_radius_km: 0
+gnss_validation: false
+subset_to_aoi: true
+
+# post hoc, report only (2 Dec 2026): the bay rule from insar_pipeline PR 25
+bridged_grading: components

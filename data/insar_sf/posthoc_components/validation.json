@@ -1,0 +1,4648 @@
+{
+ "harness": {
+  "module": "insar_pipeline/validation.py",
+  "run_at": "2026-12-02 12:25:08",
+  "code": "insar_pipeline 2026.10.16 (code 79832df46f55)"
+ },
+ "protocol": {
+  "id": "BR3",
+  "version": 1,
+  "run": "BR3-A",
+  "path": "/home/kylew/insar_pipeline_br2/review_2026-12-01/protocol_BR3.yaml",
+  "sha256": "85c95f9b5af0ffb05c2e272de50c284428f053b4846924b9dc839e0806689869",
+  "fixed": {
+   "status": "ad_hoc",
+   "sha256": "85c95f9b5af0ffb05c2e272de50c284428f053b4846924b9dc839e0806689869",
+   "text": "not one of the protocols fixed in configs/experiments/README.md: an ad hoc protocol, so these are not experiment results"
+  },
+  "inherited": {
+   "file": "/home/kylew/insar_pipeline_br2/review_2026-10-08/protocol_B1.yaml",
+   "sha256": "aefd45e0b86ae76219f7c2c88275a80f153cd084b1c4080c9e27eae6d3cfcc7a",
+   "sections": [
+    "insar_input",
+    "sampling",
+    "reliability",
+    "epoch_matching",
+    "gnss_screening",
+    "statistics_reported"
+   ],
+   "fixed": {
+    "status": "fixed",
+    "text": "matches the sha256 fixed in configs/experiments/README.md"
+   }
+  },
+  "design": "network",
+  "amendments": [],
+  "fixed_text": null,
+  "amendment_keys": {}
+ },
+ "parameters": {
+  "protocol": "BR3",
+  "version": 1,
+  "run": "BR3-A",
+  "design": "network",
+  "radius_m": 100.0,
+  "min_cells": 5,
+  "min_independent_pixels": 2,
+  "floor": 0.4,
+  "sensitivity_floors": [
+   0.3,
+   0.5,
+   0.7
+  ],
+  "match_days": 3,
+  "survey_max_gap_days": 24,
+  "window": [
+   "2021-10-01",
+   "2025-11-15"
+  ],
+  "bbox_wsen": [
+   -122.535,
+   37.6564,
+   -122.2538,
+   37.9209
+  ],
+  "stations": {
+   "CADY": {
+    "lat": 37.728,
+    "lon": -122.505,
+    "roles": [
+     "rate",
+     "series",
+     "calibration_pool"
+    ],
+    "role": "calibration"
+   },
+   "CCSF": {
+    "lat": 37.7488,
+    "lon": -122.4005,
+    "roles": [
+     "rate",
+     "series",
+     "calibration_pool"
+    ],
+    "role": "calibration"
+   },
+   "EBMD": {
+    "lat": 37.815,
+    "lon": -122.2838,
+    "roles": [
+     "rate",
+     "series",
+     "calibration_pool"
+    ],
+    "role": "calibration"
+   },
+   "SBRB": {
+    "lat": 37.6864,
+    "lon": -122.4108,
+    "roles": [
+     "rate",
+     "series",
+     "calibration_pool"
+    ],
+    "role": "calibration"
+   },
+   "TIBB": {
+    "lat": 37.8909,
+    "lon": -122.4476,
+    "roles": [
+     "rate",
+     "series",
+     "calibration_pool"
+    ],
+    "role": "calibration"
+   },
+   "UCSF": {
+    "lat": 37.763,
+    "lon": -122.4582,
+    "roles": [
+     "rate",
+     "series",
+     "calibration_pool"
+    ],
+    "role": "calibration"
+   }
+  },
+  "hinges": [],
+  "annual": true,
+  "model_text": "linear + annual sinusoid (sin, cos) + offset (+ GNSS step offsets), least squares on the MATCHED epochs only, the same model for both series",
+  "water_years": [],
+  "wy_min_years": 0.75,
+  "wy_min_epochs": 10,
+  "n_boot": 10000,
+  "seed": 20261130,
+  "screen_sigma": 5.0,
+  "earthquake_steps": true,
+  "step_method": "rate_fit",
+  "step_flag_mm_yr": 1.0,
+  "screen_model": "rate model",
+  "rate_stations": [
+   "CADY",
+   "CCSF",
+   "EBMD",
+   "SBRB",
+   "TIBB",
+   "UCSF"
+  ],
+  "series_stations": [
+   "CADY",
+   "CCSF",
+   "EBMD",
+   "SBRB",
+   "TIBB",
+   "UCSF"
+  ],
+  "calibration_pool": [
+   "CADY",
+   "CCSF",
+   "EBMD",
+   "SBRB",
+   "TIBB",
+   "UCSF"
+  ],
+  "amend": {},
+  "change_intervals": [],
+  "change_min_years": 0.75
+ },
+ "product": {
+  "config": "/home/kylew/br3_sf/posthoc_components.yaml",
+  "project_dir": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35",
+  "backend": "miaplpy",
+  "timeseries": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/mintpy/geo/geo_timeseries_HRRR_demErr.h5",
+  "temporal_coherence": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/mintpy/geo/geo_temporalCoherence.h5",
+  "reliability_quantity": "temporal coherence (the product's own mask quantity)",
+  "dates": 144,
+  "first": "20211001",
+  "last": "20251109",
+  "crs": "EPSG:4326",
+  "grid": [
+   2569,
+   2367
+  ],
+  "reference": {
+   "REF_LAT": "37.910442",
+   "REF_LON": "-122.49438",
+   "REF_Y": "378",
+   "REF_X": "587",
+   "REF_DATE": "20250513"
+  },
+  "stated_rate_uncertainty": "empirical rate repeatability by temporal-coherence class (/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/deliverables/uncertainty_model.json); bridged cells: their own split-half figure (uncertainty_model.json bridged)",
+  "low_coherence": {
+   "range": [
+    0.4,
+    0.7
+   ],
+   "cells": 631025,
+   "delivered_cells": 2273479,
+   "share": 0.2776,
+   "stated_by_class": {
+    "0.4-0.6": 7.415,
+    "0.6-0.7": 2.743
+   },
+   "label_layer": "quality_temporal_coherence.tif below 0.7",
+   "rule": "a delivered cell (temporal coherence at or above the delivery floor) below 0.7 is labelled low coherence; it keeps its reading and its class's stated 1-sigma, is left out of the noise row (OPERA VA2) and is graded by the uncertainty-calibration row like every delivered cell (docs/BRIDGED_PLAN.md A4)"
+  },
+  "relative_figures": {
+   "reference_mode": "farmland"
+  },
+  "bridged": {
+   "layer": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/mintpy/geo/geo_bridged.h5",
+   "ties": {
+    "ties": {}
+   },
+   "stations_not_graded": [],
+   "rule": "cells outside the reference's snaphu component in most pairs are left out unless their region is tied (docs/BRIDGED_PLAN.md)"
+  },
+  "pixel_id_method": "radar pixel row x 732 + col, traced through MintPy's nearest-neighbour geocoding lookup (geometryRadar.h5)"
+ },
+ "truth": {
+  "stations": {
+   "CADY": {
+    "source": "ngl",
+    "source_url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/CADY.tenv3",
+    "file": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A/gnss_cache/CADY/CADY.tenv3",
+    "sha256": "a24c944aa2733fb610f1433e788543b27f0648ecdaeb44f597ca05781fa06940",
+    "fetched": "2026-12-02T17:24:13+00:00",
+    "fetch_note": "downloaded",
+    "first_epoch_in_file": "2016-03-08",
+    "last_epoch_in_file": "2026-10-17",
+    "ends_before_window_end": false,
+    "first_day": "2021-09-27",
+    "last_day": "2025-11-16",
+    "n_days": 920,
+    "span_yr": 4.137,
+    "frame": "IGS20 (NGL daily solutions, as published; plate motion included)",
+    "steps_removed": [
+     {
+      "date": "2024-12-05",
+      "events": [
+       "possible earthquake offset"
+      ],
+      "days_before": 717,
+      "days_after": 204,
+      "method": "in the rate fit (OPERA VA1)",
+      "offset_mm": {
+       "e": -0.15,
+       "n": 0.81,
+       "u": 6.81
+      },
+      "offset_sigma_mm": {
+       "e": 0.29,
+       "n": 0.27,
+       "u": 0.79
+      }
+     }
+    ],
+    "steps_not_removed": [],
+    "earthquake_steps_removed": true,
+    "outliers_removed": 1,
+    "outlier_sigma": 5.0,
+    "robust_sigma_mm": {
+     "e": 1.388,
+     "n": 1.301,
+     "u": 3.763
+    },
+    "model": {
+     "name": "linear",
+     "hinges": [],
+     "local_half_days": null
+    },
+    "sigma_rule": "per day: the larger of the robust sigma of the residuals about the screening model over the window and the day's formal sigma (not divided by sqrt(n))",
+    "datum": "zero at the screening model's value on the first day kept",
+    "step_method": "rate_fit",
+    "step_rate_effect_mm_yr": {
+     "corrected": {
+      "e": -33.904,
+      "n": 16.996,
+      "u": -4.195
+     },
+     "plain": {
+      "e": -33.949,
+      "n": 17.241,
+      "u": -2.138
+     },
+     "change": {
+      "e": 0.045,
+      "n": -0.244,
+      "u": -2.057
+     }
+    },
+    "protocol_to_file_m": 4.5
+   },
+   "CCSF": {
+    "source": "ngl",
+    "source_url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/CCSF.tenv3",
+    "file": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A/gnss_cache/CCSF/CCSF.tenv3",
+    "sha256": "74b6366b9dcfc05dde9bc03bcf7dc18528e5aec24cb585e083c8047eadde9bc6",
+    "fetched": "2026-12-02T17:24:14+00:00",
+    "fetch_note": "downloaded",
+    "first_epoch_in_file": "2011-10-28",
+    "last_epoch_in_file": "2026-10-17",
+    "ends_before_window_end": false,
+    "first_day": "2021-09-27",
+    "last_day": "2025-11-16",
+    "n_days": 897,
+    "span_yr": 4.137,
+    "frame": "IGS20 (NGL daily solutions, as published; plate motion included)",
+    "steps_removed": [
+     {
+      "date": "2024-12-05",
+      "events": [
+       "possible earthquake offset"
+      ],
+      "days_before": 693,
+      "days_after": 204,
+      "method": "in the rate fit (OPERA VA1)",
+      "offset_mm": {
+       "e": 0.98,
+       "n": 1.93,
+       "u": 3.06
+      },
+      "offset_sigma_mm": {
+       "e": 0.35,
+       "n": 0.31,
+       "u": 1.07
+      }
+     }
+    ],
+    "steps_not_removed": [],
+    "earthquake_steps_removed": true,
+    "outliers_removed": 0,
+    "outlier_sigma": 5.0,
+    "robust_sigma_mm": {
+     "e": 1.59,
+     "n": 1.469,
+     "u": 5.142
+    },
+    "model": {
+     "name": "linear",
+     "hinges": [],
+     "local_half_days": null
+    },
+    "sigma_rule": "per day: the larger of the robust sigma of the residuals about the screening model over the window and the day's formal sigma (not divided by sqrt(n))",
+    "datum": "zero at the screening model's value on the first day kept",
+    "step_method": "rate_fit",
+    "step_rate_effect_mm_yr": {
+     "corrected": {
+      "e": -32.936,
+      "n": 14.546,
+      "u": -3.566
+     },
+     "plain": {
+      "e": -32.633,
+      "n": 15.143,
+      "u": -2.622
+     },
+     "change": {
+      "e": -0.304,
+      "n": -0.597,
+      "u": -0.944
+     }
+    },
+    "protocol_to_file_m": 3.5
+   },
+   "EBMD": {
+    "source": "ngl",
+    "source_url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/EBMD.tenv3",
+    "file": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A/gnss_cache/EBMD/EBMD.tenv3",
+    "sha256": "1b096634a7d5146ef22c228d600821aa5366a1d816a5cbc0d2cfebd5af5e8a7d",
+    "fetched": "2026-12-02T17:24:15+00:00",
+    "fetch_note": "downloaded",
+    "first_epoch_in_file": "1999-03-11",
+    "last_epoch_in_file": "2026-11-14",
+    "ends_before_window_end": false,
+    "first_day": "2021-09-27",
+    "last_day": "2025-11-19",
+    "n_days": 1480,
+    "span_yr": 4.145,
+    "frame": "IGS20 (NGL daily solutions, as published; plate motion included)",
+    "steps_removed": [
+     {
+      "date": "2024-07-25",
+      "events": [
+       "Antenna_and_Radome_Type_Changed"
+      ],
+      "days_before": 998,
+      "days_after": 483,
+      "method": "in the rate fit (OPERA VA1)",
+      "offset_mm": {
+       "e": -18.62,
+       "n": 6.96,
+       "u": 2.21
+      },
+      "offset_sigma_mm": {
+       "e": 0.15,
+       "n": 0.15,
+       "u": 0.45
+      }
+     },
+     {
+      "date": "2024-12-05",
+      "events": [
+       "possible earthquake offset"
+      ],
+      "days_before": 1131,
+      "days_after": 350,
+      "method": "in the rate fit (OPERA VA1)",
+      "offset_mm": {
+       "e": -0.17,
+       "n": 1.33,
+       "u": 0.2
+      },
+      "offset_sigma_mm": {
+       "e": 0.14,
+       "n": 0.14,
+       "u": 0.41
+      }
+     }
+    ],
+    "steps_not_removed": [],
+    "earthquake_steps_removed": true,
+    "outliers_removed": 1,
+    "outlier_sigma": 5.0,
+    "robust_sigma_mm": {
+     "e": 1.252,
+     "n": 1.278,
+     "u": 3.529
+    },
+    "model": {
+     "name": "linear",
+     "hinges": [],
+     "local_half_days": null
+    },
+    "sigma_rule": "per day: the larger of the robust sigma of the residuals about the screening model over the window and the day's formal sigma (not divided by sqrt(n))",
+    "datum": "zero at the screening model's value on the first day kept",
+    "step_method": "rate_fit",
+    "step_rate_effect_mm_yr": {
+     "corrected": {
+      "e": -31.66,
+      "n": 12.726,
+      "u": -1.707
+     },
+     "plain": {
+      "e": -37.596,
+      "n": 15.281,
+      "u": -0.957
+     },
+     "change": {
+      "e": 5.936,
+      "n": -2.555,
+      "u": -0.751
+     }
+    },
+    "protocol_to_file_m": 1.5
+   },
+   "SBRB": {
+    "source": "ngl",
+    "source_url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/SBRB.tenv3",
+    "file": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A/gnss_cache/SBRB/SBRB.tenv3",
+    "sha256": "9d9a947926640f3c744f6d26dfa4e48daaa5bddfb63834c8cf825c3e0b43012e",
+    "fetched": "2026-12-02T17:24:16+00:00",
+    "fetch_note": "downloaded",
+    "first_epoch_in_file": "2008-08-24",
+    "last_epoch_in_file": "2023-10-31",
+    "ends_before_window_end": true,
+    "first_day": "2021-09-27",
+    "last_day": "2023-10-31",
+    "n_days": 765,
+    "span_yr": 2.092,
+    "frame": "IGS20 (NGL daily solutions, as published; plate motion included)",
+    "steps_removed": [],
+    "steps_not_removed": [],
+    "earthquake_steps_removed": true,
+    "outliers_removed": 0,
+    "outlier_sigma": 5.0,
+    "robust_sigma_mm": {
+     "e": 2.707,
+     "n": 2.236,
+     "u": 9.617
+    },
+    "model": {
+     "name": "linear",
+     "hinges": [],
+     "local_half_days": null
+    },
+    "sigma_rule": "per day: the larger of the robust sigma of the residuals about the screening model over the window and the day's formal sigma (not divided by sqrt(n))",
+    "datum": "zero at the screening model's value on the first day kept",
+    "step_method": "rate_fit",
+    "step_rate_effect_mm_yr": {
+     "corrected": {
+      "e": -33.168,
+      "n": 15.29,
+      "u": -3.189
+     },
+     "plain": {
+      "e": -33.168,
+      "n": 15.29,
+      "u": -3.189
+     },
+     "change": {
+      "e": 0.0,
+      "n": 0.0,
+      "u": 0.0
+     }
+    },
+    "protocol_to_file_m": 7.1
+   },
+   "TIBB": {
+    "source": "ngl",
+    "source_url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/TIBB.tenv3",
+    "file": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A/gnss_cache/TIBB/TIBB.tenv3",
+    "sha256": "7fd1d706260b9c057132df6ac482698d4a409f07478a87d5cc2019ff2835ff23",
+    "fetched": "2026-12-02T17:24:17+00:00",
+    "fetch_note": "downloaded",
+    "first_epoch_in_file": "1995-03-18",
+    "last_epoch_in_file": "2026-11-14",
+    "ends_before_window_end": false,
+    "first_day": "2021-09-27",
+    "last_day": "2025-11-19",
+    "n_days": 1511,
+    "span_yr": 4.145,
+    "frame": "IGS20 (NGL daily solutions, as published; plate motion included)",
+    "steps_removed": [
+     {
+      "date": "2024-12-05",
+      "events": [
+       "possible earthquake offset"
+      ],
+      "days_before": 1163,
+      "days_after": 350,
+      "method": "in the rate fit (OPERA VA1)",
+      "offset_mm": {
+       "e": -0.29,
+       "n": 2.1,
+       "u": 0.79
+      },
+      "offset_sigma_mm": {
+       "e": 0.13,
+       "n": 0.12,
+       "u": 0.38
+      }
+     }
+    ],
+    "steps_not_removed": [],
+    "earthquake_steps_removed": true,
+    "outliers_removed": 2,
+    "outlier_sigma": 5.0,
+    "robust_sigma_mm": {
+     "e": 1.398,
+     "n": 1.272,
+     "u": 4.058
+    },
+    "model": {
+     "name": "linear",
+     "hinges": [],
+     "local_half_days": null
+    },
+    "sigma_rule": "per day: the larger of the robust sigma of the residuals about the screening model over the window and the day's formal sigma (not divided by sqrt(n))",
+    "datum": "zero at the screening model's value on the first day kept",
+    "step_method": "rate_fit",
+    "step_rate_effect_mm_yr": {
+     "corrected": {
+      "e": -32.427,
+      "n": 13.669,
+      "u": -2.743
+     },
+     "plain": {
+      "e": -32.504,
+      "n": 14.222,
+      "u": -2.536
+     },
+     "change": {
+      "e": 0.077,
+      "n": -0.553,
+      "u": -0.207
+     }
+    },
+    "protocol_to_file_m": 2.6
+   },
+   "UCSF": {
+    "source": "ngl",
+    "source_url": "https://geodesy.unr.edu/gps_timeseries/IGS20/tenv3/IGS20/UCSF.tenv3",
+    "file": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A/gnss_cache/UCSF/UCSF.tenv3",
+    "sha256": "bb23e5673b4dc6519a42c5f0a62cf4d1b30c0f902335c85ed68fc6901389f735",
+    "fetched": "2026-12-02T17:24:18+00:00",
+    "fetch_note": "downloaded",
+    "first_epoch_in_file": "2007-12-22",
+    "last_epoch_in_file": "2026-11-14",
+    "ends_before_window_end": false,
+    "first_day": "2021-09-27",
+    "last_day": "2025-11-19",
+    "n_days": 1409,
+    "span_yr": 4.145,
+    "frame": "IGS20 (NGL daily solutions, as published; plate motion included)",
+    "steps_removed": [
+     {
+      "date": "2024-12-05",
+      "events": [
+       "possible earthquake offset"
+      ],
+      "days_before": 1096,
+      "days_after": 313,
+      "method": "in the rate fit (OPERA VA1)",
+      "offset_mm": {
+       "e": 0.18,
+       "n": 2.06,
+       "u": 1.32
+      },
+      "offset_sigma_mm": {
+       "e": 0.14,
+       "n": 0.13,
+       "u": 0.35
+      }
+     }
+    ],
+    "steps_not_removed": [],
+    "earthquake_steps_removed": true,
+    "outliers_removed": 0,
+    "outlier_sigma": 5.0,
+    "robust_sigma_mm": {
+     "e": 1.428,
+     "n": 1.326,
+     "u": 3.414
+    },
+    "model": {
+     "name": "linear",
+     "hinges": [],
+     "local_half_days": null
+    },
+    "sigma_rule": "per day: the larger of the robust sigma of the residuals about the screening model over the window and the day's formal sigma (not divided by sqrt(n))",
+    "datum": "zero at the screening model's value on the first day kept",
+    "step_method": "rate_fit",
+    "step_rate_effect_mm_yr": {
+     "corrected": {
+      "e": -33.234,
+      "n": 15.242,
+      "u": -2.327
+     },
+     "plain": {
+      "e": -33.185,
+      "n": 15.798,
+      "u": -1.97
+     },
+     "change": {
+      "e": -0.049,
+      "n": -0.556,
+      "u": -0.357
+     }
+    },
+    "protocol_to_file_m": 5.0
+   }
+  },
+  "not_loaded": {},
+  "cache_dir": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A/gnss_cache",
+  "daily_sigma": {
+   "CADY": {
+    "up": {
+     "robust_mm": 3.763,
+     "formal_mm": 3.26,
+     "used_mm": 3.763,
+     "range_mm": 22.578,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of CADY.tenv3)",
+     "used": "robust"
+    },
+    "los": {
+     "robust_mm": 3.409,
+     "formal_mm": 2.603,
+     "used_mm": 3.409,
+     "range_mm": 64.94,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of CADY.tenv3)",
+     "used": "robust"
+    }
+   },
+   "CCSF": {
+    "up": {
+     "robust_mm": 5.142,
+     "formal_mm": 4.141,
+     "used_mm": 5.142,
+     "range_mm": 22.493,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of CCSF.tenv3)",
+     "used": "robust"
+    },
+    "los": {
+     "robust_mm": 4.081,
+     "formal_mm": 3.286,
+     "used_mm": 4.081,
+     "range_mm": 67.792,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of CCSF.tenv3)",
+     "used": "robust"
+    }
+   },
+   "EBMD": {
+    "up": {
+     "robust_mm": 3.529,
+     "formal_mm": 2.731,
+     "used_mm": 3.529,
+     "range_mm": 16.141,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of EBMD.tenv3)",
+     "used": "robust"
+    },
+    "los": {
+     "robust_mm": 3.035,
+     "formal_mm": 2.147,
+     "used_mm": 3.035,
+     "range_mm": 67.402,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of EBMD.tenv3)",
+     "used": "robust"
+    }
+   },
+   "SBRB": {
+    "up": {
+     "robust_mm": 9.617,
+     "formal_mm": 6.215,
+     "used_mm": 9.617,
+     "range_mm": 37.984,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of SBRB.tenv3)",
+     "used": "robust"
+    },
+    "los": {
+     "robust_mm": 6.983,
+     "formal_mm": 4.884,
+     "used_mm": 6.983,
+     "range_mm": 43.83,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of SBRB.tenv3)",
+     "used": "robust"
+    }
+   },
+   "TIBB": {
+    "up": {
+     "robust_mm": 4.058,
+     "formal_mm": 3.778,
+     "used_mm": 4.058,
+     "range_mm": 19.188,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of TIBB.tenv3)",
+     "used": "robust"
+    },
+    "los": {
+     "robust_mm": 3.344,
+     "formal_mm": 2.986,
+     "used_mm": 3.344,
+     "range_mm": 64.622,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of TIBB.tenv3)",
+     "used": "robust"
+    }
+   },
+   "UCSF": {
+    "up": {
+     "robust_mm": 3.414,
+     "formal_mm": 2.801,
+     "used_mm": 3.414,
+     "range_mm": 17.798,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of UCSF.tenv3)",
+     "used": "robust"
+    },
+    "los": {
+     "robust_mm": 2.912,
+     "formal_mm": 2.228,
+     "used_mm": 2.912,
+     "range_mm": 66.49,
+     "rule": "robust",
+     "formal_source": "NGL formal sigma (tenv3 se/sn/su columns of UCSF.tenv3)",
+     "used": "robust"
+    }
+   }
+  },
+  "points_file": null,
+  "points_rules": null,
+  "step_check": {
+   "CADY": {
+    "method": "rate_fit",
+    "enu_change_mm_yr": {
+     "e": 0.045,
+     "n": -0.244,
+     "u": -2.057
+    },
+    "los_change_mm_yr": -1.614,
+    "flagged": true,
+    "flag_mm_yr": 1.0
+   },
+   "CCSF": {
+    "method": "rate_fit",
+    "enu_change_mm_yr": {
+     "e": -0.304,
+     "n": -0.597,
+     "u": -0.944
+    },
+    "los_change_mm_yr": -0.481,
+    "flagged": false,
+    "flag_mm_yr": 1.0
+   },
+   "EBMD": {
+    "method": "rate_fit",
+    "enu_change_mm_yr": {
+     "e": 5.936,
+     "n": -2.555,
+     "u": -0.751
+    },
+    "los_change_mm_yr": -4.02,
+    "flagged": true,
+    "flag_mm_yr": 1.0
+   },
+   "SBRB": {
+    "method": "rate_fit",
+    "enu_change_mm_yr": {
+     "e": 0.0,
+     "n": 0.0,
+     "u": 0.0
+    },
+    "los_change_mm_yr": 0.0,
+    "flagged": false,
+    "flag_mm_yr": 1.0
+   },
+   "TIBB": {
+    "method": "rate_fit",
+    "enu_change_mm_yr": {
+     "e": 0.077,
+     "n": -0.553,
+     "u": -0.207
+    },
+    "los_change_mm_yr": -0.148,
+    "flagged": false,
+    "flag_mm_yr": 1.0
+   },
+   "UCSF": {
+    "method": "rate_fit",
+    "enu_change_mm_yr": {
+     "e": -0.049,
+     "n": -0.556,
+     "u": -0.357
+    },
+    "los_change_mm_yr": -0.188,
+    "flagged": false,
+    "flag_mm_yr": 1.0
+   }
+  }
+ },
+ "sampling": {
+  "CADY": {
+   "0.4": {
+    "cells_within_radius": 141,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 23.0,
+    "los_vector_enu": [
+     -0.6105,
+     -0.1096,
+     0.7844
+    ],
+    "incidence_deg": 38.34,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.3": {
+    "cells_within_radius": 141,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 23.0,
+    "los_vector_enu": [
+     -0.6105,
+     -0.1096,
+     0.7844
+    ],
+    "incidence_deg": 38.34,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.5": {
+    "cells_within_radius": 141,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 23.0,
+    "los_vector_enu": [
+     -0.6105,
+     -0.1096,
+     0.7844
+    ],
+    "incidence_deg": 38.34,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.7": {
+    "cells_within_radius": 141,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 23.0,
+    "los_vector_enu": [
+     -0.6105,
+     -0.1096,
+     0.7844
+    ],
+    "incidence_deg": 38.34,
+    "stated_rate_sigma_mm_yr": 0.853
+   }
+  },
+  "CCSF": {
+   "0.4": {
+    "cells_within_radius": 144,
+    "reliable_cells": 144,
+    "dates_with_value": 144,
+    "median_cells_per_date": 144.0,
+    "median_independent_per_date": 26.0,
+    "los_vector_enu": [
+     -0.6183,
+     -0.1103,
+     0.7781
+    ],
+    "incidence_deg": 38.91,
+    "stated_rate_sigma_mm_yr": 1.265
+   },
+   "0.3": {
+    "cells_within_radius": 144,
+    "reliable_cells": 144,
+    "dates_with_value": 144,
+    "median_cells_per_date": 144.0,
+    "median_independent_per_date": 26.0,
+    "los_vector_enu": [
+     -0.6183,
+     -0.1103,
+     0.7781
+    ],
+    "incidence_deg": 38.91,
+    "stated_rate_sigma_mm_yr": 1.265
+   },
+   "0.5": {
+    "cells_within_radius": 144,
+    "reliable_cells": 144,
+    "dates_with_value": 144,
+    "median_cells_per_date": 144.0,
+    "median_independent_per_date": 26.0,
+    "los_vector_enu": [
+     -0.6183,
+     -0.1103,
+     0.7781
+    ],
+    "incidence_deg": 38.91,
+    "stated_rate_sigma_mm_yr": 1.265
+   },
+   "0.7": {
+    "cells_within_radius": 144,
+    "reliable_cells": 125,
+    "dates_with_value": 144,
+    "median_cells_per_date": 125.0,
+    "median_independent_per_date": 20.0,
+    "los_vector_enu": [
+     -0.6183,
+     -0.1103,
+     0.7781
+    ],
+    "incidence_deg": 38.91,
+    "stated_rate_sigma_mm_yr": 0.853
+   }
+  },
+  "EBMD": {
+   "0.4": {
+    "cells_within_radius": 143,
+    "reliable_cells": 143,
+    "dates_with_value": 144,
+    "median_cells_per_date": 143.0,
+    "median_independent_per_date": 27.0,
+    "los_vector_enu": [
+     -0.6275,
+     -0.111,
+     0.7706
+    ],
+    "incidence_deg": 39.59,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.3": {
+    "cells_within_radius": 143,
+    "reliable_cells": 143,
+    "dates_with_value": 144,
+    "median_cells_per_date": 143.0,
+    "median_independent_per_date": 27.0,
+    "los_vector_enu": [
+     -0.6275,
+     -0.111,
+     0.7706
+    ],
+    "incidence_deg": 39.59,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.5": {
+    "cells_within_radius": 143,
+    "reliable_cells": 143,
+    "dates_with_value": 144,
+    "median_cells_per_date": 143.0,
+    "median_independent_per_date": 27.0,
+    "los_vector_enu": [
+     -0.6275,
+     -0.111,
+     0.7706
+    ],
+    "incidence_deg": 39.59,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.7": {
+    "cells_within_radius": 143,
+    "reliable_cells": 136,
+    "dates_with_value": 144,
+    "median_cells_per_date": 136.0,
+    "median_independent_per_date": 24.0,
+    "los_vector_enu": [
+     -0.6275,
+     -0.111,
+     0.7706
+    ],
+    "incidence_deg": 39.59,
+    "stated_rate_sigma_mm_yr": 0.853
+   }
+  },
+  "SBRB": {
+   "0.4": {
+    "cells_within_radius": 141,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 25.0,
+    "los_vector_enu": [
+     -0.6166,
+     -0.1101,
+     0.7795
+    ],
+    "incidence_deg": 38.79,
+    "stated_rate_sigma_mm_yr": 1.265
+   },
+   "0.3": {
+    "cells_within_radius": 141,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 25.0,
+    "los_vector_enu": [
+     -0.6166,
+     -0.1101,
+     0.7795
+    ],
+    "incidence_deg": 38.79,
+    "stated_rate_sigma_mm_yr": 1.265
+   },
+   "0.5": {
+    "cells_within_radius": 141,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 25.0,
+    "los_vector_enu": [
+     -0.6166,
+     -0.1101,
+     0.7795
+    ],
+    "incidence_deg": 38.79,
+    "stated_rate_sigma_mm_yr": 1.265
+   },
+   "0.7": {
+    "cells_within_radius": 141,
+    "reliable_cells": 132,
+    "dates_with_value": 144,
+    "median_cells_per_date": 132.0,
+    "median_independent_per_date": 23.0,
+    "los_vector_enu": [
+     -0.6166,
+     -0.1101,
+     0.7795
+    ],
+    "incidence_deg": 38.79,
+    "stated_rate_sigma_mm_yr": 1.265
+   }
+  },
+  "TIBB": {
+   "0.4": {
+    "cells_within_radius": 144,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 27.0,
+    "los_vector_enu": [
+     -0.6172,
+     -0.1101,
+     0.779
+    ],
+    "incidence_deg": 38.83,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.3": {
+    "cells_within_radius": 144,
+    "reliable_cells": 141,
+    "dates_with_value": 144,
+    "median_cells_per_date": 141.0,
+    "median_independent_per_date": 27.0,
+    "los_vector_enu": [
+     -0.6172,
+     -0.1101,
+     0.779
+    ],
+    "incidence_deg": 38.83,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.5": {
+    "cells_within_radius": 144,
+    "reliable_cells": 137,
+    "dates_with_value": 144,
+    "median_cells_per_date": 137.0,
+    "median_independent_per_date": 26.0,
+    "los_vector_enu": [
+     -0.6172,
+     -0.1101,
+     0.779
+    ],
+    "incidence_deg": 38.83,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.7": {
+    "cells_within_radius": 144,
+    "reliable_cells": 115,
+    "dates_with_value": 144,
+    "median_cells_per_date": 115.0,
+    "median_independent_per_date": 20.0,
+    "los_vector_enu": [
+     -0.6172,
+     -0.1101,
+     0.779
+    ],
+    "incidence_deg": 38.83,
+    "stated_rate_sigma_mm_yr": 0.853
+   }
+  },
+  "UCSF": {
+   "0.4": {
+    "cells_within_radius": 142,
+    "reliable_cells": 142,
+    "dates_with_value": 144,
+    "median_cells_per_date": 142.0,
+    "median_independent_per_date": 24.0,
+    "los_vector_enu": [
+     -0.6145,
+     -0.1099,
+     0.7812
+    ],
+    "incidence_deg": 38.63,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.3": {
+    "cells_within_radius": 142,
+    "reliable_cells": 142,
+    "dates_with_value": 144,
+    "median_cells_per_date": 142.0,
+    "median_independent_per_date": 24.0,
+    "los_vector_enu": [
+     -0.6145,
+     -0.1099,
+     0.7812
+    ],
+    "incidence_deg": 38.63,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.5": {
+    "cells_within_radius": 142,
+    "reliable_cells": 142,
+    "dates_with_value": 144,
+    "median_cells_per_date": 142.0,
+    "median_independent_per_date": 24.0,
+    "los_vector_enu": [
+     -0.6145,
+     -0.1099,
+     0.7812
+    ],
+    "incidence_deg": 38.63,
+    "stated_rate_sigma_mm_yr": 0.853
+   },
+   "0.7": {
+    "cells_within_radius": 142,
+    "reliable_cells": 142,
+    "dates_with_value": 144,
+    "median_cells_per_date": 142.0,
+    "median_independent_per_date": 24.0,
+    "los_vector_enu": [
+     -0.6145,
+     -0.1099,
+     0.7812
+    ],
+    "incidence_deg": 38.63,
+    "stated_rate_sigma_mm_yr": 0.853
+   }
+  }
+ },
+ "coverage": {
+  "denominator": "imaged cells inside the AOI box (geometryRadar incidenceAngle footprint)",
+  "cells": 3298035,
+  "by_floor": {
+   "0.4": {
+    "share_reliable": 0.4633,
+    "per_date": {
+     "min": 0.4633,
+     "median": 0.4633,
+     "max": 0.4633
+    }
+   },
+   "0.3": {
+    "share_reliable": 0.4674,
+    "per_date": {
+     "min": 0.4674,
+     "median": 0.4674,
+     "max": 0.4674
+    }
+   },
+   "0.5": {
+    "share_reliable": 0.4396,
+    "per_date": {
+     "min": 0.4396,
+     "median": 0.4396,
+     "max": 0.4396
+    }
+   },
+   "0.7": {
+    "share_reliable": 0.3523,
+    "per_date": {
+     "min": 0.3523,
+     "median": 0.3523,
+     "max": 0.3523
+    }
+   }
+  }
+ },
+ "rows": {
+  "rate_rmse_dd": {
+   "what": "RMSE of station-pair double-difference LOS rates over all pairs of rate sites",
+   "grade": "pass",
+   "label": "pass",
+   "rule": {
+    "pass": "rmse <= 5 mm/yr (OPERA DISP-S1 requirement)",
+    "marginal": "rmse <= 10 mm/yr",
+    "fail": "rmse > 10 mm/yr"
+   },
+   "metrics": {
+    "rmse": 2.083415162727731,
+    "n": 6
+   },
+   "ci": {
+    "rmse": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9424,
+     "lo": 0.9520472248184919,
+     "hi": 3.014420377889403
+    }
+   },
+   "stats": {
+    "n": 6,
+    "bias": -1.611467222979143,
+    "rmse": 2.083415162727731,
+    "mae": 1.938131155063784,
+    "median_abs": 2.0424401680733437
+   },
+   "pairs": [
+    {
+     "pair": "CADY-CCSF",
+     "i": "CADY",
+     "j": "CCSF",
+     "epochs": 95,
+     "insar": {
+      "linear": -2.61
+     },
+     "gnss": {
+      "linear": -0.58
+     },
+     "error": {
+      "linear": -2.03
+     }
+    },
+    {
+     "pair": "CADY-SBRB",
+     "i": "CADY",
+     "j": "SBRB",
+     "epochs": 66,
+     "insar": {
+      "linear": -4.24
+     },
+     "gnss": {
+      "linear": -1.64
+     },
+     "error": {
+      "linear": -2.6
+     }
+    },
+    {
+     "pair": "CADY-UCSF",
+     "i": "CADY",
+     "j": "UCSF",
+     "epochs": 97,
+     "insar": {
+      "linear": -4.22
+     },
+     "gnss": {
+      "linear": -1.21
+     },
+     "error": {
+      "linear": -3.01
+     }
+    },
+    {
+     "pair": "CCSF-SBRB",
+     "i": "CCSF",
+     "j": "SBRB",
+     "epochs": 64,
+     "insar": {
+      "linear": 0.31
+     },
+     "gnss": {
+      "linear": -0.67
+     },
+     "error": {
+      "linear": 0.98
+     }
+    },
+    {
+     "pair": "CCSF-UCSF",
+     "i": "CCSF",
+     "j": "UCSF",
+     "epochs": 95,
+     "insar": {
+      "linear": -1.6
+     },
+     "gnss": {
+      "linear": -0.65
+     },
+     "error": {
+      "linear": -0.95
+     }
+    },
+    {
+     "pair": "SBRB-UCSF",
+     "i": "SBRB",
+     "j": "UCSF",
+     "epochs": 70,
+     "insar": {
+      "linear": -0.9
+     },
+     "gnss": {
+      "linear": 1.16
+     },
+     "error": {
+      "linear": -2.06
+     }
+    }
+   ]
+  },
+  "rate_bias_loo": {
+   "what": "mean of (InSAR - GNSS) LOS rates, gnss_absolute offset-only, leave-one-out, over the rate sites",
+   "grade": "pass",
+   "label": "pass",
+   "rule": {
+    "pass": "|bias| <= 2 mm/yr",
+    "marginal": "|bias| <= 5 mm/yr",
+    "fail": "|bias| > 5 mm/yr"
+   },
+   "metrics": {
+    "abs_bias": 0.1385256466562539,
+    "bias": -0.1385256466562539,
+    "n": 4
+   },
+   "ci": {
+    "bias": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 10000,
+     "lo": -1.9052709887636516,
+     "hi": 1.4924083361593823
+    }
+   },
+   "stats": {
+    "n": 4,
+    "bias": -0.1385256466562539,
+    "rmse": 1.7215926851957895,
+    "mae": 1.382331616038098,
+    "median_abs": 1.2465202567463365
+   }
+  },
+  "york_slope": {
+   "what": null,
+   "grade": "report_only",
+   "label": "reported, not graded",
+   "rule": "reported, not graded",
+   "metrics": {
+    "slope": 4.921853750855794,
+    "ci_includes_1": true
+   },
+   "ci": {
+    "slope": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9819,
+     "lo": -2.578140995951719,
+     "hi": 6.156445572307589
+    }
+   },
+   "fit": {
+    "slope": 4.921853750855794,
+    "intercept": -63.727879611337514,
+    "slope_se": 2.164423516702092,
+    "intercept_se": 35.260824533815494,
+    "mswd": 0.16312525774062914,
+    "n": 4
+   }
+  },
+  "rate_correlation": {
+   "what": null,
+   "grade": "report_only",
+   "label": "reported, not graded",
+   "rule": "reported, not graded",
+   "metrics": {
+    "r": 0.7422338959317064,
+    "r2": 0.5509111562699592,
+    "n": 4
+   },
+   "ci": {
+    "r": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9819,
+     "lo": -1.0,
+     "hi": 1.0
+    }
+   }
+  },
+  "series_rmse": {
+   "what": null,
+   "grade": "report_only",
+   "label": "reported, not graded",
+   "rule": "reported, not graded",
+   "metrics": {
+    "median_rmse": 6.312355547873807
+   },
+   "ci": {
+    "median_rmse": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 10000,
+     "lo": 4.978912167530395,
+     "hi": 6.992851159060144
+    }
+   },
+   "per_station": {
+    "CADY": 6.86,
+    "CCSF": 5.77,
+    "SBRB": 6.99,
+    "UCSF": 4.98
+   },
+   "per_station_grade": {
+    "CADY": "reported, not graded",
+    "CCSF": "reported, not graded",
+    "SBRB": "reported, not graded",
+    "UCSF": "reported, not graded"
+   }
+  },
+  "series_correlation": {
+   "what": null,
+   "grade": "report_only",
+   "label": "reported, not graded",
+   "rule": "reported, not graded",
+   "metrics": {
+    "r": 0.9759252776519818,
+    "n_qualifying": 3
+   },
+   "ci": {
+    "r": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 10000,
+     "lo": 0.9626992858694025,
+     "hi": 0.9902569699905271
+    }
+   },
+   "per_station": {
+    "CADY": 0.963,
+    "CCSF": 0.976,
+    "UCSF": 0.99
+   },
+   "not_qualifying": [
+    "SBRB"
+   ]
+  },
+  "uncertainty_calibration": {
+   "what": "as protocol_BR2.yaml: share of station rate errors (leave-one-out) inside 1.96 x sqrt(s_insar^2 + s_gnss^2), s_insar the cell's stated 1-sigma",
+   "grade": "fail",
+   "label": "fail",
+   "rule": {
+    "pass": ">= 90% inside",
+    "marginal": ">= 80% inside",
+    "fail": "< 80% inside"
+   },
+   "metrics": {
+    "share_inside": 0.5,
+    "n_outside": 2,
+    "n": 4
+   },
+   "rows": [
+    {
+     "station": "CADY",
+     "insar": 12.933,
+     "gnss": 15.597,
+     "error": -2.664,
+     "s_stated": 0.853,
+     "s_gnss": 0.367,
+     "limit": 1.82,
+     "inside": false
+    },
+    {
+     "station": "CCSF",
+     "insar": 16.558,
+     "gnss": 16.186,
+     "error": 0.372,
+     "s_stated": 1.265,
+     "s_gnss": 0.447,
+     "limit": 2.63,
+     "inside": true
+    },
+    {
+     "station": "SBRB",
+     "insar": 17.123,
+     "gnss": 17.501,
+     "error": -0.377,
+     "s_stated": 1.265,
+     "s_gnss": 2.074,
+     "limit": 4.762,
+     "inside": true
+    },
+    {
+     "station": "UCSF",
+     "insar": 18.92,
+     "gnss": 16.804,
+     "error": 2.116,
+     "s_stated": 0.853,
+     "s_gnss": 0.302,
+     "limit": 1.773,
+     "inside": false
+    }
+   ],
+   "rate_used": "primary",
+   "also_station_x_rate": {
+    "n": 4,
+    "inside": 2,
+    "share_inside": 0.5
+   }
+  },
+  "pair_share": {
+   "what": "share of station pairs (any distance) whose double-difference LOS rate error is within limit_mm_yr; kept beside VA1",
+   "grade": "report_only",
+   "label": "reported, not graded",
+   "rule": null,
+   "metrics": {
+    "share_pairs": 1.0,
+    "n": 6,
+    "n_inside": 6
+   },
+   "ci": {
+    "share_pairs": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9424,
+     "lo": 1.0,
+     "hi": 1.0
+    }
+   },
+   "limit_mm_yr": 5.0
+  },
+  "opera_va1": {
+   "what": "OPERA DISP-S1 VA1 as OPERA states it (the OPERA DISP-S1 paper, arXiv 2511.12051 v2, Sec. V-A): unique station pairs within 50 km, GNSS and InSAR LOS rate double differences, residuals binned by distance every 5 km; a bin meets the requirement when about 68% of its residuals fall below 5 mm/yr (fixed here as >= 0.68, strictly under 5); validation.opera_va1",
+   "grade": "pass",
+   "label": "pass",
+   "metrics": {
+    "n": 6,
+    "bins_failing": 0,
+    "pairs_beyond_km": 0
+   },
+   "bins": [
+    {
+     "km": [
+      0.0,
+      10.0
+     ],
+     "n": 6,
+     "under_limit": 6,
+     "share": 1.0,
+     "meets": true,
+     "pairs": [
+      "CADY-CCSF",
+      "CADY-SBRB",
+      "CADY-UCSF",
+      "CCSF-SBRB",
+      "CCSF-UCSF",
+      "SBRB-UCSF"
+     ]
+    }
+   ],
+   "rule": "pairs within 50 km; bins of 5 km; a bin passes when >= 68% of its residuals are under 5 mm/yr; a bin with fewer than 5 residuals is merged outwards"
+  },
+  "bridge": {
+   "what": "station pairs across land pieces (bridged_grading components): a wrong bridge fails here, by piece pair, never inside the within-piece rows",
+   "grade": "pass",
+   "label": "pass",
+   "why": "every piece pair meets the limit (3 piece pair(s))",
+   "rule": "pairs across land pieces within 50 km: per piece pair, >= 0.68 of the double-difference rate residuals under 5 mm/yr (OPERA VA1's limit; the bay rule, gridzip-lab FINDINGS-13 part K)",
+   "failing_pieces": [],
+   "pieces": {
+    "1": [
+     "CADY",
+     "CCSF",
+     "SBRB",
+     "UCSF"
+    ],
+    "2": [
+     "EBMD"
+    ],
+    "0": [
+     "TIBB"
+    ]
+   },
+   "pairs_beyond_km": 0,
+   "limit_mm_yr": 5.0,
+   "share": 0.68,
+   "metrics": {
+    "piece_pairs": 3,
+    "failing_pieces": []
+   },
+   "piece_pairs": [
+    {
+     "pieces": [
+      "0",
+      "1"
+     ],
+     "pairs": [
+      "CADY-TIBB",
+      "CCSF-TIBB",
+      "SBRB-TIBB",
+      "TIBB-UCSF"
+     ],
+     "km": [
+      18.7,
+      16.2,
+      22.8,
+      14.2
+     ],
+     "n": 4,
+     "under_limit": 4,
+     "share": 1.0,
+     "median_abs_mm_yr": 0.95,
+     "meets": true
+    },
+    {
+     "pieces": [
+      "0",
+      "2"
+     ],
+     "pairs": [
+      "EBMD-TIBB"
+     ],
+     "km": [
+      16.7
+     ],
+     "n": 1,
+     "under_limit": 1,
+     "share": 1.0,
+     "median_abs_mm_yr": 1.42,
+     "meets": true
+    },
+    {
+     "pieces": [
+      "1",
+      "2"
+     ],
+     "pairs": [
+      "CADY-EBMD",
+      "CCSF-EBMD",
+      "EBMD-SBRB",
+      "EBMD-UCSF"
+     ],
+     "km": [
+      21.7,
+      12.6,
+      18.1,
+      16.4
+     ],
+     "n": 4,
+     "under_limit": 4,
+     "share": 1.0,
+     "median_abs_mm_yr": 1.51,
+     "meets": true
+    }
+   ],
+   "in_verdict": true
+  },
+  "vertical_secondary": {
+   "what": "LOS/cos(incidence) rate against GNSS Up rate (labelled 'assumes vertical motion')",
+   "grade": "report_only",
+   "label": "reported, not graded",
+   "assumes_vertical": {
+    "rate_rmse_dd": {
+     "metrics": {
+      "rmse": 2.59412994568867,
+      "n": 6
+     },
+     "ci": {
+      "rmse": {
+       "resamples": 10000,
+       "seed": 20261130,
+       "n_ok": 9424,
+       "lo": 1.1345214709600548,
+       "hi": 3.689380702811082
+      }
+     }
+    },
+    "rate_bias_loo": {
+     "metrics": {
+      "abs_bias": 0.06594135676703283,
+      "bias": -0.06594135676703283,
+      "n": 4
+     },
+     "ci": {
+      "bias": {
+       "resamples": 10000,
+       "seed": 20261130,
+       "n_ok": 10000,
+       "lo": -2.371687762153911,
+       "hi": 1.9675032651262172
+      }
+     }
+    },
+    "york_slope": {
+     "metrics": {
+      "slope": 4.5173631535617185,
+      "ci_includes_1": true
+     },
+     "ci": {
+      "slope": {
+       "resamples": 10000,
+       "seed": 20261130,
+       "n_ok": 9819,
+       "lo": -3.4315572062537885,
+       "hi": 5.867410626848599
+      }
+     }
+    },
+    "rate_correlation": {
+     "metrics": {
+      "r": 0.8120018111428359,
+      "r2": 0.6593469412992456,
+      "n": 4
+     },
+     "ci": {
+      "r": {
+       "resamples": 10000,
+       "seed": 20261130,
+       "n_ok": 9819,
+       "lo": -1.0,
+       "hi": 1.0
+      }
+     }
+    },
+    "series_rmse": {
+     "metrics": {
+      "median_rmse": 8.060656944034587
+     },
+     "ci": {
+      "median_rmse": {
+       "resamples": 10000,
+       "seed": 20261130,
+       "n_ok": 10000,
+       "lo": 6.428427012546238,
+       "hi": 9.748314154216907
+      }
+     }
+    },
+    "series_correlation": {
+     "metrics": {
+      "r": null,
+      "n_qualifying": 0
+     },
+     "ci": {
+      "r": {
+       "lo": null,
+       "hi": null
+      }
+     }
+    },
+    "uncertainty_calibration": {
+     "metrics": {
+      "share_inside": 0.5,
+      "n_outside": 2,
+      "n": 4
+     },
+     "ci": null
+    },
+    "pair_share": {
+     "metrics": {
+      "share_pairs": 1.0,
+      "n": 6,
+      "n_inside": 6
+     },
+     "ci": {
+      "share_pairs": {
+       "resamples": 10000,
+       "seed": 20261130,
+       "n_ok": 9424,
+       "lo": 1.0,
+       "hi": 1.0
+      }
+     }
+    },
+    "opera_va1": {
+     "metrics": {
+      "n": 6,
+      "bins_failing": 0,
+      "pairs_beyond_km": 0
+     },
+     "ci": null
+    },
+    "bridge": {
+     "metrics": {
+      "piece_pairs": 3,
+      "failing_pieces": []
+     },
+     "ci": null
+    }
+   },
+   "note": "LOS / cos(incidence) against GNSS Up, labelled 'assumes vertical motion'"
+  },
+  "noise_benchmark": {
+   "what": "OPERA DISP-S1 VA2 as OPERA defines it (OPERA-Cal-Val/calval-DISP README: on negligibly deforming ground, deforming areas and cells of coherence <= 0.7 masked first): validate/noise_benchmark.py on the run's delivered LOS rate, cells with temporal coherence >= coherence_floor, outside deformation_mask, seed 20261130",
+   "grade": "pass",
+   "label": "pass",
+   "metrics": {
+    "worst_p68_mm_yr": 2.298,
+    "bins_tested": 8,
+    "bins_over": 0,
+    "cells": 1396120
+   },
+   "bins": [
+    {
+     "from_km": 0.1,
+     "to_km": 0.2,
+     "pairs": 50000,
+     "median_distance_km": 0.14,
+     "residual_p68_mm_yr": 1.288,
+     "residual_median_mm_yr": 0.799,
+     "residual_rms_mm_yr": 2.821,
+     "share_within_requirement": 0.9619,
+     "reading": "meets"
+    },
+    {
+     "from_km": 0.2,
+     "to_km": 0.5,
+     "pairs": 50000,
+     "median_distance_km": 0.315,
+     "residual_p68_mm_yr": 1.364,
+     "residual_median_mm_yr": 0.848,
+     "residual_rms_mm_yr": 4.223,
+     "share_within_requirement": 0.9532,
+     "reading": "meets"
+    },
+    {
+     "from_km": 0.5,
+     "to_km": 1.0,
+     "pairs": 50000,
+     "median_distance_km": 0.704,
+     "residual_p68_mm_yr": 1.442,
+     "residual_median_mm_yr": 0.898,
+     "residual_rms_mm_yr": 8.488,
+     "share_within_requirement": 0.9416,
+     "reading": "meets"
+    },
+    {
+     "from_km": 1.0,
+     "to_km": 2.0,
+     "pairs": 50000,
+     "median_distance_km": 1.393,
+     "residual_p68_mm_yr": 1.542,
+     "residual_median_mm_yr": 0.952,
+     "residual_rms_mm_yr": 9.911,
+     "share_within_requirement": 0.9314,
+     "reading": "meets"
+    },
+    {
+     "from_km": 2.0,
+     "to_km": 5.0,
+     "pairs": 50000,
+     "median_distance_km": 2.995,
+     "residual_p68_mm_yr": 1.699,
+     "residual_median_mm_yr": 1.033,
+     "residual_rms_mm_yr": 10.824,
+     "share_within_requirement": 0.9153,
+     "reading": "meets"
+    },
+    {
+     "from_km": 5.0,
+     "to_km": 10.0,
+     "pairs": 49501,
+     "median_distance_km": 6.593,
+     "residual_p68_mm_yr": 1.963,
+     "residual_median_mm_yr": 1.193,
+     "residual_rms_mm_yr": 20.28,
+     "share_within_requirement": 0.8926,
+     "reading": "meets"
+    },
+    {
+     "from_km": 10.0,
+     "to_km": 20.0,
+     "pairs": 24927,
+     "median_distance_km": 13.963,
+     "residual_p68_mm_yr": 2.107,
+     "residual_median_mm_yr": 1.319,
+     "residual_rms_mm_yr": 26.125,
+     "share_within_requirement": 0.8896,
+     "reading": "meets"
+    },
+    {
+     "from_km": 20.0,
+     "to_km": 50.0,
+     "pairs": 6103,
+     "median_distance_km": 23.274,
+     "residual_p68_mm_yr": 2.298,
+     "residual_median_mm_yr": 1.438,
+     "residual_rms_mm_yr": 13.466,
+     "share_within_requirement": 0.8891,
+     "reading": "meets"
+    }
+   ],
+   "tested_km": [
+    0.1,
+    50.0
+   ],
+   "ground_used": [
+    "1 --exclude file(s), no buffer",
+    "cells with temporal coherence >= 0.7 (the protocol's floor; the product delivers from 0.4). OPERA VA2 uses average interferometric coherence; this run has temporal coherence only, which stands in for it"
+   ],
+   "seed": 20261130,
+   "file": "/home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A/noise_benchmark.json",
+   "coherence_floor": 0.7,
+   "deformation_mask": "$INSAR_PIPELINE/review_2026-12-01/sanfrancisco_deformation.geojson",
+   "rule": {
+    "pass": "the 68th percentile of pair differences is <= 5 mm/yr in every testable bin, and the bins 0.1 to 10 km are all testable",
+    "fail": "any testable bin over 5 mm/yr",
+    "untestable": "no bin fails and a bin ending at or under 10 km has fewer than 1000 pairs"
+   }
+  }
+ },
+ "sensitivity": {
+  "0.3": {
+   "rate_rmse_dd": {
+    "what": "RMSE of station-pair double-difference LOS rates over all pairs of rate sites",
+    "grade": "pass",
+    "label": "pass",
+    "rule": {
+     "pass": "rmse <= 5 mm/yr (OPERA DISP-S1 requirement)",
+     "marginal": "rmse <= 10 mm/yr",
+     "fail": "rmse > 10 mm/yr"
+    },
+    "metrics": {
+     "rmse": 2.083415162727731,
+     "n": 6
+    },
+    "ci": {
+     "rmse": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9424,
+      "lo": 0.9520472248184919,
+      "hi": 3.014420377889403
+     }
+    },
+    "stats": {
+     "n": 6,
+     "bias": -1.611467222979143,
+     "rmse": 2.083415162727731,
+     "mae": 1.938131155063784,
+     "median_abs": 2.0424401680733437
+    },
+    "pairs": [
+     {
+      "pair": "CADY-CCSF",
+      "i": "CADY",
+      "j": "CCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -2.61
+      },
+      "gnss": {
+       "linear": -0.58
+      },
+      "error": {
+       "linear": -2.03
+      }
+     },
+     {
+      "pair": "CADY-SBRB",
+      "i": "CADY",
+      "j": "SBRB",
+      "epochs": 66,
+      "insar": {
+       "linear": -4.24
+      },
+      "gnss": {
+       "linear": -1.64
+      },
+      "error": {
+       "linear": -2.6
+      }
+     },
+     {
+      "pair": "CADY-UCSF",
+      "i": "CADY",
+      "j": "UCSF",
+      "epochs": 97,
+      "insar": {
+       "linear": -4.22
+      },
+      "gnss": {
+       "linear": -1.21
+      },
+      "error": {
+       "linear": -3.01
+      }
+     },
+     {
+      "pair": "CCSF-SBRB",
+      "i": "CCSF",
+      "j": "SBRB",
+      "epochs": 64,
+      "insar": {
+       "linear": 0.31
+      },
+      "gnss": {
+       "linear": -0.67
+      },
+      "error": {
+       "linear": 0.98
+      }
+     },
+     {
+      "pair": "CCSF-UCSF",
+      "i": "CCSF",
+      "j": "UCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -1.6
+      },
+      "gnss": {
+       "linear": -0.65
+      },
+      "error": {
+       "linear": -0.95
+      }
+     },
+     {
+      "pair": "SBRB-UCSF",
+      "i": "SBRB",
+      "j": "UCSF",
+      "epochs": 70,
+      "insar": {
+       "linear": -0.9
+      },
+      "gnss": {
+       "linear": 1.16
+      },
+      "error": {
+       "linear": -2.06
+      }
+     }
+    ]
+   },
+   "rate_bias_loo": {
+    "what": "mean of (InSAR - GNSS) LOS rates, gnss_absolute offset-only, leave-one-out, over the rate sites",
+    "grade": "pass",
+    "label": "pass",
+    "rule": {
+     "pass": "|bias| <= 2 mm/yr",
+     "marginal": "|bias| <= 5 mm/yr",
+     "fail": "|bias| > 5 mm/yr"
+    },
+    "metrics": {
+     "abs_bias": 0.1385256466562539,
+     "bias": -0.1385256466562539,
+     "n": 4
+    },
+    "ci": {
+     "bias": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": -1.9052709887636516,
+      "hi": 1.4924083361593823
+     }
+    },
+    "stats": {
+     "n": 4,
+     "bias": -0.1385256466562539,
+     "rmse": 1.7215926851957895,
+     "mae": 1.382331616038098,
+     "median_abs": 1.2465202567463365
+    }
+   },
+   "york_slope": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "slope": 4.921853750855794,
+     "ci_includes_1": true
+    },
+    "ci": {
+     "slope": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9819,
+      "lo": -2.578140995951719,
+      "hi": 6.156445572307589
+     }
+    },
+    "fit": {
+     "slope": 4.921853750855794,
+     "intercept": -63.727879611337514,
+     "slope_se": 2.164423516702092,
+     "intercept_se": 35.260824533815494,
+     "mswd": 0.16312525774062914,
+     "n": 4
+    }
+   },
+   "rate_correlation": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "r": 0.7422338959317064,
+     "r2": 0.5509111562699592,
+     "n": 4
+    },
+    "ci": {
+     "r": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9819,
+      "lo": -1.0,
+      "hi": 1.0
+     }
+    }
+   },
+   "series_rmse": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "median_rmse": 6.312355547873807
+    },
+    "ci": {
+     "median_rmse": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": 4.978912167530395,
+      "hi": 6.992851159060144
+     }
+    },
+    "per_station": {
+     "CADY": 6.86,
+     "CCSF": 5.77,
+     "SBRB": 6.99,
+     "UCSF": 4.98
+    },
+    "per_station_grade": {
+     "CADY": "reported, not graded",
+     "CCSF": "reported, not graded",
+     "SBRB": "reported, not graded",
+     "UCSF": "reported, not graded"
+    }
+   },
+   "series_correlation": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "r": 0.9759252776519818,
+     "n_qualifying": 3
+    },
+    "ci": {
+     "r": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": 0.9626992858694025,
+      "hi": 0.9902569699905271
+     }
+    },
+    "per_station": {
+     "CADY": 0.963,
+     "CCSF": 0.976,
+     "UCSF": 0.99
+    },
+    "not_qualifying": [
+     "SBRB"
+    ]
+   },
+   "uncertainty_calibration": {
+    "what": "as protocol_BR2.yaml: share of station rate errors (leave-one-out) inside 1.96 x sqrt(s_insar^2 + s_gnss^2), s_insar the cell's stated 1-sigma",
+    "grade": "fail",
+    "label": "fail",
+    "rule": {
+     "pass": ">= 90% inside",
+     "marginal": ">= 80% inside",
+     "fail": "< 80% inside"
+    },
+    "metrics": {
+     "share_inside": 0.5,
+     "n_outside": 2,
+     "n": 4
+    },
+    "rows": [
+     {
+      "station": "CADY",
+      "insar": 12.933,
+      "gnss": 15.597,
+      "error": -2.664,
+      "s_stated": 0.853,
+      "s_gnss": 0.367,
+      "limit": 1.82,
+      "inside": false
+     },
+     {
+      "station": "CCSF",
+      "insar": 16.558,
+      "gnss": 16.186,
+      "error": 0.372,
+      "s_stated": 1.265,
+      "s_gnss": 0.447,
+      "limit": 2.63,
+      "inside": true
+     },
+     {
+      "station": "SBRB",
+      "insar": 17.123,
+      "gnss": 17.501,
+      "error": -0.377,
+      "s_stated": 1.265,
+      "s_gnss": 2.074,
+      "limit": 4.762,
+      "inside": true
+     },
+     {
+      "station": "UCSF",
+      "insar": 18.92,
+      "gnss": 16.804,
+      "error": 2.116,
+      "s_stated": 0.853,
+      "s_gnss": 0.302,
+      "limit": 1.773,
+      "inside": false
+     }
+    ],
+    "rate_used": "primary",
+    "also_station_x_rate": {
+     "n": 4,
+     "inside": 2,
+     "share_inside": 0.5
+    }
+   },
+   "pair_share": {
+    "what": "share of station pairs (any distance) whose double-difference LOS rate error is within limit_mm_yr; kept beside VA1",
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": null,
+    "metrics": {
+     "share_pairs": 1.0,
+     "n": 6,
+     "n_inside": 6
+    },
+    "ci": {
+     "share_pairs": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9424,
+      "lo": 1.0,
+      "hi": 1.0
+     }
+    },
+    "limit_mm_yr": 5.0
+   },
+   "opera_va1": {
+    "what": "OPERA DISP-S1 VA1 as OPERA states it (the OPERA DISP-S1 paper, arXiv 2511.12051 v2, Sec. V-A): unique station pairs within 50 km, GNSS and InSAR LOS rate double differences, residuals binned by distance every 5 km; a bin meets the requirement when about 68% of its residuals fall below 5 mm/yr (fixed here as >= 0.68, strictly under 5); validation.opera_va1",
+    "grade": "pass",
+    "label": "pass",
+    "metrics": {
+     "n": 6,
+     "bins_failing": 0,
+     "pairs_beyond_km": 0
+    },
+    "bins": [
+     {
+      "km": [
+       0.0,
+       10.0
+      ],
+      "n": 6,
+      "under_limit": 6,
+      "share": 1.0,
+      "meets": true,
+      "pairs": [
+       "CADY-CCSF",
+       "CADY-SBRB",
+       "CADY-UCSF",
+       "CCSF-SBRB",
+       "CCSF-UCSF",
+       "SBRB-UCSF"
+      ]
+     }
+    ],
+    "rule": "pairs within 50 km; bins of 5 km; a bin passes when >= 68% of its residuals are under 5 mm/yr; a bin with fewer than 5 residuals is merged outwards"
+   },
+   "bridge": {
+    "what": "station pairs across land pieces (bridged_grading components): a wrong bridge fails here, by piece pair, never inside the within-piece rows",
+    "grade": "pass",
+    "label": "pass",
+    "why": "every piece pair meets the limit (3 piece pair(s))",
+    "rule": "pairs across land pieces within 50 km: per piece pair, >= 0.68 of the double-difference rate residuals under 5 mm/yr (OPERA VA1's limit; the bay rule, gridzip-lab FINDINGS-13 part K)",
+    "failing_pieces": [],
+    "pieces": {
+     "1": [
+      "CADY",
+      "CCSF",
+      "SBRB",
+      "UCSF"
+     ],
+     "2": [
+      "EBMD"
+     ],
+     "0": [
+      "TIBB"
+     ]
+    },
+    "pairs_beyond_km": 0,
+    "limit_mm_yr": 5.0,
+    "share": 0.68,
+    "metrics": {
+     "piece_pairs": 3,
+     "failing_pieces": []
+    },
+    "piece_pairs": [
+     {
+      "pieces": [
+       "0",
+       "1"
+      ],
+      "pairs": [
+       "CADY-TIBB",
+       "CCSF-TIBB",
+       "SBRB-TIBB",
+       "TIBB-UCSF"
+      ],
+      "km": [
+       18.7,
+       16.2,
+       22.8,
+       14.2
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 0.95,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "0",
+       "2"
+      ],
+      "pairs": [
+       "EBMD-TIBB"
+      ],
+      "km": [
+       16.7
+      ],
+      "n": 1,
+      "under_limit": 1,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.42,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "1",
+       "2"
+      ],
+      "pairs": [
+       "CADY-EBMD",
+       "CCSF-EBMD",
+       "EBMD-SBRB",
+       "EBMD-UCSF"
+      ],
+      "km": [
+       21.7,
+       12.6,
+       18.1,
+       16.4
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.51,
+      "meets": true
+     }
+    ],
+    "in_verdict": true
+   }
+  },
+  "0.5": {
+   "rate_rmse_dd": {
+    "what": "RMSE of station-pair double-difference LOS rates over all pairs of rate sites",
+    "grade": "pass",
+    "label": "pass",
+    "rule": {
+     "pass": "rmse <= 5 mm/yr (OPERA DISP-S1 requirement)",
+     "marginal": "rmse <= 10 mm/yr",
+     "fail": "rmse > 10 mm/yr"
+    },
+    "metrics": {
+     "rmse": 2.083415162727731,
+     "n": 6
+    },
+    "ci": {
+     "rmse": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9424,
+      "lo": 0.9520472248184919,
+      "hi": 3.014420377889403
+     }
+    },
+    "stats": {
+     "n": 6,
+     "bias": -1.611467222979143,
+     "rmse": 2.083415162727731,
+     "mae": 1.938131155063784,
+     "median_abs": 2.0424401680733437
+    },
+    "pairs": [
+     {
+      "pair": "CADY-CCSF",
+      "i": "CADY",
+      "j": "CCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -2.61
+      },
+      "gnss": {
+       "linear": -0.58
+      },
+      "error": {
+       "linear": -2.03
+      }
+     },
+     {
+      "pair": "CADY-SBRB",
+      "i": "CADY",
+      "j": "SBRB",
+      "epochs": 66,
+      "insar": {
+       "linear": -4.24
+      },
+      "gnss": {
+       "linear": -1.64
+      },
+      "error": {
+       "linear": -2.6
+      }
+     },
+     {
+      "pair": "CADY-UCSF",
+      "i": "CADY",
+      "j": "UCSF",
+      "epochs": 97,
+      "insar": {
+       "linear": -4.22
+      },
+      "gnss": {
+       "linear": -1.21
+      },
+      "error": {
+       "linear": -3.01
+      }
+     },
+     {
+      "pair": "CCSF-SBRB",
+      "i": "CCSF",
+      "j": "SBRB",
+      "epochs": 64,
+      "insar": {
+       "linear": 0.31
+      },
+      "gnss": {
+       "linear": -0.67
+      },
+      "error": {
+       "linear": 0.98
+      }
+     },
+     {
+      "pair": "CCSF-UCSF",
+      "i": "CCSF",
+      "j": "UCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -1.6
+      },
+      "gnss": {
+       "linear": -0.65
+      },
+      "error": {
+       "linear": -0.95
+      }
+     },
+     {
+      "pair": "SBRB-UCSF",
+      "i": "SBRB",
+      "j": "UCSF",
+      "epochs": 70,
+      "insar": {
+       "linear": -0.9
+      },
+      "gnss": {
+       "linear": 1.16
+      },
+      "error": {
+       "linear": -2.06
+      }
+     }
+    ]
+   },
+   "rate_bias_loo": {
+    "what": "mean of (InSAR - GNSS) LOS rates, gnss_absolute offset-only, leave-one-out, over the rate sites",
+    "grade": "pass",
+    "label": "pass",
+    "rule": {
+     "pass": "|bias| <= 2 mm/yr",
+     "marginal": "|bias| <= 5 mm/yr",
+     "fail": "|bias| > 5 mm/yr"
+    },
+    "metrics": {
+     "abs_bias": 0.1385256466562539,
+     "bias": -0.1385256466562539,
+     "n": 4
+    },
+    "ci": {
+     "bias": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": -1.9052709887636516,
+      "hi": 1.4924083361593823
+     }
+    },
+    "stats": {
+     "n": 4,
+     "bias": -0.1385256466562539,
+     "rmse": 1.7215926851957895,
+     "mae": 1.382331616038098,
+     "median_abs": 1.2465202567463365
+    }
+   },
+   "york_slope": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "slope": 4.921853750855794,
+     "ci_includes_1": true
+    },
+    "ci": {
+     "slope": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9819,
+      "lo": -2.578140995951719,
+      "hi": 6.156445572307589
+     }
+    },
+    "fit": {
+     "slope": 4.921853750855794,
+     "intercept": -63.727879611337514,
+     "slope_se": 2.164423516702092,
+     "intercept_se": 35.260824533815494,
+     "mswd": 0.16312525774062914,
+     "n": 4
+    }
+   },
+   "rate_correlation": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "r": 0.7422338959317064,
+     "r2": 0.5509111562699592,
+     "n": 4
+    },
+    "ci": {
+     "r": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9819,
+      "lo": -1.0,
+      "hi": 1.0
+     }
+    }
+   },
+   "series_rmse": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "median_rmse": 6.312355547873807
+    },
+    "ci": {
+     "median_rmse": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": 4.978912167530395,
+      "hi": 6.992851159060144
+     }
+    },
+    "per_station": {
+     "CADY": 6.86,
+     "CCSF": 5.77,
+     "SBRB": 6.99,
+     "UCSF": 4.98
+    },
+    "per_station_grade": {
+     "CADY": "reported, not graded",
+     "CCSF": "reported, not graded",
+     "SBRB": "reported, not graded",
+     "UCSF": "reported, not graded"
+    }
+   },
+   "series_correlation": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "r": 0.9759252776519818,
+     "n_qualifying": 3
+    },
+    "ci": {
+     "r": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": 0.9626992858694025,
+      "hi": 0.9902569699905271
+     }
+    },
+    "per_station": {
+     "CADY": 0.963,
+     "CCSF": 0.976,
+     "UCSF": 0.99
+    },
+    "not_qualifying": [
+     "SBRB"
+    ]
+   },
+   "uncertainty_calibration": {
+    "what": "as protocol_BR2.yaml: share of station rate errors (leave-one-out) inside 1.96 x sqrt(s_insar^2 + s_gnss^2), s_insar the cell's stated 1-sigma",
+    "grade": "fail",
+    "label": "fail",
+    "rule": {
+     "pass": ">= 90% inside",
+     "marginal": ">= 80% inside",
+     "fail": "< 80% inside"
+    },
+    "metrics": {
+     "share_inside": 0.5,
+     "n_outside": 2,
+     "n": 4
+    },
+    "rows": [
+     {
+      "station": "CADY",
+      "insar": 12.933,
+      "gnss": 15.597,
+      "error": -2.664,
+      "s_stated": 0.853,
+      "s_gnss": 0.367,
+      "limit": 1.82,
+      "inside": false
+     },
+     {
+      "station": "CCSF",
+      "insar": 16.558,
+      "gnss": 16.186,
+      "error": 0.372,
+      "s_stated": 1.265,
+      "s_gnss": 0.447,
+      "limit": 2.63,
+      "inside": true
+     },
+     {
+      "station": "SBRB",
+      "insar": 17.123,
+      "gnss": 17.501,
+      "error": -0.377,
+      "s_stated": 1.265,
+      "s_gnss": 2.074,
+      "limit": 4.762,
+      "inside": true
+     },
+     {
+      "station": "UCSF",
+      "insar": 18.92,
+      "gnss": 16.804,
+      "error": 2.116,
+      "s_stated": 0.853,
+      "s_gnss": 0.302,
+      "limit": 1.773,
+      "inside": false
+     }
+    ],
+    "rate_used": "primary",
+    "also_station_x_rate": {
+     "n": 4,
+     "inside": 2,
+     "share_inside": 0.5
+    }
+   },
+   "pair_share": {
+    "what": "share of station pairs (any distance) whose double-difference LOS rate error is within limit_mm_yr; kept beside VA1",
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": null,
+    "metrics": {
+     "share_pairs": 1.0,
+     "n": 6,
+     "n_inside": 6
+    },
+    "ci": {
+     "share_pairs": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9424,
+      "lo": 1.0,
+      "hi": 1.0
+     }
+    },
+    "limit_mm_yr": 5.0
+   },
+   "opera_va1": {
+    "what": "OPERA DISP-S1 VA1 as OPERA states it (the OPERA DISP-S1 paper, arXiv 2511.12051 v2, Sec. V-A): unique station pairs within 50 km, GNSS and InSAR LOS rate double differences, residuals binned by distance every 5 km; a bin meets the requirement when about 68% of its residuals fall below 5 mm/yr (fixed here as >= 0.68, strictly under 5); validation.opera_va1",
+    "grade": "pass",
+    "label": "pass",
+    "metrics": {
+     "n": 6,
+     "bins_failing": 0,
+     "pairs_beyond_km": 0
+    },
+    "bins": [
+     {
+      "km": [
+       0.0,
+       10.0
+      ],
+      "n": 6,
+      "under_limit": 6,
+      "share": 1.0,
+      "meets": true,
+      "pairs": [
+       "CADY-CCSF",
+       "CADY-SBRB",
+       "CADY-UCSF",
+       "CCSF-SBRB",
+       "CCSF-UCSF",
+       "SBRB-UCSF"
+      ]
+     }
+    ],
+    "rule": "pairs within 50 km; bins of 5 km; a bin passes when >= 68% of its residuals are under 5 mm/yr; a bin with fewer than 5 residuals is merged outwards"
+   },
+   "bridge": {
+    "what": "station pairs across land pieces (bridged_grading components): a wrong bridge fails here, by piece pair, never inside the within-piece rows",
+    "grade": "pass",
+    "label": "pass",
+    "why": "every piece pair meets the limit (3 piece pair(s))",
+    "rule": "pairs across land pieces within 50 km: per piece pair, >= 0.68 of the double-difference rate residuals under 5 mm/yr (OPERA VA1's limit; the bay rule, gridzip-lab FINDINGS-13 part K)",
+    "failing_pieces": [],
+    "pieces": {
+     "1": [
+      "CADY",
+      "CCSF",
+      "SBRB",
+      "UCSF"
+     ],
+     "2": [
+      "EBMD"
+     ],
+     "0": [
+      "TIBB"
+     ]
+    },
+    "pairs_beyond_km": 0,
+    "limit_mm_yr": 5.0,
+    "share": 0.68,
+    "metrics": {
+     "piece_pairs": 3,
+     "failing_pieces": []
+    },
+    "piece_pairs": [
+     {
+      "pieces": [
+       "0",
+       "1"
+      ],
+      "pairs": [
+       "CADY-TIBB",
+       "CCSF-TIBB",
+       "SBRB-TIBB",
+       "TIBB-UCSF"
+      ],
+      "km": [
+       18.7,
+       16.2,
+       22.8,
+       14.2
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 0.95,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "0",
+       "2"
+      ],
+      "pairs": [
+       "EBMD-TIBB"
+      ],
+      "km": [
+       16.7
+      ],
+      "n": 1,
+      "under_limit": 1,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.47,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "1",
+       "2"
+      ],
+      "pairs": [
+       "CADY-EBMD",
+       "CCSF-EBMD",
+       "EBMD-SBRB",
+       "EBMD-UCSF"
+      ],
+      "km": [
+       21.7,
+       12.6,
+       18.1,
+       16.4
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.51,
+      "meets": true
+     }
+    ],
+    "in_verdict": true
+   }
+  },
+  "0.7": {
+   "rate_rmse_dd": {
+    "what": "RMSE of station-pair double-difference LOS rates over all pairs of rate sites",
+    "grade": "pass",
+    "label": "pass",
+    "rule": {
+     "pass": "rmse <= 5 mm/yr (OPERA DISP-S1 requirement)",
+     "marginal": "rmse <= 10 mm/yr",
+     "fail": "rmse > 10 mm/yr"
+    },
+    "metrics": {
+     "rmse": 2.1140757083655966,
+     "n": 6
+    },
+    "ci": {
+     "rmse": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9424,
+      "lo": 0.9532729550050227,
+      "hi": 3.014420377889403
+     }
+    },
+    "stats": {
+     "n": 6,
+     "bias": -1.5460605413399628,
+     "rmse": 2.1140757083655966,
+     "mae": 2.003458693529263,
+     "median_abs": 2.172645516627925
+    },
+    "pairs": [
+     {
+      "pair": "CADY-CCSF",
+      "i": "CADY",
+      "j": "CCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -2.61
+      },
+      "gnss": {
+       "linear": -0.58
+      },
+      "error": {
+       "linear": -2.03
+      }
+     },
+     {
+      "pair": "CADY-SBRB",
+      "i": "CADY",
+      "j": "SBRB",
+      "epochs": 66,
+      "insar": {
+       "linear": -3.98
+      },
+      "gnss": {
+       "linear": -1.64
+      },
+      "error": {
+       "linear": -2.34
+      }
+     },
+     {
+      "pair": "CADY-UCSF",
+      "i": "CADY",
+      "j": "UCSF",
+      "epochs": 97,
+      "insar": {
+       "linear": -4.22
+      },
+      "gnss": {
+       "linear": -1.21
+      },
+      "error": {
+       "linear": -3.01
+      }
+     },
+     {
+      "pair": "CCSF-SBRB",
+      "i": "CCSF",
+      "j": "SBRB",
+      "epochs": 64,
+      "insar": {
+       "linear": 0.71
+      },
+      "gnss": {
+       "linear": -0.67
+      },
+      "error": {
+       "linear": 1.37
+      }
+     },
+     {
+      "pair": "CCSF-UCSF",
+      "i": "CCSF",
+      "j": "UCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -1.6
+      },
+      "gnss": {
+       "linear": -0.65
+      },
+      "error": {
+       "linear": -0.95
+      }
+     },
+     {
+      "pair": "SBRB-UCSF",
+      "i": "SBRB",
+      "j": "UCSF",
+      "epochs": 70,
+      "insar": {
+       "linear": -1.16
+      },
+      "gnss": {
+       "linear": 1.16
+      },
+      "error": {
+       "linear": -2.32
+      }
+     }
+    ]
+   },
+   "rate_bias_loo": {
+    "what": "mean of (InSAR - GNSS) LOS rates, gnss_absolute offset-only, leave-one-out, over the rate sites",
+    "grade": "pass",
+    "label": "pass",
+    "rule": {
+     "pass": "|bias| <= 2 mm/yr",
+     "marginal": "|bias| <= 5 mm/yr",
+     "fail": "|bias| > 5 mm/yr"
+    },
+    "metrics": {
+     "abs_bias": 0.20820187894403874,
+     "bias": -0.20820187894403874,
+     "n": 4
+    },
+    "ci": {
+     "bias": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": -1.899554814387033,
+      "hi": 1.4236970290308433
+     }
+    },
+    "stats": {
+     "n": 4,
+     "bias": -0.20820187894403874,
+     "rmse": 1.7437538519784321,
+     "mae": 1.4571119157913448,
+     "median_abs": 1.3976578883232325
+    }
+   },
+   "york_slope": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "slope": 4.941921251206213,
+     "ci_includes_1": true
+    },
+    "ci": {
+     "slope": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9819,
+      "lo": -3.01174842302849,
+      "hi": 6.151089107093864
+     }
+    },
+    "fit": {
+     "slope": 4.941921251206213,
+     "intercept": -64.03297991252904,
+     "slope_se": 2.1786180472666086,
+     "intercept_se": 35.49189607799913,
+     "mswd": 0.18270123359216084,
+     "n": 4
+    }
+   },
+   "rate_correlation": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "r": 0.7014869179827817,
+     "r2": 0.49208389610098197,
+     "n": 4
+    },
+    "ci": {
+     "r": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9819,
+      "lo": -1.0,
+      "hi": 1.0
+     }
+    }
+   },
+   "series_rmse": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "median_rmse": 6.342990495262805
+    },
+    "ci": {
+     "median_rmse": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": 4.981922373844817,
+      "hi": 7.0727947763013095
+     }
+    },
+    "per_station": {
+     "CADY": 6.87,
+     "CCSF": 5.81,
+     "SBRB": 7.07,
+     "UCSF": 4.98
+    },
+    "per_station_grade": {
+     "CADY": "reported, not graded",
+     "CCSF": "reported, not graded",
+     "SBRB": "reported, not graded",
+     "UCSF": "reported, not graded"
+    }
+   },
+   "series_correlation": {
+    "what": null,
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": "reported, not graded",
+    "metrics": {
+     "r": 0.9755913826205868,
+     "n_qualifying": 3
+    },
+    "ci": {
+     "r": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 10000,
+      "lo": 0.9624469792624171,
+      "hi": 0.9902515857221577
+     }
+    },
+    "per_station": {
+     "CADY": 0.962,
+     "CCSF": 0.976,
+     "UCSF": 0.99
+    },
+    "not_qualifying": [
+     "SBRB"
+    ]
+   },
+   "uncertainty_calibration": {
+    "what": "as protocol_BR2.yaml: share of station rate errors (leave-one-out) inside 1.96 x sqrt(s_insar^2 + s_gnss^2), s_insar the cell's stated 1-sigma",
+    "grade": "fail",
+    "label": "fail",
+    "rule": {
+     "pass": ">= 90% inside",
+     "marginal": ">= 80% inside",
+     "fail": "< 80% inside"
+    },
+    "metrics": {
+     "share_inside": 0.5,
+     "n_outside": 2,
+     "n": 4
+    },
+    "rows": [
+     {
+      "station": "CADY",
+      "insar": 12.939,
+      "gnss": 15.597,
+      "error": -2.658,
+      "s_stated": 0.853,
+      "s_gnss": 0.367,
+      "limit": 1.82,
+      "inside": false
+     },
+     {
+      "station": "CCSF",
+      "insar": 16.561,
+      "gnss": 16.186,
+      "error": 0.375,
+      "s_stated": 0.853,
+      "s_gnss": 0.447,
+      "limit": 1.888,
+      "inside": true
+     },
+     {
+      "station": "SBRB",
+      "insar": 16.828,
+      "gnss": 17.501,
+      "error": -0.673,
+      "s_stated": 1.265,
+      "s_gnss": 2.074,
+      "limit": 4.762,
+      "inside": true
+     },
+     {
+      "station": "UCSF",
+      "insar": 18.926,
+      "gnss": 16.804,
+      "error": 2.123,
+      "s_stated": 0.853,
+      "s_gnss": 0.302,
+      "limit": 1.773,
+      "inside": false
+     }
+    ],
+    "rate_used": "primary",
+    "also_station_x_rate": {
+     "n": 4,
+     "inside": 2,
+     "share_inside": 0.5
+    }
+   },
+   "pair_share": {
+    "what": "share of station pairs (any distance) whose double-difference LOS rate error is within limit_mm_yr; kept beside VA1",
+    "grade": "report_only",
+    "label": "reported, not graded",
+    "rule": null,
+    "metrics": {
+     "share_pairs": 1.0,
+     "n": 6,
+     "n_inside": 6
+    },
+    "ci": {
+     "share_pairs": {
+      "resamples": 10000,
+      "seed": 20261130,
+      "n_ok": 9424,
+      "lo": 1.0,
+      "hi": 1.0
+     }
+    },
+    "limit_mm_yr": 5.0
+   },
+   "opera_va1": {
+    "what": "OPERA DISP-S1 VA1 as OPERA states it (the OPERA DISP-S1 paper, arXiv 2511.12051 v2, Sec. V-A): unique station pairs within 50 km, GNSS and InSAR LOS rate double differences, residuals binned by distance every 5 km; a bin meets the requirement when about 68% of its residuals fall below 5 mm/yr (fixed here as >= 0.68, strictly under 5); validation.opera_va1",
+    "grade": "pass",
+    "label": "pass",
+    "metrics": {
+     "n": 6,
+     "bins_failing": 0,
+     "pairs_beyond_km": 0
+    },
+    "bins": [
+     {
+      "km": [
+       0.0,
+       10.0
+      ],
+      "n": 6,
+      "under_limit": 6,
+      "share": 1.0,
+      "meets": true,
+      "pairs": [
+       "CADY-CCSF",
+       "CADY-SBRB",
+       "CADY-UCSF",
+       "CCSF-SBRB",
+       "CCSF-UCSF",
+       "SBRB-UCSF"
+      ]
+     }
+    ],
+    "rule": "pairs within 50 km; bins of 5 km; a bin passes when >= 68% of its residuals are under 5 mm/yr; a bin with fewer than 5 residuals is merged outwards"
+   },
+   "bridge": {
+    "what": "station pairs across land pieces (bridged_grading components): a wrong bridge fails here, by piece pair, never inside the within-piece rows",
+    "grade": "pass",
+    "label": "pass",
+    "why": "every piece pair meets the limit (3 piece pair(s))",
+    "rule": "pairs across land pieces within 50 km: per piece pair, >= 0.68 of the double-difference rate residuals under 5 mm/yr (OPERA VA1's limit; the bay rule, gridzip-lab FINDINGS-13 part K)",
+    "failing_pieces": [],
+    "pieces": {
+     "1": [
+      "CADY",
+      "CCSF",
+      "SBRB",
+      "UCSF"
+     ],
+     "2": [
+      "EBMD"
+     ],
+     "0": [
+      "TIBB"
+     ]
+    },
+    "pairs_beyond_km": 0,
+    "limit_mm_yr": 5.0,
+    "share": 0.68,
+    "metrics": {
+     "piece_pairs": 3,
+     "failing_pieces": []
+    },
+    "piece_pairs": [
+     {
+      "pieces": [
+       "0",
+       "1"
+      ],
+      "pairs": [
+       "CADY-TIBB",
+       "CCSF-TIBB",
+       "SBRB-TIBB",
+       "TIBB-UCSF"
+      ],
+      "km": [
+       18.7,
+       16.2,
+       22.8,
+       14.2
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 0.99,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "0",
+       "2"
+      ],
+      "pairs": [
+       "EBMD-TIBB"
+      ],
+      "km": [
+       16.7
+      ],
+      "n": 1,
+      "under_limit": 1,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.28,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "1",
+       "2"
+      ],
+      "pairs": [
+       "CADY-EBMD",
+       "CCSF-EBMD",
+       "EBMD-SBRB",
+       "EBMD-UCSF"
+      ],
+      "km": [
+       21.7,
+       12.6,
+       18.1,
+       16.4
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.52,
+      "meets": true
+     }
+    ],
+    "in_verdict": true
+   }
+  }
+ },
+ "verdict": {
+  "rows": {
+   "rate_rmse_dd": "pass",
+   "opera_va1": "pass",
+   "rate_bias_loo": "pass",
+   "uncertainty_calibration": "fail",
+   "noise_benchmark": "pass",
+   "bridge": "pass"
+  },
+  "route_rule": "rate_rmse_dd, opera_va1, rate_bias_loo, uncertainty_calibration and noise_benchmark all PASS here (the harness rule; and the A12 pair, chi_a12_pair, must pass: scripts/br1_pair_a12.py --gnss-rate radar_window)",
+  "route_rows": [
+   "rate_rmse_dd",
+   "opera_va1",
+   "rate_bias_loo",
+   "uncertainty_calibration",
+   "noise_benchmark",
+   "bridge"
+  ],
+  "route_extras": {},
+  "route": {
+   "grade": "fail",
+   "text": "any graded row FAILS, chi_a12_pair included"
+  }
+ },
+ "power_statement": "6 rate sites: the 95% CI on an RMSE runs from about 0.62x to 2.45x the estimate (chi-square, 5 dof). Every statistic is reported with its bootstrap CI; a pass on the point estimate is never reported alone.",
+ "warnings": [
+  "bridged_grading components (the bay rule, gridzip-lab FINDINGS-13 part K): every station is graded within its land piece; pairs across pieces are the graded bridge row",
+  "SBRB (ngl): the record ends 2023-10-31, before the window does; its comparisons stop there",
+  "CADY: its GNSS steps move its LOS rate by -1.614 mm/yr (over 1; step-corrected less plain fit)",
+  "EBMD: its GNSS steps move its LOS rate by -4.02 mm/yr (over 1; step-corrected less plain fit)"
+ ],
+ "detail": {
+  "los": {
+   "stations_rate": [
+    "CADY",
+    "CCSF",
+    "EBMD",
+    "SBRB",
+    "TIBB",
+    "UCSF"
+   ],
+   "stations_series": [
+    "CADY",
+    "CCSF",
+    "EBMD",
+    "SBRB",
+    "TIBB",
+    "UCSF"
+   ],
+   "calibration_pool": [
+    "CADY",
+    "CCSF",
+    "EBMD",
+    "SBRB",
+    "TIBB",
+    "UCSF"
+   ],
+   "components": {
+    "CADY": "1",
+    "CCSF": "1",
+    "EBMD": "2",
+    "SBRB": "1",
+    "TIBB": "0",
+    "UCSF": "1"
+   },
+   "bridge": {
+    "grade": "pass",
+    "label": "pass",
+    "why": "every piece pair meets the limit (3 piece pair(s))",
+    "rule": "pairs across land pieces within 50 km: per piece pair, >= 0.68 of the double-difference rate residuals under 5 mm/yr (OPERA VA1's limit; the bay rule, gridzip-lab FINDINGS-13 part K)",
+    "piece_pairs": [
+     {
+      "pieces": [
+       "0",
+       "1"
+      ],
+      "pairs": [
+       "CADY-TIBB",
+       "CCSF-TIBB",
+       "SBRB-TIBB",
+       "TIBB-UCSF"
+      ],
+      "km": [
+       18.7,
+       16.2,
+       22.8,
+       14.2
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 0.95,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "0",
+       "2"
+      ],
+      "pairs": [
+       "EBMD-TIBB"
+      ],
+      "km": [
+       16.7
+      ],
+      "n": 1,
+      "under_limit": 1,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.42,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "1",
+       "2"
+      ],
+      "pairs": [
+       "CADY-EBMD",
+       "CCSF-EBMD",
+       "EBMD-SBRB",
+       "EBMD-UCSF"
+      ],
+      "km": [
+       21.7,
+       12.6,
+       18.1,
+       16.4
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.51,
+      "meets": true
+     }
+    ],
+    "failing_pieces": [],
+    "pieces": {
+     "1": [
+      "CADY",
+      "CCSF",
+      "SBRB",
+      "UCSF"
+     ],
+     "2": [
+      "EBMD"
+     ],
+     "0": [
+      "TIBB"
+     ]
+    },
+    "pairs_beyond_km": 0,
+    "limit_mm_yr": 5.0,
+    "share": 0.68
+   },
+   "dd": {
+    "stats": {
+     "n": 6,
+     "bias": -1.611467222979143,
+     "rmse": 2.083415162727731,
+     "mae": 1.938131155063784,
+     "median_abs": 2.0424401680733437
+    },
+    "ci_rmse": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9424,
+     "lo": 0.9520472248184919,
+     "hi": 3.014420377889403
+    },
+    "pairs": [
+     {
+      "pair": "CADY-CCSF",
+      "i": "CADY",
+      "j": "CCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -2.61
+      },
+      "gnss": {
+       "linear": -0.58
+      },
+      "error": {
+       "linear": -2.03
+      }
+     },
+     {
+      "pair": "CADY-SBRB",
+      "i": "CADY",
+      "j": "SBRB",
+      "epochs": 66,
+      "insar": {
+       "linear": -4.24
+      },
+      "gnss": {
+       "linear": -1.64
+      },
+      "error": {
+       "linear": -2.6
+      }
+     },
+     {
+      "pair": "CADY-UCSF",
+      "i": "CADY",
+      "j": "UCSF",
+      "epochs": 97,
+      "insar": {
+       "linear": -4.22
+      },
+      "gnss": {
+       "linear": -1.21
+      },
+      "error": {
+       "linear": -3.01
+      }
+     },
+     {
+      "pair": "CCSF-SBRB",
+      "i": "CCSF",
+      "j": "SBRB",
+      "epochs": 64,
+      "insar": {
+       "linear": 0.31
+      },
+      "gnss": {
+       "linear": -0.67
+      },
+      "error": {
+       "linear": 0.98
+      }
+     },
+     {
+      "pair": "CCSF-UCSF",
+      "i": "CCSF",
+      "j": "UCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -1.6
+      },
+      "gnss": {
+       "linear": -0.65
+      },
+      "error": {
+       "linear": -0.95
+      }
+     },
+     {
+      "pair": "SBRB-UCSF",
+      "i": "SBRB",
+      "j": "UCSF",
+      "epochs": 70,
+      "insar": {
+       "linear": -0.9
+      },
+      "gnss": {
+       "linear": 1.16
+      },
+      "error": {
+       "linear": -2.06
+      }
+     }
+    ]
+   },
+   "pair_share": {
+    "limit_mm_yr": 5.0,
+    "n": 6,
+    "inside": 6,
+    "share": 1.0,
+    "ci_share": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9424,
+     "lo": 1.0,
+     "hi": 1.0
+    }
+   },
+   "opera_va1": {
+    "n_pairs": 6,
+    "pairs_beyond_km": 0,
+    "bins": [
+     {
+      "km": [
+       0.0,
+       10.0
+      ],
+      "n": 6,
+      "under_limit": 6,
+      "share": 1.0,
+      "meets": true,
+      "pairs": [
+       "CADY-CCSF",
+       "CADY-SBRB",
+       "CADY-UCSF",
+       "CCSF-SBRB",
+       "CCSF-UCSF",
+       "SBRB-UCSF"
+      ]
+     }
+    ],
+    "rule": "pairs within 50 km; bins of 5 km; a bin passes when >= 68% of its residuals are under 5 mm/yr; a bin with fewer than 5 residuals is merged outwards",
+    "bins_failing": 0,
+    "grade": "pass"
+   },
+   "loo": {
+    "stations": {
+     "CADY": {
+      "datum": {
+       "stations": [
+        "CCSF",
+        "SBRB",
+        "UCSF"
+       ],
+       "epochs": 101,
+       "constant_fixed_at": "UCSF",
+       "untied": []
+      },
+      "epochs": 97,
+      "offset_mm": 6.45,
+      "rmse": 6.859293026614661,
+      "r": 0.9626992858694025,
+      "first": "2021-10-01",
+      "last": "2025-11-09",
+      "signal_range_mm": 64.94,
+      "daily_sigma_mm": 3.41,
+      "qualifies_for_correlation": true,
+      "plane_joint_why": "3 calibration station(s) with values; the plane needs 4",
+      "rates": {
+       "insar": {
+        "linear": 12.93
+       },
+       "gnss": {
+        "linear": 15.6
+       },
+       "overlap_mean": {
+        "insar": 12.92,
+        "gnss": 15.37
+       }
+      }
+     },
+     "CCSF": {
+      "datum": {
+       "stations": [
+        "CADY",
+        "SBRB",
+        "UCSF"
+       ],
+       "epochs": 101,
+       "constant_fixed_at": "UCSF",
+       "untied": []
+      },
+      "epochs": 95,
+      "offset_mm": 8.32,
+      "rmse": 5.765418069132952,
+      "r": 0.9759252776519818,
+      "first": "2021-10-01",
+      "last": "2025-11-09",
+      "signal_range_mm": 67.79,
+      "daily_sigma_mm": 4.08,
+      "qualifies_for_correlation": true,
+      "plane_joint_why": "3 calibration station(s) with values; the plane needs 4",
+      "rates": {
+       "insar": {
+        "linear": 16.56
+       },
+       "gnss": {
+        "linear": 16.19
+       },
+       "overlap_mean": {
+        "insar": 16.04,
+        "gnss": 15.9
+       }
+      }
+     },
+     "EBMD": {
+      "datum": {
+       "stations": [],
+       "epochs": 0,
+       "constant_fixed_at": null,
+       "untied": [],
+       "why": "0 calibration station(s) with values; at least 2 are needed"
+      },
+      "epochs": 0,
+      "plane_joint_why": "0 calibration station(s) with values; the plane needs 4"
+     },
+     "SBRB": {
+      "datum": {
+       "stations": [
+        "CADY",
+        "CCSF",
+        "UCSF"
+       ],
+       "epochs": 97,
+       "constant_fixed_at": "CADY",
+       "untied": []
+      },
+      "epochs": 66,
+      "offset_mm": 4.05,
+      "rmse": 6.992851159060144,
+      "r": 0.8480182154048302,
+      "first": "2021-10-01",
+      "last": "2023-09-15",
+      "signal_range_mm": 43.83,
+      "daily_sigma_mm": 6.98,
+      "qualifies_for_correlation": false,
+      "plane_joint_why": "3 calibration station(s) with values; the plane needs 4",
+      "rates": {
+       "insar": {
+        "linear": 17.12
+       },
+       "gnss": {
+        "linear": 17.5
+       },
+       "overlap_mean": {
+        "insar": 17.45,
+        "gnss": 17.9
+       }
+      }
+     },
+     "TIBB": {
+      "datum": {
+       "stations": [],
+       "epochs": 0,
+       "constant_fixed_at": null,
+       "untied": [],
+       "why": "0 calibration station(s) with values; at least 2 are needed"
+      },
+      "epochs": 0,
+      "plane_joint_why": "0 calibration station(s) with values; the plane needs 4"
+     },
+     "UCSF": {
+      "datum": {
+       "stations": [
+        "CADY",
+        "CCSF",
+        "SBRB"
+       ],
+       "epochs": 97,
+       "constant_fixed_at": "CADY",
+       "untied": []
+      },
+      "epochs": 97,
+      "offset_mm": -6.34,
+      "rmse": 4.978912167530395,
+      "r": 0.9902569699905271,
+      "first": "2021-10-01",
+      "last": "2025-11-09",
+      "signal_range_mm": 66.49,
+      "daily_sigma_mm": 2.91,
+      "qualifies_for_correlation": true,
+      "plane_joint_why": "3 calibration station(s) with values; the plane needs 4",
+      "rates": {
+       "insar": {
+        "linear": 18.92
+       },
+       "gnss": {
+        "linear": 16.8
+       },
+       "overlap_mean": {
+        "insar": 18.73,
+        "gnss": 16.66
+       }
+      }
+     }
+    },
+    "plane_note": "plane_rmse: the protocol's offset_plus_plane (sensitivity, never graded). plane_joint_rmse: the same plane fitted jointly with the station constants (significance.gnss_datum_fit), not in the protocol and not graded; the protocol's two-stage plane is biased when stations join or leave"
+   },
+   "why": {},
+   "rates": {
+    "rows": [
+     {
+      "station": "CADY",
+      "rate": "linear",
+      "insar": 12.933,
+      "gnss": 15.597,
+      "s_insar": 0.853,
+      "s_gnss": 0.367,
+      "s_stated": 0.853
+     },
+     {
+      "station": "CCSF",
+      "rate": "linear",
+      "insar": 16.558,
+      "gnss": 16.186,
+      "s_insar": 1.265,
+      "s_gnss": 0.447,
+      "s_stated": 1.265
+     },
+     {
+      "station": "SBRB",
+      "rate": "linear",
+      "insar": 17.123,
+      "gnss": 17.501,
+      "s_insar": 1.478,
+      "s_gnss": 2.074,
+      "s_stated": 1.265
+     },
+     {
+      "station": "UCSF",
+      "rate": "linear",
+      "insar": 18.92,
+      "gnss": 16.804,
+      "s_insar": 0.853,
+      "s_gnss": 0.302,
+      "s_stated": 0.853
+     }
+    ],
+    "stats": {
+     "n": 4,
+     "bias": -0.1385256466562539,
+     "rmse": 1.7215926851957895,
+     "mae": 1.382331616038098,
+     "median_abs": 1.2465202567463365
+    },
+    "ci_bias": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 10000,
+     "lo": -1.9052709887636516,
+     "hi": 1.4924083361593823
+    }
+   },
+   "york": {
+    "fit": {
+     "slope": 4.921853750855794,
+     "intercept": -63.727879611337514,
+     "slope_se": 2.164423516702092,
+     "intercept_se": 35.260824533815494,
+     "mswd": 0.16312525774062914,
+     "n": 4
+    },
+    "ci_slope": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9819,
+     "lo": -2.578140995951719,
+     "hi": 6.156445572307589
+    }
+   },
+   "correlation": {
+    "r": 0.7422338959317064,
+    "r2": 0.5509111562699592,
+    "n": 4,
+    "ci_r": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9819,
+     "lo": -1.0,
+     "hi": 1.0
+    }
+   },
+   "series_rmse": {
+    "per_station": {
+     "CADY": 6.86,
+     "CCSF": 5.77,
+     "SBRB": 6.99,
+     "UCSF": 4.98
+    },
+    "median": 6.312355547873807,
+    "ci_median": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 10000,
+     "lo": 4.978912167530395,
+     "hi": 6.992851159060144
+    }
+   },
+   "series_correlation": {
+    "qualifying": [
+     "CADY",
+     "CCSF",
+     "UCSF"
+    ],
+    "per_station": {
+     "CADY": 0.963,
+     "CCSF": 0.976,
+     "UCSF": 0.99
+    },
+    "median": 0.9759252776519818,
+    "ci_median": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 10000,
+     "lo": 0.9626992858694025,
+     "hi": 0.9902569699905271
+    },
+    "not_qualifying": [
+     "SBRB"
+    ]
+   },
+   "uncertainty": {
+    "rate_used": "primary",
+    "rows": [
+     {
+      "station": "CADY",
+      "insar": 12.933,
+      "gnss": 15.597,
+      "error": -2.664,
+      "s_stated": 0.853,
+      "s_gnss": 0.367,
+      "limit": 1.82,
+      "inside": false
+     },
+     {
+      "station": "CCSF",
+      "insar": 16.558,
+      "gnss": 16.186,
+      "error": 0.372,
+      "s_stated": 1.265,
+      "s_gnss": 0.447,
+      "limit": 2.63,
+      "inside": true
+     },
+     {
+      "station": "SBRB",
+      "insar": 17.123,
+      "gnss": 17.501,
+      "error": -0.377,
+      "s_stated": 1.265,
+      "s_gnss": 2.074,
+      "limit": 4.762,
+      "inside": true
+     },
+     {
+      "station": "UCSF",
+      "insar": 18.92,
+      "gnss": 16.804,
+      "error": 2.116,
+      "s_stated": 0.853,
+      "s_gnss": 0.302,
+      "limit": 1.773,
+      "inside": false
+     }
+    ],
+    "n": 4,
+    "inside": 2,
+    "outside": 2,
+    "share_inside": 0.5,
+    "also_station_x_rate": {
+     "n": 4,
+     "inside": 2,
+     "share_inside": 0.5
+    }
+   }
+  },
+  "vertical_assumed": {
+   "stations_rate": [
+    "CADY",
+    "CCSF",
+    "EBMD",
+    "SBRB",
+    "TIBB",
+    "UCSF"
+   ],
+   "stations_series": [
+    "CADY",
+    "CCSF",
+    "EBMD",
+    "SBRB",
+    "TIBB",
+    "UCSF"
+   ],
+   "calibration_pool": [
+    "CADY",
+    "CCSF",
+    "EBMD",
+    "SBRB",
+    "TIBB",
+    "UCSF"
+   ],
+   "components": {
+    "CADY": "1",
+    "CCSF": "1",
+    "EBMD": "2",
+    "SBRB": "1",
+    "TIBB": "0",
+    "UCSF": "1"
+   },
+   "bridge": {
+    "grade": "pass",
+    "label": "pass",
+    "why": "every piece pair meets the limit (3 piece pair(s))",
+    "rule": "pairs across land pieces within 50 km: per piece pair, >= 0.68 of the double-difference rate residuals under 5 mm/yr (OPERA VA1's limit; the bay rule, gridzip-lab FINDINGS-13 part K)",
+    "piece_pairs": [
+     {
+      "pieces": [
+       "0",
+       "1"
+      ],
+      "pairs": [
+       "CADY-TIBB",
+       "CCSF-TIBB",
+       "SBRB-TIBB",
+       "TIBB-UCSF"
+      ],
+      "km": [
+       18.7,
+       16.2,
+       22.8,
+       14.2
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.23,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "0",
+       "2"
+      ],
+      "pairs": [
+       "EBMD-TIBB"
+      ],
+      "km": [
+       16.7
+      ],
+      "n": 1,
+      "under_limit": 1,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.8,
+      "meets": true
+     },
+     {
+      "pieces": [
+       "1",
+       "2"
+      ],
+      "pairs": [
+       "CADY-EBMD",
+       "CCSF-EBMD",
+       "EBMD-SBRB",
+       "EBMD-UCSF"
+      ],
+      "km": [
+       21.7,
+       12.6,
+       18.1,
+       16.4
+      ],
+      "n": 4,
+      "under_limit": 4,
+      "share": 1.0,
+      "median_abs_mm_yr": 1.82,
+      "meets": true
+     }
+    ],
+    "failing_pieces": [],
+    "pieces": {
+     "1": [
+      "CADY",
+      "CCSF",
+      "SBRB",
+      "UCSF"
+     ],
+     "2": [
+      "EBMD"
+     ],
+     "0": [
+      "TIBB"
+     ]
+    },
+    "pairs_beyond_km": 0,
+    "limit_mm_yr": 5.0,
+    "share": 0.68
+   },
+   "dd": {
+    "stats": {
+     "n": 6,
+     "bias": -2.005643251868809,
+     "rmse": 2.59412994568867,
+     "mae": 2.407176481830247,
+     "median_abs": 2.5386097205933877
+    },
+    "ci_rmse": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9424,
+     "lo": 1.1345214709600548,
+     "hi": 3.689380702811082
+    },
+    "pairs": [
+     {
+      "pair": "CADY-CCSF",
+      "i": "CADY",
+      "j": "CCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -3.34
+      },
+      "gnss": {
+       "linear": -0.81
+      },
+      "error": {
+       "linear": -2.52
+      }
+     },
+     {
+      "pair": "CADY-SBRB",
+      "i": "CADY",
+      "j": "SBRB",
+      "epochs": 66,
+      "insar": {
+       "linear": -5.44
+      },
+      "gnss": {
+       "linear": -2.1
+      },
+      "error": {
+       "linear": -3.34
+      }
+     },
+     {
+      "pair": "CADY-UCSF",
+      "i": "CADY",
+      "j": "UCSF",
+      "epochs": 97,
+      "insar": {
+       "linear": -5.39
+      },
+      "gnss": {
+       "linear": -1.7
+      },
+      "error": {
+       "linear": -3.69
+      }
+     },
+     {
+      "pair": "CCSF-SBRB",
+      "i": "CCSF",
+      "j": "SBRB",
+      "epochs": 64,
+      "insar": {
+       "linear": 0.41
+      },
+      "gnss": {
+       "linear": -0.79
+      },
+      "error": {
+       "linear": 1.2
+      }
+     },
+     {
+      "pair": "CCSF-UCSF",
+      "i": "CCSF",
+      "j": "UCSF",
+      "epochs": 95,
+      "insar": {
+       "linear": -2.05
+      },
+      "gnss": {
+       "linear": -0.91
+      },
+      "error": {
+       "linear": -1.13
+      }
+     },
+     {
+      "pair": "SBRB-UCSF",
+      "i": "SBRB",
+      "j": "UCSF",
+      "epochs": 70,
+      "insar": {
+       "linear": -1.14
+      },
+      "gnss": {
+       "linear": 1.41
+      },
+      "error": {
+       "linear": -2.55
+      }
+     }
+    ]
+   },
+   "pair_share": {
+    "limit_mm_yr": 5.0,
+    "n": 6,
+    "inside": 6,
+    "share": 1.0,
+    "ci_share": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9424,
+     "lo": 1.0,
+     "hi": 1.0
+    }
+   },
+   "opera_va1": {
+    "n_pairs": 6,
+    "pairs_beyond_km": 0,
+    "bins": [
+     {
+      "km": [
+       0.0,
+       10.0
+      ],
+      "n": 6,
+      "under_limit": 6,
+      "share": 1.0,
+      "meets": true,
+      "pairs": [
+       "CADY-CCSF",
+       "CADY-SBRB",
+       "CADY-UCSF",
+       "CCSF-SBRB",
+       "CCSF-UCSF",
+       "SBRB-UCSF"
+      ]
+     }
+    ],
+    "rule": "pairs within 50 km; bins of 5 km; a bin passes when >= 68% of its residuals are under 5 mm/yr; a bin with fewer than 5 residuals is merged outwards",
+    "bins_failing": 0,
+    "grade": "pass"
+   },
+   "loo": {
+    "stations": {
+     "CADY": {
+      "datum": {
+       "stations": [
+        "CCSF",
+        "SBRB",
+        "UCSF"
+       ],
+       "epochs": 101,
+       "constant_fixed_at": "UCSF",
+       "untied": []
+      },
+      "epochs": 97,
+      "offset_mm": 8.51,
+      "rmse": 8.572829612757852,
+      "r": 0.8440786528558882,
+      "first": "2021-10-01",
+      "last": "2025-11-09",
+      "signal_range_mm": 22.58,
+      "daily_sigma_mm": 3.76,
+      "qualifies_for_correlation": false,
+      "plane_joint_why": "3 calibration station(s) with values; the plane needs 4",
+      "rates": {
+       "insar": {
+        "linear": -7.44
+       },
+       "gnss": {
+        "linear": -4.09
+       },
+       "overlap_mean": {
+        "insar": -7.37,
+        "gnss": -4.21
+       }
+      }
+     },
+     "CCSF": {
+      "datum": {
+       "stations": [
+        "CADY",
+        "SBRB",
+        "UCSF"
+       ],
+       "epochs": 101,
+       "constant_fixed_at": "UCSF",
+       "untied": []
+      },
+      "epochs": 95,
+      "offset_mm": 10.96,
+      "rmse": 7.548484275311321,
+      "r": 0.5758612706250975,
+      "first": "2021-10-01",
+      "last": "2025-11-09",
+      "signal_range_mm": 22.49,
+      "daily_sigma_mm": 5.14,
+      "qualifies_for_correlation": false,
+      "plane_joint_why": "3 calibration station(s) with values; the plane needs 4",
+      "rates": {
+       "insar": {
+        "linear": -2.72
+       },
+       "gnss": {
+        "linear": -3.28
+       },
+       "overlap_mean": {
+        "insar": -3.29,
+        "gnss": -3.55
+       }
+      }
+     },
+     "EBMD": {
+      "datum": {
+       "stations": [],
+       "epochs": 0,
+       "constant_fixed_at": null,
+       "untied": [],
+       "why": "0 calibration station(s) with values; at least 2 are needed"
+      },
+      "epochs": 0,
+      "plane_joint_why": "0 calibration station(s) with values; the plane needs 4"
+     },
+     "SBRB": {
+      "datum": {
+       "stations": [
+        "CADY",
+        "CCSF",
+        "UCSF"
+       ],
+       "epochs": 97,
+       "constant_fixed_at": "CADY",
+       "untied": []
+      },
+      "epochs": 66,
+      "offset_mm": 6.94,
+      "rmse": 9.748314154216907,
+      "r": 0.377500631600479,
+      "first": "2021-10-01",
+      "last": "2023-09-15",
+      "signal_range_mm": 37.98,
+      "daily_sigma_mm": 9.62,
+      "qualifies_for_correlation": false,
+      "plane_joint_why": "3 calibration station(s) with values; the plane needs 4",
+      "rates": {
+       "insar": {
+        "linear": -1.89
+       },
+       "gnss": {
+        "linear": -1.74
+       },
+       "overlap_mean": {
+        "insar": -1.64,
+        "gnss": -1.02
+       }
+      }
+     },
+     "TIBB": {
+      "datum": {
+       "stations": [],
+       "epochs": 0,
+       "constant_fixed_at": null,
+       "untied": [],
+       "why": "0 calibration station(s) with values; at least 2 are needed"
+      },
+      "epochs": 0,
+      "plane_joint_why": "0 calibration station(s) with values; the plane needs 4"
+     },
+     "UCSF": {
+      "datum": {
+       "stations": [
+        "CADY",
+        "CCSF",
+        "SBRB"
+       ],
+       "epochs": 97,
+       "constant_fixed_at": "CADY",
+       "untied": []
+      },
+      "epochs": 97,
+      "offset_mm": -8.39,
+      "rmse": 6.428427012546238,
+      "r": 0.23963237170227814,
+      "first": "2021-10-01",
+      "last": "2025-11-09",
+      "signal_range_mm": 17.8,
+      "daily_sigma_mm": 3.41,
+      "qualifies_for_correlation": false,
+      "plane_joint_why": "3 calibration station(s) with values; the plane needs 4",
+      "rates": {
+       "insar": {
+        "linear": 0.29
+       },
+       "gnss": {
+        "linear": -2.38
+       },
+       "overlap_mean": {
+        "insar": 0.13,
+        "gnss": -2.42
+       }
+      }
+     }
+    },
+    "plane_note": "plane_rmse: the protocol's offset_plus_plane (sensitivity, never graded). plane_joint_rmse: the same plane fitted jointly with the station constants (significance.gnss_datum_fit), not in the protocol and not graded; the protocol's two-stage plane is biased when stations join or leave"
+   },
+   "why": {},
+   "rates": {
+    "rows": [
+     {
+      "station": "CADY",
+      "rate": "linear",
+      "insar": -7.435,
+      "gnss": -4.086,
+      "s_insar": 1.088,
+      "s_gnss": 0.398,
+      "s_stated": 1.088
+     },
+     {
+      "station": "CCSF",
+      "rate": "linear",
+      "insar": -2.72,
+      "gnss": -3.282,
+      "s_insar": 1.626,
+      "s_gnss": 0.518,
+      "s_stated": 1.626
+     },
+     {
+      "station": "SBRB",
+      "rate": "linear",
+      "insar": -1.894,
+      "gnss": -1.745,
+      "s_insar": 1.869,
+      "s_gnss": 2.891,
+      "s_stated": 1.623
+     },
+     {
+      "station": "UCSF",
+      "rate": "linear",
+      "insar": 0.291,
+      "gnss": -2.382,
+      "s_insar": 1.092,
+      "s_gnss": 0.342,
+      "s_stated": 1.092
+     }
+    ],
+    "stats": {
+     "n": 4,
+     "bias": -0.06594135676703283,
+     "rmse": 2.1624306862455356,
+     "mae": 1.683629450687096,
+     "median_abs": 1.6176880939200629
+    },
+    "ci_bias": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 10000,
+     "lo": -2.371687762153911,
+     "hi": 1.9675032651262172
+    }
+   },
+   "york": {
+    "fit": {
+     "slope": 4.5173631535617185,
+     "intercept": 11.199275387951474,
+     "slope_se": 1.6518545403882339,
+     "intercept_se": 5.37122112293175,
+     "mswd": 0.13535062431994682,
+     "n": 4
+    },
+    "ci_slope": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9819,
+     "lo": -3.4315572062537885,
+     "hi": 5.867410626848599
+    }
+   },
+   "correlation": {
+    "r": 0.8120018111428359,
+    "r2": 0.6593469412992456,
+    "n": 4,
+    "ci_r": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 9819,
+     "lo": -1.0,
+     "hi": 1.0
+    }
+   },
+   "series_rmse": {
+    "per_station": {
+     "CADY": 8.57,
+     "CCSF": 7.55,
+     "SBRB": 9.75,
+     "UCSF": 6.43
+    },
+    "median": 8.060656944034587,
+    "ci_median": {
+     "resamples": 10000,
+     "seed": 20261130,
+     "n_ok": 10000,
+     "lo": 6.428427012546238,
+     "hi": 9.748314154216907
+    }
+   },
+   "series_correlation": {
+    "qualifying": [],
+    "per_station": {},
+    "median": NaN,
+    "ci_median": {
+     "lo": null,
+     "hi": null
+    },
+    "not_qualifying": [
+     "CADY",
+     "CCSF",
+     "SBRB",
+     "UCSF"
+    ]
+   },
+   "uncertainty": {
+    "rate_used": "primary",
+    "rows": [
+     {
+      "station": "CADY",
+      "insar": -7.435,
+      "gnss": -4.086,
+      "error": -3.35,
+      "s_stated": 1.088,
+      "s_gnss": 0.398,
+      "limit": 2.27,
+      "inside": false
+     },
+     {
+      "station": "CCSF",
+      "insar": -2.72,
+      "gnss": -3.282,
+      "error": 0.562,
+      "s_stated": 1.626,
+      "s_gnss": 0.518,
+      "limit": 3.344,
+      "inside": true
+     },
+     {
+      "station": "SBRB",
+      "insar": -1.894,
+      "gnss": -1.745,
+      "error": -0.149,
+      "s_stated": 1.623,
+      "s_gnss": 2.891,
+      "limit": 6.497,
+      "inside": true
+     },
+     {
+      "station": "UCSF",
+      "insar": 0.291,
+      "gnss": -2.382,
+      "error": 2.673,
+      "s_stated": 1.092,
+      "s_gnss": 0.342,
+      "limit": 2.243,
+      "inside": false
+     }
+    ],
+    "n": 4,
+    "inside": 2,
+    "outside": 2,
+    "share_inside": 0.5,
+    "also_station_x_rate": {
+     "n": 4,
+     "inside": 2,
+     "share_inside": 0.5
+    }
+   }
+  },
+  "los_vector_variation": {
+   "what": "rate of (l_i - l_j) . ENU_j: the part of a pair's GNSS LOS difference due to the LOS vector varying across the box (plate motion and common motion leak through it)",
+   "pairs": [
+    {
+     "pair": "CADY-CCSF",
+     "rate_mm_yr": -0.267
+    },
+    {
+     "pair": "CADY-SBRB",
+     "rate_mm_yr": -0.189
+    },
+    {
+     "pair": "CADY-UCSF",
+     "rate_mm_yr": -0.136
+    },
+    {
+     "pair": "CCSF-SBRB",
+     "rate_mm_yr": 0.053
+    },
+    {
+     "pair": "CCSF-UCSF",
+     "rate_mm_yr": 0.13
+    },
+    {
+     "pair": "SBRB-UCSF",
+     "rate_mm_yr": 0.072
+    }
+   ]
+  }
+ },
+ "plots": [
+  "rates_scatter.png",
+  "dd_rates_scatter.png",
+  "series_stations.png"
+ ]
+}
