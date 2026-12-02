@@ -222,3 +222,16 @@ non-reference pieces agree within 0.3 mm/yr, so the bridge across the bay betwee
 (TIBB, residual −4.06 from the median), so a Marin bridge error and a TIBB station error cannot be told apart. With
 the reference moved to the largest piece (the sandbox rule, insar_pipeline PR #25), TIBB's pairs would form the bridge
 row and sit near 4.4 mm/yr, inside VA1's 5 mm/yr but close to it.
+
+**Calibration miss, post hoc (San Francisco regraded under the PR #25 rule, `data/insar_sf/posthoc_components/`).**
+Bridges 9/9 pass. The uncertainty row fails 2 of 4: CADY −2.66 against a limit of 1.82, UCSF +2.12 against 1.77.
+Two separate things found:
+1. **The row's limit is too tight by construction.** The limit is 1.96·√(s_insar² + s_gnss²) of the station alone.
+   It leaves out the error of the offset that the leave-one-out step estimates from the other stations. A Monte Carlo
+   with SF's own stated sigmas, 4 stations and *correct* sigmas gives 86.8 % coverage, not 95 %. The pass bar is 90 %,
+   so a station set whose sigmas are right would still fail often. Adding the offset term, var = Σ s_j² / (n−1)²
+   over the others, restores 95.0 %. Rule fix to sandbox: add that term.
+2. **There is a real miss as well.** With the term added, CADY (−3.4 vs 2.6) and UCSF (+3.0 vs 2.6) still fall
+   outside. CADY−UCSF differ by about 4.8 mm/yr against a stated pair sigma of about 1.3. Candidates: CADY's GNSS step
+   correction moves its rate by −1.6 mm/yr, and UCSF is a mast on a roof (a building mount; A6 covers only
+   extensometers). Point-versus-cell representativeness is not in the stated sigma either.
