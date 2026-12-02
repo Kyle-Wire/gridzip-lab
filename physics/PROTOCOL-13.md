@@ -211,3 +211,17 @@ Sentinel-1 ascending track 35 IW2, box [-122.535, 37.6564, -122.2538, 37.9209], 
 Rate stations CADY, CCSF, EBMD, SBRB, TIBB, UCSF (MHDL dropped by A6: borehole casing per its SOPAC site log; CADY
 and CCSF have no site log and stay). A12 pair CCSF/UCSF. Mask: Govorcin et al. 2025 CA_VLM.tif (Zenodo
 10.5281/zenodo.11154177, CC-BY 4.0), |VLM| > 2 mm/yr grown 300 m. CPU only.
+
+## A9, the Seattle site (2 Dec 2026, recorded before the first SLC download)
+
+Kyle, 2 Dec 2026, 12:23 PM ET: "go for it and please clear storage where needed."
+Fix loop followed (Kyle, 2 Dec): San Francisco's no-verdict (part K) -> research (OPERA, MintPy) -> sandbox bay test
+(insar_pipeline PR #25, 9 tests) -> this real site. Rules A7 and A8 hold, plus PR #25 switched on:
+`reference_largest_component` (the reference sits in the largest unwrapped piece) and `bridged_grading: components`
+(station pairs graded within each piece, plus a graded bridge row across pieces with VA1's limit; a failing bridge
+fails the route).
+- insar_pipeline branch br4-seattle (f07e6b2), `protocol_BR4.yaml` sha256
+  cc3c88ecba27e43b5bda10920070334488c4f345da6f06ca1c7f891111ee546c.
+- Run config `exp_br4_seattle_asc137_a.yaml` sha256 ced92106865eb89a00f5eac953e0742aee6ba310d89764a3578685b4094bbbef.
+- Mask `seattle_deformation.geojson` sha256 082c71c86e1e7ca4bbccf1dba931964438e45ab60066c5db72c196b5dbce1e93.
+Pass: every graded row passes on run A, one look. Site and station details are in the protocol file.
