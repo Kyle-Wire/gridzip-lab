@@ -1293,9 +1293,11 @@ Steps, in this order; each is written up before the next starts:
    Moran BU1 / FM9 spread rate at the run's wind and moisture. Planted check and noise twin as A21; search
    leave-one-fire-out on the seven fires against M5's house errors with the untimed neighbour metric and the Bernoulli
    code. A term that pays is a lead, not a fitted correction.
-3. Setting U1 (`--urban-fuel fm9`): FBFM 91 cells inside NLCD developed low and medium intensity (classes 22, 23) burn as
-   FM9; developed open space (21) as FM9 only where LANDFIRE gives it no other fuel; high intensity (24), water, roads
-   and buildings stay nonburnable. No fitted number: FM9 is a stock model and the class rule is stated here.
+3. Setting U1 (`--urban-fuel fm9`): FBFM 91 cells whose LANDFIRE EVT (already on disk for F1) is named "Developed-Low
+   Intensity" or "Developed-Medium Intensity" burn as FM9; "Developed-Open Space" as FM9 too, since LANDFIRE gives those
+   cells FBFM 91; "Developed-High Intensity", "Developed-Roads", water and building cells stay nonburnable. The EVT
+   names, not codes, are the rule, because codes differ between LANDFIRE versions. No fitted number: FM9 is a stock
+   model and the class rule is stated here.
 4. Sandbox (FireSim `sandbox/CASES.md` U1 to U3, answers fixed before the code runs): U1 a flat grid of developed-low
    cells at 15 m/s wind and very low moisture, head rate within 0.81 km/h +- 50 %; U2 an ignition in a field next to a
    greenway corridor surviving in >= 7 of 8 seeds; U3 a grass-to-town edge where the front enters the town (M5 stalls).
