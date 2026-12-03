@@ -524,3 +524,23 @@ FLOOD_REACH2 = [
     Term("datum_accuracy", "flood", "b · stated datum accuracy", "the larger the gauge's stated altitude accuracy "
          "(USGS alt_acy_va), the larger the miss", ("datum_acy_m",), lambda c: np.asarray(c["datum_acy_m"], np.float64)),
 ]
+
+# Protocol 24 (physics/PROTOCOL-24.md): what carries FloodSim 2D's misses at the RT-2 gauges. Written before any RT-2
+# level was read.
+FLOOD_RT2 = [
+    Term("hidden_bed", "flood", "b · max(0, lidar at the gauge − lowest measured level)", "hydro-flattened lidar shows "
+         "the flight-day water, not the bed; the hidden channel conveys flow the model lacks, so the model reads high "
+         "(edge sandbox B5: 2 m hidden, +0.34 m)", ("hidden_m",), lambda c: np.maximum(0.0, np.asarray(c["hidden_m"], np.float64))),
+    Term("steep_roughness", "flood", "b · ln max(1, S / 0.002)", "high-gradient streams carry more resistance than "
+         "the default table gives (Jarrett 1984, cited in USGS WRI 85-4317), so the model runs low there", ("S",),
+         lambda c: np.log(np.maximum(1.0, np.asarray(c["S"], np.float64) / 0.002))),
+    Term("overbank", "flood", "b · ln max(1, Q_top / Q2)", "above bankfull the floodplain carries flow, and its "
+         "land-cover roughness starts to set the level (edge sandbox B4: n 0.06 → 0.12, +0.43 m)", ("q_top", "q2"),
+         lambda c: np.log(np.maximum(1.0, np.asarray(c["q_top"], np.float64) / np.asarray(c["q2"], np.float64)))),
+    Term("bridge_at_gauge", "flood", "b · [bridge within 100 m]", "bare-earth lidar drops the deck and keeps the "
+         "opening, but abutments and piers narrow the real section; FloodSim has no bridge model", ("bridge",),
+         lambda c: np.asarray(c["bridge"], np.float64)),
+    Term("bankfull_depth", "flood", "b · d_bf", "bigger rivers hide more channel below the flight-day water",
+         ("d_bf",), lambda c: np.asarray(c["d_bf"], np.float64)),
+]
+
