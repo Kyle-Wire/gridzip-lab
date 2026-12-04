@@ -428,3 +428,55 @@ URBAN_FIRE = [
          "house-to-house spread once inside the town, untimed (A40 correction): the record's version is untimed too",
          ("nbr_any",), lambda c: _c(c["nbr_any"]), group="house"),
 ]
+
+
+# ============================================================================================================ fire spread (A45)
+# PROTOCOL-FIRE A45 step 1: readings of a 30 m cell that the model burned and the map did not (over side: y = 1
+# over-burned, 0 agreed) or the map burned and the model did not (miss side: y = 1 missed, 0 agreed). Tables: FireSim
+# scripts/a45_cell_tables.py. Sources are opened and quoted in FireSim docs/research/A45_size_bias.md unless named here.
+SPREAD_A45 = [
+    Term("wind_arrival", "fire", "b · ln U₂₀(arrival hour)",
+         "the model's own 20-ft wind (HRRR) where and when its fire arrived; b>0: more over-burning where its wind is "
+         "strong. Hernandez et al. 2023, IJWF WF22128: high winds led to overestimation; Fovell and Capps 2025: HRRR-era "
+         "wind bias +1.42 m/s", ("lnU_arr",), lambda c: _c(c["lnU_arr"]), group="wind"),
+    Term("wind_window", "fire", "b · ln mean U₂₀(start to outline time)",
+         "the same wind averaged over the window; defined for cells the model never reached", ("lnU_win",),
+         lambda c: _c(c["lnU_win"]), group="wind"),
+    Term("roughness", "fire", "b · ln z0, z0 = WRF VEGPARM MODIS Z0MAX of the LANDFIRE EVT lifeform",
+         "rough ground (forest and town 0.5 m) against smooth (grass 0.12, shrub 0.05 m). Cao and Fovell 2018: roughness is "
+         "a principal control of model wind error in Santa Ana winds", ("lnz0",), lambda c: _c(c["lnz0"]), group="rough"),
+    Term("wind_x_roughness", "fire", "b · (ln U₂₀(arrival) − mean) · (ln z0 − mean)",
+         "strong model wind over rough ground, where Cao and Fovell find the model wind too strong", ("lnU_arr", "lnz0"),
+         lambda c: _c(_c(c["lnU_arr"]) * _c(c["lnz0"])), group="windrough"),
+    Term("wind_window_x_roughness", "fire", "b · (ln mean U₂₀ − mean) · (ln z0 − mean)", "the same with the window wind",
+         ("lnU_win", "lnz0"), lambda c: _c(_c(c["lnU_win"]) * _c(c["lnz0"])), group="windrough"),
+    Term("wind_x_developed", "fire", "b · (ln mean U₂₀ − mean) · 1[EVT lifeform Developed]",
+         "strong model wind over towns (the developed part of rough ground)", ("lnU_win", "dev"),
+         lambda c: _c(_c(c["lnU_win"]) * c["dev"]), group="winddev"),
+    Term("canopy_cover", "fire", "b · LANDFIRE canopy cover (fraction)",
+         "sheltered midflame wind under canopy (Andrews 2012, GTR-266 eq. 12; in FireSim crown.waf)", ("cc",),
+         lambda c: _c(c["cc"]), group="canopy"),
+    Term("fuel_grass", "fire", "b · 1[FBFM40 GR or GS]", "grass and grass-shrub cells", ("g_grass",),
+         lambda c: _c(c["g_grass"]), group="fuel_grass"),
+    Term("fuel_shrub", "fire", "b · 1[FBFM40 SH]", "shrub (chaparral) cells", ("g_shrub",), lambda c: _c(c["g_shrub"]), group="fuel_shrub"),
+    Term("fuel_timber", "fire", "b · 1[FBFM40 TU or TL]",
+         "timber understory and litter. Hernandez et al. 2023: timber 'strong underprediction'; Cruz and Alexander 2013: "
+         "under-prediction in 75 % of 49 datasets", ("g_timber",), lambda c: _c(c["g_timber"]), group="fuel_timber"),
+    Term("fuel_slash", "fire", "b · 1[FBFM40 SB]", "slash and blowdown cells", ("g_slash",), lambda c: _c(c["g_slash"]), group="fuel_slash"),
+    Term("fuel_urban", "fire", "b · 1[FBFM40 91]", "town cells the model cannot burn (Moran et al. 2025, IJWF WF24132)",
+         ("g_urban",), lambda c: _c(c["g_urban"]), group="fuel_urban"),
+    Term("slope", "fire", "b · tan(slope)", "upslope spread (Rothermel 1972 slope factor 5.275 β^-0.3 tan²θ)", ("tan",),
+         lambda c: _c(c["tan"]), group="slope"),
+    Term("spot_origin", "fire", "b · 1[the cell's steepest-descent root on the seed's arrival grid was lit > 1 min after the start]",
+         "the model's fire reached the cell from a spot or ember ignition, not by continuous spread from the start", ("spot",),
+         lambda c: _c(c["spot"]), group="spot"),
+    Term("rh_arrival", "fire", "b · RH (%) at the arrival hour (stations, inverse distance, as the model reads them)",
+         "dry air when the model's fire arrived (dead fuel moisture follows RH)", ("rh_arr",), lambda c: _c(c["rh_arr"]), group="rh"),
+    Term("rh_window", "fire", "b · mean RH (%) over the window", "the same, averaged over the window", ("rh_win",),
+         lambda c: _c(c["rh_win"]), group="rh"),
+    Term("diurnal", "fire", "b · cos(2π (h_local − 15) / 24), h_local = UTC hour + lon / 15",
+         "afternoon arrival (+1 at 3 pm) against night arrival (−1 at 3 am)", ("diurnal",), lambda c: _c(c["diurnal"]), group="diurnal"),
+    Term("ign_distance", "fire", "b · ln(1 + distance from the ignition / 1 km)",
+         "error that grows along the run (ERF-LSFIRE 2026 preprint: started from an observed perimeter, final-area bias within -6 %)",
+         ("lndist",), lambda c: _c(c["lndist"]), group="distance"),
+]

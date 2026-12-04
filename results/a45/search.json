@@ -1,0 +1,2872 @@
+{
+ "protocol": "PROTOCOL-FIRE A45 step 1 (exploration): cell-level Bernoulli compressor on over-burned and missed cells, no model change",
+ "lead_rule": {
+  "lowers_heldout_at_least": 5,
+  "keeps_sign_at_least": 5,
+  "fires": 7,
+  "needs_checks_pass": true
+ },
+ "library_all": [
+  {
+   "name": "wind_arrival",
+   "formula": "b \u00b7 ln U\u2082\u2080(arrival hour)",
+   "meaning": "the model's own 20-ft wind (HRRR) where and when its fire arrived; b>0: more over-burning where its wind is strong. Hernandez et al. 2023, IJWF WF22128: high winds led to overestimation; Fovell and Capps 2025: HRRR-era wind bias +1.42 m/s",
+   "group": "wind"
+  },
+  {
+   "name": "wind_window",
+   "formula": "b \u00b7 ln mean U\u2082\u2080(start to outline time)",
+   "meaning": "the same wind averaged over the window; defined for cells the model never reached",
+   "group": "wind"
+  },
+  {
+   "name": "roughness",
+   "formula": "b \u00b7 ln z0, z0 = WRF VEGPARM MODIS Z0MAX of the LANDFIRE EVT lifeform",
+   "meaning": "rough ground (forest and town 0.5 m) against smooth (grass 0.12, shrub 0.05 m). Cao and Fovell 2018: roughness is a principal control of model wind error in Santa Ana winds",
+   "group": "rough"
+  },
+  {
+   "name": "wind_x_roughness",
+   "formula": "b \u00b7 (ln U\u2082\u2080(arrival) \u2212 mean) \u00b7 (ln z0 \u2212 mean)",
+   "meaning": "strong model wind over rough ground, where Cao and Fovell find the model wind too strong",
+   "group": "windrough"
+  },
+  {
+   "name": "wind_window_x_roughness",
+   "formula": "b \u00b7 (ln mean U\u2082\u2080 \u2212 mean) \u00b7 (ln z0 \u2212 mean)",
+   "meaning": "the same with the window wind",
+   "group": "windrough"
+  },
+  {
+   "name": "wind_x_developed",
+   "formula": "b \u00b7 (ln mean U\u2082\u2080 \u2212 mean) \u00b7 1[EVT lifeform Developed]",
+   "meaning": "strong model wind over towns (the developed part of rough ground)",
+   "group": "winddev"
+  },
+  {
+   "name": "canopy_cover",
+   "formula": "b \u00b7 LANDFIRE canopy cover (fraction)",
+   "meaning": "sheltered midflame wind under canopy (Andrews 2012, GTR-266 eq. 12; in FireSim crown.waf)",
+   "group": "canopy"
+  },
+  {
+   "name": "fuel_grass",
+   "formula": "b \u00b7 1[FBFM40 GR or GS]",
+   "meaning": "grass and grass-shrub cells",
+   "group": "fuel_grass"
+  },
+  {
+   "name": "fuel_shrub",
+   "formula": "b \u00b7 1[FBFM40 SH]",
+   "meaning": "shrub (chaparral) cells",
+   "group": "fuel_shrub"
+  },
+  {
+   "name": "fuel_timber",
+   "formula": "b \u00b7 1[FBFM40 TU or TL]",
+   "meaning": "timber understory and litter. Hernandez et al. 2023: timber 'strong underprediction'; Cruz and Alexander 2013: under-prediction in 75 % of 49 datasets",
+   "group": "fuel_timber"
+  },
+  {
+   "name": "fuel_slash",
+   "formula": "b \u00b7 1[FBFM40 SB]",
+   "meaning": "slash and blowdown cells",
+   "group": "fuel_slash"
+  },
+  {
+   "name": "fuel_urban",
+   "formula": "b \u00b7 1[FBFM40 91]",
+   "meaning": "town cells the model cannot burn (Moran et al. 2025, IJWF WF24132)",
+   "group": "fuel_urban"
+  },
+  {
+   "name": "slope",
+   "formula": "b \u00b7 tan(slope)",
+   "meaning": "upslope spread (Rothermel 1972 slope factor 5.275 \u03b2^-0.3 tan\u00b2\u03b8)",
+   "group": "slope"
+  },
+  {
+   "name": "spot_origin",
+   "formula": "b \u00b7 1[the cell's steepest-descent root on the seed's arrival grid was lit > 1 min after the start]",
+   "meaning": "the model's fire reached the cell from a spot or ember ignition, not by continuous spread from the start",
+   "group": "spot"
+  },
+  {
+   "name": "rh_arrival",
+   "formula": "b \u00b7 RH (%) at the arrival hour (stations, inverse distance, as the model reads them)",
+   "meaning": "dry air when the model's fire arrived (dead fuel moisture follows RH)",
+   "group": "rh"
+  },
+  {
+   "name": "rh_window",
+   "formula": "b \u00b7 mean RH (%) over the window",
+   "meaning": "the same, averaged over the window",
+   "group": "rh"
+  },
+  {
+   "name": "diurnal",
+   "formula": "b \u00b7 cos(2\u03c0 (h_local \u2212 15) / 24), h_local = UTC hour + lon / 15",
+   "meaning": "afternoon arrival (+1 at 3 pm) against night arrival (\u22121 at 3 am)",
+   "group": "diurnal"
+  },
+  {
+   "name": "ign_distance",
+   "formula": "b \u00b7 ln(1 + distance from the ignition / 1 km)",
+   "meaning": "error that grows along the run (ERF-LSFIRE 2026 preprint: started from an observed perimeter, final-area bias within -6 %)",
+   "group": "distance"
+  }
+ ],
+ "over": {
+  "tables": {
+   "marshall_2021": {
+    "n": 10000,
+    "y_mean": 0.2605,
+    "meta": {
+     "fire": "marshall_2021",
+     "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 2.95,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 3.96,
+      "missed_km2": 9.279,
+      "agreed_km2": 10.575,
+      "mapped_km2": 19.854,
+      "model_km2": 14.535
+     },
+     "per_seed": {
+      "over_share": 0.25168589955548015,
+      "missed_share": 0.47421237533998184,
+      "spot_share_of_burned": 0.9322353913818484
+     },
+     "pairs": {
+      "over": 125093,
+      "miss": 176480
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.2605,
+     "miss_y_mean": 0.4729,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.005782312925170068,
+      "Developed": 0.20842781557067272,
+      "Herb": 0.5736961451247166,
+      "Shrub": 0.09841269841269841,
+      "Sparse": 0.0009070294784580499,
+      "Tree": 0.10207860922146636,
+      "Water": 0.010695389266817838
+     }
+    }
+   },
+   "east_troublesome_2020": {
+    "n": 10000,
+    "y_mean": 0.1319,
+    "meta": {
+     "fire": "east_troublesome_2020",
+     "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 36.83,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 50.8455,
+      "missed_km2": 422.352,
+      "agreed_km2": 318.7836,
+      "mapped_km2": 741.1356,
+      "model_km2": 369.6291
+     },
+     "per_seed": {
+      "over_share": 0.13862496093216276,
+      "missed_share": 0.5649328037946092,
+      "spot_share_of_burned": 0.4639817054718447
+     },
+     "pairs": {
+      "over": 3326899,
+      "miss": 6587872
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.1319,
+     "miss_y_mean": 0.5593,
+     "lifeform_share_in_union": {
+      "Agriculture": 1.477307981213188e-05,
+      "Barren": 4.545563019117502e-06,
+      "Developed": 0.0026046076099543285,
+      "Herb": 0.05213533504776818,
+      "Shrub": 0.06695955244386514,
+      "Snow-Ice": 0.011909375110087854,
+      "Sparse": 0.007430859145502336,
+      "Tree": 0.8571897738468759,
+      "Water": 0.0017511781531150176
+     }
+    }
+   },
+   "almeda_2020": {
+    "n": 10000,
+    "y_mean": 0.9477,
+    "meta": {
+     "fire": "almeda_2020",
+     "run": "almeda_2020_M5_72h_ens",
+     "outline": "NASA_FEDS_archive",
+     "hours": 17.25,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 0.0009,
+      "missed_km2": 23.063399999999998,
+      "agreed_km2": 0.0,
+      "mapped_km2": 23.063399999999998,
+      "model_km2": 0.0009
+     },
+     "per_seed": {
+      "over_share": 0.9861548472369488,
+      "missed_share": 0.831309022086943,
+      "spot_share_of_burned": 0.24999839851822825
+     },
+     "pairs": {
+      "over": 634517,
+      "miss": 205008
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.9477,
+     "miss_y_mean": 0.8297,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.002458344714558864,
+      "Developed": 0.3592304990829984,
+      "Herb": 0.4587739493502946,
+      "Shrub": 0.028173410855738087,
+      "Sparse": 3.902134467553752e-05,
+      "Tree": 0.15011511296679284,
+      "Water": 0.0012096616849416632
+     }
+    }
+   },
+   "tubbs_2017": {
+    "n": 10000,
+    "y_mean": 0.4026,
+    "meta": {
+     "fire": "tubbs_2017",
+     "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "GeoMAC",
+     "hours": 42.98,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 69.9174,
+      "missed_km2": 18.8064,
+      "agreed_km2": 106.515,
+      "mapped_km2": 125.3214,
+      "model_km2": 176.4324
+     },
+     "per_seed": {
+      "over_share": 0.3970143342347124,
+      "missed_share": 0.15210670324461745,
+      "spot_share_of_burned": 0.9635135128896215
+     },
+     "pairs": {
+      "over": 1570513,
+      "miss": 1113968
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.4026,
+     "miss_y_mean": 0.1522,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.024938690465214908,
+      "Developed": 0.08616985967953092,
+      "Herb": 0.2091484889274058,
+      "Shrub": 0.054127560710268655,
+      "Sparse": 0.0015442627182711633,
+      "Tree": 0.6231215311710582,
+      "Water": 0.0009496063282503273
+     }
+    }
+   },
+   "camp_2018": {
+    "n": 10000,
+    "y_mean": 0.4789,
+    "meta": {
+     "fire": "camp_2018",
+     "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 20.08,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 206.9415,
+      "missed_km2": 97.70309999999999,
+      "agreed_km2": 233.3709,
+      "mapped_km2": 331.074,
+      "model_km2": 440.31239999999997
+     },
+     "per_seed": {
+      "over_share": 0.4754098439913885,
+      "missed_share": 0.2896954683847116,
+      "spot_share_of_burned": 0.9846780097424536
+     },
+     "pairs": {
+      "over": 3986362,
+      "miss": 2942880
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.4789,
+     "miss_y_mean": 0.2917,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.00026263183867379283,
+      "Barren": 0.0009652138274826654,
+      "Developed": 0.03280723324885621,
+      "Herb": 0.14980553534238325,
+      "Shrub": 0.08090900726837795,
+      "Sparse": 0.005428282270678075,
+      "Tree": 0.7254460141018242,
+      "Water": 0.004376082101723835
+     }
+    }
+   },
+   "eaton_2025": {
+    "n": 10000,
+    "y_mean": 0.7818,
+    "meta": {
+     "fire": "eaton_2025",
+     "run": "eaton_2025_M5_72h_ens",
+     "outline": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 12.8421,
+      "missed_km2": 1.6199999999999999,
+      "agreed_km2": 3.6423,
+      "mapped_km2": 5.2623,
+      "model_km2": 16.4844
+     },
+     "per_seed": {
+      "over_share": 0.7800239135557463,
+      "missed_share": 0.30325380537027535,
+      "spot_share_of_burned": 0.8724140484419386
+     },
+     "pairs": {
+      "over": 148197,
+      "miss": 46776
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.7818,
+     "miss_y_mean": 0.3039,
+     "lifeform_share_in_union": {
+      "Developed": 0.0574169815072579,
+      "Herb": 0.04881686219924438,
+      "Shrub": 0.5967389142970769,
+      "Sparse": 0.013074169815072579,
+      "Tree": 0.2839530721813482
+     }
+    }
+   },
+   "palisades_2025": {
+    "n": 10000,
+    "y_mean": 0.0101,
+    "meta": {
+     "fire": "palisades_2025",
+     "run": "palisades_2025_M5_72h_ens",
+     "outline": "WFIGS_Daily_Perimeters_Public",
+     "hours": 20.03,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 0.38339999999999996,
+      "missed_km2": 64.6794,
+      "agreed_km2": 31.4343,
+      "mapped_km2": 96.1137,
+      "model_km2": 31.8177
+     },
+     "per_seed": {
+      "over_share": 0.011739012880475977,
+      "missed_share": 0.6740376241888513,
+      "spot_share_of_burned": 0.8189165466089465
+     },
+     "pairs": {
+      "over": 281792,
+      "miss": 854344
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.0101,
+     "miss_y_mean": 0.685,
+     "lifeform_share_in_union": {
+      "Developed": 0.13737304022607932,
+      "Herb": 0.013542375884871151,
+      "Shrub": 0.6969660228131208,
+      "Sparse": 0.0016508268124119793,
+      "Tree": 0.1502905268655742,
+      "Water": 0.00017720739794252884
+     }
+    }
+   }
+  },
+  "checks": {
+   "planted": {
+    "fire": "camp_2018",
+    "term": "wind_arrival",
+    "true_coef_per_sd": 0.8,
+    "pooled_winner": [
+     "wind_arrival",
+     "wind_window"
+    ],
+    "pooled_coef": {
+     "wind_arrival": 0.30540110626729083,
+     "wind_window": 0.44905771035747855
+    },
+    "fire_alone_coef_per_sd": 0.800203192491494,
+    "pass_": true
+   },
+   "noise_twin": {
+    "pooled_winner": [],
+    "pass_": true
+   }
+  },
+  "winner": [
+   "wind_window",
+   "fuel_shrub",
+   "spot_origin",
+   "rh_arrival",
+   "rh_window"
+  ],
+  "coef": {
+   "wind_window": -2.5924626681659655,
+   "fuel_shrub": -1.4134380731745901,
+   "spot_origin": -1.5021158143717959,
+   "rh_arrival": 0.16581804386136179,
+   "rh_window": -0.43948031460096254
+  },
+  "bits_saved_per_reading": 0.07841562712486443,
+  "null_bits_saved": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "bootstrap_by_term": {
+   "wind_window": 0.8,
+   "fuel_shrub": 0.6,
+   "spot_origin": 0.5,
+   "rh_arrival": 0.8,
+   "rh_window": 0.8,
+   "wind_arrival": 0.43333333333333335,
+   "diurnal": 0.1,
+   "ign_distance": 0.16666666666666666,
+   "canopy_cover": 0.4,
+   "wind_window_x_roughness": 0.36666666666666664,
+   "fuel_grass": 0.03333333333333333
+  },
+  "each_fire_alone": {
+   "marshall_2021": {
+    "winner": [
+     "wind_window",
+     "spot_origin",
+     "rh_window",
+     "diurnal",
+     "ign_distance"
+    ],
+    "coef": {
+     "wind_window": -12.522186403247101,
+     "spot_origin": 3.3418210662102856,
+     "rh_window": -8.202497340869467,
+     "diurnal": 8.991387846528392,
+     "ign_distance": -17.596758584586127
+    }
+   },
+   "east_troublesome_2020": {
+    "winner": [
+     "roughness",
+     "spot_origin",
+     "rh_arrival",
+     "rh_window",
+     "ign_distance"
+    ],
+    "coef": {
+     "roughness": -0.5058332819686554,
+     "spot_origin": -3.7816090850340145,
+     "rh_arrival": 0.1749357820577873,
+     "rh_window": -1.6268975910744117,
+     "ign_distance": 2.039847315049419
+    }
+   },
+   "almeda_2020": {
+    "winner": [
+     "wind_arrival",
+     "wind_window",
+     "slope",
+     "rh_window",
+     "diurnal"
+    ],
+    "coef": {
+     "wind_arrival": -4.5064871558173065,
+     "wind_window": 3.6353397490505626,
+     "slope": 11.480579750585925,
+     "rh_window": 4.037220625637948,
+     "diurnal": -4.656740826879055
+    }
+   },
+   "tubbs_2017": {
+    "winner": [
+     "wind_arrival",
+     "spot_origin",
+     "rh_arrival",
+     "rh_window",
+     "diurnal"
+    ],
+    "coef": {
+     "wind_arrival": -1.438113033366187,
+     "spot_origin": 3.1985133889946993,
+     "rh_arrival": 0.8545063188135473,
+     "rh_window": -0.8099651601785477,
+     "diurnal": -1.1680351666542221
+    }
+   },
+   "camp_2018": {
+    "winner": [
+     "wind_window",
+     "roughness",
+     "canopy_cover",
+     "rh_window",
+     "ign_distance"
+    ],
+    "coef": {
+     "wind_window": -2.430122617296569,
+     "roughness": -0.7480830349981011,
+     "canopy_cover": 5.647506767330003,
+     "rh_window": 1.7658620955629596,
+     "ign_distance": -1.2193888995440956
+    }
+   },
+   "eaton_2025": {
+    "winner": [
+     "fuel_shrub",
+     "slope",
+     "rh_window",
+     "diurnal",
+     "ign_distance"
+    ],
+    "coef": {
+     "fuel_shrub": -2.0731280383867863,
+     "slope": -3.926653309041871,
+     "rh_window": 1.3243636968107162,
+     "diurnal": -3.423533999781182,
+     "ign_distance": -4.753510724256415
+    }
+   },
+   "palisades_2025": {
+    "winner": [
+     "slope",
+     "rh_window",
+     "diurnal",
+     "ign_distance"
+    ],
+    "coef": {
+     "slope": -5.479477392325405,
+     "rh_window": -2.8729466533294876,
+     "diurnal": 3.4766570764932987,
+     "ign_distance": 12.398255234161132
+    }
+   }
+  },
+  "terms": {
+   "wind_arrival": {
+    "in_winner": false,
+    "bootstrap_share": 0.43333333333333335,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 5,
+    "sign_per_fire": {
+     "marshall_2021": -5.573634677532701,
+     "east_troublesome_2020": 0.0748412255128782,
+     "almeda_2020": -4.606903889787053,
+     "tubbs_2017": -1.838463239480668,
+     "camp_2018": -1.5862078986080892,
+     "eaton_2025": 0.388295219104236,
+     "palisades_2025": -2.398773806571142
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.7967166768131733,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.50790855049418,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.6696249452480225,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.856550621880118,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9298155886013958,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 2.1278243601972684,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 0.9636284929739486,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": true
+   },
+   "wind_window": {
+    "in_winner": true,
+    "bootstrap_share": 0.8,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 6,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -6.04917493996466,
+     "east_troublesome_2020": 0.3612335972408166,
+     "almeda_2020": -1.4019456997323492,
+     "tubbs_2017": -1.637981300315865,
+     "camp_2018": -1.772744926251217,
+     "eaton_2025": -16.508633725279704,
+     "palisades_2025": -40.875043673007625
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8229743174090092,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 2.1893939363700845,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.8594472877556407,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.5638302211656794,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9563434148593476,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 2.9059270883495403,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 0.5814185206314479,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "roughness": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 5,
+    "sign_per_fire": {
+     "marshall_2021": 0.0366302575785606,
+     "east_troublesome_2020": -1.0707985533276672,
+     "almeda_2020": 0.49613490702539514,
+     "tubbs_2017": -0.15149352498760604,
+     "camp_2018": 0.3883683155957672,
+     "eaton_2025": 0.7185919179946242,
+     "palisades_2025": 0.9081972212618117
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8667740387258235,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0094534285457282,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.907510942620933,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.985359146749733,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0344130551984991,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4628247916880106,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 0.98191234960364,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": true
+   },
+   "wind_x_roughness": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 1,
+    "sign_per_fire": {
+     "marshall_2021": -1.5646494921425724,
+     "east_troublesome_2020": -1.6517594586182598,
+     "almeda_2020": 0.4957860930937636,
+     "tubbs_2017": 0.3235387315598782,
+     "camp_2018": 0.43120484237976536,
+     "eaton_2025": -0.4793040448149881,
+     "palisades_2025": -2.0573467331354545
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8785888628616977,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8528887350522969,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.9348845585696985,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9878520267210504,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0706739592638028,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.480267861392178,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0939263864300812,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "wind_window_x_roughness": {
+    "in_winner": false,
+    "bootstrap_share": 0.36666666666666664,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -1.3987357662372168,
+     "east_troublesome_2020": 0.1381919818800154,
+     "almeda_2020": 0.7317353273808953,
+     "tubbs_2017": 1.6702971050382578,
+     "camp_2018": 0.6921200430459581,
+     "eaton_2025": 0.7516196814792492,
+     "palisades_2025": -16.113990358613915
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8788549417237822,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.7937350219606606,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.7755173072633115,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9882167132541055,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0657801689608726,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4660057545549248,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0625062074470826,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "wind_x_developed": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 6,
+    "lowers_heldout_on": 1,
+    "sign_per_fire": {
+     "marshall_2021": -9.269715163295007,
+     "east_troublesome_2020": 16.56004354617326,
+     "almeda_2020": -4.373475358924801,
+     "tubbs_2017": -1.4776223857662507,
+     "camp_2018": -1.4094033340691487,
+     "eaton_2025": -1.5163668394749208,
+     "palisades_2025": -22.77873653213037
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8818959093075126,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8469309542534315,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.940120337920812,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9786780364593979,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0500031619469614,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4781362168709498,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0940442609710825,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "canopy_cover": {
+    "in_winner": false,
+    "bootstrap_share": 0.4,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -1.2183895012977861,
+     "east_troublesome_2020": -4.951496178109472,
+     "almeda_2020": 3.3034377408289344,
+     "tubbs_2017": -0.6552441094390733,
+     "camp_2018": 2.5607766499413644,
+     "eaton_2025": 3.7282039059536207,
+     "palisades_2025": 4.711424591392771
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8493117261666489,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0043250068718448,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.9026003503967757,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0297242776519033,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0360902800265657,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.483225538974907,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 0.9760195758661739,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_grass": {
+    "in_winner": false,
+    "bootstrap_share": 0.03333333333333333,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": 0.4419325891121596,
+     "east_troublesome_2020": 2.06925790954203,
+     "almeda_2020": -1.210698628019416,
+     "tubbs_2017": 0.4645231509903226,
+     "camp_2018": -0.4916853790755547,
+     "eaton_2025": 1.259958023863806,
+     "palisades_2025": -0.17643232868477632
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.930499065581747,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8157116960887255,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.8863573410197707,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9735260832160116,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 1.114741247112862,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4723346302518818,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0583288195830407,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_shrub": {
+    "in_winner": true,
+    "bootstrap_share": 0.6,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 3,
+    "sign_per_fire": {
+     "marshall_2021": -0.25827426212056,
+     "east_troublesome_2020": 1.5811621001358025,
+     "almeda_2020": 16.08724219846912,
+     "tubbs_2017": -0.3406687650827471,
+     "camp_2018": -0.8992637288152863,
+     "eaton_2025": -2.049989205777749,
+     "palisades_2025": -16.36009167243345
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9356162406033735,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.974409878688521,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.6859394329784838,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9835738722400694,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0170524078596785,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.5917828516019008,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 0.7547964048616562,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_timber": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -1.0216618386659746,
+     "east_troublesome_2020": -2.0990280788691513,
+     "almeda_2020": 1.4621491124862815,
+     "tubbs_2017": -0.2999922033887303,
+     "camp_2018": 0.7896119796593225,
+     "eaton_2025": 3.2582649347049104,
+     "palisades_2025": 2.7110739993337827
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8675352239001035,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.982780407837174,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.9332226431991846,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9870523662377771,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0704483007545103,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.463899942029356,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0631930891905252,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_slash": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": 0,
+    "keeps_sign_on": 0,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": 0.0,
+     "east_troublesome_2020": 0.0,
+     "almeda_2020": 0.0,
+     "tubbs_2017": 1.0881200588784197,
+     "camp_2018": 0.0,
+     "eaton_2025": 0.0,
+     "palisades_2025": 0.0
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8784147561555173,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8474351994717443,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.9380111667646833,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9777585775787137,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0498149912600938,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4715488425562302,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0931905287353267,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_urban": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 1,
+    "sign_per_fire": {
+     "marshall_2021": 0.08270974628090338,
+     "east_troublesome_2020": 1.0399102531960849,
+     "almeda_2020": -0.8533530970598463,
+     "tubbs_2017": -0.11888138302186319,
+     "camp_2018": -1.1706550233954032,
+     "eaton_2025": 2.2930733477147682,
+     "palisades_2025": 1.4665917912473407
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8788355500345875,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8460650318263422,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.939016364305986,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9781808080182178,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0527321593653478,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4760766043512532,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0938741308542255,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "slope": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 5,
+    "sign_per_fire": {
+     "marshall_2021": -2.087127966148243,
+     "east_troublesome_2020": -2.0311063439704333,
+     "almeda_2020": 13.176602526434776,
+     "tubbs_2017": -1.6718296122378806,
+     "camp_2018": 1.6164272711597414,
+     "eaton_2025": -1.7527183878892658,
+     "palisades_2025": -9.985882305014556
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8985683105111737,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8468271325545392,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.8936523326712504,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9747402602800809,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0894738594939752,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4376550010780775,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0476543031821033,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": true
+   },
+   "spot_origin": {
+    "in_winner": true,
+    "bootstrap_share": 0.5,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 2,
+    "sign_per_fire": {
+     "marshall_2021": -0.8308475935287736,
+     "east_troublesome_2020": -0.19189479952662944,
+     "almeda_2020": 0.0,
+     "tubbs_2017": 1.3170716944117409,
+     "camp_2018": -0.6519971926692787,
+     "eaton_2025": -18.876653373177703,
+     "palisades_2025": 15.652122034444462
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8667169042018853,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0063100573949284,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 2.0275124967367972,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0004616103161021,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0639587929680994,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4673227941593123,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.1214550106197574,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "rh_arrival": {
+    "in_winner": true,
+    "bootstrap_share": 0.8,
+    "named": true,
+    "pooled_sign": 1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 1,
+    "sign_per_fire": {
+     "marshall_2021": -1.135421096087615,
+     "east_troublesome_2020": 0.06893525916768645,
+     "almeda_2020": 0.9015457814193477,
+     "tubbs_2017": 0.6042027528631964,
+     "camp_2018": 0.07300056291265114,
+     "eaton_2025": 0.16505978036289434,
+     "palisades_2025": -1.1739596113280277
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.0035362417120097,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.115918032193328,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 2.619194167109066,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0135217588752643,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.1054368020940384,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.2170683155115485,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.2236598188352805,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "rh_window": {
+    "in_winner": true,
+    "bootstrap_share": 0.8,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -1.3902993081778896,
+     "east_troublesome_2020": -1.3132209312420438,
+     "almeda_2020": 0.040373206513272225,
+     "tubbs_2017": -0.7412303293603936,
+     "camp_2018": 1.1207724946061026,
+     "eaton_2025": 0.8832691585302832,
+     "palisades_2025": -2.6890703176872015
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8539655831935891,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.5354594750648128,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 0.5361736823878754,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9696536974385473,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 1.1517652796882292,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 3.004843067405236,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.4902892518265793,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "diurnal": {
+    "in_winner": false,
+    "bootstrap_share": 0.1,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": 7.773990992602809,
+     "east_troublesome_2020": -0.4381061574132264,
+     "almeda_2020": -3.8447234751006953,
+     "tubbs_2017": 0.16781681313716046,
+     "camp_2018": -0.43056607102711764,
+     "eaton_2025": -1.5374961054985783,
+     "palisades_2025": -1.226347049935962
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.852449889594749,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.7685498495659977,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.951595998227682,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0031422149892675,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0363161515687513,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4539847634966763,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.2058600469993863,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "ign_distance": {
+    "in_winner": false,
+    "bootstrap_share": 0.16666666666666666,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": 1.2343893230428151,
+     "east_troublesome_2020": 1.2396123639916972,
+     "almeda_2020": 1.1817941768344093,
+     "tubbs_2017": 0.8089460383083462,
+     "camp_2018": -0.2752830000679889,
+     "eaton_2025": -1.0854966797982808,
+     "palisades_2025": 1.019666553079883
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8456662315089833,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8730476459336031,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.7274257229205545,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.95808492297827,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 1.05209900104931,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.9027290513595647,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 0.9430112903697733,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   }
+  },
+  "winner_heldout": {
+   "marshall_2021": {
+    "formula_bpr": 0.6983525911251847,
+    "constants_bpr": 0.8784247292915108,
+    "transfers": true
+   },
+   "east_troublesome_2020": {
+    "formula_bpr": 0.5353678303957711,
+    "constants_bpr": 0.8474580312051596,
+    "transfers": true
+   },
+   "almeda_2020": {
+    "formula_bpr": 0.30752779397989344,
+    "constants_bpr": 1.9379555857586486,
+    "transfers": true
+   },
+   "tubbs_2017": {
+    "formula_bpr": 1.0824036454059185,
+    "constants_bpr": 0.9777585968574746,
+    "transfers": false
+   },
+   "camp_2018": {
+    "formula_bpr": 1.7433373260450495,
+    "constants_bpr": 1.0498047189545032,
+    "transfers": false
+   },
+   "eaton_2025": {
+    "formula_bpr": 4.434580401740753,
+    "constants_bpr": 1.471510639563358,
+    "transfers": false
+   },
+   "palisades_2025": {
+    "formula_bpr": 1.0940413393233035,
+    "constants_bpr": 1.0932318673879673,
+    "transfers": false
+   }
+  },
+  "library": [
+   "wind_arrival",
+   "wind_window",
+   "roughness",
+   "wind_x_roughness",
+   "wind_window_x_roughness",
+   "wind_x_developed",
+   "canopy_cover",
+   "fuel_grass",
+   "fuel_shrub",
+   "fuel_timber",
+   "fuel_slash",
+   "fuel_urban",
+   "slope",
+   "spot_origin",
+   "rh_arrival",
+   "rh_window",
+   "diurnal",
+   "ign_distance"
+  ]
+ },
+ "miss": {
+  "tables": {
+   "marshall_2021": {
+    "n": 10000,
+    "y_mean": 0.4729,
+    "meta": {
+     "fire": "marshall_2021",
+     "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 2.95,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 3.96,
+      "missed_km2": 9.279,
+      "agreed_km2": 10.575,
+      "mapped_km2": 19.854,
+      "model_km2": 14.535
+     },
+     "per_seed": {
+      "over_share": 0.25168589955548015,
+      "missed_share": 0.47421237533998184,
+      "spot_share_of_burned": 0.9322353913818484
+     },
+     "pairs": {
+      "over": 125093,
+      "miss": 176480
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.2605,
+     "miss_y_mean": 0.4729,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.005782312925170068,
+      "Developed": 0.20842781557067272,
+      "Herb": 0.5736961451247166,
+      "Shrub": 0.09841269841269841,
+      "Sparse": 0.0009070294784580499,
+      "Tree": 0.10207860922146636,
+      "Water": 0.010695389266817838
+     }
+    }
+   },
+   "east_troublesome_2020": {
+    "n": 10000,
+    "y_mean": 0.5593,
+    "meta": {
+     "fire": "east_troublesome_2020",
+     "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 36.83,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 50.8455,
+      "missed_km2": 422.352,
+      "agreed_km2": 318.7836,
+      "mapped_km2": 741.1356,
+      "model_km2": 369.6291
+     },
+     "per_seed": {
+      "over_share": 0.13862496093216276,
+      "missed_share": 0.5649328037946092,
+      "spot_share_of_burned": 0.4639817054718447
+     },
+     "pairs": {
+      "over": 3326899,
+      "miss": 6587872
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.1319,
+     "miss_y_mean": 0.5593,
+     "lifeform_share_in_union": {
+      "Agriculture": 1.477307981213188e-05,
+      "Barren": 4.545563019117502e-06,
+      "Developed": 0.0026046076099543285,
+      "Herb": 0.05213533504776818,
+      "Shrub": 0.06695955244386514,
+      "Snow-Ice": 0.011909375110087854,
+      "Sparse": 0.007430859145502336,
+      "Tree": 0.8571897738468759,
+      "Water": 0.0017511781531150176
+     }
+    }
+   },
+   "almeda_2020": {
+    "n": 10000,
+    "y_mean": 0.8297,
+    "meta": {
+     "fire": "almeda_2020",
+     "run": "almeda_2020_M5_72h_ens",
+     "outline": "NASA_FEDS_archive",
+     "hours": 17.25,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 0.0009,
+      "missed_km2": 23.063399999999998,
+      "agreed_km2": 0.0,
+      "mapped_km2": 23.063399999999998,
+      "model_km2": 0.0009
+     },
+     "per_seed": {
+      "over_share": 0.9861548472369488,
+      "missed_share": 0.831309022086943,
+      "spot_share_of_burned": 0.24999839851822825
+     },
+     "pairs": {
+      "over": 634517,
+      "miss": 205008
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.9477,
+     "miss_y_mean": 0.8297,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.002458344714558864,
+      "Developed": 0.3592304990829984,
+      "Herb": 0.4587739493502946,
+      "Shrub": 0.028173410855738087,
+      "Sparse": 3.902134467553752e-05,
+      "Tree": 0.15011511296679284,
+      "Water": 0.0012096616849416632
+     }
+    }
+   },
+   "tubbs_2017": {
+    "n": 10000,
+    "y_mean": 0.1522,
+    "meta": {
+     "fire": "tubbs_2017",
+     "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "GeoMAC",
+     "hours": 42.98,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 69.9174,
+      "missed_km2": 18.8064,
+      "agreed_km2": 106.515,
+      "mapped_km2": 125.3214,
+      "model_km2": 176.4324
+     },
+     "per_seed": {
+      "over_share": 0.3970143342347124,
+      "missed_share": 0.15210670324461745,
+      "spot_share_of_burned": 0.9635135128896215
+     },
+     "pairs": {
+      "over": 1570513,
+      "miss": 1113968
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.4026,
+     "miss_y_mean": 0.1522,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.024938690465214908,
+      "Developed": 0.08616985967953092,
+      "Herb": 0.2091484889274058,
+      "Shrub": 0.054127560710268655,
+      "Sparse": 0.0015442627182711633,
+      "Tree": 0.6231215311710582,
+      "Water": 0.0009496063282503273
+     }
+    }
+   },
+   "camp_2018": {
+    "n": 10000,
+    "y_mean": 0.2917,
+    "meta": {
+     "fire": "camp_2018",
+     "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 20.08,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 206.9415,
+      "missed_km2": 97.70309999999999,
+      "agreed_km2": 233.3709,
+      "mapped_km2": 331.074,
+      "model_km2": 440.31239999999997
+     },
+     "per_seed": {
+      "over_share": 0.4754098439913885,
+      "missed_share": 0.2896954683847116,
+      "spot_share_of_burned": 0.9846780097424536
+     },
+     "pairs": {
+      "over": 3986362,
+      "miss": 2942880
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.4789,
+     "miss_y_mean": 0.2917,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.00026263183867379283,
+      "Barren": 0.0009652138274826654,
+      "Developed": 0.03280723324885621,
+      "Herb": 0.14980553534238325,
+      "Shrub": 0.08090900726837795,
+      "Sparse": 0.005428282270678075,
+      "Tree": 0.7254460141018242,
+      "Water": 0.004376082101723835
+     }
+    }
+   },
+   "eaton_2025": {
+    "n": 10000,
+    "y_mean": 0.3039,
+    "meta": {
+     "fire": "eaton_2025",
+     "run": "eaton_2025_M5_72h_ens",
+     "outline": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 12.8421,
+      "missed_km2": 1.6199999999999999,
+      "agreed_km2": 3.6423,
+      "mapped_km2": 5.2623,
+      "model_km2": 16.4844
+     },
+     "per_seed": {
+      "over_share": 0.7800239135557463,
+      "missed_share": 0.30325380537027535,
+      "spot_share_of_burned": 0.8724140484419386
+     },
+     "pairs": {
+      "over": 148197,
+      "miss": 46776
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.7818,
+     "miss_y_mean": 0.3039,
+     "lifeform_share_in_union": {
+      "Developed": 0.0574169815072579,
+      "Herb": 0.04881686219924438,
+      "Shrub": 0.5967389142970769,
+      "Sparse": 0.013074169815072579,
+      "Tree": 0.2839530721813482
+     }
+    }
+   },
+   "palisades_2025": {
+    "n": 10000,
+    "y_mean": 0.685,
+    "meta": {
+     "fire": "palisades_2025",
+     "run": "palisades_2025_M5_72h_ens",
+     "outline": "WFIGS_Daily_Perimeters_Public",
+     "hours": 20.03,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 0.38339999999999996,
+      "missed_km2": 64.6794,
+      "agreed_km2": 31.4343,
+      "mapped_km2": 96.1137,
+      "model_km2": 31.8177
+     },
+     "per_seed": {
+      "over_share": 0.011739012880475977,
+      "missed_share": 0.6740376241888513,
+      "spot_share_of_burned": 0.8189165466089465
+     },
+     "pairs": {
+      "over": 281792,
+      "miss": 854344
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.0101,
+     "miss_y_mean": 0.685,
+     "lifeform_share_in_union": {
+      "Developed": 0.13737304022607932,
+      "Herb": 0.013542375884871151,
+      "Shrub": 0.6969660228131208,
+      "Sparse": 0.0016508268124119793,
+      "Tree": 0.1502905268655742,
+      "Water": 0.00017720739794252884
+     }
+    }
+   }
+  },
+  "checks": {
+   "planted": {
+    "fire": "marshall_2021",
+    "term": "fuel_timber",
+    "true_coef_per_sd": 0.8,
+    "pooled_winner": [
+     "wind_window_x_roughness",
+     "fuel_timber"
+    ],
+    "pooled_coef": {
+     "fuel_timber": 0.21675555397008997
+    },
+    "fire_alone_coef_per_sd": 0.8336437805724756,
+    "pass_": true
+   },
+   "noise_twin": {
+    "pooled_winner": [],
+    "pass_": true
+   }
+  },
+  "winner": [
+   "wind_window",
+   "roughness",
+   "canopy_cover",
+   "fuel_urban",
+   "ign_distance"
+  ],
+  "coef": {
+   "wind_window": -1.5614540332286526,
+   "roughness": -0.3312177911437138,
+   "canopy_cover": 1.4566457833382003,
+   "fuel_urban": 2.9210407411845325,
+   "ign_distance": 1.569973556352025
+  },
+  "bits_saved_per_reading": 0.15745867641712727,
+  "null_bits_saved": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "bootstrap_by_term": {
+   "fuel_grass": 0.6666666666666666,
+   "fuel_shrub": 0.36666666666666664,
+   "fuel_timber": 0.23333333333333334,
+   "fuel_urban": 1.0,
+   "ign_distance": 1.0,
+   "wind_window": 0.7,
+   "roughness": 0.5,
+   "canopy_cover": 0.3,
+   "rh_window": 0.16666666666666666,
+   "wind_window_x_roughness": 0.06666666666666667
+  },
+  "each_fire_alone": {
+   "marshall_2021": {
+    "winner": [
+     "wind_window",
+     "fuel_grass",
+     "fuel_shrub",
+     "fuel_timber",
+     "rh_window"
+    ],
+    "coef": {
+     "wind_window": -13.537600870940752,
+     "fuel_grass": -4.427152584323393,
+     "fuel_shrub": -4.2226775460133945,
+     "fuel_timber": -3.126644926112796,
+     "rh_window": 2.2531729095057
+    }
+   },
+   "east_troublesome_2020": {
+    "winner": [
+     "wind_window",
+     "wind_window_x_roughness",
+     "canopy_cover",
+     "rh_window",
+     "ign_distance"
+    ],
+    "coef": {
+     "wind_window": -8.926921993213776,
+     "wind_window_x_roughness": -2.2298600254672505,
+     "canopy_cover": -2.3928745273779155,
+     "rh_window": 0.5275729797042661,
+     "ign_distance": 6.784572854047173
+    }
+   },
+   "almeda_2020": {
+    "winner": [
+     "fuel_grass",
+     "fuel_timber"
+    ],
+    "coef": {
+     "fuel_grass": -2.570599659111804,
+     "fuel_timber": -2.5885916896704684
+    }
+   },
+   "tubbs_2017": {
+    "winner": [
+     "wind_x_developed",
+     "fuel_grass",
+     "fuel_shrub",
+     "fuel_timber",
+     "fuel_urban"
+    ],
+    "coef": {
+     "wind_x_developed": -6.045440908504475,
+     "fuel_grass": -7.069984831249826,
+     "fuel_shrub": -7.139246559737063,
+     "fuel_timber": -7.903333523724022,
+     "fuel_urban": -4.283158627883236
+    }
+   },
+   "camp_2018": {
+    "winner": [
+     "wind_window",
+     "roughness",
+     "canopy_cover",
+     "fuel_urban",
+     "rh_window"
+    ],
+    "coef": {
+     "wind_window": -5.319630313560755,
+     "roughness": -0.8144583668909293,
+     "canopy_cover": 2.4241393094851102,
+     "fuel_urban": 3.2788770189790304,
+     "rh_window": -2.8653403677389493
+    }
+   },
+   "eaton_2025": {
+    "winner": [
+     "wind_window",
+     "fuel_shrub",
+     "slope",
+     "rh_window",
+     "ign_distance"
+    ],
+    "coef": {
+     "wind_window": 307.473829470508,
+     "fuel_shrub": -0.842548270929289,
+     "slope": 4.677594630522283,
+     "rh_window": 4.824262364094816,
+     "ign_distance": -15.65866973179578
+    }
+   },
+   "palisades_2025": {
+    "winner": [
+     "wind_window",
+     "fuel_grass",
+     "fuel_urban",
+     "rh_window",
+     "ign_distance"
+    ],
+    "coef": {
+     "wind_window": -40.547268386883985,
+     "fuel_grass": -0.6445660800740852,
+     "fuel_urban": 2.9265912626897164,
+     "rh_window": 0.7083578312350423,
+     "ign_distance": 2.35281084549575
+    }
+   }
+  },
+  "terms": {
+   "wind_window": {
+    "in_winner": true,
+    "bootstrap_share": 0.7,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 6,
+    "lowers_heldout_on": 0,
+    "sign_per_fire": {
+     "marshall_2021": -8.635362298713861,
+     "east_troublesome_2020": -2.8842942938424594,
+     "almeda_2020": -0.16066877546064776,
+     "tubbs_2017": -3.286494283969988,
+     "camp_2018": -3.708117143433955,
+     "eaton_2025": 135.83526999079035,
+     "palisades_2025": -14.581726279120476
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.6756851811549296,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.588796705992853,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.572970622412073,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 3.7365342770207315,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.2603682549966584,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.39195031255602,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.7143779728078268,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "roughness": {
+    "in_winner": true,
+    "bootstrap_share": 0.5,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 2,
+    "sign_per_fire": {
+     "marshall_2021": 0.43991754987633197,
+     "east_troublesome_2020": -0.4512359287897848,
+     "almeda_2020": 0.5487062303501204,
+     "tubbs_2017": -0.1664969287384404,
+     "camp_2018": -0.14274388994783696,
+     "eaton_2025": -0.11237311517011278,
+     "palisades_2025": 0.41895761873970394
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9992569449674833,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0282774311381566,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.222019386390546,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.1034165895528405,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0275911086475356,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9671674880745637,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0941818301034767,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "wind_window_x_roughness": {
+    "in_winner": false,
+    "bootstrap_share": 0.06666666666666667,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 6,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -3.9707839953807578,
+     "east_troublesome_2020": -1.3038157958783345,
+     "almeda_2020": -0.4292222304498897,
+     "tubbs_2017": -2.323485295420531,
+     "camp_2018": -0.16697494589970077,
+     "eaton_2025": -8.742280370028997,
+     "palisades_2025": 2.214601754371953
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.0018337947816176,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0267576730487449,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.2090238126166486,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0612306300694887,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 1.016461023924804,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.979239701997764,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0880988459894736,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "wind_x_developed": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 6,
+    "lowers_heldout_on": 3,
+    "sign_per_fire": {
+     "marshall_2021": -16.130799030443477,
+     "east_troublesome_2020": -5.3744446102427155,
+     "almeda_2020": -0.7061337590763901,
+     "tubbs_2017": -11.679523078064634,
+     "camp_2018": -2.7900746735343094,
+     "eaton_2025": 31.57241567838767,
+     "palisades_2025": -4.856218162038667
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.2750886836611852,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0226548362627572,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.237409651651872,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.2360288362711223,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9970607466595697,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9911473774703374,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.1150939074692539,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "canopy_cover": {
+    "in_winner": true,
+    "bootstrap_share": 0.3,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 3,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": 0.43396062991513984,
+     "east_troublesome_2020": -1.2536742462791912,
+     "almeda_2020": -1.3856827746503853,
+     "tubbs_2017": -6.304915710431711,
+     "camp_2018": -0.5047640821209213,
+     "eaton_2025": 0.6529640237730764,
+     "palisades_2025": 0.649650304953242
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.0078393753873056,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0744895914596837,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.143506185758639,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0127204000858618,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9478939770657729,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.065019414199231,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0543645494829712,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_grass": {
+    "in_winner": false,
+    "bootstrap_share": 0.6666666666666666,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 2,
+    "sign_per_fire": {
+     "marshall_2021": -2.3192235952210125,
+     "east_troublesome_2020": 0.46395427306750664,
+     "almeda_2020": -1.29118753099991,
+     "tubbs_2017": -1.4422384179077865,
+     "camp_2018": 0.2866577260986109,
+     "eaton_2025": 0.31150589695188435,
+     "palisades_2025": -0.5369801878947243
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9588541241446397,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0329944406143559,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.3083937221047999,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.1010660800573724,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0457609485114518,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.0656849184186872,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0533496077916087,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_shrub": {
+    "in_winner": false,
+    "bootstrap_share": 0.36666666666666664,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -1.3049612117625182,
+     "east_troublesome_2020": 1.120876101609227,
+     "almeda_2020": 15.591376820182072,
+     "tubbs_2017": -1.3566673642831963,
+     "camp_2018": -0.5256762480184323,
+     "eaton_2025": -0.7041346400229369,
+     "palisades_2025": -0.44022758519506755
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9964803835326187,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0087176085354763,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.1484744581719617,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.121944211742859,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.017381181744451,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9132142552403355,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.1889749993709215,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "fuel_timber": {
+    "in_winner": false,
+    "bootstrap_share": 0.23333333333333334,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": 0.10709756101596513,
+     "east_troublesome_2020": -0.7636228531065586,
+     "almeda_2020": -0.6097987994270418,
+     "tubbs_2017": -3.0586798514300537,
+     "camp_2018": -0.5391037280938215,
+     "eaton_2025": -0.07655133182688735,
+     "palisades_2025": 0.1608095848713255
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.0163038346861033,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.123669487809784,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.1336344947051369,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.966001351348957,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9435321091509707,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.0836997742988839,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0367816946089539,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_slash": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": 0,
+    "keeps_sign_on": 0,
+    "lowers_heldout_on": 5,
+    "sign_per_fire": {
+     "marshall_2021": 0.0,
+     "east_troublesome_2020": 0.0,
+     "almeda_2020": 0.0,
+     "tubbs_2017": -14.47581521338846,
+     "camp_2018": 0.0,
+     "eaton_2025": 0.0,
+     "palisades_2025": 0.0
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.998047876130841,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0238230652854583,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.2320320998502008,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0677479460138062,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9972186476862804,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9946809686735578,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0912697936990923,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "fuel_urban": {
+    "in_winner": true,
+    "bootstrap_share": 1.0,
+    "named": true,
+    "pooled_sign": 1,
+    "keeps_sign_on": 7,
+    "lowers_heldout_on": 6,
+    "sign_per_fire": {
+     "marshall_2021": 2.934952374810499,
+     "east_troublesome_2020": 0.8134931563845753,
+     "almeda_2020": 2.550558420693957,
+     "tubbs_2017": 3.4394367700599604,
+     "camp_2018": 1.3665305876129998,
+     "eaton_2025": 0.9832051653804756,
+     "palisades_2025": 1.9219284195048496
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8074517286472596,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0974061532894768,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 0.9416398248258451,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9492916533383805,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9402937276087038,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9245663388532624,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0523484638253304,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": true
+   },
+   "slope": {
+    "in_winner": false,
+    "bootstrap_share": 0.0,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 6,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -7.662261309539111,
+     "east_troublesome_2020": -2.14107603081873,
+     "almeda_2020": -1.7266580042461483,
+     "tubbs_2017": -7.802559638584677,
+     "camp_2018": -0.8654990601496824,
+     "eaton_2025": 2.1561768307468983,
+     "palisades_2025": -1.470535998775372
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9958214292270857,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0119815469375208,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.1003457292210712,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0657478430423102,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0014893929233974,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.0077580523031484,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.1275632974178014,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "rh_window": {
+    "in_winner": false,
+    "bootstrap_share": 0.16666666666666666,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 2,
+    "sign_per_fire": {
+     "marshall_2021": -0.08914269080724187,
+     "east_troublesome_2020": 0.44740329159888886,
+     "almeda_2020": 0.29514216784009667,
+     "tubbs_2017": 0.004905064251753689,
+     "camp_2018": -2.6375925050474867,
+     "eaton_2025": -0.4443419534481148,
+     "palisades_2025": 0.1376041298596027
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.0040657256595038,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 2.2879227318135533,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 2.667151808241685,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.276836243945969,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9159516400158165,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9645689804963767,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.2642226980576503,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "ign_distance": {
+    "in_winner": true,
+    "bootstrap_share": 1.0,
+    "named": true,
+    "pooled_sign": 1,
+    "keeps_sign_on": 7,
+    "lowers_heldout_on": 3,
+    "sign_per_fire": {
+     "marshall_2021": 1.3768552532306693,
+     "east_troublesome_2020": 4.233534865174446,
+     "almeda_2020": 0.1961292100244993,
+     "tubbs_2017": 0.7860288763461662,
+     "camp_2018": 2.649587926287229,
+     "eaton_2025": 12.839023901070876,
+     "palisades_2025": 1.6902817841336275
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.1792568874116314,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.7260268185635038,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.1919243026148045,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.5264935822006178,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.6292338160543565,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.8682456734844147,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.4429465812323712,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": false
+     }
+    },
+    "lead": false
+   }
+  },
+  "winner_heldout": {
+   "marshall_2021": {
+    "formula_bpr": 1.1704882187985912,
+    "constants_bpr": 0.9980483083363175,
+    "transfers": false
+   },
+   "east_troublesome_2020": {
+    "formula_bpr": 1.0048888633509294,
+    "constants_bpr": 1.0238292127477433,
+    "transfers": true
+   },
+   "almeda_2020": {
+    "formula_bpr": 1.2683567860451157,
+    "constants_bpr": 1.2320566883488526,
+    "transfers": false
+   },
+   "tubbs_2017": {
+    "formula_bpr": 2.8586281295072515,
+    "constants_bpr": 1.0677479494107442,
+    "transfers": false
+   },
+   "camp_2018": {
+    "formula_bpr": 1.437913015450965,
+    "constants_bpr": 0.9972069635492018,
+    "transfers": false
+   },
+   "eaton_2025": {
+    "formula_bpr": 1.3106871062100782,
+    "constants_bpr": 0.9946701145220577,
+    "transfers": false
+   },
+   "palisades_2025": {
+    "formula_bpr": 1.427510952727647,
+    "constants_bpr": 1.0912843261169236,
+    "transfers": false
+   }
+  },
+  "library": [
+   "wind_window",
+   "roughness",
+   "wind_window_x_roughness",
+   "wind_x_developed",
+   "canopy_cover",
+   "fuel_grass",
+   "fuel_shrub",
+   "fuel_timber",
+   "fuel_slash",
+   "fuel_urban",
+   "slope",
+   "rh_window",
+   "ign_distance"
+  ]
+ },
+ "seconds_last": 0.2
+}

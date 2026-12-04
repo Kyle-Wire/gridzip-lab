@@ -1253,3 +1253,110 @@ recorded destroyed, on the scored population.
 **Reading.** A house-to-house step from research does not fix M5's house errors. Those errors lie in reach and size:
 Eaton and Almeda burn about three times the mapped area, East Troublesome and Palisades about a third. U1b (A44,
 held) tests reach through towns.
+
+## A45 step 1: where M5's spread goes wrong, cell by cell (4 Dec 2026)
+
+Exploration on the saved A41 M5 runs: no model change and no fire run. Tables: FireSim `scripts/a45_cell_tables.py`.
+Search: `physics/fire_a45.py`. Terms: `physlib/terms.py` SPREAD_A45, each with its formula, meaning and source. Results:
+FireSim `results/a45/` (TABLE.md, search.json, a45_terms.png, area24.json).
+
+**Set-up**
+- Each fire is scored at the outline and time A41 used.
+- One row per (30 m cell, seed), so each cell's weight is its seed-mean burn probability.
+  - Over side: the cells a seed burned. y = 1 if over-burned (the map did not burn it), 0 if agreed.
+  - Miss side: the mapped cells. y = 1 if missed (the seed did not burn it), 0 if agreed.
+- Up to 10,000 rows per side per fire.
+- Bernoulli code with fire constants and no offset. 19 within-fire permutation nulls, 30 bootstrap re-searches on
+  3 km blocks, leave-one-fire-out held-out bits.
+- z0 is WRF v4.6.1 VEGPARM.TBL MODIS Z0MAX for the LANDFIRE EVT lifeform. The table was opened and saved as FireSim
+  `docs/sources/wind/wrf_vegparm_modis_z0.txt` (public domain).
+  - Values: forest and town 0.5 m, cropland 0.15, grass 0.12, shrub 0.05, barren 0.01.
+  - The lifeform-to-class match is my choice, not WRF's.
+- Arrival grids are saved for every fire.
+
+**Checks: pass on both sides.**
+- Over side: wind_arrival planted at +0.8 per sd on Camp is named, and refits at 0.80.
+- Miss side: fuel_timber planted at +0.8 per sd on Marshall is named, and refits at 0.83.
+- Noise twins name nothing.
+- The permutation nulls save 0.0000 bits per reading. The real winners save 0.078 (over) and 0.158 (miss).
+
+**Over side (where the model burned too much).**
+- Pooled winner, all named: wind_window (−), fuel_shrub (−), spot_origin (−), rh_arrival (+), rh_window (−).
+  None of these is a lead.
+- **Leads by A45's rule:**
+  - **wind_arrival (−):** 5/7 on sign, 5/7 on held-out bits. Over-burned cells had *weaker* model wind at arrival
+    than agreed cells. East Troublesome and Eaton go the other way; on both, the term costs about +0.66 bits per cell
+    held out.
+  - **roughness (+):** 5/7 and 5/7. Over-burning is more likely on rough ground (forest or town, z0 0.5 m).
+  - **slope (−):** 5/7 and 5/7. Over-burning is more likely on flatter ground.
+- None of the three is in the pooled winner, and their bootstrap shares are 0.43, 0.00 and 0.00. They pass the
+  rule as written but are not named.
+
+**Miss side (where the model did not reach).**
+- Pooled winner, all named: wind_window (−), roughness (−), canopy_cover (+), fuel_urban (+), ign_distance (+).
+- **Lead: fuel_urban (+).**
+  - Sign kept on 7/7, held-out bits lowered on 6/7, bootstrap 1.00, coefficient +2.9.
+  - Mapped town (FBFM 91) cells are where the model's fire did not reach.
+  - Missed share, town cells against other cells: Marshall 0.90 vs 0.32, Almeda 0.97 vs 0.75, Tubbs 0.72 vs 0.08,
+    Camp 0.60 vs 0.28, Eaton 0.54 vs 0.30, Palisades 0.92 vs 0.64.
+  - East Troublesome is the miss (no town in its outline).
+  - Partly built in: M5 cannot burn FBFM 91 and reaches a town cell only where its front crosses it. The term still
+    measures how much of each fire's miss is town.
+- ign_distance (+) keeps its sign on 7/7, but lowers held-out bits on only 3/7: the misses grow away from the start.
+- wind_window is named but lowers held-out bits on 0 of 7: it fits each fire's own wind level and does not transfer.
+- fuel_timber (−) keeps its sign on 5/7 and lowers bits on 4/7. Timber cells are missed *less*, not more.
+
+**Prediction against outcome.**
+- "Wind over high-roughness (developed) cells leads for over-burned": **no.**
+  - wind_x_roughness lowers held-out bits on 1/7, wind_x_developed on 1/7.
+  - Wind alone leads with the opposite sign: over-burning is more likely where the model's wind was weaker.
+  - Roughness leads on its own (+).
+- "Spot-fire origin leads for over-burned": **no.** It is named but negative (spot-reached cells are over-burned
+  *less*), and lowers held-out bits on 2/7.
+- "Timber fuel group leads for missed": **no.** Its sign is negative.
+- **Not predicted: town cells lead for missed.** This is the reach-through-towns question A43/A44 asked.
+  - It is the opposite of A43 step 2's house-level reading (houses behind towns were lost *less* than M5 says).
+  - The two can both hold. At outline scale M5 does not burn town cells the map burned. At house scale, M5 over-loses
+    the houses it does reach.
+
+**24 h area (disclosure, not a gate; FireSim `results/a45/area24.json`).**
+- Each incident figure's page was opened. M5 area against that figure, at the figure's time after the start:
+
+| Fire | Figure | Ratio near 24 h | Ratio at the scored outline |
+|---|---|---|---|
+| Marshall | 6,000 ac at 22.9 h (run ends at 14 h) | 1.02 | 0.71 |
+| East Troublesome | 170,000 ac at 26.6 h | 0.54 | 0.51 |
+| Almeda | 2,500–3,000 ac at 13.3 h (none near 24 h) | 5.0 | 3.10 |
+| Tubbs | 25,000 ac at about 20 h or earlier | 1.74 | 1.41 |
+| Camp | 70,000 ac at 23.5 h | 1.79 | 1.35 |
+| Eaton | 10,600 ac at 22.5 h | 2.20 | 3.17 |
+| Palisades | 11,802 ac at 25.3 h | 0.91 | 0.33 |
+
+- **Palisades' undershoot is not seen at 24 h.**
+  - The scored WFIGS outline at 20.0 h maps 96 km² (about 23,700 ac). That is twice CAL FIRE's 11,802 ac five hours
+    later.
+  - So that outline's time stamp probably runs ahead of its shape. A45's "too small both ways" reading is solid for
+    East Troublesome and not for Palisades.
+- The outline's time field needs checking before any Palisades size claim.
+
+**Nulls and limits.**
+- No term passes A45's rule and is also named, except fuel_urban.
+- The over-side leads are weak: 5/7 each, with tiny held-out gains on most fires.
+- spot_origin is a reading of the arrival grid (steepest-descent basins), not an ember log. Most burned cells are
+  spot-rooted (0.46 to 0.98 per fire), so it is close to "far from the start".
+- Arrival-hour wind, RH and hour of day exist only on the over side.
+- z0 by lifeform cannot separate town from forest; wind_x_developed covers towns.
+- Fuels are LANDFIRE FBFM40 before FireSim's fuel-disturbance rules. EVT is LANDFIRE 2016.
+- fuel_slash is constant on six fires. A sign-count bug first scored it a miss-side lead; I fixed it to "constant
+  keeps no sign" and recounted from the stored signs before writing this.
+- The Bernoulli search does not enforce one term per group.
+- Rows are not independent. The fold and bootstrap results carry the evidence, not the row counts.
+- **Correction to A41's TABLE.md:** the calibration fires' km² were 9× too small, because I used the 10 m cell
+  instead of the 30 m grid the arrival grids are saved on. Area ratios and every A41 FINDINGS number are unchanged.
+  Fixed and rescored the same day.
+
+**Reading.**
+- The step-1 terms say where the model misses, and that is in towns.
+- They do not show a high-wind overshoot over rough ground.
+- Step 2 (a candidate setting) would take U1b-type town burning as its lead. A44 already holds that run, which waits
+  on the owner's word.
