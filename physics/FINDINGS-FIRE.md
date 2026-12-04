@@ -1187,3 +1187,69 @@ Results are in FireSim `results/a43/compressor/` (TABLE.md, search.json, a43_ter
 - On the Tubbs fold, some single-term offset fits diverge (held-out bits +19 and +25 for building_density and ssd);
   these are shown, not removed.
 - EVT is LANDFIRE 2016 on every fire.
+
+## A41: M5 + N1, a house-to-house step from research, on the seven fires — NOT KEPT (4 Dec 2026)
+
+Exploration: all seven fires were seen before (four calibration, three spent blind). FireSim runs: the FREEZE command
+(model code 52a2c69) plus `--neighbour-kernel nist`, 8 seeds, one seed per run, CPU, 115-minute cap
+(`results/a41/run.sh`, finished 4 Dec 16:45Z). Scorer: FireSim `scripts/a41_score.py` (M5 scored through it equals
+A38's stored M5 exactly). Results: FireSim `results/a41/` (TABLE.md, summary.json, a41.png, RUNLOG.md). Sandbox H7 and
+H8 are in FireSim `sandbox/REPORT.md` (H7 passed; H8's prediction failed).
+
+**Keep rule (fixed before any run): not met.**
+- House part of A8 better on at least 5 of 7 fires: **3 of 7** (Marshall, Eaton, Palisades). Not met.
+- Median house AUC rises by at least 0.05: 0.621 → 0.688 (+0.067). Met, but only because the median fire changes
+  (Palisades sits at the median under N1). The median of per-fire changes is +0.002.
+- Median Jaccard falls by no more than 0.02: 0.407 → 0.407. Met.
+
+**Per fire (M5 → N1).** House part: lower is better, 1 = no better than the fire's own loss rate. Area ratio: model
+burned area over the mapped area of the scored outline at its time (seed mean). Houses: expected lost (sum of p) against
+recorded destroyed, on the scored population.
+
+| Fire | House part | AUC | Jaccard | Area ratio | Expected lost (recorded) |
+|---|---|---|---|---|---|
+| Marshall | 0.671 → 0.657 | 0.879 → 0.890 | 0.445 → 0.430 | 0.71 → 0.81 | 1239 → 1457 (1196) |
+| East Troublesome | 1.622 → 1.641 | 0.530 → 0.524 | 0.407 → 0.407 | 0.51 → 0.50 | 73 → 66 (618) |
+| Almeda | 1.272 → 1.316 | 0.428 → 0.430 | 0.013 → 0.011 | 3.10 → 3.86 | 2126 → 1908 (2402) |
+| Tubbs | 0.911 → 1.023 | 0.811 → 0.756 | 0.544 → 0.539 | 1.41 → 1.42 | 7408 → 6787 (5185) |
+| Camp | 1.140 → 1.276 | 0.765 → 0.756 | 0.432 → 0.449 | 1.35 → 1.32 | 10130 → 9556 (16493) |
+| Eaton | 2.449 → 2.251 | 0.413 → 0.459 | 0.201 → 0.202 | 3.17 → 3.25 | 39168 → 35308 (9419) |
+| Palisades | 1.430 → 1.298 | 0.621 → 0.688 | 0.325 → 0.327 | 0.33 → 0.33 | 7344 → 5259 (6845) |
+
+**Prediction against outcome.**
+- "N1 kept": no.
+- "Biggest gains on Eaton and Palisades (dense towns)": yes. They are the only blind fires where N1 helps, and the two
+  largest gains (−0.20 and −0.13).
+- "Little change on East Troublesome": yes (+0.02).
+- N1 hurts Tubbs (+0.11) and Camp (+0.14), both fires with big town losses. So "dense town" does not by itself say
+  where N1 helps.
+
+**What N1 does and does not change.**
+- Where the fire goes is almost untouched: Jaccard moves by at most 0.016 and the area ratio by under 0.1, except
+  Almeda (3.10 → 3.86, the runaway seeds of A43 step 1).
+- N1 mostly lowers the number of houses lost (5 of 7 fires), with a reach of about 10 m instead of M5's 30 m. That
+  helps where M5 over-loses (Eaton, Palisades) and hurts where it under-loses (Camp, 0.61 of the recorded count).
+- Eaton's houses-lost count is still about four times the record under both, and its house part stays above 2.
+  M5's Eaton error is mostly reach and size (area ratio 3.2 at 4.8 h), not the house step.
+- East Troublesome loses 0.12 of its recorded houses under both: the fire reaches half the mapped area. No house step
+  can fix that.
+- Neighbours lost, model against record (untimed, calibration fires): Marshall +0.57 → +0.60, East Troublesome
+  +0.04 → +0.02, Tubbs +0.39 → +0.33, Camp +0.57 → +0.53. N1 does not bring the model's cascade closer to the record's.
+
+**Nulls, failures and disclosures.**
+- The rule fails on its first part. The AUC part passes only on the median-of-medians reading. It is shown, but
+  it is not a gain.
+- Eaton seed 2 hit the 115-minute cap at simulated hour 63.7 and was rerun whole. Eaton seed 6 was stopped by the memory
+  watchdog (2 Dec 17:07Z, another session's WindSim benchmark took WSL memory) and was rerun whole. Each rerun used the
+  same seed number, so the same random draws; only wall time differed. No M5 seed was capped on any fire.
+- Pauses: WSL compaction (1-2 Dec), a planned InSAR memory window (3 Dec 09:00-21:00Z), and a refusal at the run's own
+  seal (3 Dec 21:00Z). The seal was then widened (4 Dec) to the U1 option files, which the A41 command does not use.
+  This was checked, not rerun. Eaton seeds 6-7 and every Palisades seed ran at a commit carrying that code. The
+  scorer's seal was widened the same way.
+- Tubbs has no in-window outline other than GeoMAC, so it is scored at the GeoMAC outline.
+- The exponent 4 and the downwind growth in N1 are stated choices, not sourced constants.
+- Every fire here is spent, so this is exploration only.
+
+**Reading.** A house-to-house step from research does not fix M5's house errors. Those errors lie in reach and size:
+Eaton and Almeda burn about three times the mapped area, East Troublesome and Palisades about a third. U1b (A44,
+held) tests reach through towns.
