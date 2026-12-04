@@ -1325,3 +1325,44 @@ research pace, because embers start spot fires on every burnable town cell. Unde
   the saved M5 runs as written.
 - Predicted: U5 and U6 pass; on the fires U1b fixes Almeda's dead seeds only where the fire can reach FM9 cells from its
   first cells (it can: the ignition circle touches a 91 cell that U1b makes FM9 if its EVT is Developed-Low/-Medium/-Open).
+
+### A45 (4 Dec 2026, 1:30 PM ET): fire size wrong both ways on seven fires; research, then compressor on where the spread goes wrong
+
+Seen: A41 scored on all seven fires (FireSim `results/a41/TABLE.md`, 149fb8f; FINDINGS-FIRE A41, f4f73de). M5's area ratio at
+each scored outline: Eaton 3.17 and Almeda 3.10 (too large), Palisades 0.33 and East Troublesome 0.51 (too small),
+Marshall 0.71, Tubbs 1.41, Camp 1.35. Expected houses lost against recorded: Eaton 39,168 vs 9,419; East Troublesome 73
+vs 618. A44 (U1b) is held by the owner; nothing here runs a fire.
+
+Research opened 4 Dec (quotes and URLs in FireSim `docs/research/A45_size_bias.md`):
+- Eaton: about 10,600 ac by 10:36 am on 8 Jan (Cal Fire via Wikipedia); LA County after-action report: aircraft grounded
+  at 6:45 pm, winds "90 mph in the Eaton Fire area and 65 mph in Altadena", spot fires in west Altadena before the main
+  front. Suppression was near nil overnight, so it does not explain a 3x overshoot.
+- Palisades: 11,802 ac at 11:45 am on 8 Jan. ERF-LSFIRE (PNNL preprint, level-set Rothermel, LANDFIRE, HRRR, no spotting)
+  gets final area within -6 % when started from an observed perimeter.
+- Hernandez et al. (IJWF WF22128, 1,853 California fires, WFA-e): timber "strong underprediction" (MAPE ~67 %); "High
+  winds generally led to overestimation, while low winds led to underestimation". Cruz and Alexander: under-prediction in
+  75 % of 49 datasets.
+- Cao and Fovell 2018 (Santa Ana WRF): sites with high roughness are over-predicted by the model wind; roughness is "a
+  principal control". Fovell and Capps 2025: HRRR-era wind bias +1.42 m/s at SCE stations, 97 % positive.
+- Already in FireSim: canopy-sheltered midflame wind (GTR-266 eq. 12, `crown.waf`), beetle-kill fuel rules (A32 F1),
+  burnable town fuel (A43/A44, held).
+Reading: the two overshoots are high-wind fires running into towns (model wind too strong over rough, built ground, and
+towns already reached by embers); the two undershoots are timber or steep chaparral first-day runs (under-prediction
+bias of Rothermel-type spread). One wind or rate change cannot fix both directions; the compressor must say which
+cells are wrong before any setting.
+
+Steps:
+1. Compressor (no model change): on the saved A41 M5 runs, per 30 m cell inside the union of the model and mapped
+   outlines at each fire's scored time, label over-burned (model only), missed (mapped only) and agreed. Terms, each in
+   `physlib/terms.py` with formula, meaning and source: HRRR 20-ft wind speed at the cell's arrival hour; surface
+   roughness z0 from LANDFIRE EVT class (developed, forest, shrub, grass; values from a cited table); canopy cover; fuel
+   group (grass, shrub, timber litter/understory, slash, urban); slope; whether the cell was first lit by a spot fire;
+   relative humidity and hour of day at arrival; distance from the ignition. Planted check and noise twin as A21;
+   leave-one-fire-out, Bernoulli code; a term is a lead if it lowers held-out bits on at least 5 of 7 fires and keeps its
+   sign on at least 5 of 7.
+2. Only after step 1 is written up: a candidate setting built from published constants for the leading term(s), with
+   sandbox cases fixed before it runs, then (owner's word needed) the seven fires. Scoring against a timestamped 24 h
+   observed area (Cal Fire / NIFC) beside the scored outline is added to the report from now on, as a disclosure, not a
+   gate.
+- Predicted: wind speed over high-roughness (developed) cells and spot-fire origin lead for over-burned cells; timber
+  fuel group leads for missed cells.
