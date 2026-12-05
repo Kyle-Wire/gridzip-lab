@@ -1458,3 +1458,38 @@ neighbour step); on the California pass `roof_wood` and `vent_unscreened` are le
   inside the pre-fire outline minus the median ground-classified elevation within 5 m outside it; (2) FEMA USA Structures
   height whose image date is before ignition (owner's go, 5 Dec 8:02 AM ET, "yeah go for it"); (3) 6.0 m. The source of
   each height is a column (`h_src` 0/1/2/3) and its fill share per fire is reported. Post-fire heights are never used.
+
+### A47 (5 Dec 2026, 4:30 PM ET): live-fuel state from greenness (LF1) and an uncertain ignition disc (IG1), sandbox first
+
+Seen: the independent model audit (project files `model-audit/research/fire.md`, items 1 and 2; gridzip-lab Protocol 25
+on main): every FireSim config treats herbaceous fuel as fully cured (one domain-wide `live_moisture`); a flat green map
+cut sandbox over-burn but slowed the head 14.5 %; Almeda's ignition sits in town (A43 step 1), and A44's U1b made
+Almeda burn on every seed at 15.9x the mapped area (FireSim `results/a44/TABLE.md`, bbaae62). The owner (5 Dec, 4:10 PM
+ET) asked for NDVI and NDMI as vegetation and moisture indicators and for the sandbox items to keep moving. Research on
+satellite live fuel moisture (Landsat, Sentinel-2, data-driven LFMC maps, licences) is running and will be written up
+before any satellite map is built; nothing here reads a real fire's satellite data. CPU only.
+
+- Setting LF1 (code): `landscape.fields(..., green=mask, green_moist=(herb, woody))`. Cells where `mask` is true use
+  the given live herb and woody moisture in place of the domain value; Scott and Burgan's dynamic curing
+  (`rothermel.cured_fraction`, GTR-153) then moves less herb load to dead. Default (no mask, or an all-false mask) is
+  bit-identical to M5. First sandbox value: green = herb 1.20, woody 1.20 (fully uncured, the top of GTR-153's curing
+  line). The map that feeds the mask on real fires (EVT irrigated classes, or a pre-fire NDVI/NDMI composite) is a later
+  amendment, written after the research note.
+- Setting IG1 (code): each seed's ignition drawn uniformly over burnable cells within r_ig of the incident point; r_ig =
+  0 reproduces M5. Survival (share of seeds alive at 3 h; alive = burned area above 5 ha) is reported as an output.
+- Sandbox LF-S1 "corridor in green fields" (as the audit wrote it): 8 km x 4 km, flat, 10 m cells; a 400 m strip along
+  x of GR2 with 30 % of its cells SH5 (fixed random pattern, seed 0), herb 30 %; both sides GR2 tagged green; 20-ft wind
+  12 m/s blowing 20 degrees off the strip axis; dead 3/4/5 %, woody 60 % outside the green tag; embers on, M5 priors,
+  8 seeds, 6 h; point ignition in the strip 1 km from its upwind end. Pass, fixed now: (1) with LF1 on, burned area
+  outside the strip <= 0.25 x the strip's burned area in >= 7 of 8 seeds; (2) head arrival 5 km down the strip within
+  10 % of LF1-off (median over seeds); (3) every cell tagged not-green gives a bit-identical arrival grid to M5. Report
+  beside it: LF1-off outside/strip ratio (predicted above 1).
+- Sandbox IG-S1 "island ignition": 2 km x 2 km town (non-burnable) with a 2-cell TL3 patch at its centre, GR2 fields
+  from 200 m beyond the patch to the east and to the south-west (each a 1 km band to the scene edge); wind 10 m/s
+  toward the east; D1 dead 3/4/5 %, herb 30 %, woody 60 %; embers on (M5 priors); 32 seeds; 3 h. Pass, fixed now:
+  (1) at r_ig = 0, surviving seeds are 10 to 60 %; (2) at r_ig = 250 m, survival >= 90 %; (3) with the ignition in
+  continuous GR2 (town replaced by GR2), r_ig = 0 and 250 m give the same median area within 5 %.
+- If both pass, LF1 and IG1 go together to the seven spent fires only under a later amendment that fixes the green
+  map and a keep rule before the runs; the owner's word is needed for those runs.
+- Predicted: LF-S1 passes (1) and (3) and fails (2) by under 10 % (the strip's SH5 cells do not change); IG-S1 passes
+  all three.
