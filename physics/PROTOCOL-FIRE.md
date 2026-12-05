@@ -1491,5 +1491,5 @@ before any satellite map is built; nothing here reads a real fire's satellite da
   continuous GR2 (town replaced by GR2), r_ig = 0 and 250 m give the same median area within 5 %.
 - If both pass, LF1 and IG1 go together to the seven spent fires only under a later amendment that fixes the green
   map and a keep rule before the runs; the owner's word is needed for those runs.
-- Predicted: LF-S1 passes (1) and (3) and fails (2) by under 10 % (the strip's SH5 cells do not change); IG-S1 passes
+- Predicted (wording fixed 4:35 PM ET, before any run): LF-S1 passes all three, with the head slower by under 10 % (the strip is not green); IG-S1 passes
   all three.
