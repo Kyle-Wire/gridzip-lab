@@ -1493,3 +1493,14 @@ before any satellite map is built; nothing here reads a real fire's satellite da
   map and a keep rule before the runs; the owner's word is needed for those runs.
 - Predicted (wording fixed 4:35 PM ET, before any run): LF-S1 passes all three, with the head slower by under 10 % (the strip is not green); IG-S1 passes
   all three.
+- A47 plan line (5 Dec 2026, 5:00 PM ET; owner asked to add it to the plan): after the simple greenness map (LF1 fed by
+  relative greenness and CWFIS curing on pre-fire HLS composites), build LF2, our own live-fuel-moisture model trained
+  from scratch on open data only, as set out in FireSim `docs/research/A47_live_fuel_moisture.md` ("Better version"):
+  labels from the National Fuel Moisture Database (via Globe-LFMC 2.0 after its licence is confirmed), split shrub and
+  herbaceous; features from pre-sample imagery and weather only (HLS NDVI, NDMI, VARI, NIRv and their per-pixel
+  anomalies; NFDRS GSI from HRRR or gridMET; Sentinel-1 VV, VH; LANDFIRE EVT and canopy cover, so vegetation type enters
+  as a feature and the type-versus-single-threshold question is tested here); gradient-boosted or monotone GAM, no
+  pretrained weights. Gate, fixed now: hold out by site and by region (train California, test Oregon and Great Basin);
+  shrub RMSE below 25 % LFMC and beating the NFDRS GSI LFM, the site monthly mean and the simple version on held-out
+  sites; grass curing class (< 20, 20 to 80, > 80 %) right on held-out grass sites. Only a passed LF2 feeds fire runs,
+  under its own amendment with a keep rule written first.
