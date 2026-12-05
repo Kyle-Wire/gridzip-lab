@@ -1366,3 +1366,90 @@ Steps:
    gate.
 - Predicted: wind speed over high-roughness (developed) cells and spot-fire origin lead for over-burned cells; timber
   fuel group leads for missed cells.
+
+### A46 (4 Dec 2026, 11:55 PM ET): town fire as house-to-house spread; research terms, house-level compressor, then sandbox
+
+Seen: the research note "How fire spreads through towns" (5 Dec 2026; raw notes in project files
+`wildfire/urban_research/r1_structure_spread.md`, `r2_building_data.md`, `r3_urban_wind.md`; FireSim
+`docs/research/urban_fire_research.md`, 8540592, from the device). Findings it rests on, each from a source opened there:
+spacing and burning-neighbour count lead loss in the Camp Fire (Knapp et al. 2021: survival 0.058 within 18 m of a
+destroyed structure vs 0.354 beyond); IBHS 2025: conflagration at 2.4 to 4.3 m gaps, isolated ignitions at 9 to 21 m;
+without embers from burning houses modelled town spread stops beyond about 30 m (Purnomo et al. 2024); SWUIFT's house
+ember output 306.77 e^(0.1879 v) A_roof with landing distance lognormal(ln 30v, 0.3) (Masoudvaziri et al. 2021); the
+timber heat dose sum (q - 10)^1.6 dt >= 6390 (Cicione et al. 2021); Hamada's reach 1.15(5 + 0.5 v) m (via Research
+Square rs-3801162; original not opened); material odds from CAL FIRE DINS (Troy et al. 2022; Syphard and Keeley 2019).
+Already searched and not repeated as new: SSD and ssd_close (A39, A40: closer houses lose more, -0.45, not a lead on
+five fires), house_neighbours_any (A40/A43), model ember count (A40: negative lead). A44 (U1b) is still running on the
+seven fires; nothing here runs a fire. CPU only.
+
+Units and offsets:
+- Buildings of population B (A39/A40 house tables, pre-fire outlines of A40, record joins as there), seven fires.
+  y = destroyed (1) or not. Pass 1: offset = M5's log-odds per house (A39, clipped at 1e-4). Pass 2, after A44's runs
+  are complete: offset = M5+U1b's log-odds from the A44 runs, the same search unchanged. A term is read against each
+  pass separately; pass 2 is exploration on spent fires like pass 1.
+- Every neighbour reading uses the **model's** lit houses (seed mean), never the record's outcome. A reading built from
+  the record's outcome may be shown as a diagnostic beside, never as a lead (A39's rule).
+
+Inputs (open, commercial use allowed): pre-fire outlines as A40; building height from FEMA USA Structures (US public
+domain), else Microsoft footprint heights (CDLA-Permissive-2.0), else 6.0 m with a flag column `h_filled`; the model's
+own 20-ft wind (HRRR) and arrival grids from the saved runs; LANDFIRE canopy cover. Fill shares are reported per fire.
+
+Library URBAN_A46 (all seven fires), each a `Term` in `physlib/terms.py` with formula, meaning and source:
+1. `gap_regime_close`: 1[edge gap to nearest building < 4.3 m]; `gap_regime_far`: 1[gap > 9 m] (IBHS 2025).
+2. `density_100`: ln(1 + buildings per ha within 100 m of the footprint centroid) (Syphard et al. 2014; Kenny 2026
+   news release only, said).
+3. `nbr_lit_18`, `nbr_lit_100`: ln(1 + seed-mean count of buildings within 18 m / 100 m the model lit) (Knapp 2021).
+4. `rad_dose`: ln(1 + sum over buildings j within 100 m of p_j 0.35 HRR / (4 pi R_ij^2) / 1 kW m^-2), p_j = share of
+   seeds lighting j, HRR = 10 MW fixed for every house (Purnomo 2024 form; 10 MW a stated round value from the 10 to 14 MW
+   peaks quoted in the device note), R = centroid distance clipped at 3 m.
+5. `rad_dose_wood`: 1[the house's 30 m cell's rad_dose flux held over 60 min reaches the wood dose 6390, i.e.
+   (q - 10)^1.6 x 3600 >= 6390 with q in kW m^-2] (Cicione 2021; 60 min the FENZ Report 80 fully involved time, rounded).
+6. `hamada_bridge`: 1[gap to the nearest model-lit building < 1.15(5 + 0.5 v)], v = model 20-ft wind (m/s) at that
+   building's mean arrival hour.
+7. `downwind_lit`: sum over lit j within 100 m of p_j cos(theta_ij) / R_ij^2, normalised by sum of p_j / R_ij^2 (zero if
+   none), theta_ij = angle between the wind at j's arrival and the bearing j -> house (SWUIFT 2021 downwind gate).
+8. `house_embers`: ln(1 + sum over lit j of p_j 306.77 e^(0.1879 v_j) A_roof,j f(x_ij) g(y_ij)), f = lognormal pdf of
+   downwind distance with mu = ln(30 v_j), sigma = 0.3, g = normal pdf of crosswind offset, sd 4.85 m, units per m^2
+   (SWUIFT 2021); A_roof = footprint area.
+9. `ember_pile_crit`: ln psi_crit(v_mid), psi_crit = 0.211 / ((v + 0.073)(4.111 - v)) g cm^-2, v = midflame wind at the
+   house (model's WAF), clipped to [0.1, 4.0] m/s (De Beer et al. 2023 via ELMFIRE tech reference).
+10. `shelter`: ln S, S = U(2 m) / U(10 m open) from lambda_p, lambda_f over a 100 m window: Macdonald 1998 zd and z0
+   (alpha 4.43, beta 1.0, C_D 1.2; via Grimmond and Oke 1999, original not opened), the log law from 60 m (WindSim
+   `layer1/gust.py` blending height), then Belcher, Jerram and Hunt 2003 exponential decay to 2 m. Castro 2017's caveat
+   (regular arrays) is said beside any result.
+11. `lee_cavity`: 1[house inside the lee cavity of an upwind building at the window-mean wind direction], cavity length
+   L_r = 1.8 W / ((L/H)^0.3 (1 + 0.24 L/H)) (QUIC-URB form via Bernard et al. 2023).
+12. `canopy_ring`: mean LANDFIRE canopy cover 30 to 100 m from the centroid (Knapp 2021: canopy at 30 to 100 m mattered,
+   0 to 30 m did not).
+Not built: a street-width channelling term (Li et al. 2015: no Venturi gain in converging passages).
+
+California pass (Camp, Eaton, Palisades, Tubbs; DINS fields as recorded, with "Unknown" its own indicator, never
+filled): `roof_wood`, `vent_unscreened`, `window_single`, `deck_wood` (on-grade or elevated), `fence_combustible`,
+`eaves_unenclosed`, `built_2008_on` (Chapter 7A; Tubbs has no year built, so this term runs on three fires). Known bias,
+said beside every result: attributes of destroyed houses are often coded Unknown or read from debris, so missingness
+depends on the outcome.
+
+Checks first (as A39b): planted check, y drawn from the offset plus 0.8 per sd of `house_embers` on the fire with the
+largest sum p(1 - p); pass if the pooled search names it with a positive sign within 30 % of 0.8 per sd. Noise twin:
+every reading shuffled within each fire; pass if the pooled winner is empty. Thinning: the smallest of 1, 2, 5 at which
+the noise twin passes (A21's way); said beside the result.
+
+Search: Bernoulli code (`physlib/bernoulli.py`), logit P = offset + c_fire + b . terms, pooled and each fire alone; 19
+within-fire permutations as null; 30 block-bootstrap re-searches (3 km blocks); leave-one-fire-out held-out bits.
+
+Rule, fixed now:
+- All-fire library: a term is a **lead** if both checks pass, it lowers held-out bits on at least 5 of 7 fires, and keeps
+  its pooled sign fitted on each fire alone on at least 5 of 7.
+- California pass: a lead if both checks pass on that pass, it lowers held-out bits on at least 3 of 4 fires (2 of 3 for
+  `built_2008_on`) and keeps its sign on at least 3 of 4 (2 of 3).
+- A lead changes nothing in M5 or U1b. It goes to a house-to-house setting built from the published constants above, with
+  sandbox cases fixed in FireSim `sandbox/CASES.md` before its code runs. Fixed now for that sandbox: two houses at 1.0
+  and 1.75 m light 1.2 and 5.45 min after the source is fully involved, within 25 %, and no spread at 3.0 m or more
+  (Cicione 2021); a row of houses spreads at 3 to 30 m/min across 2 to 20 m/s wind (nine documented community fires,
+  SWUIFT compilation); a spacing sweep gives conflagration (over half the block lit) at 3 m gaps and isolated ignition
+  (under a tenth) at 15 m (IBHS 2025). Fire runs of that setting need the owner's word.
+
+Predicted: `house_embers` and `nbr_lit_100` are leads (b > 0: lost more than M5 says where many modelled houses burn
+upwind); `rad_dose` is named but not a lead (A41: radiation alone did not help); `shelter` is weak (sign unstable);
+`gap_regime_close` keeps a positive sign but lowers held-out bits on fewer than 5 fires (spacing already partly in M5's
+neighbour step); on the California pass `roof_wood` and `vent_unscreened` are leads with b > 0.
