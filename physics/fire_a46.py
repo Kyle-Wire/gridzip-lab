@@ -23,6 +23,7 @@ ALL = ["marshall_2021", "east_troublesome_2020", "almeda_2020", "tubbs_2017", "c
 CA = ["tubbs_2017", "camp_2018", "eaton_2025", "palisades_2025"]
 LIB = {"all": T.URBAN_A46, "ca": T.CA_A46}
 PLANT = {"all": "house_embers", "ca": "roof_wood"}
+NULL = "y"
 RULE = {"all": (5, 5), "ca": (3, 3)}                                 # (lowers held-out on, keeps sign on); built_2008_on 2 of 3
 
 
@@ -97,10 +98,17 @@ def run(d, lib, offk, thin_arg, st, save):
     none = next(r for r in ranked if not r["terms"]); saved = (none["total_bits"] - w["total_bits"]) / len(y)
     rng = np.random.default_rng(1); nb = []
     for _ in range(19):
-        yp = y.copy()
-        for i in range(len(F)):
-            ii = np.where(gr == i)[0]; yp[ii] = yp[rng.permutation(ii)]
-        wp, rp, _ = B.search(bl, yp, off, gr, info); n0 = next(r for r in rp if not r["terms"]); nb.append((n0["total_bits"] - wp["total_bits"]) / len(y))
+        if NULL == "readings":                                          # A46 pass 2 fix: shuffle the readings within each fire, keep y and the offset
+            pm = np.arange(len(y))
+            for i in range(len(F)):
+                ii = np.where(gr == i)[0]; pm[ii] = ii[rng.permutation(len(ii))]
+            blp = E.assemble(L, {k: v[pm] for k, v in ctx.items()}, len(y)); wp, rp, _ = B.search(blp, y, off, gr, E.library_info(blp))
+        else:                                                           # as written in A46: y permuted within fire (breaks the offset link)
+            yp = y.copy()
+            for i in range(len(F)):
+                ii = np.where(gr == i)[0]; yp[ii] = yp[rng.permutation(ii)]
+            wp, rp, _ = B.search(bl, yp, off, gr, info)
+        n0 = next(r for r in rp if not r["terms"]); nb.append((n0["total_bits"] - wp["total_bits"]) / len(y))
     rng = np.random.default_rng(0); sel = {}
     for _ in range(30):
         wb, _, _ = B.search(bl, y, off, gr, info, rows=_resample(rng, len(y), blk))
@@ -125,6 +133,7 @@ def main():
     d = sys.argv[1]; outp = Path(sys.argv[sys.argv.index("--out") + 1])
     arg = lambda k, dflt: next((a.split("=", 1)[1] for a in sys.argv if a.startswith(f"--{k}=")), dflt)
     lib, offk, thin = arg("lib", "all"), arg("offset", "off_m5"), arg("thin", "auto")
+    global NULL; NULL = arg("null", "y"); st["null_" + lib] = NULL
     st = json.loads(outp.read_text()) if outp.exists() else {}; t0 = time.time()
     st["protocol"] = "PROTOCOL-FIRE A46 (exploration): house-level Bernoulli compressor on town-fire terms, model offset, no model change"
     st["library_all"] = {k: [dict(name=t.name, formula=t.formula, meaning=t.meaning, group=t.group) for t in v] for k, v in LIB.items()}
