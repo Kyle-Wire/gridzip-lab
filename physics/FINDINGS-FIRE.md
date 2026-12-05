@@ -1360,3 +1360,38 @@ FireSim `results/a45/` (TABLE.md, search.json, a45_terms.png, area24.json).
 - They do not show a high-wind overshoot over rough ground.
 - Step 2 (a candidate setting) would take U1b-type town burning as its lead. A44 already holds that run, which waits
   on the owner's word.
+
+## A46 pass 1: town-fire readings against M5's house errors (5 Dec 2026)
+
+Exploration on the saved M5 runs; no fire run. Tables: FireSim `scripts/a46_tables.py` (388f778), runs/a46_tables (all
+population-B rows, seven fires) and runs/a46_tables_ca (only rows joined to a DINS inspection within 15 m, four fires).
+Search: `physics/fire_a46.py` as written in A46. Results: `results/a46/search.json`, logs `results/a46_all.log`,
+`results/a46_ca.log`. Heights: 6.0 m on every building (`h_filled` = 1); no pre-fire height source was on the device
+when the tables were built.
+
+**All seven fires (URBAN_A46, M5 offset, thin 1).**
+- Checks pass: planted house_embers on Eaton is named and refits at 0.81 per sd; the noise twin names nothing.
+- Pooled winner: rad_dose (−1.88), ember_pile_crit (+2.13), shelter (−2.11), lee_cavity (+0.51), canopy_ring (+2.01).
+- **Lead: canopy_ring (+)**: lowers held-out bits on 7 of 7, keeps its sign on 5 of 7, bootstrap 0.63. Houses with more
+  canopy 30 to 100 m away were lost more than M5 says (Knapp 2021's ring).
+- Near misses: gap_regime_far lowers bits on 6/7 but keeps sign on 4/7; ember_pile_crit and density_100 5/7 and 4/7.
+- Predictions: house_embers is **not** a lead (lowers bits on 1/7, sign negative pooled); nbr_lit_100 is not (4/7);
+  rad_dose is in the winner with a negative sign and lowers bits on 4/7; shelter's sign is unstable (2/7), as predicted.
+- **The null is not usable as written.** The 19 within-fire permutations of y keep M5's offset, so the permuted y no
+  longer fits it and terms that track the offset (neighbour counts, radiation) save 3.9 bits per reading against the
+  real winner's 0.067. "Named" is therefore false for every term. The lead rule does not use the null; it stands.
+  A null that shuffles the readings instead of y is the fix for the next pass.
+
+**California pass (CA_A46, DINS rows only).**
+- **Planted check fails**: roof_wood planted on Eaton is not named; its refit there is 1.68 per sd (wood roofs are 0.4 %
+  of Eaton's DINS rows, too few to carry a planted signal). Under A46 no lead can count.
+- The pooled winner is five "Unknown" indicators (bits saved 0.86 per reading against a null maximum of 0.01).
+  Inspectors code features Unknown on destroyed houses, so this is the outcome leaking through missingness, as A46
+  said beside the rule. It is not a material effect.
+- Read alone, roof_wood lowers held-out bits on 4 of 4 but keeps its sign on 2 of 4.
+
+**Reading.** Outlines alone do not give a house-to-house signal M5 lacks, apart from vegetation 30 to 100 m out. The
+California materials cannot be read through DINS with these rows. Pass 2 (M5+U1b offset) is not worth running as a
+separate test: U1b is not kept (A44, FireSim `results/a44/TABLE.md`). Real heights (FEMA USA Structures NGA heights on
+Marshall, Eaton, Palisades; pre-fire lidar for the other four, being checked) are the next input; shelter, lee_cavity
+and the λf terms are the ones a fixed 6 m height blunts.
