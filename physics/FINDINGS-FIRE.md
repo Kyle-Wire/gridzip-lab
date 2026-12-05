@@ -1395,3 +1395,18 @@ California materials cannot be read through DINS with these rows. Pass 2 (M5+U1b
 separate test: U1b is not kept (A44, FireSim `results/a44/TABLE.md`). Real heights (FEMA USA Structures NGA heights on
 Marshall, Eaton, Palisades; pre-fire lidar for the other four, being checked) are the next input; shelter, lee_cavity
 and the λf terms are the ones a fixed 6 m height blunts.
+
+## A47 sandbox (5 Dec 2026, 5 PM ET): LF1 and IG1 both fail their fixed rules; what each did
+
+FireSim `sandbox/lf_ig.py`, `results_lf_ig.json`, chart `sandbox/a47_lf_ig.png` (commit after c-a47). CPU, minutes.
+- LF-S1 (green fields around a cured corridor): rule 1 FAILS: outside/strip burned area 0.52 to 0.63 with LF1 on (8 of
+  8 above 0.25), against 6.3 to 6.7 with green fields treated as cured (an 11-fold cut). Rule 2 passes (head 5 km down
+  the corridor 96 vs 94 min, +2 %). Rule 3 passes (all-false mask bit-identical on 8 seeds). Reading: what still burns
+  outside is mostly ember spot fires landing in green GR2 and creeping (green GR2 head rate 0.9 m/min vs 50 at herb 30 %);
+  M5's ember ignition does not depend on live moisture. Lead for the next setting: gate ember ignition on the receiving
+  cell's live state (a published ignition-probability form to be found first), not a smaller green rate.
+- IG-S1 (2-cell TL3 patch in town): rule 1 FAILS as a scene check: 0 of 32 point-ignition seeds survive (target 10 to
+  60 %; Almeda's real seeds survived 2 of 8), so this scene is harsher than Almeda. Rule 2 passes: r_ig = 250 m, 31 of 32
+  survive (97 %). Rule 3 FAILS narrowly: continuous GR2 median 167 ha at r_ig = 0 vs 158 ha at 250 m (5.5 % apart vs 5 %).
+- Neither setting goes to the fires under A47. Research note on satellite live fuel moisture (NDVI, NDMI, relative
+  greenness, licences): FireSim `docs/research/A47_live_fuel_moisture.md`.
