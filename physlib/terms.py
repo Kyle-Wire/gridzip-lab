@@ -480,3 +480,68 @@ SPREAD_A45 = [
          "error that grows along the run (ERF-LSFIRE 2026 preprint: started from an observed perimeter, final-area bias within -6 %)",
          ("lndist",), lambda c: _c(c["lndist"]), group="distance"),
 ]
+
+
+# ============================================================================================================ town fire (A46)
+# PROTOCOL-FIRE A46: house-to-house spread once the fire is in town. Readings per building (population B, pre-fire
+# outlines of A40) from FireSim scripts/a46_tables.py; every neighbour reading uses the MODEL's lit houses (seed share
+# p_j), never the record. Sources opened in the research note (project files wildfire/urban_research/r1-r3).
+URBAN_A46 = [
+    Term("gap_regime_close", "fire", "b · 1[edge gap to nearest building < 4.3 m]",
+         "conflagration spacing: IBHS 2025 LA fires early insights, conflagration at 8 to 14 ft", ("gap_close",),
+         lambda c: _c(c["gap_close"]), group="gapregime"),
+    Term("gap_regime_far", "fire", "b · 1[edge gap to nearest building > 9 m]",
+         "isolated-ignition spacing: IBHS 2025, discrete ignitions at 30 to 70 ft", ("gap_far",),
+         lambda c: _c(c["gap_far"]), group="gapregime"),
+    Term("density_100", "fire", "b · ln(1 + buildings per ha within 100 m)",
+         "dense blocks burn as one (Syphard, Brennan and Keeley 2014, IJWF WF13158; Kenny 2026 via news release only)",
+         ("dens100",), lambda c: _c(np.log1p(c["dens100"])), group="density"),
+    Term("nbr_lit_18", "fire", "b · ln(1 + Σ p_j, buildings j within 18 m)",
+         "model-lit neighbours inside Knapp et al. 2021's 18 m survival break (Fire Ecology 17:25)", ("nlit18",),
+         lambda c: _c(np.log1p(c["nlit18"])), group="nbrlit"),
+    Term("nbr_lit_100", "fire", "b · ln(1 + Σ p_j, buildings j within 100 m)",
+         "model-lit buildings within 100 m, Knapp 2021's strongest negative survival predictor", ("nlit100",),
+         lambda c: _c(np.log1p(c["nlit100"])), group="nbrlit"),
+    Term("rad_dose", "fire", "b · ln(1 + Σ_j p_j 0.35·10 MW/(4π R_ij²) / 1 kW m⁻²), R ≥ 3 m, R < 100 m",
+         "radiant load from model-lit buildings, point-source form of Purnomo et al. 2024 (IJWF WF24102)", ("raddose",),
+         lambda c: _c(np.log1p(c["raddose"])), group="raddose"),
+    Term("rad_dose_wood", "fire", "b · 1[(q − 10)^1.6 · 3600 s ≥ 6390], q = rad_dose flux (kW m⁻²)",
+         "an hour of that flux reaches the timber heat dose (Cicione et al. 2021, Fire Technology 57)", ("raddose_wood",),
+         lambda c: _c(c["raddose_wood"]), group="raddose"),
+    Term("hamada_bridge", "fire", "b · 1[gap to nearest model-lit building < 1.15(5 + 0.5 v)], v = its arrival-hour 20-ft wind",
+         "flame and heat can bridge the gap in this wind (Hamada 1951 via Research Square rs-3801162)", ("hamada",),
+         lambda c: _c(c["hamada"]), group="hamada"),
+    Term("downwind_lit", "fire", "b · Σ p_j cos θ_ij / R_ij² ÷ Σ p_j / R_ij² (0 if none)",
+         "lit neighbours sit upwind of the house (SWUIFT 2021 downwind gate, Masoudvaziri et al.)", ("downwind",),
+         lambda c: _c(c["downwind"]), group="downwind"),
+    Term("house_embers", "fire", "b · ln(1 + Σ p_j 306.77 e^(0.1879 v_j) A_roof,j LN(x_ij; ln 30v_j, 0.3) N(y_ij; 0, 4.85 m))",
+         "embers thrown by burning houses landing at this house (SWUIFT 2021 generation and landing)", ("embers46",),
+         lambda c: _c(np.log1p(c["embers46"])), group="houseembers"),
+    Term("ember_pile_crit", "fire", "b · ln ψ_crit, ψ_crit = 0.211/((v + 0.073)(4.111 − v)) g cm⁻², v midflame ∈ [0.1, 4]",
+         "ember mass needed to light material at the house's local wind (De Beer et al. 2023 via ELMFIRE tech reference)",
+         ("psicrit",), lambda c: _c(np.log(c["psicrit"])), group="emberpile"),
+    Term("shelter", "fire", "b · ln S, S = U(2 m)/U(10 m open): Macdonald zd, z0 from λp, λf; log law from 60 m; Belcher decay",
+         "slower wind among buildings (Macdonald 1998 via Grimmond and Oke 1999; Belcher, Jerram and Hunt 2003; caveat Castro 2017)",
+         ("lnS",), lambda c: _c(c["lnS"]), group="shelter"),
+    Term("lee_cavity", "fire", "b · 1[in the lee cavity of an upwind building], L_r = 1.8 W/((L/H)^0.3 (1 + 0.24 L/H))",
+         "sheltered ember-trap zone behind buildings (QUIC-URB form via Bernard et al. 2023)", ("leecav",),
+         lambda c: _c(c["leecav"]), group="leecav"),
+    Term("canopy_ring", "fire", "b · mean canopy cover 30 to 100 m from the house",
+         "the vegetation ring that mattered in the Camp Fire (Knapp 2021; 0 to 30 m did not)", ("cc_ring",),
+         lambda c: _c(c["cc_ring"]), group="canopyring"),
+]
+
+# California pass (DINS fires): features as recorded; Unknown is its own indicator, never filled (outcome-dependent).
+def _feat(name, key, meaning, src):
+    return [Term(name, "fire", f"b · 1[{key} as recorded]", f"{meaning} ({src})", (key,), lambda c, k=key: _c(c[k]), group=name),
+            Term(name + "_unknown", "fire", f"b · 1[{key} recorded Unknown]", "missing feature (missingness depends on the outcome)",
+                 (key + "_unk",), lambda c, k=key + "_unk": _c(c[k]), group=name)]
+
+
+CA_A46 = (_feat("roof_wood", "roof_wood", "wood roof, odds +539 %", "Troy et al. 2022, IJWF 31")
+          + _feat("vent_unscreened", "vent_unscr", "unscreened vents; no vents -74 to -77 %", "Troy 2022")
+          + _feat("window_single", "win_single", "single-pane windows; multi-pane -23 to -49 %", "Troy 2022")
+          + _feat("deck_wood", "deck_wood", "wood deck on grade or elevated; at-grade wood +141 %", "Troy 2022")
+          + _feat("fence_combustible", "fence_comb", "combustible attached fence, +64 %", "Troy 2022")
+          + _feat("eaves_unenclosed", "eaves_unenc", "unenclosed eaves; enclosed RR 0.79", "Syphard and Keeley 2019, Fire 2(3):49")
+          + _feat("built_2008_on", "built08", "Chapter 7A era; built after 2007 -63 %", "Troy 2022; Knapp 2021"))
