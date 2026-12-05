@@ -1453,3 +1453,8 @@ Predicted: `house_embers` and `nbr_lit_100` are leads (b > 0: lost more than M5 
 upwind); `rad_dose` is named but not a lead (A41: radiation alone did not help); `shelter` is weak (sign unstable);
 `gap_regime_close` keeps a positive sign but lowers held-out bits on fewer than 5 fires (spacing already partly in M5's
 neighbour step); on the California pass `roof_wood` and `vent_unscreened` are leads with b > 0.
+- A46 amendment (5 Dec 2026, 8:10 AM ET; no A46 table or search result seen): building height order becomes (1) USGS 3DEP
+  lidar from a flight before the fire's ignition (US public domain): height = 95th percentile of first-return elevation
+  inside the pre-fire outline minus the median ground-classified elevation within 5 m outside it; (2) FEMA USA Structures
+  height whose image date is before ignition (owner's go, 5 Dec 8:02 AM ET, "yeah go for it"); (3) 6.0 m. The source of
+  each height is a column (`h_src` 0/1/2/3) and its fill share per fire is reported. Post-fire heights are never used.
