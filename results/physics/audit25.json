@@ -1,0 +1,397 @@
+{
+ "flood": {
+  "bridge_afflux": {
+   "winners": [
+    [
+     "bridge_afflux"
+    ],
+    [
+     "bridge_afflux"
+    ],
+    [
+     "bridge_afflux"
+    ],
+    [
+     "bridge_afflux"
+    ],
+    [
+     "bridge_afflux"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "deck_contact": {
+   "winners": [
+    [
+     "deck_contact"
+    ],
+    [
+     "deck_contact"
+    ],
+    [
+     "deck_contact"
+    ],
+    [
+     "deck_contact"
+    ],
+    [
+     "deck_contact"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "backwater_bed": {
+   "winners": [
+    [
+     "backwater_bed"
+    ],
+    [
+     "backwater_bed"
+    ],
+    [
+     "backwater_bed"
+    ],
+    [
+     "backwater_bed"
+    ],
+    [
+     "backwater_bed"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "jarrett_n": {
+   "winners": [
+    [
+     "jarrett_n"
+    ],
+    [
+     "jarrett_n"
+    ],
+    [
+     "jarrett_n"
+    ],
+    [
+     "jarrett_n"
+    ],
+    [
+     "jarrett_n"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "storage_deficit": {
+   "winners": [
+    [
+     "storage_deficit"
+    ],
+    [
+     "storage_deficit"
+    ],
+    [
+     "storage_deficit"
+    ],
+    [
+     "storage_deficit"
+    ],
+    [
+     "storage_deficit"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "narrow_wall": {
+   "winners": [
+    [
+     "narrow_wall"
+    ],
+    [
+     "narrow_wall"
+    ],
+    [
+     "narrow_wall"
+    ],
+    [
+     "narrow_wall"
+    ],
+    [
+     "narrow_wall"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "none": {
+   "winners": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  }
+ },
+ "fire": {
+  "cure_deficit": {
+   "winners": [
+    [
+     "cure_deficit"
+    ],
+    [
+     "cure_deficit"
+    ],
+    [
+     "cure_deficit"
+    ],
+    [
+     "cure_deficit"
+    ],
+    [
+     "cure_deficit"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "irrigated_evt": {
+   "winners": [
+    [
+     "irrigated_evt"
+    ],
+    [
+     "irrigated_evt"
+    ],
+    [
+     "irrigated_evt"
+    ],
+    [
+     "irrigated_evt"
+    ],
+    [
+     "irrigated_evt"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "green_share": {
+   "winners": [
+    [
+     "green_share"
+    ],
+    [
+     "green_share"
+    ],
+    [
+     "green_share"
+    ],
+    [
+     "green_share"
+    ],
+    [
+     "green_share"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "low_growth_run": {
+   "winners": [
+    [
+     "low_growth_run"
+    ],
+    [
+     "low_growth_run"
+    ],
+    [
+     "low_growth_run"
+    ],
+    [
+     "low_growth_run"
+    ],
+    [
+     "low_growth_run"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "night_vpd_below": {
+   "winners": [
+    [
+     "night_vpd_below"
+    ],
+    [
+     "night_vpd_below"
+    ],
+    [
+     "night_vpd_below"
+    ],
+    [
+     "night_vpd_below"
+    ],
+    [
+     "night_vpd_below"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "ign_burnable_250": {
+   "winners": [
+    [
+     "ign_burnable_250"
+    ],
+    [
+     "ign_burnable_250"
+    ],
+    [
+     "ign_burnable_250"
+    ],
+    [
+     "ign_burnable_250"
+    ],
+    [
+     "ign_burnable_250"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "none": {
+   "winners": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  }
+ },
+ "wind": {
+  "force_moment": {
+   "winners": [
+    [
+     "force_moment"
+    ],
+    [
+     "force_moment"
+    ],
+    [
+     "force_moment"
+    ],
+    [
+     "force_moment"
+    ],
+    [
+     "force_moment"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "bb_deficit": {
+   "winners": [
+    [
+     "bb_deficit"
+    ],
+    [
+     "bb_deficit"
+    ],
+    [
+     "bb_deficit"
+    ],
+    [
+     "bb_deficit"
+    ],
+    [
+     "bb_deficit"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "sgs_wall": {
+   "winners": [
+    [
+     "sgs_wall"
+    ],
+    [
+     "sgs_wall"
+    ],
+    [
+     "sgs_wall"
+    ],
+    [
+     "sgs_wall"
+    ],
+    [
+     "sgs_wall"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "avg_noise": {
+   "winners": [
+    [
+     "avg_noise"
+    ],
+    [
+     "avg_noise"
+    ],
+    [
+     "avg_noise"
+    ],
+    [
+     "avg_noise"
+    ],
+    [
+     "avg_noise"
+    ]
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  },
+  "none": {
+   "winners": [
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "hits": 5,
+   "of": 5,
+   "pass_": true
+  }
+ },
+ "PASS": true
+}
