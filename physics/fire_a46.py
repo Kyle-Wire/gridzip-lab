@@ -133,8 +133,8 @@ def main():
     d = sys.argv[1]; outp = Path(sys.argv[sys.argv.index("--out") + 1])
     arg = lambda k, dflt: next((a.split("=", 1)[1] for a in sys.argv if a.startswith(f"--{k}=")), dflt)
     lib, offk, thin = arg("lib", "all"), arg("offset", "off_m5"), arg("thin", "auto")
-    global NULL; NULL = arg("null", "y"); st["null_" + lib] = NULL
     st = json.loads(outp.read_text()) if outp.exists() else {}; t0 = time.time()
+    global NULL; NULL = arg("null", "y"); st[f"null_{lib}:{offk}"] = NULL
     st["protocol"] = "PROTOCOL-FIRE A46 (exploration): house-level Bernoulli compressor on town-fire terms, model offset, no model change"
     st["library_all"] = {k: [dict(name=t.name, formula=t.formula, meaning=t.meaning, group=t.group) for t in v] for k, v in LIB.items()}
     save = lambda: (outp.parent.mkdir(parents=True, exist_ok=True), outp.write_text(json.dumps(st, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))))
