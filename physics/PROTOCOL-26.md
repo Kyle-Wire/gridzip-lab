@@ -47,3 +47,9 @@ failure is described, not graded.
 ## What triage hands to cycle 1
 A ranked list of fixes, each with an off switch (off = bit-identical) and a sandbox case whose answer is written
 before it runs, plus the DEV / TEST / SEALED proposal for sites. No fix is adopted here.
+
+## A1, buckets adopted (6 Dec 2026, 9:58 AM ET)
+Kyle chose "Adopt as proposed" on the decision card. Ground cycle 1 sets: **DEV** Pawnee (V2, V2-fix), Las Vegas BR1,
+Houston BR1, Long Beach BR2, San Francisco BR3, and every CHI method-1 place. **TEST** Seattle BR4 (rerun from its
+finished unwrapping with the cycle 1 candidate; one look), then one fresh site picked by A7.6. **SEALED** Phoenix east
+valley, Salt Lake Valley, Hampton Roads: not downloaded or processed until a buyer or public claim.
