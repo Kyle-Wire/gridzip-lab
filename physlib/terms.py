@@ -545,7 +545,7 @@ FLOOD_RT2 = [
 ]
 
 
-# Protocol 26 (physics/PROTOCOL-26.md, 6 Dec 2026): what sets a gauge's measured channel against the Bieger nationwide
+# Protocol 28 (physics/PROTOCOL-28.md, 6 Dec 2026): what sets a gauge's measured channel against the Bieger nationwide
 # curve (FloodSim BED-1, 91 non-RT gauges). y = ln(measured / Bieger) for depth or width. Context: area_km2, q2 (m³/s),
 # division (Bieger physiographic division from the state, crude).
 FLOOD_BED = [
@@ -567,7 +567,7 @@ def _bieger_d(A): return 0.30 * np.power(np.asarray(A, np.float64), 0.213)
 
 FLOOD_C1 = [
     Term("bed_law", "flood", "b · D_Bieger(A) · (exp(0.967 + 0.327 ln(Q2/A)) − 1)", "the channel the build carved (or left "
-         "hidden) is smaller than the runoff law from BED-1 says (Protocol 26): the model has too little conveyance and "
+         "hidden) is smaller than the runoff law from BED-1 says (Protocol 28): the model has too little conveyance and "
          "reads high, so b < 0", ("area_km2", "q2"),
          lambda c: _bieger_d(c["area_km2"]) * (np.exp(0.967 + 0.327 * np.log(np.clip(np.asarray(c["q2"], np.float64) /
                                                 np.asarray(c["area_km2"], np.float64), 0.03, 1.5))) - 1.0)),

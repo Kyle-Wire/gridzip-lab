@@ -1,6 +1,8 @@
-# Protocol 26: flood cycle 1 triage (pipeline v1.0, phase 0) on DEV misses only
+# Protocol 28: flood cycle 1 triage (pipeline v1.0, phase 0) on DEV misses only
 
 *Written 6 Dec 2026, about 15:00 UTC, before the script below was run. Post hoc on spent data: every number here is a
+
+*Renumbered 6 Dec 2026 ~18:05 UTC from Protocol 26 (the ground thread merged its own Protocol 26 in PR 41 first, and heat holds 27); nothing else changed.*
 lead for which fixes to build, never a verdict.*
 
 **Why.** Kyle adopted model pipeline v1.0 on 6 Dec 2026 (project rule 10). Phase 0 of each cycle asks the compressor
@@ -72,5 +74,5 @@ one-hot of the Bieger division (folded: the term pays only if it beats the group
 (BED-1). If `bed_runoff` or `bed_area` is a lead, the candidate's carve uses the fitted law instead, sized on these 91
 gauges only, and its sandbox case is rerun with it.
 
-**Script:** `physics/flood_triage_p26.py`. Results: `results/physics/flood_triage_p26.json`, figures in
-`physics/figures/p26_*.png`, findings in `physics/FINDINGS-26.md`.
+**Script:** `physics/flood_triage_p28.py`. Results: `results/physics/flood_triage_p28.json`, figures in
+`physics/figures/p26_*.png`, findings in `physics/FINDINGS-28.md`.

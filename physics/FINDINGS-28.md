@@ -1,6 +1,6 @@
 # Findings 26: flood cycle 1 triage (post hoc, spent DEV data, leads only)
 
-Run 6 Dec 2026 (`physics/flood_triage_p26.py`, B 200, N 19), after PROTOCOL-26 was committed. Results `results/physics/flood_triage_p26.json`; figure `physics/figures/p26_triage.png`. No RT-2 or RT-3
+Run 6 Dec 2026 (`physics/flood_triage_p28.py`, B 200, N 19), after PROTOCOL-28 was committed. Results `results/physics/flood_triage_p28.json`; figure `physics/figures/p28_triage.png`. No RT-2 or RT-3
 gauge appears in either data set (checked in the script before loading).
 
 ## Part A: E7-E9 gauge pairs (1D connected step) — a null
@@ -25,7 +25,7 @@ earn their place.
 | ln (measured / curve depth) | 91 | × 2.03 | `bed_runoff` (inclusion 1.00) | 0.56 → 0.44 | 5/5 | 4 of 5 folds (one fold ties, 7.75 vs 7.73 bits) |
 | ln (measured / curve width) | 91 | × 1.90 | `bed_runoff` (1.00) + `bed_area` (0.85) | 0.63 → 0.41 | 5/5 each | 5 of 5 |
 
-Plain least-squares laws (the sizing PROTOCOL-26 calls for, on these 91 gauges only):
+Plain least-squares laws (the sizing PROTOCOL-28 calls for, on these 91 gauges only):
 - depth ratio = exp(0.967 + 0.327 ln(Q2/A))
 - width ratio = exp(0.100 + 0.185 ln A + 0.417 ln(Q2/A))
 with A in km² (5-95 %: 32-800) and Q2/A in m³/s per km² (5-95 %: 0.056-1.15).

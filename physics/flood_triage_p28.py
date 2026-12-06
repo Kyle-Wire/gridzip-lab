@@ -1,6 +1,6 @@
-"""Protocol 26 (physics/PROTOCOL-26.md): flood cycle 1 triage on DEV misses only (post hoc, spent data, leads only).
+"""Protocol 28 (physics/PROTOCOL-28.md): flood cycle 1 triage on DEV misses only (post hoc, spent data, leads only).
 
-Usage: python physics/flood_triage_p26.py <CHI checkout> <FloodSim checkout> [--out results/physics/flood_triage_p26.json]
+Usage: python physics/flood_triage_p28.py <CHI checkout> <FloodSim checkout> [--out results/physics/flood_triage_p28.json]
 
 Part A: CHI round 4 gauge pairs E7-E9 (1D connected step, rule M'), r = measured - model at the upper gauge.
 Part B: FloodSim BED-1 (91 non-RT gauges), y = ln(measured / Bieger) for depth and width.
@@ -124,7 +124,7 @@ def lead_table(res, folds):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("chi"); ap.add_argument("floodsim")
-    ap.add_argument("--out", default="results/physics/flood_triage_p26.json")
+    ap.add_argument("--out", default="results/physics/flood_triage_p28.json")
     ap.add_argument("--B", type=int, default=200); ap.add_argument("--N", type=int, default=19)
     a = ap.parse_args(); chi, fs = Path(a.chi), Path(a.floodsim)
     test = test_ids(fs)

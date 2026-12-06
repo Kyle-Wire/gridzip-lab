@@ -1,10 +1,10 @@
-"""Figures for Protocol 26 (flood cycle 1 triage). python physics/figures26.py [out_dir]"""
+"""Figures for Protocol 28 (flood cycle 1 triage). python physics/figures28.py [out_dir]"""
 import json, sys
 from pathlib import Path
 import numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
-d = json.loads((ROOT / "results/physics/flood_triage_p26.json").read_text())
+d = json.loads((ROOT / "results/physics/flood_triage_p28.json").read_text())
 out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "physics/figures"
 BLUE, ORANGE, INK, INK2, GRID = "#257de0", "#f47230", "#191919", "#666666", "#e7e7e7"
 plt.rcParams.update({"font.size": 10, "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2})
@@ -34,5 +34,5 @@ for k, (key, title) in enumerate([("rD", "B. Channel depth / Bieger curve (BED-1
     a.legend(frameon=False, fontsize=8, loc="upper left")
 for a in ax:
     a.grid(color=GRID, lw=0.6); a.set_axisbelow(True); [a.spines[s].set_visible(False) for s in ("top", "right")]
-fig.suptitle("Flood cycle 1 triage (Protocol 26, DEV data only): the bed prior is the lead, not roughness", x=0.01, ha="left", fontsize=12, color=INK)
-fig.tight_layout(); out.mkdir(parents=True, exist_ok=True); fig.savefig(out / "p26_triage.png", facecolor="white"); print(out / "p26_triage.png")
+fig.suptitle("Flood cycle 1 triage (Protocol 28, DEV data only): the bed prior is the lead, not roughness", x=0.01, ha="left", fontsize=12, color=INK)
+fig.tight_layout(); out.mkdir(parents=True, exist_ok=True); fig.savefig(out / "p28_triage.png", facecolor="white"); print(out / "p28_triage.png")
