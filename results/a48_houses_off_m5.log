@@ -1,0 +1,5 @@
+/home/kylew/firesim_ws/gzfire-bern/physlib/bernoulli.py:25: RuntimeWarning: overflow encountered in exp
+  def _lg(z): return 1.0 / (1.0 + np.exp(-z))
+all off_m5 thin 1 {"planted": {"fire": "eaton_2025", "term": "ring_ndmi_anom", "true_coef_per_sd": 0.8, "pooled_winner": ["ring_ndmi_anom", "ring_ndvi_anom", "ring_curing", "ring_dline_type", "g_none"], "fire_alone_coef_per_sd": 0.7964012003918123, "pass_": true}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+all off_m5 winner ['ring_curing', 'ring_rg', 'ring_dline_global', 'ring_dline_type', 'g_none'] leads ['ring_ndmi_anom', 'ring_ndvi_anom']
+wrote results/a48/houses.json

@@ -1,0 +1,1882 @@
+{
+ "protocol": "PROTOCOL-FIRE A45 step 1 (exploration): cell-level Bernoulli compressor on over-burned and missed cells, no model change",
+ "lead_rule": {
+  "lowers_heldout_at_least": 5,
+  "keeps_sign_at_least": 5,
+  "fires": 7,
+  "needs_checks_pass": true
+ },
+ "library_all": [
+  {
+   "name": "ndmi_anom",
+   "formula": "b \u00b7 (NDMI \u2212 5-year median NDMI, same 16-day window) (the cell's own 30 m reading)",
+   "meaning": "canopy water against the place's own normal; b>0 on the over side: wetter-than-normal ground over-burned (M5 treats every herb as cured). NDMI per USGS; anomaly form as Costa-Saura 2021's mean-NDMI term",
+   "group": "g_ndmi"
+  },
+  {
+   "name": "ndvi_anom",
+   "formula": "b \u00b7 (NDVI \u2212 5-year median NDVI, same window) (the cell's own 30 m reading)",
+   "meaning": "greenness against the place's own normal",
+   "group": "g_ndvi"
+  },
+  {
+   "name": "curing",
+   "formula": "b \u00b7 clip(1 \u2212 (NDVI \u2212 0.2)/(NDVI_peak5y \u2212 0.2), 0, 1) (the cell's own 30 m reading)",
+   "meaning": "herbaceous curing, CWFIS form (Canadian Wildland Fire Information System), peak = 5-year all-month p95 NDVI",
+   "group": "g_cure"
+  },
+  {
+   "name": "rg",
+   "formula": "b \u00b7 (NDVI \u2212 min)/(max \u2212 min) over the five prior windows (the cell's own 30 m reading)",
+   "meaning": "relative greenness (USGS Wildland Fire Potential Index)",
+   "group": "g_rg"
+  },
+  {
+   "name": "dline_global",
+   "formula": "b \u00b7 1[curing \u2265 0.20] on every vegetated cell (the cell's own 30 m reading)",
+   "meaning": "one global danger line: the CSIRO grassland curing function gives no spread below 20 % curing (Cruz et al. 2015)",
+   "group": "g_line"
+  },
+  {
+   "name": "dline_type",
+   "formula": "b \u00b7 1[curing \u2265 0.20] on FBFM40 GR/GS cells only, 0 on shrub and timber (the cell's own 30 m reading)",
+   "meaning": "the per-type line as far as published values reach: grass 20 % curing (Cruz 2015); the chamise line (LFM \u2264 79 %, Dennison and Moritz 2009) waits for a live-fuel-moisture reading (LF2)",
+   "group": "g_line"
+  },
+  {
+   "name": "g_none",
+   "formula": "b \u00b7 1[no valid greenness reading] (the cell's own 30 m reading)",
+   "meaning": "town, water, snow, cloud gap or never green: the label of a filled reading",
+   "group": "g_none"
+  }
+ ],
+ "over": {
+  "tables": {
+   "marshall_2021": {
+    "n": 10000,
+    "y_mean": 0.2605,
+    "meta": {
+     "fire": "marshall_2021",
+     "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 2.95,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 3.96,
+      "missed_km2": 9.279,
+      "agreed_km2": 10.575,
+      "mapped_km2": 19.854,
+      "model_km2": 14.535
+     },
+     "per_seed": {
+      "over_share": 0.25168589955548015,
+      "missed_share": 0.47421237533998184,
+      "spot_share_of_burned": 0.9322353913818484
+     },
+     "pairs": {
+      "over": 125093,
+      "miss": 176480
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.2605,
+     "miss_y_mean": 0.4729,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.005782312925170068,
+      "Developed": 0.20842781557067272,
+      "Herb": 0.5736961451247166,
+      "Shrub": 0.09841269841269841,
+      "Sparse": 0.0009070294784580499,
+      "Tree": 0.10207860922146636,
+      "Water": 0.010695389266817838
+     },
+     "a48": {
+      "g_none": 0.0582,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "east_troublesome_2020": {
+    "n": 10000,
+    "y_mean": 0.1319,
+    "meta": {
+     "fire": "east_troublesome_2020",
+     "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 36.83,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 50.8455,
+      "missed_km2": 422.352,
+      "agreed_km2": 318.7836,
+      "mapped_km2": 741.1356,
+      "model_km2": 369.6291
+     },
+     "per_seed": {
+      "over_share": 0.13862496093216276,
+      "missed_share": 0.5649328037946092,
+      "spot_share_of_burned": 0.4639817054718447
+     },
+     "pairs": {
+      "over": 3326899,
+      "miss": 6587872
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.1319,
+     "miss_y_mean": 0.5593,
+     "lifeform_share_in_union": {
+      "Agriculture": 1.477307981213188e-05,
+      "Barren": 4.545563019117502e-06,
+      "Developed": 0.0026046076099543285,
+      "Herb": 0.05213533504776818,
+      "Shrub": 0.06695955244386514,
+      "Snow-Ice": 0.011909375110087854,
+      "Sparse": 0.007430859145502336,
+      "Tree": 0.8571897738468759,
+      "Water": 0.0017511781531150176
+     },
+     "a48": {
+      "g_none": 0.0043,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "almeda_2020": {
+    "n": 10000,
+    "y_mean": 0.9477,
+    "meta": {
+     "fire": "almeda_2020",
+     "run": "almeda_2020_M5_72h_ens",
+     "outline": "NASA_FEDS_archive",
+     "hours": 17.25,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 0.0009,
+      "missed_km2": 23.063399999999998,
+      "agreed_km2": 0.0,
+      "mapped_km2": 23.063399999999998,
+      "model_km2": 0.0009
+     },
+     "per_seed": {
+      "over_share": 0.9861548472369488,
+      "missed_share": 0.831309022086943,
+      "spot_share_of_burned": 0.24999839851822825
+     },
+     "pairs": {
+      "over": 634517,
+      "miss": 205008
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.9477,
+     "miss_y_mean": 0.8297,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.002458344714558864,
+      "Developed": 0.3592304990829984,
+      "Herb": 0.4587739493502946,
+      "Shrub": 0.028173410855738087,
+      "Sparse": 3.902134467553752e-05,
+      "Tree": 0.15011511296679284,
+      "Water": 0.0012096616849416632
+     },
+     "a48": {
+      "g_none": 0.0293,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "tubbs_2017": {
+    "n": 10000,
+    "y_mean": 0.4026,
+    "meta": {
+     "fire": "tubbs_2017",
+     "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "GeoMAC",
+     "hours": 42.98,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 69.9174,
+      "missed_km2": 18.8064,
+      "agreed_km2": 106.515,
+      "mapped_km2": 125.3214,
+      "model_km2": 176.4324
+     },
+     "per_seed": {
+      "over_share": 0.3970143342347124,
+      "missed_share": 0.15210670324461745,
+      "spot_share_of_burned": 0.9635135128896215
+     },
+     "pairs": {
+      "over": 1570513,
+      "miss": 1113968
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.4026,
+     "miss_y_mean": 0.1522,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.024938690465214908,
+      "Developed": 0.08616985967953092,
+      "Herb": 0.2091484889274058,
+      "Shrub": 0.054127560710268655,
+      "Sparse": 0.0015442627182711633,
+      "Tree": 0.6231215311710582,
+      "Water": 0.0009496063282503273
+     },
+     "a48": {
+      "g_none": 0.0361,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "camp_2018": {
+    "n": 10000,
+    "y_mean": 0.4789,
+    "meta": {
+     "fire": "camp_2018",
+     "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 20.08,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 206.9415,
+      "missed_km2": 97.70309999999999,
+      "agreed_km2": 233.3709,
+      "mapped_km2": 331.074,
+      "model_km2": 440.31239999999997
+     },
+     "per_seed": {
+      "over_share": 0.4754098439913885,
+      "missed_share": 0.2896954683847116,
+      "spot_share_of_burned": 0.9846780097424536
+     },
+     "pairs": {
+      "over": 3986362,
+      "miss": 2942880
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.4789,
+     "miss_y_mean": 0.2917,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.00026263183867379283,
+      "Barren": 0.0009652138274826654,
+      "Developed": 0.03280723324885621,
+      "Herb": 0.14980553534238325,
+      "Shrub": 0.08090900726837795,
+      "Sparse": 0.005428282270678075,
+      "Tree": 0.7254460141018242,
+      "Water": 0.004376082101723835
+     },
+     "a48": {
+      "g_none": 0.0193,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "eaton_2025": {
+    "n": 10000,
+    "y_mean": 0.7818,
+    "meta": {
+     "fire": "eaton_2025",
+     "run": "eaton_2025_M5_72h_ens",
+     "outline": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 12.8421,
+      "missed_km2": 1.6199999999999999,
+      "agreed_km2": 3.6423,
+      "mapped_km2": 5.2623,
+      "model_km2": 16.4844
+     },
+     "per_seed": {
+      "over_share": 0.7800239135557463,
+      "missed_share": 0.30325380537027535,
+      "spot_share_of_burned": 0.8724140484419386
+     },
+     "pairs": {
+      "over": 148197,
+      "miss": 46776
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.7818,
+     "miss_y_mean": 0.3039,
+     "lifeform_share_in_union": {
+      "Developed": 0.0574169815072579,
+      "Herb": 0.04881686219924438,
+      "Shrub": 0.5967389142970769,
+      "Sparse": 0.013074169815072579,
+      "Tree": 0.2839530721813482
+     },
+     "a48": {
+      "g_none": 0.0997,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "palisades_2025": {
+    "n": 10000,
+    "y_mean": 0.0101,
+    "meta": {
+     "fire": "palisades_2025",
+     "run": "palisades_2025_M5_72h_ens",
+     "outline": "WFIGS_Daily_Perimeters_Public",
+     "hours": 20.03,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 0.38339999999999996,
+      "missed_km2": 64.6794,
+      "agreed_km2": 31.4343,
+      "mapped_km2": 96.1137,
+      "model_km2": 31.8177
+     },
+     "per_seed": {
+      "over_share": 0.011739012880475977,
+      "missed_share": 0.6740376241888513,
+      "spot_share_of_burned": 0.8189165466089465
+     },
+     "pairs": {
+      "over": 281792,
+      "miss": 854344
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.0101,
+     "miss_y_mean": 0.685,
+     "lifeform_share_in_union": {
+      "Developed": 0.13737304022607932,
+      "Herb": 0.013542375884871151,
+      "Shrub": 0.6969660228131208,
+      "Sparse": 0.0016508268124119793,
+      "Tree": 0.1502905268655742,
+      "Water": 0.00017720739794252884
+     },
+     "a48": {
+      "g_none": 0.0674,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   }
+  },
+  "checks": {
+   "planted": {
+    "fire": "camp_2018",
+    "term": "curing",
+    "true_coef_per_sd": 0.8,
+    "pooled_winner": [
+     "curing"
+    ],
+    "pooled_coef": {
+     "curing": 0.8847256262363435
+    },
+    "fire_alone_coef_per_sd": 0.8165811630901466,
+    "pass_": true
+   },
+   "noise_twin": {
+    "pooled_winner": [],
+    "pass_": true
+   }
+  },
+  "winner": [
+   "ndmi_anom",
+   "ndvi_anom",
+   "curing",
+   "dline_global",
+   "dline_type"
+  ],
+  "coef": {
+   "ndmi_anom": -1.5761517472897453,
+   "ndvi_anom": -3.0548304513140256,
+   "curing": 0.5535786477707196,
+   "dline_global": -1.0715644363757029,
+   "dline_type": 0.842438825703857
+  },
+  "bits_saved_per_reading": 0.015879090745065747,
+  "null_bits_saved": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "bootstrap_by_term": {
+   "ndmi_anom": 0.7333333333333333,
+   "ndvi_anom": 0.6,
+   "curing": 0.7333333333333333,
+   "dline_global": 1.0,
+   "dline_type": 1.0,
+   "rg": 0.3333333333333333,
+   "g_none": 0.26666666666666666
+  },
+  "each_fire_alone": {
+   "marshall_2021": {
+    "winner": [
+     "ndmi_anom",
+     "ndvi_anom",
+     "curing",
+     "rg",
+     "dline_type"
+    ],
+    "coef": {
+     "ndmi_anom": 3.936189741069173,
+     "ndvi_anom": -16.778505932037916,
+     "curing": -3.0615276547442902,
+     "rg": -0.9919884268838737,
+     "dline_type": 0.4269256561658445
+    }
+   },
+   "east_troublesome_2020": {
+    "winner": [
+     "curing",
+     "rg",
+     "dline_type",
+     "g_none"
+    ],
+    "coef": {
+     "curing": 3.104006609216141,
+     "rg": -1.0418657964136397,
+     "dline_type": 1.3053132977614168,
+     "g_none": 2.436487718472547
+    }
+   },
+   "almeda_2020": {
+    "winner": [
+     "dline_type",
+     "g_none"
+    ],
+    "coef": {
+     "dline_type": -0.9311778479028116,
+     "g_none": -1.337855656504524
+    }
+   },
+   "tubbs_2017": {
+    "winner": [
+     "ndmi_anom",
+     "dline_global"
+    ],
+    "coef": {
+     "ndmi_anom": 5.6947258793847615,
+     "dline_global": 0.41174482883318353
+    }
+   },
+   "camp_2018": {
+    "winner": [
+     "ndmi_anom",
+     "ndvi_anom",
+     "dline_global",
+     "dline_type",
+     "g_none"
+    ],
+    "coef": {
+     "ndmi_anom": -5.123659573016626,
+     "ndvi_anom": -5.374850611112513,
+     "dline_global": -1.4320211265480287,
+     "dline_type": 0.6816432693117798,
+     "g_none": -1.2918791235597558
+    }
+   },
+   "eaton_2025": {
+    "winner": [
+     "ndmi_anom",
+     "ndvi_anom",
+     "curing",
+     "dline_global",
+     "dline_type"
+    ],
+    "coef": {
+     "ndmi_anom": -9.18734702726979,
+     "ndvi_anom": 3.7096051079307135,
+     "curing": -2.390889281712483,
+     "dline_global": -1.9799873237241892,
+     "dline_type": 2.1073150991692184
+    }
+   },
+   "palisades_2025": {
+    "winner": [
+     "curing",
+     "rg",
+     "g_none"
+    ],
+    "coef": {
+     "curing": -16.07017649222957,
+     "rg": -5.008910801357396,
+     "g_none": 4.128955178308273
+    }
+   }
+  },
+  "terms": {
+   "ndmi_anom": {
+    "in_winner": true,
+    "bootstrap_share": 0.7333333333333333,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 3,
+    "sign_per_fire": {
+     "marshall_2021": -1.1424658929205298,
+     "east_troublesome_2020": -7.1003222254111344,
+     "almeda_2020": 1.4289013270399706,
+     "tubbs_2017": 6.623552642273493,
+     "camp_2018": -6.98748292066983,
+     "eaton_2025": 2.1729197642059863,
+     "palisades_2025": -2.157834501583469
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8643311004545084,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.861469177896397,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.8929794298202332,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9940638009753698,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0552138184599176,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4713094900624084,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.1578260450396902,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   },
+   "ndvi_anom": {
+    "in_winner": true,
+    "bootstrap_share": 0.6,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -16.6191424053958,
+     "east_troublesome_2020": -10.311792139967217,
+     "almeda_2020": 2.2392564338805863,
+     "tubbs_2017": 3.9316848962621056,
+     "camp_2018": -5.26704248593851,
+     "eaton_2025": 5.1559055409623245,
+     "palisades_2025": -0.42103711859485654
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8713044063961289,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8596982486915101,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.933167021539784,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9871842612361921,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.040380320058579,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.5343925943043033,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0924024416237657,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "curing": {
+    "in_winner": true,
+    "bootstrap_share": 0.7333333333333333,
+    "named": true,
+    "pooled_sign": 1,
+    "keeps_sign_on": 3,
+    "lowers_heldout_on": 1,
+    "sign_per_fire": {
+     "marshall_2021": 0.28114078391056285,
+     "east_troublesome_2020": 4.121762649691329,
+     "almeda_2020": -0.9930977597926322,
+     "tubbs_2017": 0.894229412259051,
+     "camp_2018": -0.6989335747320731,
+     "eaton_2025": -2.9437819431652765,
+     "palisades_2025": -2.808834738495634
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8953136508397395,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.851098977670459,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.949253919927315,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9807054254787787,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0770983562449494,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.5593447841488508,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0730026056601176,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "rg": {
+    "in_winner": false,
+    "bootstrap_share": 0.3333333333333333,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -1.6664717741782418,
+     "east_troublesome_2020": -1.743819944294756,
+     "almeda_2020": 0.14427725508075176,
+     "tubbs_2017": 0.2152047956962563,
+     "camp_2018": -0.1124340703697997,
+     "eaton_2025": 0.7824631423802894,
+     "palisades_2025": -1.871169623012998
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8750782129424247,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8530262869244883,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.920165328927422,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.985069756512359,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0346201049169899,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.5474711615233145,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0583066041574345,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "dline_global": {
+    "in_winner": true,
+    "bootstrap_share": 1.0,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 5,
+    "sign_per_fire": {
+     "marshall_2021": -0.07771807126966958,
+     "east_troublesome_2020": 1.717760684870704,
+     "almeda_2020": -0.5032793023056195,
+     "tubbs_2017": 0.46776664791760164,
+     "camp_2018": -0.8581524845499623,
+     "eaton_2025": -1.7476805900437984,
+     "palisades_2025": -1.2636560723217996
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8537298770999565,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8227094182109966,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.937508674607774,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0261836866646616,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0296581394305382,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.453052278966206,
+      "constants_bpr": 1.471510639563358,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.1322662550926195,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": true
+   },
+   "dline_type": {
+    "in_winner": true,
+    "bootstrap_share": 1.0,
+    "named": true,
+    "pooled_sign": 1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": 0.43001322603831854,
+     "east_troublesome_2020": 2.0848783908142816,
+     "almeda_2020": -0.8069218376396389,
+     "tubbs_2017": 0.48444335619100604,
+     "camp_2018": -0.3264212966271566,
+     "eaton_2025": 0.5956394983421595,
+     "palisades_2025": -0.84020033372212
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9313305089982238,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8310455798031983,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.8933116779800507,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9716755420238016,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0906840361269412,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.5301894444541138,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0476899565014048,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "g_none": {
+    "in_winner": false,
+    "bootstrap_share": 0.26666666666666666,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 1,
+    "sign_per_fire": {
+     "marshall_2021": -0.034450211661400776,
+     "east_troublesome_2020": 1.8512546068933908,
+     "almeda_2020": -0.8334677466692317,
+     "tubbs_2017": -0.12507444653243438,
+     "camp_2018": -0.7996250386999652,
+     "eaton_2025": 0.6774339185349574,
+     "palisades_2025": 1.1848144263688198
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8792873684425798,
+      "constants_bpr": 0.8784247292915108,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 0.8456585270220474,
+      "constants_bpr": 0.8474580312051596,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.9415884850600407,
+      "constants_bpr": 1.9379555857586486,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9783340897063466,
+      "constants_bpr": 0.9777585968574746,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0524719270577578,
+      "constants_bpr": 1.0498047189545032,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.4804718582037306,
+      "constants_bpr": 1.471510639563358,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0949701999431194,
+      "constants_bpr": 1.0932318673879673,
+      "transfers": false
+     }
+    },
+    "lead": false
+   }
+  },
+  "winner_heldout": {
+   "marshall_2021": {
+    "formula_bpr": 0.9641867791419563,
+    "constants_bpr": 0.8784247292915108,
+    "transfers": false
+   },
+   "east_troublesome_2020": {
+    "formula_bpr": 0.7451194191991072,
+    "constants_bpr": 0.8474580312051596,
+    "transfers": true
+   },
+   "almeda_2020": {
+    "formula_bpr": 1.8330180897313946,
+    "constants_bpr": 1.9379555857586486,
+    "transfers": true
+   },
+   "tubbs_2017": {
+    "formula_bpr": 1.0651281267037003,
+    "constants_bpr": 0.9777585968574746,
+    "transfers": false
+   },
+   "camp_2018": {
+    "formula_bpr": 1.0373330366740112,
+    "constants_bpr": 1.0498047189545032,
+    "transfers": true
+   },
+   "eaton_2025": {
+    "formula_bpr": 1.5559166595636569,
+    "constants_bpr": 1.471510639563358,
+    "transfers": false
+   },
+   "palisades_2025": {
+    "formula_bpr": 1.0851566168451272,
+    "constants_bpr": 1.0932318673879673,
+    "transfers": true
+   }
+  },
+  "library": [
+   "ndmi_anom",
+   "ndvi_anom",
+   "curing",
+   "rg",
+   "dline_global",
+   "dline_type",
+   "g_none"
+  ]
+ },
+ "miss": {
+  "tables": {
+   "marshall_2021": {
+    "n": 10000,
+    "y_mean": 0.4729,
+    "meta": {
+     "fire": "marshall_2021",
+     "run": "marshall_M3_14h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 2.95,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 3.96,
+      "missed_km2": 9.279,
+      "agreed_km2": 10.575,
+      "mapped_km2": 19.854,
+      "model_km2": 14.535
+     },
+     "per_seed": {
+      "over_share": 0.25168589955548015,
+      "missed_share": 0.47421237533998184,
+      "spot_share_of_burned": 0.9322353913818484
+     },
+     "pairs": {
+      "over": 125093,
+      "miss": 176480
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.2605,
+     "miss_y_mean": 0.4729,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.005782312925170068,
+      "Developed": 0.20842781557067272,
+      "Herb": 0.5736961451247166,
+      "Shrub": 0.09841269841269841,
+      "Sparse": 0.0009070294784580499,
+      "Tree": 0.10207860922146636,
+      "Water": 0.010695389266817838
+     },
+     "a48": {
+      "g_none": 0.2916,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "east_troublesome_2020": {
+    "n": 10000,
+    "y_mean": 0.5593,
+    "meta": {
+     "fire": "east_troublesome_2020",
+     "run": "et_M3_43h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 36.83,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 50.8455,
+      "missed_km2": 422.352,
+      "agreed_km2": 318.7836,
+      "mapped_km2": 741.1356,
+      "model_km2": 369.6291
+     },
+     "per_seed": {
+      "over_share": 0.13862496093216276,
+      "missed_share": 0.5649328037946092,
+      "spot_share_of_burned": 0.4639817054718447
+     },
+     "pairs": {
+      "over": 3326899,
+      "miss": 6587872
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.1319,
+     "miss_y_mean": 0.5593,
+     "lifeform_share_in_union": {
+      "Agriculture": 1.477307981213188e-05,
+      "Barren": 4.545563019117502e-06,
+      "Developed": 0.0026046076099543285,
+      "Herb": 0.05213533504776818,
+      "Shrub": 0.06695955244386514,
+      "Snow-Ice": 0.011909375110087854,
+      "Sparse": 0.007430859145502336,
+      "Tree": 0.8571897738468759,
+      "Water": 0.0017511781531150176
+     },
+     "a48": {
+      "g_none": 0.0107,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "almeda_2020": {
+    "n": 10000,
+    "y_mean": 0.8297,
+    "meta": {
+     "fire": "almeda_2020",
+     "run": "almeda_2020_M5_72h_ens",
+     "outline": "NASA_FEDS_archive",
+     "hours": 17.25,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 0.0009,
+      "missed_km2": 23.063399999999998,
+      "agreed_km2": 0.0,
+      "mapped_km2": 23.063399999999998,
+      "model_km2": 0.0009
+     },
+     "per_seed": {
+      "over_share": 0.9861548472369488,
+      "missed_share": 0.831309022086943,
+      "spot_share_of_burned": 0.24999839851822825
+     },
+     "pairs": {
+      "over": 634517,
+      "miss": 205008
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.9477,
+     "miss_y_mean": 0.8297,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.002458344714558864,
+      "Developed": 0.3592304990829984,
+      "Herb": 0.4587739493502946,
+      "Shrub": 0.028173410855738087,
+      "Sparse": 3.902134467553752e-05,
+      "Tree": 0.15011511296679284,
+      "Water": 0.0012096616849416632
+     },
+     "a48": {
+      "g_none": 0.3623,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "tubbs_2017": {
+    "n": 10000,
+    "y_mean": 0.1522,
+    "meta": {
+     "fire": "tubbs_2017",
+     "run": "tubbs_M3_44h_hrrr_g0_road0_E0_H3E3F1_ens8",
+     "outline": "GeoMAC",
+     "hours": 42.98,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 69.9174,
+      "missed_km2": 18.8064,
+      "agreed_km2": 106.515,
+      "mapped_km2": 125.3214,
+      "model_km2": 176.4324
+     },
+     "per_seed": {
+      "over_share": 0.3970143342347124,
+      "missed_share": 0.15210670324461745,
+      "spot_share_of_burned": 0.9635135128896215
+     },
+     "pairs": {
+      "over": 1570513,
+      "miss": 1113968
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.4026,
+     "miss_y_mean": 0.1522,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.024938690465214908,
+      "Developed": 0.08616985967953092,
+      "Herb": 0.2091484889274058,
+      "Shrub": 0.054127560710268655,
+      "Sparse": 0.0015442627182711633,
+      "Tree": 0.6231215311710582,
+      "Water": 0.0009496063282503273
+     },
+     "a48": {
+      "g_none": 0.1182,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "camp_2018": {
+    "n": 10000,
+    "y_mean": 0.2917,
+    "meta": {
+     "fire": "camp_2018",
+     "run": "camp_M3_24h_hrrr_g0_road0_E0_F1_ens8",
+     "outline": "NASA FEDS",
+     "hours": 20.08,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 206.9415,
+      "missed_km2": 97.70309999999999,
+      "agreed_km2": 233.3709,
+      "mapped_km2": 331.074,
+      "model_km2": 440.31239999999997
+     },
+     "per_seed": {
+      "over_share": 0.4754098439913885,
+      "missed_share": 0.2896954683847116,
+      "spot_share_of_burned": 0.9846780097424536
+     },
+     "pairs": {
+      "over": 3986362,
+      "miss": 2942880
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.4789,
+     "miss_y_mean": 0.2917,
+     "lifeform_share_in_union": {
+      "Agriculture": 0.00026263183867379283,
+      "Barren": 0.0009652138274826654,
+      "Developed": 0.03280723324885621,
+      "Herb": 0.14980553534238325,
+      "Shrub": 0.08090900726837795,
+      "Sparse": 0.005428282270678075,
+      "Tree": 0.7254460141018242,
+      "Water": 0.004376082101723835
+     },
+     "a48": {
+      "g_none": 0.0585,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "eaton_2025": {
+    "n": 10000,
+    "y_mean": 0.3039,
+    "meta": {
+     "fire": "eaton_2025",
+     "run": "eaton_2025_M5_72h_ens",
+     "outline": "Operational_Data_Archive_2025",
+     "hours": 4.8,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 12.8421,
+      "missed_km2": 1.6199999999999999,
+      "agreed_km2": 3.6423,
+      "mapped_km2": 5.2623,
+      "model_km2": 16.4844
+     },
+     "per_seed": {
+      "over_share": 0.7800239135557463,
+      "missed_share": 0.30325380537027535,
+      "spot_share_of_burned": 0.8724140484419386
+     },
+     "pairs": {
+      "over": 148197,
+      "miss": 46776
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.7818,
+     "miss_y_mean": 0.3039,
+     "lifeform_share_in_union": {
+      "Developed": 0.0574169815072579,
+      "Herb": 0.04881686219924438,
+      "Shrub": 0.5967389142970769,
+      "Sparse": 0.013074169815072579,
+      "Tree": 0.2839530721813482
+     },
+     "a48": {
+      "g_none": 0.0802,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   },
+   "palisades_2025": {
+    "n": 10000,
+    "y_mean": 0.685,
+    "meta": {
+     "fire": "palisades_2025",
+     "run": "palisades_2025_M5_72h_ens",
+     "outline": "WFIGS_Daily_Perimeters_Public",
+     "hours": 20.03,
+     "evt": "LF2016_EVT.tif",
+     "km2_cell": 0.0009,
+     "seed_mean_P_ge_half": {
+      "over_km2": 0.38339999999999996,
+      "missed_km2": 64.6794,
+      "agreed_km2": 31.4343,
+      "mapped_km2": 96.1137,
+      "model_km2": 31.8177
+     },
+     "per_seed": {
+      "over_share": 0.011739012880475977,
+      "missed_share": 0.6740376241888513,
+      "spot_share_of_burned": 0.8189165466089465
+     },
+     "pairs": {
+      "over": 281792,
+      "miss": 854344
+     },
+     "rows": {
+      "over": 10000,
+      "miss": 10000
+     },
+     "over_y_mean": 0.0101,
+     "miss_y_mean": 0.685,
+     "lifeform_share_in_union": {
+      "Developed": 0.13737304022607932,
+      "Herb": 0.013542375884871151,
+      "Shrub": 0.6969660228131208,
+      "Sparse": 0.0016508268124119793,
+      "Tree": 0.1502905268655742,
+      "Water": 0.00017720739794252884
+     },
+     "a48": {
+      "g_none": 0.1886,
+      "source": "runs/a47_green",
+      "rows_found_again": true
+     }
+    }
+   }
+  },
+  "checks": {
+   "planted": {
+    "fire": "marshall_2021",
+    "term": "ndmi_anom",
+    "true_coef_per_sd": 0.8,
+    "pooled_winner": [
+     "ndmi_anom",
+     "dline_type",
+     "g_none"
+    ],
+    "pooled_coef": {
+     "ndmi_anom": 1.6621909337855094
+    },
+    "fire_alone_coef_per_sd": 0.8177162517447708,
+    "pass_": true
+   },
+   "noise_twin": {
+    "pooled_winner": [],
+    "pass_": true
+   }
+  },
+  "winner": [
+   "ndmi_anom",
+   "g_none"
+  ],
+  "coef": {
+   "ndmi_anom": -1.0255321682196805,
+   "g_none": 2.310279251010185
+  },
+  "bits_saved_per_reading": 0.07029849673549511,
+  "null_bits_saved": {
+   "max": 0.0,
+   "mean": 0.0
+  },
+  "bootstrap_by_term": {
+   "ndmi_anom": 0.7,
+   "dline_global": 0.3333333333333333,
+   "g_none": 1.0,
+   "curing": 0.4666666666666667,
+   "ndvi_anom": 0.43333333333333335,
+   "dline_type": 0.26666666666666666,
+   "rg": 0.13333333333333333
+  },
+  "each_fire_alone": {
+   "marshall_2021": {
+    "winner": [
+     "ndmi_anom",
+     "ndvi_anom",
+     "curing",
+     "dline_global",
+     "g_none"
+    ],
+    "coef": {
+     "ndmi_anom": -11.9008157710018,
+     "ndvi_anom": -10.080757851590002,
+     "curing": -4.6321238865893,
+     "dline_global": 4.620664986219854,
+     "g_none": 6.867856982704782
+    }
+   },
+   "east_troublesome_2020": {
+    "winner": [
+     "dline_type",
+     "g_none"
+    ],
+    "coef": {
+     "dline_type": 0.46351367091533846,
+     "g_none": 1.8099921894294904
+    }
+   },
+   "almeda_2020": {
+    "winner": [
+     "g_none"
+    ],
+    "coef": {
+     "g_none": 2.5509706223050888
+    }
+   },
+   "tubbs_2017": {
+    "winner": [
+     "ndvi_anom",
+     "curing",
+     "dline_type",
+     "g_none"
+    ],
+    "coef": {
+     "ndvi_anom": 8.090367347696615,
+     "curing": 5.250595966086486,
+     "dline_type": -3.095154282312474,
+     "g_none": 3.19744204096775
+    }
+   },
+   "camp_2018": {
+    "winner": [
+     "ndmi_anom",
+     "ndvi_anom",
+     "curing",
+     "rg",
+     "g_none"
+    ],
+    "coef": {
+     "ndmi_anom": -6.348543581323135,
+     "ndvi_anom": 9.047300861086443,
+     "curing": 1.0997021713203985,
+     "rg": -0.3969163292161635,
+     "g_none": 1.5517314632214525
+    }
+   },
+   "eaton_2025": {
+    "winner": [
+     "ndmi_anom",
+     "curing",
+     "rg",
+     "dline_global",
+     "g_none"
+    ],
+    "coef": {
+     "ndmi_anom": 7.761401856237323,
+     "curing": 1.8363801621763656,
+     "rg": -0.46915226516477326,
+     "dline_global": -0.5719492330883635,
+     "g_none": 0.6446139809003966
+    }
+   },
+   "palisades_2025": {
+    "winner": [
+     "ndmi_anom",
+     "ndvi_anom",
+     "dline_global",
+     "g_none"
+    ],
+    "coef": {
+     "ndmi_anom": 4.2263353842036295,
+     "ndvi_anom": -4.1670975144885,
+     "dline_global": -0.2725532189460868,
+     "g_none": 1.3950388498781636
+    }
+   }
+  },
+  "terms": {
+   "ndmi_anom": {
+    "in_winner": true,
+    "bootstrap_share": 0.7,
+    "named": true,
+    "pooled_sign": -1,
+    "keeps_sign_on": 3,
+    "lowers_heldout_on": 5,
+    "sign_per_fire": {
+     "marshall_2021": -32.88739182547608,
+     "east_troublesome_2020": 0.2264958625813859,
+     "almeda_2020": 1.2245859912022146,
+     "tubbs_2017": -12.677454929836255,
+     "camp_2018": -4.495905047343242,
+     "eaton_2025": 6.392603179064416,
+     "palisades_2025": 4.28192205117959
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9988658612401771,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0184574445611922,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.210179151974213,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.047195875756059,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9816061390288396,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.0133409999256806,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0781478772108228,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "ndvi_anom": {
+    "in_winner": false,
+    "bootstrap_share": 0.43333333333333335,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 5,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -12.390700129671677,
+     "east_troublesome_2020": 0.034253825397398255,
+     "almeda_2020": 1.2326952363186272,
+     "tubbs_2017": -6.124870264465904,
+     "camp_2018": 0.9438336216315075,
+     "eaton_2025": 2.4670314560992925,
+     "palisades_2025": 1.112667338577268
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9998016947832777,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0238183172102404,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": true
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.2321174358860565,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0690180944425591,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9971223134474776,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9946222739932391,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0912454075463143,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "curing": {
+    "in_winner": false,
+    "bootstrap_share": 0.4666666666666667,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 1,
+    "sign_per_fire": {
+     "marshall_2021": -4.465157402909164,
+     "east_troublesome_2020": -0.02249941613545594,
+     "almeda_2020": -1.385836746839376,
+     "tubbs_2017": 0.894857618415296,
+     "camp_2018": 0.9474555102364024,
+     "eaton_2025": 0.19271952254583022,
+     "palisades_2025": 0.8372927481425207
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 1.0035806360848956,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0239560608282372,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.2492635241226988,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0829178074328438,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0147338086104252,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9958891991024111,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0865491564665406,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "rg": {
+    "in_winner": false,
+    "bootstrap_share": 0.13333333333333333,
+    "named": false,
+    "pooled_sign": 1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 3,
+    "sign_per_fire": {
+     "marshall_2021": 0.7910369212689774,
+     "east_troublesome_2020": -0.11912197474620896,
+     "almeda_2020": 0.16648940850995272,
+     "tubbs_2017": -0.33985195788840844,
+     "camp_2018": -0.1646500976720322,
+     "eaton_2025": 0.0034055610303877887,
+     "palisades_2025": 0.04037360163356514
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9989343480917192,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": false
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.026384156791462,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.231696644502703,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.072320685821845,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 0.991318706238718,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9955692588708737,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.088935522103255,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "dline_global": {
+    "in_winner": false,
+    "bootstrap_share": 0.3333333333333333,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 6,
+    "lowers_heldout_on": 4,
+    "sign_per_fire": {
+     "marshall_2021": -2.737011641801878,
+     "east_troublesome_2020": -0.05425749831497079,
+     "almeda_2020": -1.095515009812174,
+     "tubbs_2017": -0.5034394832230853,
+     "camp_2018": 0.06008160862078308,
+     "eaton_2025": -0.5337231660966165,
+     "palisades_2025": -0.6637335069670138
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.9335720321564686,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.082674482615952,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.1673776539158989,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.1603513529842289,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0462051102481833,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9602211253781108,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0277541576178038,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "dline_type": {
+    "in_winner": false,
+    "bootstrap_share": 0.26666666666666666,
+    "named": false,
+    "pooled_sign": -1,
+    "keeps_sign_on": 4,
+    "lowers_heldout_on": 2,
+    "sign_per_fire": {
+     "marshall_2021": -2.1970900129373647,
+     "east_troublesome_2020": 0.44695093951211,
+     "almeda_2020": -0.9491092139848291,
+     "tubbs_2017": -1.412772557629254,
+     "camp_2018": 0.5034302282569592,
+     "eaton_2025": 0.18800784009639035,
+     "palisades_2025": -0.5704708076890579
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.968282671658931,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.0351859722939485,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 1.298728178398679,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": false
+     },
+     "tubbs_2017": {
+      "formula_bpr": 1.0875009228178394,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": false
+     },
+     "camp_2018": {
+      "formula_bpr": 1.0603053996344356,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": false
+     },
+     "eaton_2025": {
+      "formula_bpr": 1.0545632069067048,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": false
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0457004101688678,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": false
+   },
+   "g_none": {
+    "in_winner": true,
+    "bootstrap_share": 1.0,
+    "named": true,
+    "pooled_sign": 1,
+    "keeps_sign_on": 7,
+    "lowers_heldout_on": 6,
+    "sign_per_fire": {
+     "marshall_2021": 2.779300373373389,
+     "east_troublesome_2020": 1.7540191394821703,
+     "almeda_2020": 2.5509706455831402,
+     "tubbs_2017": 3.48772811952914,
+     "camp_2018": 1.687671783847911,
+     "eaton_2025": 0.960653387603899,
+     "palisades_2025": 1.6217047802332183
+    },
+    "heldout": {
+     "marshall_2021": {
+      "formula_bpr": 0.8091173243156478,
+      "constants_bpr": 0.9980483083363175,
+      "transfers": true
+     },
+     "east_troublesome_2020": {
+      "formula_bpr": 1.095981924939598,
+      "constants_bpr": 1.0238292127477433,
+      "transfers": false
+     },
+     "almeda_2020": {
+      "formula_bpr": 0.9732336725109588,
+      "constants_bpr": 1.2320566883488526,
+      "transfers": true
+     },
+     "tubbs_2017": {
+      "formula_bpr": 0.9226434378251588,
+      "constants_bpr": 1.0677479494107442,
+      "transfers": true
+     },
+     "camp_2018": {
+      "formula_bpr": 0.9178844429663253,
+      "constants_bpr": 0.9972069635492018,
+      "transfers": true
+     },
+     "eaton_2025": {
+      "formula_bpr": 0.9725827910461787,
+      "constants_bpr": 0.9946701145220577,
+      "transfers": true
+     },
+     "palisades_2025": {
+      "formula_bpr": 1.0574042585407528,
+      "constants_bpr": 1.0912843261169236,
+      "transfers": true
+     }
+    },
+    "lead": true
+   }
+  },
+  "winner_heldout": {
+   "marshall_2021": {
+    "formula_bpr": 0.8088669970820327,
+    "constants_bpr": 0.9980483083363175,
+    "transfers": true
+   },
+   "east_troublesome_2020": {
+    "formula_bpr": 1.0893739383452334,
+    "constants_bpr": 1.0238292127477433,
+    "transfers": false
+   },
+   "almeda_2020": {
+    "formula_bpr": 0.9621788378394979,
+    "constants_bpr": 1.2320566883488526,
+    "transfers": true
+   },
+   "tubbs_2017": {
+    "formula_bpr": 0.9110937013361594,
+    "constants_bpr": 1.0677479494107442,
+    "transfers": true
+   },
+   "camp_2018": {
+    "formula_bpr": 0.9161169894303405,
+    "constants_bpr": 0.9972069635492018,
+    "transfers": true
+   },
+   "eaton_2025": {
+    "formula_bpr": 0.9795907105517366,
+    "constants_bpr": 0.9946701145220577,
+    "transfers": true
+   },
+   "palisades_2025": {
+    "formula_bpr": 1.0433258629879674,
+    "constants_bpr": 1.0912843261169236,
+    "transfers": true
+   }
+  },
+  "library": [
+   "ndmi_anom",
+   "ndvi_anom",
+   "curing",
+   "rg",
+   "dline_global",
+   "dline_type",
+   "g_none"
+  ]
+ },
+ "seconds_last": 100.4
+}

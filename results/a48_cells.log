@@ -1,0 +1,5 @@
+over checks {"planted": {"fire": "camp_2018", "term": "curing", "true_coef_per_sd": 0.8, "pooled_winner": ["curing"], "pooled_coef": {"curing": 0.8847256262363435}, "fire_alone_coef_per_sd": 0.8165811630901466, "pass_": true}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+over winner ['ndmi_anom', 'ndvi_anom', 'curing', 'dline_global', 'dline_type'] {'ndmi_anom': -1.576, 'ndvi_anom': -3.055, 'curing': 0.554, 'dline_global': -1.072, 'dline_type': 0.842} leads ['dline_global']
+miss checks {"planted": {"fire": "marshall_2021", "term": "ndmi_anom", "true_coef_per_sd": 0.8, "pooled_winner": ["ndmi_anom", "dline_type", "g_none"], "pooled_coef": {"ndmi_anom": 1.6621909337855094}, "fire_alone_coef_per_sd": 0.8177162517447708, "pass_": true}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+miss winner ['ndmi_anom', 'g_none'] {'ndmi_anom': -1.026, 'g_none': 2.31} leads ['g_none']
+wrote results/a48/cells.json
