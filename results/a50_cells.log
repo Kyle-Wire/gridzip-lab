@@ -1,0 +1,5 @@
+over checks {"planted": {"fire": "camp_2018", "term": "gust_factor", "true_coef_per_sd": 0.8, "pooled_winner": ["gust_factor"], "pooled_coef": {"gust_factor": 0.40211145091759665}, "fire_alone_coef_per_sd": 0.8081866245100766, "pass_": true}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+over winner ['gust_factor', 'wind_bias', 'aspect_sw', 'road_dist', 'burned_10y'] {'gust_factor': -0.418, 'wind_bias': -1.18, 'aspect_sw': -0.549, 'road_dist': 0.335, 'burned_10y': 15.26} leads []
+miss checks {"planted": {"fire": "marshall_2021", "term": "aspect_sw", "true_coef_per_sd": 0.8, "pooled_winner": [], "pooled_coef": {}, "fire_alone_coef_per_sd": 0.8413483938031047, "pass_": false}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+miss winner ['gust_factor', 'wind_bias', 'aspect_sw', 'road_dist', 'burned_10y'] {'gust_factor': -0.624, 'wind_bias': -2.334, 'aspect_sw': -0.518, 'road_dist': -0.466, 'burned_10y': 15.752} leads []
+wrote results/a50/cells.json

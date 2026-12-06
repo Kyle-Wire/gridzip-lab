@@ -1525,3 +1525,40 @@ either offset: wrong on M5, right on U1b. dline_type not better than dline_globa
 **Reading.** The one greenness signal on cells is the cured line: M5 over-burns green herb. It goes to step 2 as one
 switch (curing below 0.20 slows herb spread, CSIRO grassland curing function) with sandbox cases written first. On
 houses the anomaly leads vanish on U1b, so they do not go forward alone.
+
+## A50: batch screen of missing variables, per cell and per house (6 Dec 2026)
+
+Exploration on saved runs; no fire run, no model change. Readings: FireSim `scripts/a50_screen_tables.py` (runs/a50_cells,
+runs/a50_houses) and `scripts/a50_history.py` (burn history: MTBS perimeters and USFS FACTS hazardous fuel treatments,
+dated strictly before ignition and within 10 years; East Troublesome's window ends on its 14 Oct start). Search:
+`physics/fire_a50.py`, results `results/a50/cells.json` (with burn history; `cells_nohistory.json` is the run before
+it), `results/a50/houses_off_m5.json`, `houses_off_u1b.json`, logs `results/a50_*.log`. Null saved 0.000 bits on every
+search.
+
+**Cells, over side.** Checks pass (planted gust_factor on Camp, refit 0.81). Winner gust_factor (−), wind_bias (−),
+aspect_sw (−), road_dist (+), burned_10y (+15, carried by Camp alone); **no lead**. burned_10y varies on 2 of 7 fires'
+sampled cells (Camp over, Palisades miss), treated_10y on 2 (East Troublesome, Camp, under 2 % of cells), so neither
+can meet 5 of 7. sun_inc is 0 on every Eaton row (night).
+
+**Cells, miss side.** The planted check fails (aspect_sw on Marshall: pooled winner empty, refit 0.84), so under A50 no
+lead can count; the winner is the same four wind and terrain terms plus burned_10y.
+
+**Houses, both offsets.** Checks pass (planted veg15 on Eaton, 0.79 and 0.80; noise twin names nothing). Winner
+aspect_sw, road_dist, veg15, cc15, occ_none (0.058 bits per reading on M5, 0.046 on U1b).
+**Leads on both offsets: cc15 (+), 7/7 lower, 5/7 sign; occ_none (+), 6/7 and 5/7 on M5, 5/7 and 6/7 on U1b.**
+- cc15: tree canopy within 15 m of the outline raises loss beyond either model. Same direction as A46's canopy_ring
+  (30 to 100 m), which was not in this library; whether cc15 is a separate effect or the same canopy signal nearer the
+  wall is not answered here. veg15 (burnable surface fuel share) takes the opposite sign beside it (−, 2/7 sign on U1b).
+- occ_none: houses with no FEMA USA Structures point within 10 m are lost more. That marks a data gap (outbuildings,
+  new builds, offset points), not a material: a label, not a cause.
+- nonres and ln_area are not leads (boot 0.0 to 0.4).
+
+**Predictions (fixed in A50 before any reading).** wind_bias over-side lead with b > 0: wrong (b < 0, not a lead).
+gust_factor not a lead: right. aspect_sw miss-side lead: not testable (check failed); road_dist not a lead: right.
+burned_10y over-side lead: wrong (too few cells). veg15 house lead: wrong; the lead is canopy (cc15), not surface fuel.
+nonres and ln_area not leads: right.
+
+**Reading.** Nothing on the wind, terrain, road or burn-history side survives. On houses, close canopy does, on both
+offsets, joining canopy_ring as the steadiest house signal in A46 to A50. Step 2 candidate switches so far: the curing
+line on herb (A48) and canopy near the house (cc15 with canopy_ring, as one ember/flame-contact term from a published
+form, sandbox first). occ_none goes into reports as a label only.
