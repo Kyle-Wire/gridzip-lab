@@ -577,3 +577,34 @@ def _green(prefix, where):
 
 GREEN_A48_CELL = _green("", " (the cell's own 30 m reading)")
 GREEN_A48_HOUSE = _green("ring_", " (mean over valid cells 30 to 100 m from the house)")
+
+
+# PROTOCOL-FIRE A50: batch screen of missing variables (FireSim scripts/a50_screen_tables.py). Each b · reading, centred.
+def _t(name, formula, meaning, key=None):
+    k = key or name
+    return Term(name, "fire", formula, meaning, (k,), lambda c, k=k: _c(c[k]), group="s_" + name)
+
+
+_A50_COMMON = [
+    _t("gust_factor", "b · mean(HRRR 10 m gust / 10 m speed) over the window",
+       "gustiness the model leaves out (M5 runs with gust share 0); HRRR gust is a model diagnostic"),
+    _t("wind_bias", "b · mean ln(U20 HRRR / U20 stations, inverse-distance)",
+       "where the model's wind runs above the measured wind (Fovell and Capps 2025: HRRR-era bias +1.42 m/s)"),
+    _t("aspect_sw", "b · cos(aspect − 225°) · sin(slope)",
+       "south-west facing, steeper slopes (Beers, Dress and Wensel 1966 aspect transform): drier fuel M5 does not see"),
+    _t("road_dist", "b · ln(1 + d_road / 100 m)", "distance to LANDFIRE's thin non-burnable lines (roads, FireSim rule R1)"),
+]
+SCREEN_A50_CELL = _A50_COMMON + [
+    _t("sun_inc", "b · max(0, cos incidence of the sun on the slope at the arrival minute)",
+       "sunlit against shaded or night arrival (NOAA solar position): fuel heated by the sun"),
+    _t("burned_10y", "b · 1[MTBS perimeter within 10 years before ignition]", "recent burn scar (MTBS)"),
+    _t("treated_10y", "b · 1[USFS hazardous-fuels treatment completed within 10 years before ignition]", "recent fuel treatment (USFS FACTS)"),
+]
+SCREEN_A50_HOUSE = _A50_COMMON + [
+    _t("veg15", "b · share of burnable fuel within 15 m of the footprint edge",
+       "vegetation touching the house (A49 TG1's exposure; NFPA / IBHS 0 to 5 ft and 5 to 30 ft zones)"),
+    _t("cc15", "b · mean canopy cover within 15 m of the footprint edge", "tree canopy at the house"),
+    _t("ln_area", "b · ln footprint area", "building size"),
+    _t("nonres", "b · 1[USA Structures occupancy not Residential]", "commercial, industrial, public and other non-home buildings"),
+    _t("occ_none", "b · 1[no USA Structures match within 10 m]", "label of a missing occupancy"),
+]
