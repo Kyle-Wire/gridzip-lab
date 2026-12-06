@@ -88,3 +88,32 @@ INSAR_GNSS = [
          "offset per piece", ("piece_a", "piece_b"),
          lambda c: (lambda S: (np.eye(S)[np.asarray(c["piece_a"], int)] - np.eye(S)[np.asarray(c["piece_b"], int)])[:, 1:])(int(max(np.max(c["piece_a"]), np.max(c["piece_b"])) + 1))),
 ]
+
+
+# Station-level terms (PROTOCOL-26, ground cycle 1 triage). Target: a station's miss, radar minus GNSS rate, centred on
+# its site (piece). ctx keys per station: gnss_gap, gnss_noise, radar_noise, ring_sd, ring_contrast, ring_signed, low_coh,
+# resid_annual, ref_km, mount, saw, stat_gap, decoy_noise. See physics/ground_triage26.py for how each is computed.
+def _ts(name, formula, meaning, key):
+    return Term(name, "ground_station", formula, meaning, (key,), (lambda k: lambda c: np.asarray(c[k], float) - np.mean(c[k]))(key))
+
+
+INSAR_STATION_MAG = [
+    _ts("gnss_gap", "b · (1 - GNSS date share)", "short or gappy GNSS records carry rate error", "gnss_gap"),
+    _ts("gnss_noise", "b · GNSS scatter about line + annual", "noisy station (monument, multipath)", "gnss_noise"),
+    _ts("radar_noise", "b · 200 m radar scatter", "noisy radar at the station", "radar_noise"),
+    _ts("ring_sd", "b · spread of point rates within 200 m", "mixed ground under the 200 m mean", "ring_sd"),
+    _ts("ring_contrast", "b · |200 m mean - 0.2-1 km annulus|", "the station's spot moves unlike its neighbourhood (representativeness)", "ring_contrast"),
+    _ts("low_coh", "b · (1 - coherence within 200 m)", "low-quality radar at the station", "low_coh"),
+    _ts("resid_annual", "b · annual amplitude of radar - GNSS", "seasonal mismatch (thermal or building mount, soil)", "resid_annual"),
+    _ts("ref_km", "b · km to the reference", "error grows away from the reference", "ref_km"),
+    _ts("mount", "b · building / deep-anchored mount", "the antenna does not follow the ground surface", "mount"),
+    _ts("stat_gap", "b · |harness 100 m median rate - 200 m mean rate|", "the station's reading depends on how the radar is sampled", "stat_gap"),
+    _ts("decoy_noise", "b · random column", "decoy: should never win", "decoy_noise"),
+]
+INSAR_STATION_SIGNED = [
+    _ts("ring_signed", "b · (200 m mean - annulus mean)", "station spot vs neighbourhood, signed", "ring_signed"),
+    _ts("saw", "b · sawtooth coefficient of radar - GNSS", "fading-signal (ministack) bias at the station", "saw"),
+    _ts("decoy_noise", "b · random column", "decoy: should never win", "decoy_noise"),
+]
+
+

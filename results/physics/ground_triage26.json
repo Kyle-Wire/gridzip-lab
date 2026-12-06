@@ -1,0 +1,1925 @@
+{
+ "protocol": "PROTOCOL-26",
+ "stations": [
+  {
+   "site": "Pawnee",
+   "station": "OK02",
+   "usable": false,
+   "why": "no GNSS on the radar dates (bridged-out or none)"
+  },
+  {
+   "site": "Pawnee",
+   "station": "OK03",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -9.655533948858483,
+   "lat": 36.32962417602539,
+   "lon": -96.8580322265625,
+   "gnss_gap": 0.0,
+   "gnss_noise": 2.9584953312606825,
+   "radar_noise": 6.8857267277133865,
+   "ring_sd": 1.1423424668490887,
+   "ring_signed": 1.088267743587494,
+   "low_coh": 0.11467385292053223,
+   "resid_annual": 3.9320140219098683,
+   "ref_km": 18.9914795670795,
+   "mount": 0,
+   "saw": 0.9610545839124208,
+   "n200": 81,
+   "stat": "harness",
+   "stat_gap": 0.3297998308853714,
+   "r": 0.0
+  },
+  {
+   "site": "Pawnee",
+   "station": "OK04",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -12.07079908867171,
+   "lat": 36.39690017700195,
+   "lon": -96.91212463378906,
+   "gnss_gap": 0.0,
+   "gnss_noise": 3.349245599037117,
+   "radar_noise": 6.978704877646176,
+   "ring_sd": 3.0578696579575535,
+   "ring_signed": -0.733500599861145,
+   "low_coh": 0.39122334122657776,
+   "resid_annual": 7.43286744678288,
+   "ref_km": 14.49478010619876,
+   "mount": 0,
+   "saw": 1.1737511905980662,
+   "n200": 80,
+   "stat": "harness",
+   "stat_gap": 0.6227675937567478,
+   "r": -2.4152651398132257
+  },
+  {
+   "site": "Pawnee",
+   "station": "OK05",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -3.899049984655436,
+   "lat": 36.432281494140625,
+   "lon": -96.89385986328125,
+   "gnss_gap": 0.5511811023622047,
+   "gnss_noise": 2.684212383261858,
+   "radar_noise": 8.183449315437386,
+   "ring_sd": 2.6869334280252457,
+   "ring_signed": 2.604633397888392,
+   "low_coh": 0.26723313331604004,
+   "resid_annual": 9.81438672667156,
+   "ref_km": 10.54453153451939,
+   "mount": 0,
+   "saw": 1.272727696643903,
+   "n200": 78,
+   "stat": "harness",
+   "stat_gap": 2.678679862279398,
+   "r": 5.756483964203047
+  },
+  {
+   "site": "Pawnee",
+   "station": "OK06",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -9.66006162793544,
+   "lat": 36.46078109741211,
+   "lon": -96.85652923583984,
+   "gnss_gap": 0.015748031496062964,
+   "gnss_noise": 2.70209207484504,
+   "radar_noise": 4.7627503513718565,
+   "ring_sd": 2.334782462364435,
+   "ring_signed": 0.9100673198699951,
+   "low_coh": 0.2665133476257324,
+   "resid_annual": 7.328975572383877,
+   "ref_km": 5.9474389305094135,
+   "mount": 0,
+   "saw": 0.8262251178905677,
+   "n200": 80,
+   "stat": "harness",
+   "stat_gap": 0.7522667794101594,
+   "r": -0.004527679076955948
+  },
+  {
+   "site": "Pawnee",
+   "station": "OK07",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -5.444538803125281,
+   "lat": 36.45431137084961,
+   "lon": -96.76399230957031,
+   "gnss_gap": 0.0,
+   "gnss_noise": 2.210590285539082,
+   "radar_noise": 3.3818089125867123,
+   "ring_sd": 3.285619430530071,
+   "ring_signed": 0.008575841784477234,
+   "low_coh": 0.3338434398174286,
+   "resid_annual": 3.46501673735242,
+   "ref_km": 5.861573830399734,
+   "mount": 0,
+   "saw": 0.3073194124769715,
+   "n200": 78,
+   "stat": "harness",
+   "stat_gap": 0.6079410223769233,
+   "r": 4.210995145733203
+  },
+  {
+   "site": "Las Vegas",
+   "station": "CLV1",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 7.687273690344579,
+   "lat": 36.21460723876953,
+   "lon": -115.25818634033203,
+   "gnss_gap": 0.04054054054054057,
+   "gnss_noise": 2.1826082427617806,
+   "radar_noise": 5.741214795490512,
+   "ring_sd": 0.473411759519577,
+   "ring_signed": 0.14691030979156494,
+   "low_coh": 0.13703233003616333,
+   "resid_annual": 2.4956153514475936,
+   "ref_km": 21.351563623349477,
+   "mount": 0,
+   "saw": 1.2368664277989396,
+   "n200": 70,
+   "stat": "harness",
+   "stat_gap": 0.17941354879618787,
+   "r": -0.09207492590409494
+  },
+  {
+   "site": "Las Vegas",
+   "station": "NVCA",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 7.315872659871818,
+   "lat": 36.21977996826172,
+   "lon": -115.17205047607422,
+   "gnss_gap": 0.0,
+   "gnss_noise": 1.9363560511039,
+   "radar_noise": 4.340197964787092,
+   "ring_sd": 0.9906418840885162,
+   "ring_signed": -0.32561445236206055,
+   "low_coh": 0.09735792875289917,
+   "resid_annual": 3.092980066838356,
+   "ref_km": 13.670997594764104,
+   "mount": 0,
+   "saw": 0.74888082325707,
+   "n200": 71,
+   "stat": "harness",
+   "stat_gap": 0.5910542664437282,
+   "r": -0.4634759563768558
+  },
+  {
+   "site": "Las Vegas",
+   "station": "NVFW",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 9.471990866992213,
+   "lat": 36.11179733276367,
+   "lon": -115.0207290649414,
+   "gnss_gap": 0.04729729729729726,
+   "gnss_noise": 2.57913279509659,
+   "radar_noise": 4.079864366508639,
+   "ring_sd": 0.7264418475151062,
+   "ring_signed": -0.24679529666900635,
+   "low_coh": 0.12567293643951416,
+   "resid_annual": 3.542571824272428,
+   "ref_km": 15.219296711830362,
+   "mount": 0,
+   "saw": 1.2922850336888339,
+   "n200": 73,
+   "stat": "harness",
+   "stat_gap": 0.6928630295004714,
+   "r": 1.692642250743539
+  },
+  {
+   "site": "Las Vegas",
+   "station": "NVL1",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 7.101048069843834,
+   "lat": 36.09695816040039,
+   "lon": -115.19029998779297,
+   "gnss_gap": 0.060810810810810856,
+   "gnss_noise": 1.9186031014204925,
+   "radar_noise": 5.206378057210892,
+   "ring_sd": 0.5160207832217216,
+   "ring_signed": 0.22829627990722656,
+   "low_coh": 0.11123135685920715,
+   "resid_annual": 3.701724153167552,
+   "ref_km": 22.522508779660985,
+   "mount": 0,
+   "saw": 1.6549249516831446,
+   "n200": 70,
+   "stat": "harness",
+   "stat_gap": 0.03702723162546606,
+   "r": -0.6783005464048397
+  },
+  {
+   "site": "Las Vegas",
+   "station": "NVLV",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 8.824851062620095,
+   "lat": 36.08351516723633,
+   "lon": -115.1849136352539,
+   "gnss_gap": 0.05405405405405406,
+   "gnss_noise": 1.6971244705404762,
+   "radar_noise": 5.182675602337298,
+   "ring_sd": 0.5560711463928222,
+   "ring_signed": 0.4190879464149475,
+   "low_coh": 0.14490169286727905,
+   "resid_annual": 3.727803386985897,
+   "ref_km": 23.3610590676388,
+   "mount": 0,
+   "saw": 1.413029063773234,
+   "n200": 73,
+   "stat": "harness",
+   "stat_gap": 0.08578665867702373,
+   "r": 1.0455024463714206
+  },
+  {
+   "site": "Las Vegas",
+   "station": "NVNL",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 8.232536006938947,
+   "lat": 36.212249755859375,
+   "lon": -115.12618255615234,
+   "gnss_gap": 0.18243243243243246,
+   "gnss_noise": 2.256755120188258,
+   "radar_noise": 3.1260685541073356,
+   "ring_sd": 0.5959089800834655,
+   "ring_signed": 0.10080009698867798,
+   "low_coh": 0.10972899198532104,
+   "resid_annual": 3.426994012085338,
+   "ref_km": 10.028275751269721,
+   "mount": 0,
+   "saw": 0.9803693971160063,
+   "n200": 74,
+   "stat": "harness",
+   "stat_gap": 0.15789228711768888,
+   "r": 0.4531873906902728
+  },
+  {
+   "site": "Las Vegas",
+   "station": "UNR1",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 7.779348616248674,
+   "lat": 36.24729537963867,
+   "lon": -115.24272918701172,
+   "gnss_gap": 0.013513513513513487,
+   "gnss_noise": 1.7230289513951427,
+   "radar_noise": 5.536965459466118,
+   "ring_sd": 0.7766154184341431,
+   "ring_signed": 0.16864919662475586,
+   "low_coh": 0.13722598552703857,
+   "resid_annual": 2.462662373259194,
+   "ref_km": 19.627936764604296,
+   "mount": 0,
+   "saw": 0.5390598642870876,
+   "n200": 73,
+   "stat": "harness",
+   "stat_gap": 0.005043223626868709,
+   "r": 0.0
+  },
+  {
+   "site": "Houston",
+   "station": "MEPD",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 18.302058160954385,
+   "lat": 29.658082962036133,
+   "lon": -95.23959350585938,
+   "gnss_gap": 0.08333333333333337,
+   "gnss_noise": 2.872461829609415,
+   "radar_noise": 11.802754513650536,
+   "ring_sd": 1.9760961047172545,
+   "ring_signed": -1.5643222332000732,
+   "low_coh": 0.2952427268028259,
+   "resid_annual": 4.006786451542659,
+   "ref_km": 35.828837117703706,
+   "mount": 0,
+   "saw": 1.5395215562199491,
+   "n200": 67,
+   "stat": "harness",
+   "stat_gap": 1.3536548891087419,
+   "r": -0.44582501255583296
+  },
+  {
+   "site": "Houston",
+   "station": "NETP",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 9.267699304768962,
+   "lat": 29.791156768798828,
+   "lon": -95.33422088623047,
+   "gnss_gap": 0.0,
+   "gnss_noise": 4.570618084464667,
+   "radar_noise": 8.953648331887155,
+   "ring_sd": 3.374530011963844,
+   "ring_signed": -2.4469207525253296,
+   "low_coh": 0.35009765625,
+   "resid_annual": 2.229023547808751,
+   "ref_km": 19.906594613673597,
+   "mount": 1,
+   "saw": 0.6582396982215241,
+   "n200": 66,
+   "stat": "harness",
+   "stat_gap": 0.9865949909470162,
+   "r": -9.480183868741255
+  },
+  {
+   "site": "Houston",
+   "station": "THSU",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 18.012576004321783,
+   "lat": 29.714008331298828,
+   "lon": -95.33990478515625,
+   "gnss_gap": 0.0,
+   "gnss_noise": 3.296849276947818,
+   "radar_noise": 9.859979989081008,
+   "ring_sd": 2.0341625168323514,
+   "ring_signed": -0.5157694816589355,
+   "low_coh": 0.29295697808265686,
+   "resid_annual": 3.0847013544049777,
+   "ref_km": 28.494395733000736,
+   "mount": 0,
+   "saw": 1.1240909160223795,
+   "n200": 64,
+   "stat": "harness",
+   "stat_gap": 1.3363474607933519,
+   "r": -0.7353071691884345
+  },
+  {
+   "site": "Houston",
+   "station": "TXTG",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 14.715785035192441,
+   "lat": 29.89751625061035,
+   "lon": -95.2973861694336,
+   "gnss_gap": 0.4015151515151515,
+   "gnss_noise": 3.2499415700640655,
+   "radar_noise": 6.118351270301977,
+   "ring_sd": 3.4758557614803314,
+   "ring_signed": -0.9371172785758972,
+   "low_coh": 0.2803480625152588,
+   "resid_annual": 4.248696771184579,
+   "ref_km": 8.742563254612206,
+   "mount": 0,
+   "saw": 0.7839940489651758,
+   "n200": 64,
+   "stat": "harness",
+   "stat_gap": 0.20134335392987945,
+   "r": -4.032098138317776
+  },
+  {
+   "site": "Houston",
+   "station": "UH01",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 20.006584693782187,
+   "lat": 29.722463607788086,
+   "lon": -95.34539794921875,
+   "gnss_gap": 0.10606060606060608,
+   "gnss_noise": 2.999050991925507,
+   "radar_noise": 9.328445088180182,
+   "ring_sd": 1.4774476844787596,
+   "ring_signed": 0.00785970687866211,
+   "low_coh": 0.21174025535583496,
+   "resid_annual": 1.3455083322458035,
+   "ref_km": 27.57405101842183,
+   "mount": 0,
+   "saw": 1.0519162411073602,
+   "n200": 68,
+   "stat": "harness",
+   "stat_gap": 0.36488045099044797,
+   "r": 1.2587015202719698
+  },
+  {
+   "site": "Houston",
+   "station": "UHEP",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 20.7643739671364,
+   "lat": 29.719465255737305,
+   "lon": -95.3271255493164,
+   "gnss_gap": 0.022727272727272707,
+   "gnss_noise": 3.0983104175274794,
+   "radar_noise": 9.340826321271596,
+   "ring_sd": 0.5408001299858093,
+   "ring_signed": 0.9304447174072266,
+   "low_coh": 0.12665244936943054,
+   "resid_annual": 2.6406546957800727,
+   "ref_km": 27.88171922373195,
+   "mount": 0,
+   "saw": 1.4570742305477353,
+   "n200": 68,
+   "stat": "harness",
+   "stat_gap": 0.03867517856496505,
+   "r": 2.0164907936261827
+  },
+  {
+   "site": "Houston",
+   "station": "WEPD",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 19.947430355497826,
+   "lat": 29.68773078918457,
+   "lon": -95.2287368774414,
+   "gnss_gap": 0.0,
+   "gnss_noise": 3.309355585327017,
+   "radar_noise": 11.025363390729266,
+   "ring_sd": 1.4567846935272215,
+   "ring_signed": 0.8956928253173828,
+   "low_coh": 0.29047614336013794,
+   "resid_annual": 2.997150184006012,
+   "ref_km": 32.94665417138616,
+   "mount": 0,
+   "saw": 1.5184763059151887,
+   "n200": 61,
+   "stat": "harness",
+   "stat_gap": 0.3829796385621105,
+   "r": 1.199547181987608
+  },
+  {
+   "site": "Houston",
+   "station": "ZHU1",
+   "usable": true,
+   "piece": "0",
+   "r_raw": 19.193708186066047,
+   "lat": 29.961896896362305,
+   "lon": -95.33142852783203,
+   "gnss_gap": 0.015151515151515138,
+   "gnss_noise": 2.908879702391661,
+   "radar_noise": 2.1349021812277003,
+   "ring_sd": 2.01923544691354,
+   "ring_signed": 2.2116415426135063,
+   "low_coh": 0.3034619987010956,
+   "resid_annual": 3.4284582839609334,
+   "ref_km": 0.9213995049451349,
+   "mount": 0,
+   "saw": -0.0681435087773868,
+   "n200": 66,
+   "stat": "harness",
+   "stat_gap": 2.2764565281428877,
+   "r": 0.4458250125558294
+  },
+  {
+   "site": "Long Beach",
+   "station": "CSDH",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -26.19380014725047,
+   "lat": 33.86147689819336,
+   "lon": -118.2567138671875,
+   "gnss_gap": 0.006756756756756799,
+   "gnss_noise": 2.2026111814469123,
+   "radar_noise": 5.86729657444492,
+   "ring_sd": 3.2913559591054913,
+   "ring_signed": -1.8576138615608215,
+   "low_coh": 0.2511313557624817,
+   "resid_annual": 1.8501443725379747,
+   "ref_km": 9.077303770783287,
+   "mount": 0,
+   "saw": 1.0171466183142923,
+   "n200": 78,
+   "stat": "harness",
+   "stat_gap": 0.8230508978202862,
+   "r": -2.063642894926353
+  },
+  {
+   "site": "Long Beach",
+   "station": "HBCO",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -22.474989493805456,
+   "lat": 33.78364562988281,
+   "lon": -118.2857894897461,
+   "gnss_gap": 0.0,
+   "gnss_noise": 1.7819957200549585,
+   "radar_noise": 6.74466200734612,
+   "ring_sd": 1.7848513854503631,
+   "ring_signed": 0.839603066444397,
+   "low_coh": 0.13429322838783264,
+   "resid_annual": 1.1631256895770126,
+   "ref_km": 7.965584565296781,
+   "mount": 0,
+   "saw": 0.5555437991685813,
+   "n200": 82,
+   "stat": "harness",
+   "stat_gap": 0.8546457776579723,
+   "r": 1.6551677585186617
+  },
+  {
+   "site": "Long Beach",
+   "station": "LBC1",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -22.434485492062002,
+   "lat": 33.832069396972656,
+   "lon": -118.13717651367188,
+   "gnss_gap": 0.0,
+   "gnss_noise": 5.1981502184176644,
+   "radar_noise": 10.972209209546445,
+   "ring_sd": 0.6467396691799163,
+   "ring_signed": -0.0639086365699768,
+   "low_coh": 0.11038714647293091,
+   "resid_annual": 0.5482131892439388,
+   "ref_km": 19.53519093192083,
+   "mount": 0,
+   "saw": 2.014460421850425,
+   "n200": 87,
+   "stat": "harness",
+   "stat_gap": 0.22400712505518316,
+   "r": 1.6956717602621154
+  },
+  {
+   "site": "Long Beach",
+   "station": "LBC2",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -24.89043197044353,
+   "lat": 33.79160690307617,
+   "lon": -118.1732406616211,
+   "gnss_gap": 0.6891891891891893,
+   "gnss_noise": 1.769314406496952,
+   "radar_noise": 7.735476955850696,
+   "ring_sd": 0.9526131799846888,
+   "ring_signed": -0.22530143707990646,
+   "low_coh": 0.1527455449104309,
+   "resid_annual": 0.8428915778405642,
+   "ref_km": 16.834974786637655,
+   "mount": 0,
+   "saw": 5.129878387530693,
+   "n200": 86,
+   "stat": "harness",
+   "stat_gap": 0.24778204274717908,
+   "r": -0.7602747181194118
+  },
+  {
+   "site": "Long Beach",
+   "station": "LBCH",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -24.175871671117985,
+   "lat": 33.78776931762695,
+   "lon": -118.20333862304688,
+   "gnss_gap": 0.013513513513513487,
+   "gnss_noise": 1.6781314349818173,
+   "radar_noise": 6.800989930897424,
+   "ring_sd": 1.4344889371097087,
+   "ring_signed": -0.592979907989502,
+   "low_coh": 0.22587516903877258,
+   "resid_annual": 1.4967759841442083,
+   "ref_km": 14.322250265496853,
+   "mount": 0,
+   "saw": 1.5487995714369867,
+   "n200": 80,
+   "stat": "harness",
+   "stat_gap": 0.05724490384293768,
+   "r": -0.045714418793867395
+  },
+  {
+   "site": "Long Beach",
+   "station": "PVRS",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -24.084442833530247,
+   "lat": 33.773860931396484,
+   "lon": -118.32058715820312,
+   "gnss_gap": 0.0,
+   "gnss_noise": 2.2110252257067553,
+   "radar_noise": 6.590404178138752,
+   "ring_sd": 2.01180158765316,
+   "ring_signed": 2.292520582675934,
+   "low_coh": 0.27520859241485596,
+   "resid_annual": 1.7063466785574974,
+   "ref_km": 7.035251635819824,
+   "mount": 0,
+   "saw": -0.04652522526438943,
+   "n200": 85,
+   "stat": "harness",
+   "stat_gap": 1.0103546291949739,
+   "r": 0.04571441879387095
+  },
+  {
+   "site": "Long Beach",
+   "station": "TORP",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -25.04733323252979,
+   "lat": 33.797794342041016,
+   "lon": -118.33059692382812,
+   "gnss_gap": 0.04729729729729726,
+   "gnss_noise": 1.8053803715624186,
+   "radar_noise": 4.6314101144664095,
+   "ring_sd": 2.2969529107555746,
+   "ring_signed": -0.8200992941856384,
+   "low_coh": 0.21172595024108887,
+   "resid_annual": 0.6155261670018592,
+   "ref_km": 4.222195869004941,
+   "mount": 0,
+   "saw": 0.16496126671593314,
+   "n200": 83,
+   "stat": "harness",
+   "stat_gap": 0.8664223585450999,
+   "r": -0.9171759802056734
+  },
+  {
+   "site": "Long Beach",
+   "station": "VTIS",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -23.65446652881075,
+   "lat": 33.71263885498047,
+   "lon": -118.29381561279297,
+   "gnss_gap": 0.0,
+   "gnss_noise": 1.6119899251316745,
+   "radar_noise": 8.058043049909537,
+   "ring_sd": 1.127566915316507,
+   "ring_signed": -0.32564194686710835,
+   "low_coh": 0.22475865483283997,
+   "resid_annual": 1.0290589320352035,
+   "ref_km": 14.27684755415659,
+   "mount": 0,
+   "saw": 0.2517839369517006,
+   "n200": 86,
+   "stat": "harness",
+   "stat_gap": 0.17449957634295094,
+   "r": 0.4756907235133667
+  },
+  {
+   "site": "San Francisco",
+   "station": "CADY",
+   "usable": true,
+   "piece": "1",
+   "r_raw": -17.41626613665624,
+   "lat": 37.72795867919922,
+   "lon": -122.50499725341797,
+   "gnss_gap": 0.32638888888888884,
+   "gnss_noise": 1.9482790289043146,
+   "radar_noise": 8.1962815431805,
+   "ring_sd": 2.3794771469950673,
+   "ring_signed": -1.0756975039839745,
+   "low_coh": 0.19620931148529053,
+   "resid_annual": 5.228696630207605,
+   "ref_km": 20.313564643501206,
+   "mount": 0,
+   "saw": 0.9631281494916596,
+   "n200": 63,
+   "stat": "mean200",
+   "stat_gap": 0.0,
+   "r": -1.7077779807301248
+  },
+  {
+   "site": "San Francisco",
+   "station": "CCSF",
+   "usable": true,
+   "piece": "1",
+   "r_raw": -16.243545549228145,
+   "lat": 37.7487907409668,
+   "lon": -122.40045928955078,
+   "gnss_gap": 0.3402777777777778,
+   "gnss_noise": 2.166686256959952,
+   "radar_noise": 7.771566544420803,
+   "ring_sd": 0.5410748718380928,
+   "ring_signed": 0.25258201360702515,
+   "low_coh": 0.19246160984039307,
+   "resid_annual": 3.3227702384150253,
+   "ref_km": 19.774173620314926,
+   "mount": 0,
+   "saw": 1.746717222455151,
+   "n200": 73,
+   "stat": "mean200",
+   "stat_gap": 0.0,
+   "r": -0.5350573933020293
+  },
+  {
+   "site": "San Francisco",
+   "station": "EBMD",
+   "usable": true,
+   "piece": "2",
+   "r_raw": -16.157459199527185,
+   "lat": 37.815006256103516,
+   "lon": -122.28380584716797,
+   "gnss_gap": 0.02083333333333337,
+   "gnss_noise": 2.1269214581235585,
+   "radar_noise": 9.576812714191707,
+   "ring_sd": 1.0033759789466858,
+   "ring_signed": 0.3294087052345276,
+   "low_coh": 0.174671471118927,
+   "resid_annual": 6.367311265209043,
+   "ref_km": 21.305422225968595,
+   "mount": 0,
+   "saw": 0.8577456771002522,
+   "n200": 76,
+   "stat": "mean200",
+   "stat_gap": 0.0,
+   "r": 0.0
+  },
+  {
+   "site": "San Francisco",
+   "station": "SBRB",
+   "usable": true,
+   "piece": "1",
+   "r_raw": -14.728281448710197,
+   "lat": 37.68644714355469,
+   "lon": -122.41084289550781,
+   "gnss_gap": 0.5138888888888888,
+   "gnss_noise": 4.211976319041072,
+   "radar_noise": 8.646059463492737,
+   "ring_sd": 1.510063602939248,
+   "ring_signed": 1.2644610619172454,
+   "low_coh": 0.2440260648727417,
+   "resid_annual": 4.617487750704011,
+   "ref_km": 25.964062737982168,
+   "mount": 0,
+   "saw": 1.6218252025444624,
+   "n200": 73,
+   "stat": "mean200",
+   "stat_gap": 0.0,
+   "r": 0.9802067072159186
+  },
+  {
+   "site": "San Francisco",
+   "station": "TIBB",
+   "usable": true,
+   "piece": "0",
+   "r_raw": -17.086091320084286,
+   "lat": 37.890872955322266,
+   "lon": -122.44760131835938,
+   "gnss_gap": 0.0,
+   "gnss_noise": 2.0671482434719586,
+   "radar_noise": 3.7335717813444096,
+   "ring_sd": 3.281245564985275,
+   "ring_signed": 3.1034222841262817,
+   "low_coh": 0.35553234815597534,
+   "resid_annual": 2.862736396950727,
+   "ref_km": 4.6450819500535205,
+   "mount": 0,
+   "saw": 0.5372902898210624,
+   "n200": 78,
+   "stat": "harness",
+   "stat_gap": 3.1738954206603527,
+   "r": 0.0
+  },
+  {
+   "site": "San Francisco",
+   "station": "UCSF",
+   "usable": true,
+   "piece": "1",
+   "r_raw": -15.173430762624086,
+   "lat": 37.76296615600586,
+   "lon": -122.4581527709961,
+   "gnss_gap": 0.03472222222222221,
+   "gnss_noise": 1.876288749431219,
+   "radar_noise": 7.5790123983574365,
+   "ring_sd": 1.8532555673003195,
+   "ring_signed": 1.253970742225647,
+   "low_coh": 0.2128828465938568,
+   "resid_annual": 4.27402863222261,
+   "ref_km": 16.704462949414868,
+   "mount": 1,
+   "saw": 1.0660471191593837,
+   "n200": 68,
+   "stat": "mean200",
+   "stat_gap": 0.0,
+   "r": 0.5350573933020293
+  }
+ ],
+ "table": {
+  "Pawnee": {
+   "as_fixed": {
+    "bins": {
+     "0-10": {
+      "pairs": 5,
+      "under5": 3,
+      "share": 0.6
+     },
+     "10-50": {
+      "pairs": 5,
+      "under5": 3,
+      "share": 0.6
+     }
+    },
+    "va1_pass": false,
+    "rmse": 4.759705887624849,
+    "n_pairs": 10,
+    "bridge": {
+     "pairs": 0,
+     "under5": 0
+    },
+    "worst": [
+     {
+      "pair": "OK04-OK05",
+      "km": 4.260542258445025,
+      "dd": -8.171749104016273
+     },
+     {
+      "pair": "OK04-OK07",
+      "km": 14.715907467261733,
+      "dd": -6.6262602855464285
+     },
+     {
+      "pair": "OK05-OK06",
+      "km": 4.6041511783841536,
+      "dd": 5.761011643280003
+     },
+     {
+      "pair": "OK03-OK05",
+      "km": 11.858127656097311,
+      "dd": -5.756483964203047
+     }
+    ]
+   },
+   "rules_now": {
+    "bins": {
+     "0-10": {
+      "pairs": 5,
+      "under5": 3,
+      "share": 0.6
+     },
+     "10-50": {
+      "pairs": 5,
+      "under5": 3,
+      "share": 0.6
+     }
+    },
+    "va1_pass": false,
+    "rmse": 4.759705887624849,
+    "n_pairs": 10,
+    "bridge": {
+     "pairs": 0,
+     "under5": 0
+    },
+    "worst": [
+     {
+      "pair": "OK04-OK05",
+      "km": 4.260542258445025,
+      "dd": -8.171749104016273
+     },
+     {
+      "pair": "OK04-OK07",
+      "km": 14.715907467261733,
+      "dd": -6.6262602855464285
+     },
+     {
+      "pair": "OK05-OK06",
+      "km": 4.6041511783841536,
+      "dd": 5.761011643280003
+     },
+     {
+      "pair": "OK03-OK05",
+      "km": 11.858127656097311,
+      "dd": -5.756483964203047
+     }
+    ]
+   }
+  },
+  "Las Vegas": {
+   "as_fixed": {
+    "bins": {
+     "0-10": {
+      "pairs": 5,
+      "under5": 5,
+      "share": 1.0
+     },
+     "10-50": {
+      "pairs": 16,
+      "under5": 16,
+      "share": 1.0
+     }
+    },
+    "va1_pass": true,
+    "rmse": 1.197146785067429,
+    "n_pairs": 21,
+    "bridge": {
+     "pairs": 0,
+     "under5": 0
+    },
+    "worst": [
+     {
+      "pair": "NVFW-NVL1",
+      "km": 15.322512410245993,
+      "dd": 2.3709427971483787
+     },
+     {
+      "pair": "NVCA-NVFW",
+      "km": 18.123777379224872,
+      "dd": -2.156118207120395
+     },
+     {
+      "pair": "CLV1-NVFW",
+      "km": 24.177718661201922,
+      "dd": -1.784717176647634
+     },
+     {
+      "pair": "NVL1-NVLV",
+      "km": 1.5712542921959949,
+      "dd": -1.7238029927762604
+     }
+    ]
+   },
+   "rules_now": {
+    "bins": {
+     "0-10": {
+      "pairs": 5,
+      "under5": 5,
+      "share": 1.0
+     },
+     "10-50": {
+      "pairs": 16,
+      "under5": 16,
+      "share": 1.0
+     }
+    },
+    "va1_pass": true,
+    "rmse": 1.197146785067429,
+    "n_pairs": 21,
+    "bridge": {
+     "pairs": 0,
+     "under5": 0
+    },
+    "worst": [
+     {
+      "pair": "NVFW-NVL1",
+      "km": 15.322512410245993,
+      "dd": 2.3709427971483787
+     },
+     {
+      "pair": "NVCA-NVFW",
+      "km": 18.123777379224872,
+      "dd": -2.156118207120395
+     },
+     {
+      "pair": "CLV1-NVFW",
+      "km": 24.177718661201922,
+      "dd": -1.784717176647634
+     },
+     {
+      "pair": "NVL1-NVLV",
+      "km": 1.5712542921959949,
+      "dd": -1.7238029927762604
+     }
+    ]
+   }
+  },
+  "Houston": {
+   "as_fixed": {
+    "bins": {
+     "0-10": {
+      "pairs": 8,
+      "under5": 5,
+      "share": 0.625
+     },
+     "10-50": {
+      "pairs": 20,
+      "under5": 13,
+      "share": 0.65
+     }
+    },
+    "va1_pass": false,
+    "rmse": 5.4042523553012956,
+    "n_pairs": 28,
+    "bridge": {
+     "pairs": 0,
+     "under5": 0
+    },
+    "worst": [
+     {
+      "pair": "NETP-UHEP",
+      "km": 8.001448124317662,
+      "dd": -11.496674662367438
+     },
+     {
+      "pair": "NETP-UH01",
+      "km": 7.71445857804974,
+      "dd": -10.738885389013225
+     },
+     {
+      "pair": "NETP-WEPD",
+      "km": 15.358946225267495,
+      "dd": -10.679731050728863
+     },
+     {
+      "pair": "NETP-ZHU1",
+      "km": 18.988214419407754,
+      "dd": -9.926008881297085
+     }
+    ]
+   },
+   "rules_now": {
+    "bins": {
+     "0-10": {
+      "pairs": 5,
+      "under5": 5,
+      "share": 1.0
+     },
+     "10-50": {
+      "pairs": 16,
+      "under5": 13,
+      "share": 0.8125
+     }
+    },
+    "va1_pass": true,
+    "rmse": 2.8444831874457566,
+    "n_pairs": 21,
+    "bridge": {
+     "pairs": 0,
+     "under5": 0
+    },
+    "worst": [
+     {
+      "pair": "TXTG-UHEP",
+      "km": 20.005757222713818,
+      "dd": -6.048588931943959
+     },
+     {
+      "pair": "TXTG-UH01",
+      "km": 20.00853679695992,
+      "dd": -5.290799658589746
+     },
+     {
+      "pair": "TXTG-WEPD",
+      "km": 24.248683232966886,
+      "dd": -5.231645320305384
+     },
+     {
+      "pair": "TXTG-ZHU1",
+      "km": 7.875458831397418,
+      "dd": -4.477923150873606
+     }
+    ]
+   }
+  },
+  "Long Beach": {
+   "as_fixed": {
+    "bins": {
+     "0-10": {
+      "pairs": 12,
+      "under5": 12,
+      "share": 1.0
+     },
+     "10-50": {
+      "pairs": 16,
+      "under5": 16,
+      "share": 1.0
+     }
+    },
+    "va1_pass": true,
+    "rmse": 1.8144092548131752,
+    "n_pairs": 28,
+    "bridge": {
+     "pairs": 0,
+     "under5": 0
+    },
+    "worst": [
+     {
+      "pair": "CSDH-LBC1",
+      "km": 11.512181403362185,
+      "dd": -3.7593146551884686
+     },
+     {
+      "pair": "CSDH-HBCO",
+      "km": 9.061701659761779,
+      "dd": -3.718810653445015
+     },
+     {
+      "pair": "LBC1-TORP",
+      "km": 18.268417559843808,
+      "dd": 2.612847740467789
+     },
+     {
+      "pair": "HBCO-TORP",
+      "km": 4.430043277541516,
+      "dd": 2.572343738724335
+     }
+    ]
+   },
+   "rules_now": {
+    "bins": {
+     "0-10": {
+      "pairs": 12,
+      "under5": 12,
+      "share": 1.0
+     },
+     "10-50": {
+      "pairs": 16,
+      "under5": 16,
+      "share": 1.0
+     }
+    },
+    "va1_pass": true,
+    "rmse": 1.8144092548131752,
+    "n_pairs": 28,
+    "bridge": {
+     "pairs": 0,
+     "under5": 0
+    },
+    "worst": [
+     {
+      "pair": "CSDH-LBC1",
+      "km": 11.512181403362185,
+      "dd": -3.7593146551884686
+     },
+     {
+      "pair": "CSDH-HBCO",
+      "km": 9.061701659761779,
+      "dd": -3.718810653445015
+     },
+     {
+      "pair": "LBC1-TORP",
+      "km": 18.268417559843808,
+      "dd": 2.612847740467789
+     },
+     {
+      "pair": "HBCO-TORP",
+      "km": 4.430043277541516,
+      "dd": 2.572343738724335
+     }
+    ]
+   }
+  },
+  "San Francisco": {
+   "as_fixed": {
+    "bins": {
+     "0-10": {
+      "pairs": 6,
+      "under5": 6,
+      "share": 1.0
+     },
+     "10-50": {
+      "pairs": 0,
+      "under5": 0,
+      "share": null
+     }
+    },
+    "va1_pass": true,
+    "rmse": 1.6965737353229084,
+    "n_pairs": 6,
+    "bridge": {
+     "pairs": 9,
+     "under5": 9
+    },
+    "worst": [
+     {
+      "pair": "CADY-SBRB",
+      "km": 9.48063659369991,
+      "dd": -2.6879846879460434
+     },
+     {
+      "pair": "CADY-UCSF",
+      "km": 5.668213205363823,
+      "dd": -2.242835374032154
+     },
+     {
+      "pair": "CCSF-SBRB",
+      "km": 6.992467744259488,
+      "dd": -1.515264100517948
+     },
+     {
+      "pair": "CADY-CCSF",
+      "km": 9.481544177219648,
+      "dd": -1.1727205874280955
+     }
+    ]
+   },
+   "rules_now": {
+    "bins": {
+     "0-10": {
+      "pairs": 6,
+      "under5": 6,
+      "share": 1.0
+     },
+     "10-50": {
+      "pairs": 0,
+      "under5": 0,
+      "share": null
+     }
+    },
+    "va1_pass": true,
+    "rmse": 1.6965737353229084,
+    "n_pairs": 6,
+    "bridge": {
+     "pairs": 9,
+     "under5": 9
+    },
+    "worst": [
+     {
+      "pair": "CADY-SBRB",
+      "km": 9.48063659369991,
+      "dd": -2.6879846879460434
+     },
+     {
+      "pair": "CADY-UCSF",
+      "km": 5.668213205363823,
+      "dd": -2.242835374032154
+     },
+     {
+      "pair": "CCSF-SBRB",
+      "km": 6.992467744259488,
+      "dd": -1.515264100517948
+     },
+     {
+      "pair": "CADY-CCSF",
+      "km": 9.481544177219648,
+      "dd": -1.1727205874280955
+     }
+    ]
+   }
+  }
+ },
+ "compressor": {
+  "n": 34,
+  "stations": [
+   "Pawnee:OK03",
+   "Pawnee:OK04",
+   "Pawnee:OK05",
+   "Pawnee:OK06",
+   "Pawnee:OK07",
+   "Las Vegas:CLV1",
+   "Las Vegas:NVCA",
+   "Las Vegas:NVFW",
+   "Las Vegas:NVL1",
+   "Las Vegas:NVLV",
+   "Las Vegas:NVNL",
+   "Las Vegas:UNR1",
+   "Houston:MEPD",
+   "Houston:NETP",
+   "Houston:THSU",
+   "Houston:TXTG",
+   "Houston:UH01",
+   "Houston:UHEP",
+   "Houston:WEPD",
+   "Houston:ZHU1",
+   "Long Beach:CSDH",
+   "Long Beach:HBCO",
+   "Long Beach:LBC1",
+   "Long Beach:LBC2",
+   "Long Beach:LBCH",
+   "Long Beach:PVRS",
+   "Long Beach:TORP",
+   "Long Beach:VTIS",
+   "San Francisco:CADY",
+   "San Francisco:CCSF",
+   "San Francisco:EBMD",
+   "San Francisco:SBRB",
+   "San Francisco:TIBB",
+   "San Francisco:UCSF"
+  ],
+  "2a_magnitude": {
+   "name": "2a_magnitude",
+   "n": 34,
+   "library": [
+    "gnss_gap",
+    "gnss_noise",
+    "radar_noise",
+    "ring_sd",
+    "ring_contrast",
+    "low_coh",
+    "resid_annual",
+    "ref_km",
+    "mount",
+    "stat_gap",
+    "decoy_noise",
+    "site_offset"
+   ],
+   "library_size": 12,
+   "grammar_size": 0,
+   "formulas_scored": 198,
+   "winner": {
+    "terms": [],
+    "structure_bits": 7.807354922057604,
+    "param_bits": 20.0,
+    "residual_bits": 233.68333304689855,
+    "total_bits": 261.49068796895614,
+    "bits_per_reading": 7.690902587322239,
+    "n": 34,
+    "sd": 1.0,
+    "rho": null,
+    "code": "mix0.2",
+    "coef": {
+     "level": 1.4071643026542875
+    },
+    "alpha": {}
+   },
+   "ranked": [
+    {
+     "terms": [],
+     "structure_bits": 7.807354922057604,
+     "param_bits": 20.0,
+     "residual_bits": 233.68333304689855,
+     "total_bits": 261.49068796895614,
+     "bits_per_reading": 7.690902587322239,
+     "n": 34,
+     "sd": 1.0,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": 1.4071643026542875
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "ref_km"
+     ],
+     "structure_bits": 16.422064766172813,
+     "param_bits": 22.0,
+     "residual_bits": 233.68333304689855,
+     "total_bits": 272.10539781307136,
+     "bits_per_reading": 8.00309993567857,
+     "n": 34,
+     "sd": 1.0,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": 1.4071643026542877,
+      "ref_km": -0.014922509165253282
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "radar_noise"
+     ],
+     "structure_bits": 16.422064766172813,
+     "param_bits": 22.0,
+     "residual_bits": 233.68333304689855,
+     "total_bits": 272.10539781307136,
+     "bits_per_reading": 8.00309993567857,
+     "n": 34,
+     "sd": 1.0,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": 1.4071643026542877,
+      "radar_noise": 0.11094680921489464
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "resid_annual"
+     ],
+     "structure_bits": 16.422064766172813,
+     "param_bits": 22.0,
+     "residual_bits": 233.68333304689855,
+     "total_bits": 272.10539781307136,
+     "bits_per_reading": 8.00309993567857,
+     "n": 34,
+     "sd": 1.0,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": 1.4071643026542877,
+      "resid_annual": 0.1745608560030696
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "ring_sd"
+     ],
+     "structure_bits": 16.422064766172813,
+     "param_bits": 22.0,
+     "residual_bits": 234.08568691331755,
+     "total_bits": 272.50775167949035,
+     "bits_per_reading": 8.014933872926187,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.1",
+     "coef": {
+      "level": 1.4071643026542875,
+      "ring_sd": 1.0746905997045977
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "decoy_noise"
+     ],
+     "structure_bits": 16.422064766172813,
+     "param_bits": 24.0,
+     "residual_bits": 232.68864898140433,
+     "total_bits": 273.1107137475771,
+     "bits_per_reading": 8.032668051399327,
+     "n": 34,
+     "sd": 0.875,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": 1.4071643026542875,
+      "decoy_noise": -0.5846743625215735
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "gnss_gap"
+     ],
+     "structure_bits": 16.422064766172813,
+     "param_bits": 24.0,
+     "residual_bits": 233.4607119809713,
+     "total_bits": 273.8827767471441,
+     "bits_per_reading": 8.055375786680708,
+     "n": 34,
+     "sd": 0.75,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": 1.4071643026542875,
+      "gnss_gap": 1.8608705383682864
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "gnss_noise"
+     ],
+     "structure_bits": 16.422064766172813,
+     "param_bits": 22.0,
+     "residual_bits": 235.778159725778,
+     "total_bits": 274.2002244919508,
+     "bits_per_reading": 8.064712485057376,
+     "n": 34,
+     "sd": 1.0,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": 1.4071643026542875,
+      "gnss_noise": 1.0200602382660822
+     },
+     "alpha": {}
+    }
+   ],
+   "ladder": [
+    {
+     "terms": [],
+     "structure_bits": 7.807354922057604,
+     "param_bits": 20.0,
+     "residual_bits": 233.68333304689855,
+     "total_bits": 261.49068796895614,
+     "bits_per_reading": 7.690902587322239,
+     "n": 34,
+     "sd": 1.0,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": 1.4071643026542875
+     },
+     "alpha": {},
+     "added": "one correction"
+    }
+   ],
+   "holdout": [],
+   "transfers": null,
+   "coder_check": {
+    "note": "mixture code: ideal bits only"
+   },
+   "terms_meta": {
+    "gnss_gap": {
+     "formula": "b \u00b7 (1 - GNSS date share)",
+     "meaning": "short or gappy GNSS records carry rate error",
+     "physics": true,
+     "unit": ""
+    },
+    "gnss_noise": {
+     "formula": "b \u00b7 GNSS scatter about line + annual",
+     "meaning": "noisy station (monument, multipath)",
+     "physics": true,
+     "unit": ""
+    },
+    "radar_noise": {
+     "formula": "b \u00b7 200 m radar scatter",
+     "meaning": "noisy radar at the station",
+     "physics": true,
+     "unit": ""
+    },
+    "ring_sd": {
+     "formula": "b \u00b7 spread of point rates within 200 m",
+     "meaning": "mixed ground under the 200 m mean",
+     "physics": true,
+     "unit": ""
+    },
+    "ring_contrast": {
+     "formula": "b \u00b7 |200 m mean - 0.2-1 km annulus|",
+     "meaning": "the station's spot moves unlike its neighbourhood (representativeness)",
+     "physics": true,
+     "unit": ""
+    },
+    "low_coh": {
+     "formula": "b \u00b7 (1 - coherence within 200 m)",
+     "meaning": "low-quality radar at the station",
+     "physics": true,
+     "unit": ""
+    },
+    "resid_annual": {
+     "formula": "b \u00b7 annual amplitude of radar - GNSS",
+     "meaning": "seasonal mismatch (thermal or building mount, soil)",
+     "physics": true,
+     "unit": ""
+    },
+    "ref_km": {
+     "formula": "b \u00b7 km to the reference",
+     "meaning": "error grows away from the reference",
+     "physics": true,
+     "unit": ""
+    },
+    "mount": {
+     "formula": "b \u00b7 building / deep-anchored mount",
+     "meaning": "the antenna does not follow the ground surface",
+     "physics": true,
+     "unit": ""
+    },
+    "stat_gap": {
+     "formula": "b \u00b7 |harness 100 m median rate - 200 m mean rate|",
+     "meaning": "the station's reading depends on how the radar is sampled",
+     "physics": true,
+     "unit": ""
+    },
+    "decoy_noise": {
+     "formula": "b \u00b7 random column",
+     "meaning": "decoy: should never win",
+     "physics": true,
+     "unit": ""
+    },
+    "site_offset": {
+     "formula": "one offset per site",
+     "meaning": "decoy: a site-wide level",
+     "physics": false,
+     "unit": ""
+    }
+   },
+   "noise_model": "independent",
+   "bits_saved_per_reading": 0.0,
+   "sd_before": 1.0,
+   "sd_after": 1.0,
+   "guards": {
+    "lookalikes": {},
+    "inclusion": {},
+    "map_formula": [],
+    "map_weight": 0.9986736318773821,
+    "inclusion_by_input": {},
+    "group_confound": {},
+    "bootstrap": {
+     "B": 30,
+     "selected": {
+      "mount": 0.13333333333333333,
+      "ring_sd": 0.1
+     },
+     "coef_90": {}
+    },
+    "null_bits_saved": {
+     "max": 0.0,
+     "mean": 0.0,
+     "all": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "sd_after": 1.0
+   },
+   "verdict": [],
+   "corr": {
+    "gnss_gap": 0.17621786482810906,
+    "gnss_noise": 0.4535536198454261,
+    "radar_noise": 0.138457015028588,
+    "ring_sd": 0.5399493872643031,
+    "low_coh": 0.38684987164285656,
+    "resid_annual": 0.18471515833633578,
+    "ref_km": -0.06634438093300751,
+    "mount": 0.47065102421553706,
+    "ring_signed": -0.3124915546016829,
+    "saw": -0.06759915664638175,
+    "stat_gap": 0.19701608323117953,
+    "ring_contrast": 0.3217847127177934,
+    "decoy_noise": -0.25689779427277265
+   }
+  },
+  "2b_signed": {
+   "name": "2b_signed",
+   "n": 34,
+   "library": [
+    "ring_signed",
+    "saw",
+    "decoy_noise",
+    "site_offset"
+   ],
+   "library_size": 4,
+   "grammar_size": 0,
+   "formulas_scored": 16,
+   "winner": {
+    "terms": [],
+    "structure_bits": 6.584962500721156,
+    "param_bits": 18.0,
+    "residual_bits": 247.35746037232025,
+    "total_bits": 271.9424228730414,
+    "bits_per_reading": 7.998306555089452,
+    "n": 34,
+    "sd": 1.125,
+    "rho": null,
+    "code": "mix0.2",
+    "coef": {
+     "level": -0.026759333960814577
+    },
+    "alpha": {}
+   },
+   "ranked": [
+    {
+     "terms": [],
+     "structure_bits": 6.584962500721156,
+     "param_bits": 18.0,
+     "residual_bits": 247.35746037232025,
+     "total_bits": 271.9424228730414,
+     "bits_per_reading": 7.998306555089452,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.026759333960814577
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "ring_signed"
+     ],
+     "structure_bits": 12.754887502163468,
+     "param_bits": 20.0,
+     "residual_bits": 244.89272419098648,
+     "total_bits": 277.64761169314994,
+     "bits_per_reading": 8.166106226269116,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.02675933396081458,
+      "ring_signed": 1.19541587258136
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "decoy_noise"
+     ],
+     "structure_bits": 12.754887502163468,
+     "param_bits": 20.0,
+     "residual_bits": 247.35746037232025,
+     "total_bits": 280.1123478744837,
+     "bits_per_reading": 8.23859846689658,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.026759333960814577,
+      "decoy_noise": 0.09589405220278388
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "saw"
+     ],
+     "structure_bits": 12.754887502163468,
+     "param_bits": 20.0,
+     "residual_bits": 247.35746037232025,
+     "total_bits": 280.1123478744837,
+     "bits_per_reading": 8.23859846689658,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.026759333960814577,
+      "saw": 0.08950120817962272
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "ring_signed",
+      "saw"
+     ],
+     "structure_bits": 17.92481250360578,
+     "param_bits": 22.0,
+     "residual_bits": 244.89272419098648,
+     "total_bits": 284.81753669459226,
+     "bits_per_reading": 8.376986373370361,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.026759333960814577,
+      "ring_signed": 1.2303929225796608,
+      "saw": 0.3365785461597707
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "ring_signed",
+      "decoy_noise"
+     ],
+     "structure_bits": 17.92481250360578,
+     "param_bits": 22.0,
+     "residual_bits": 244.89272419098648,
+     "total_bits": 284.81753669459226,
+     "bits_per_reading": 8.376986373370361,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.026759333960814577,
+      "ring_signed": 1.212493074214719,
+      "decoy_noise": -0.1633001992834124
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "saw",
+      "decoy_noise"
+     ],
+     "structure_bits": 17.92481250360578,
+     "param_bits": 22.0,
+     "residual_bits": 247.35746037232025,
+     "total_bits": 287.282272875926,
+     "bits_per_reading": 8.449478613997824,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.026759333960814577,
+      "saw": 0.0988567918265128,
+      "decoy_noise": 0.10519458403259319
+     },
+     "alpha": {}
+    },
+    {
+     "terms": [
+      "ring_signed",
+      "saw",
+      "decoy_noise"
+     ],
+     "structure_bits": 26.094737505048094,
+     "param_bits": 24.0,
+     "residual_bits": 244.89272419098648,
+     "total_bits": 294.9874616960346,
+     "bits_per_reading": 8.676101814589252,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.02675933396081458,
+      "ring_signed": 1.24395285869058,
+      "saw": 0.3269155281752372,
+      "decoy_noise": -0.13926885371206985
+     },
+     "alpha": {}
+    }
+   ],
+   "ladder": [
+    {
+     "terms": [],
+     "structure_bits": 6.584962500721156,
+     "param_bits": 18.0,
+     "residual_bits": 247.35746037232025,
+     "total_bits": 271.9424228730414,
+     "bits_per_reading": 7.998306555089452,
+     "n": 34,
+     "sd": 1.125,
+     "rho": null,
+     "code": "mix0.2",
+     "coef": {
+      "level": -0.026759333960814577
+     },
+     "alpha": {},
+     "added": "one correction"
+    }
+   ],
+   "holdout": [],
+   "transfers": null,
+   "coder_check": {
+    "note": "mixture code: ideal bits only"
+   },
+   "terms_meta": {
+    "ring_signed": {
+     "formula": "b \u00b7 (200 m mean - annulus mean)",
+     "meaning": "station spot vs neighbourhood, signed",
+     "physics": true,
+     "unit": ""
+    },
+    "saw": {
+     "formula": "b \u00b7 sawtooth coefficient of radar - GNSS",
+     "meaning": "fading-signal (ministack) bias at the station",
+     "physics": true,
+     "unit": ""
+    },
+    "decoy_noise": {
+     "formula": "b \u00b7 random column",
+     "meaning": "decoy: should never win",
+     "physics": true,
+     "unit": ""
+    },
+    "site_offset": {
+     "formula": "one offset per site",
+     "meaning": "decoy: a site-wide level",
+     "physics": false,
+     "unit": ""
+    }
+   },
+   "noise_model": "independent",
+   "bits_saved_per_reading": 0.0,
+   "sd_before": 1.125,
+   "sd_after": 1.125,
+   "guards": {
+    "lookalikes": {},
+    "inclusion": {},
+    "map_formula": [],
+    "map_weight": 0.9979118947024799,
+    "inclusion_by_input": {},
+    "group_confound": {},
+    "bootstrap": {
+     "B": 30,
+     "selected": {
+      "ring_signed": 0.03333333333333333
+     },
+     "coef_90": {}
+    },
+    "null_bits_saved": {
+     "max": 0.0,
+     "mean": 0.0,
+     "all": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "p": 1.0
+    },
+    "sd_after": 1.125
+   },
+   "verdict": [],
+   "corr": {
+    "gnss_gap": 0.08029962095151784,
+    "gnss_noise": -0.22494758847652424,
+    "radar_noise": -0.06827179831947418,
+    "ring_sd": -0.3222933090631811,
+    "low_coh": -0.2591496245735262,
+    "resid_annual": 0.16952893018511203,
+    "ref_km": -0.0392076885758632,
+    "mount": -0.4681296907383303,
+    "ring_signed": 0.6049198274534732,
+    "saw": 0.032580783852472206,
+    "stat_gap": 0.12238818241875352,
+    "ring_contrast": -0.18970605675442934,
+    "decoy_noise": 0.03394004540408503
+   }
+  }
+ }
+}
