@@ -1,0 +1,1163 @@
+{
+ "growth_slope_per_fire_clean": {
+  "almeda_2020": 0.723,
+  "camp_2018": 0.758,
+  "east_troublesome_2020": 0.261,
+  "tubbs_2017": -0.747
+ },
+ "protocol": "gridzip-lab PROTOCOL-FIRE A52 step 0",
+ "tol": 0.1,
+ "n": 66,
+ "base_bits": 67.9,
+ "search": {
+  "dup_stamp": {
+   "saved_bits": 1.61,
+   "coef": -0.459,
+   "named": true
+  },
+  "non_mono": {
+   "saved_bits": 1.63,
+   "coef": 0.45,
+   "named": true
+  },
+  "ln_hours": {
+   "saved_bits": 0.97,
+   "coef": 0.438,
+   "named": true
+  }
+ },
+ "planted": {
+  "result": {
+   "saved_bits": 9.83,
+   "coef": 0.8,
+   "named": true
+  },
+  "passes": true
+ },
+ "noise_twin": {
+  "shuffles": 19,
+  "as_good_or_better": 0,
+  "passes": true
+ },
+ "clean_only": {
+  "n": 14,
+  "search": {
+   "dup_stamp": {
+    "saved_bits": -1.9,
+    "coef": 0.0,
+    "named": false
+   },
+   "non_mono": {
+    "saved_bits": -1.9,
+    "coef": 0.0,
+    "named": false
+   },
+   "ln_hours": {
+    "saved_bits": 20.82,
+    "coef": 0.644,
+    "named": true
+   }
+  }
+ },
+ "per_fire": {
+  "almeda_2020": {
+   "set": "spent blind",
+   "outlines": 2,
+   "flagged": 0,
+   "ratio_range": [
+    1.11,
+    3.1
+   ],
+   "clean_ratios": [
+    [
+     4.15,
+     1.11
+    ],
+    [
+     17.25,
+     3.1
+    ]
+   ],
+   "scored_ratio": 3.1,
+   "scored_flagged": false
+  },
+  "camp_2018": {
+   "set": "calibration",
+   "outlines": 4,
+   "flagged": 1,
+   "ratio_range": [
+    0.35,
+    1.35
+   ],
+   "clean_ratios": [
+    [
+     3.35,
+     0.35
+    ],
+    [
+     9.45,
+     0.75
+    ],
+    [
+     20.08,
+     1.35
+    ]
+   ],
+   "scored_ratio": null,
+   "scored_flagged": null
+  },
+  "east_troublesome_2020": {
+   "set": "calibration",
+   "outlines": 3,
+   "flagged": 0,
+   "ratio_range": [
+    0.38,
+    0.51
+   ],
+   "clean_ratios": [
+    [
+     12.32,
+     0.38
+    ],
+    [
+     23.68,
+     0.45
+    ],
+    [
+     36.83,
+     0.51
+    ]
+   ],
+   "scored_ratio": null,
+   "scored_flagged": null
+  },
+  "eaton_2025": {
+   "set": "spent blind",
+   "outlines": 5,
+   "flagged": 4,
+   "ratio_range": [
+    1.85,
+    3.23
+   ],
+   "clean_ratios": [
+    [
+     4.3,
+     1.85
+    ]
+   ],
+   "scored_ratio": 3.17,
+   "scored_flagged": true
+  },
+  "lahaina_2023": {
+   "set": "spent blind",
+   "outlines": 9,
+   "flagged": 9,
+   "ratio_range": [
+    0.29,
+    0.51
+   ],
+   "clean_ratios": [],
+   "scored_ratio": 0.51,
+   "scored_flagged": true
+  },
+  "marshall_2021": {
+   "set": "calibration",
+   "outlines": 1,
+   "flagged": 0,
+   "ratio_range": [
+    0.71,
+    0.71
+   ],
+   "clean_ratios": [
+    [
+     2.95,
+     0.71
+    ]
+   ],
+   "scored_ratio": null,
+   "scored_flagged": null
+  },
+  "palisades_2025": {
+   "set": "spent blind",
+   "outlines": 34,
+   "flagged": 33,
+   "ratio_range": [
+    0.33,
+    2.68
+   ],
+   "clean_ratios": [
+    [
+     11.51,
+     1.39
+    ]
+   ],
+   "scored_ratio": 0.33,
+   "scored_flagged": true
+  },
+  "smokehouse_creek_2024": {
+   "set": "spent blind",
+   "outlines": 5,
+   "flagged": 5,
+   "ratio_range": [
+    0.08,
+    0.2
+   ],
+   "clean_ratios": [],
+   "scored_ratio": 0.11,
+   "scored_flagged": true
+  },
+  "tubbs_2017": {
+   "set": "calibration",
+   "outlines": 3,
+   "flagged": 0,
+   "ratio_range": [
+    1.41,
+    1.63
+   ],
+   "clean_ratios": [
+    [
+     35.25,
+     1.63
+    ],
+    [
+     40.9,
+     1.44
+    ],
+    [
+     42.98,
+     1.41
+    ]
+   ],
+   "scored_ratio": null,
+   "scored_flagged": null
+  }
+ },
+ "rows": [
+  {
+   "fire": "marshall_2021",
+   "set": "calibration",
+   "source": "NASA FEDS",
+   "hours": 2.95,
+   "obs": 19.854,
+   "model": 14.0729625,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 1.0818051703517284,
+   "y": -0.3441500948336909,
+   "y_pl": -0.3441500948336909
+  },
+  {
+   "fire": "tubbs_2017",
+   "set": "calibration",
+   "source": "GeoMAC",
+   "hours": 35.25,
+   "obs": 107.847,
+   "model": 176.32687499999997,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 3.5624655292582776,
+   "y": 0.49162596077396825,
+   "y_pl": 0.49162596077396825
+  },
+  {
+   "fire": "tubbs_2017",
+   "set": "calibration",
+   "source": "GeoMAC",
+   "hours": 40.9,
+   "obs": 122.3622,
+   "model": 176.394825,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 3.711130063048756,
+   "y": 0.3657393075546589,
+   "y_pl": 0.3657393075546589
+  },
+  {
+   "fire": "tubbs_2017",
+   "set": "calibration",
+   "source": "GeoMAC",
+   "hours": 42.98,
+   "obs": 125.3214,
+   "model": 176.68271249999998,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 3.7607348912143643,
+   "y": 0.34347390180256815,
+   "y_pl": 0.34347390180256815
+  },
+  {
+   "fire": "east_troublesome_2020",
+   "set": "calibration",
+   "source": "NASA FEDS",
+   "hours": 12.32,
+   "obs": 577.7153999999999,
+   "model": 219.122775,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 2.511223958105374,
+   "y": -0.9694491706984023,
+   "y_pl": -0.9694491706984023
+  },
+  {
+   "fire": "east_troublesome_2020",
+   "set": "calibration",
+   "source": "NASA FEDS",
+   "hours": 23.68,
+   "obs": 724.095,
+   "model": 323.5636125,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 3.164630810015805,
+   "y": -0.8055268663064029,
+   "y_pl": -0.8055268663064029
+  },
+  {
+   "fire": "east_troublesome_2020",
+   "set": "calibration",
+   "source": "NASA FEDS",
+   "hours": 36.83,
+   "obs": 741.1356,
+   "model": 374.2761375,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 3.606312730456974,
+   "y": -0.6831897439653675,
+   "y_pl": -0.6831897439653675
+  },
+  {
+   "fire": "camp_2018",
+   "set": "calibration",
+   "source": "GeoMAC",
+   "hours": 3.35,
+   "obs": 221.6817,
+   "model": 77.23203749999999,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 1.208960345836975,
+   "y": -1.0544282047689248,
+   "y_pl": -1.0544282047689248
+  },
+  {
+   "fire": "camp_2018",
+   "set": "calibration",
+   "source": "NASA FEDS",
+   "hours": 6.95,
+   "obs": 165.7557,
+   "model": 177.61601249999998,
+   "dup_stamp": 0,
+   "non_mono": 1,
+   "ln_hours": 1.9387416595767009,
+   "y": 0.06910896935188107,
+   "y_pl": 0.06910896935188107
+  },
+  {
+   "fire": "camp_2018",
+   "set": "calibration",
+   "source": "GeoMAC",
+   "hours": 9.45,
+   "obs": 285.1299,
+   "model": 212.681025,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 2.2460147415056513,
+   "y": -0.29315135783028357,
+   "y_pl": -0.29315135783028357
+  },
+  {
+   "fire": "camp_2018",
+   "set": "calibration",
+   "source": "NASA FEDS",
+   "hours": 20.08,
+   "obs": 331.074,
+   "model": 448.46572499999996,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 2.9997242948235283,
+   "y": 0.30349034182907886,
+   "y_pl": 0.30349034182907886
+  },
+  {
+   "fire": "almeda_2020",
+   "set": "spent blind",
+   "source": "NASA_FEDS_archive",
+   "field": "t_pass_utc",
+   "hours": 4.15,
+   "obs": 15.5313,
+   "model": 17.1626625,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 1.423108334242607,
+   "y": 0.09987889675920246,
+   "y_pl": 0.09987889675920246
+  },
+  {
+   "fire": "almeda_2020",
+   "set": "spent blind",
+   "source": "NASA_FEDS_archive",
+   "field": "t_pass_utc",
+   "hours": 17.25,
+   "obs": 23.063399999999998,
+   "model": 71.3831625,
+   "scored": true,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 2.847812143477369,
+   "y": 1.1298150767784998,
+   "y_pl": 1.1298150767784998
+  },
+  {
+   "fire": "eaton_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 4.3,
+   "obs": 8.4087,
+   "model": 15.563025,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 1.4586150226995167,
+   "y": 0.6156310244426829,
+   "y_pl": 0.6156310244426829
+  },
+  {
+   "fire": "eaton_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 4.8,
+   "obs": 5.1633,
+   "model": 16.6721625,
+   "dup_stamp": 1,
+   "non_mono": 1,
+   "ln_hours": 1.5686159179138452,
+   "y": 1.1721645024425462,
+   "y_pl": 2.431164502442546
+  },
+  {
+   "fire": "eaton_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 4.8,
+   "obs": 8.73,
+   "model": 16.6721625,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 1.5686159179138452,
+   "y": 0.646975042552943,
+   "y_pl": 1.9059750425529431
+  },
+  {
+   "fire": "eaton_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 4.8,
+   "obs": 5.2623,
+   "model": 16.6721625,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 1,
+   "ln_hours": 1.5686159179138452,
+   "y": 1.1531722188687468,
+   "y_pl": 2.412172218868747
+  },
+  {
+   "fire": "eaton_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 4.8,
+   "obs": 5.2623,
+   "model": 16.6721625,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 1,
+   "ln_hours": 1.5686159179138452,
+   "y": 1.1531722188687468,
+   "y_pl": 2.412172218868747
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 11.51,
+   "obs": 11.8161,
+   "model": 16.460324999999997,
+   "dup_stamp": 0,
+   "non_mono": 0,
+   "ln_hours": 2.4432162227337915,
+   "y": 0.33148993159581586,
+   "y_pl": 0.33148993159581586
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 11.8161,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": 0.9869041445014793,
+   "y_pl": 2.2459041445014796
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 47.7549,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.40971452666731356,
+   "y_pl": 0.8492854733326864
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 64.0314,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.7030064352469524,
+   "y_pl": 0.5559935647530476
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 64.0314,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.7030064352469524,
+   "y_pl": 0.5559935647530476
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 64.8279,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.7153689134557115,
+   "y_pl": 0.5436310865442886
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 79.4196,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9183780363800639,
+   "y_pl": 0.3406219636199362
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 78.3711,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9050880841538002,
+   "y_pl": 0.3539119158461999
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 78.3711,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9050880841538002,
+   "y_pl": 0.3539119158461999
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 82.2942,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9539334785279343,
+   "y_pl": 0.30506652147206575
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 82.2942,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9539334785279343,
+   "y_pl": 0.30506652147206575
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 83.9907,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9743389256326941,
+   "y_pl": 0.2846610743673059
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 84.00959999999999,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9745639252318581,
+   "y_pl": 0.28443607476814203
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 83.9448,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9737922871775376,
+   "y_pl": 0.2852077128224624
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 83.9448,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -0.9737922871775376,
+   "y_pl": 0.2852077128224624
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 87.3378,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.013416206027666,
+   "y_pl": 0.2455837939723342
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 91.6443,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.0615476264299921,
+   "y_pl": 0.197452373570008
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 95.6862,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1047069346384129,
+   "y_pl": 0.15429306536158727
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.0795,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1088088209658913,
+   "y_pl": 0.15019117903410883
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.0831,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1088462892349555,
+   "y_pl": 0.15015371076504458
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.354,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1116617565117826,
+   "y_pl": 0.14733824348821756
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.354,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1116617565117826,
+   "y_pl": 0.14733824348821756
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1758,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1098106139781392,
+   "y_pl": 0.14918938602186094
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1551,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1095953599541637,
+   "y_pl": 0.14940464004583642
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1434,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1094736741374314,
+   "y_pl": 0.14952632586256875
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1434,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1094736741374314,
+   "y_pl": 0.14952632586256875
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1434,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1094736741374314,
+   "y_pl": 0.14952632586256875
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1362,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.109398783197328,
+   "y_pl": 0.14960121680267213
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1362,
+   "model": 31.7016,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.109398783197328,
+   "y_pl": 0.14960121680267213
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1182,
+   "model": 31.7016,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1092115313055366,
+   "y_pl": 0.1497884686944635
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.12089999999999,
+   "model": 31.7016,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1092396213246865,
+   "y_pl": 0.14976037867531367
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1137,
+   "model": 31.7016,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1091647128534399,
+   "y_pl": 0.14983528714656025
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2025",
+   "field": "PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1137,
+   "model": 31.7016,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1091647128534399,
+   "y_pl": 0.14983528714656025
+  },
+  {
+   "fire": "palisades_2025",
+   "set": "spent blind",
+   "source": "WFIGS_Daily_Perimeters_Public",
+   "field": "poly_PolygonDateTime",
+   "hours": 20.03,
+   "obs": 96.1137,
+   "model": 31.7016,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.997231149677727,
+   "y": -1.1091647128534399,
+   "y_pl": 0.14983528714656025
+  },
+  {
+   "fire": "smokehouse_creek_2024",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2024",
+   "field": "PolygonDateTime",
+   "hours": 6.0,
+   "obs": 161.5356,
+   "model": 32.086125,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 1.791759469228055,
+   "y": -1.6163018581059767,
+   "y_pl": -0.3573018581059766
+  },
+  {
+   "fire": "smokehouse_creek_2024",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2024",
+   "field": "PolygonDateTime",
+   "hours": 6.0,
+   "obs": 403.85159999999996,
+   "model": 32.086125,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 1.791759469228055,
+   "y": -2.5326237900461,
+   "y_pl": -1.2736237900461
+  },
+  {
+   "fire": "smokehouse_creek_2024",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2024",
+   "field": "PolygonDateTime",
+   "hours": 6.0,
+   "obs": 297.4257,
+   "model": 32.086125,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 1.791759469228055,
+   "y": -2.226740752192938,
+   "y_pl": -0.967740752192938
+  },
+  {
+   "fire": "smokehouse_creek_2024",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2024",
+   "field": "PolygonDateTime",
+   "hours": 6.0,
+   "obs": 297.4257,
+   "model": 32.086125,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 1.791759469228055,
+   "y": -2.226740752192938,
+   "y_pl": -0.967740752192938
+  },
+  {
+   "fire": "smokehouse_creek_2024",
+   "set": "spent blind",
+   "source": "WFIGS_Daily_Perimeters_Public",
+   "field": "poly_PolygonDateTime",
+   "hours": 6.0,
+   "obs": 297.4257,
+   "model": 32.086125,
+   "scored": true,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 1.791759469228055,
+   "y": -2.226740752192938,
+   "y_pl": -0.967740752192938
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2023",
+   "field": "PolygonDateTime",
+   "hours": 9.92,
+   "obs": 10.5615,
+   "model": 3.097125,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.2945529212967815,
+   "y": -1.2267410518283068,
+   "y_pl": 0.03225894817169328
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2023",
+   "field": "PolygonDateTime",
+   "hours": 9.92,
+   "obs": 9.2646,
+   "model": 3.097125,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.2945529212967815,
+   "y": -1.0957264237558828,
+   "y_pl": 0.1632735762441173
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2023",
+   "field": "PolygonDateTime",
+   "hours": 9.92,
+   "obs": 8.5905,
+   "model": 3.097125,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.2945529212967815,
+   "y": -1.020182679703031,
+   "y_pl": 0.23881732029696923
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "WFIGS_Daily_Perimeters_Public",
+   "field": "poly_PolygonDateTime",
+   "hours": 9.92,
+   "obs": 9.2646,
+   "model": 3.097125,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.2945529212967815,
+   "y": -1.0957264237558828,
+   "y_pl": 0.1632735762441173
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "WFIGS_Daily_Perimeters_Public",
+   "field": "poly_PolygonDateTime",
+   "hours": 9.92,
+   "obs": 8.5905,
+   "model": 3.097125,
+   "dup_stamp": 1,
+   "non_mono": 0,
+   "ln_hours": 2.2945529212967815,
+   "y": -1.020182679703031,
+   "y_pl": 0.23881732029696923
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2023",
+   "field": "PolygonDateTime",
+   "hours": 13.42,
+   "obs": 8.7354,
+   "model": 4.422825,
+   "dup_stamp": 0,
+   "non_mono": 1,
+   "ln_hours": 2.5967461315435356,
+   "y": -0.6806051031272535,
+   "y_pl": -0.6806051031272535
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2023",
+   "field": "PolygonDateTime",
+   "hours": 13.42,
+   "obs": 8.7327,
+   "model": 4.422825,
+   "dup_stamp": 0,
+   "non_mono": 1,
+   "ln_hours": 2.5967461315435356,
+   "y": -0.6802959681873915,
+   "y_pl": -0.6802959681873915
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "Operational_Data_Archive_2023",
+   "field": "PolygonDateTime",
+   "hours": 13.42,
+   "obs": 8.5914,
+   "model": 4.422825,
+   "scored": true,
+   "dup_stamp": 0,
+   "non_mono": 1,
+   "ln_hours": 2.5967461315435356,
+   "y": -0.663983070727934,
+   "y_pl": -0.663983070727934
+  },
+  {
+   "fire": "lahaina_2023",
+   "set": "spent blind",
+   "source": "WFIGS_Daily_Perimeters_Public",
+   "field": "poly_PolygonDateTime",
+   "hours": 13.42,
+   "obs": 8.5914,
+   "model": 4.422825,
+   "scored": true,
+   "dup_stamp": 0,
+   "non_mono": 1,
+   "ln_hours": 2.5967461315435356,
+   "y": -0.663983070727934,
+   "y_pl": -0.663983070727934
+  }
+ ]
+}

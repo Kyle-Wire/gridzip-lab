@@ -1461,3 +1461,32 @@ against the 0.25 rule; head and bit-identity pass. Nothing burns beyond 300 m of
 the remainder is sideways creep into green GR2 (herb 120 %) under the wind's cross component. p 0.1: 0.39-0.51. Not
 passed, so LF1b enters M6 only if the A50 screen shows a greenness lead strong enough to justify a new sandbox rule
 written before a run.
+
+## A52 step 0: cycle-1 triage, how much of the size error is the reference outline (6 Dec 2026)
+
+Exploration on DEV outputs only: A34's M4 per-outline ratios (M5's spread is M4's) for the four calibration fires and
+A38's M5 window outlines for the five spent blind fires; 66 outlines. No fire run, no model change, no A42 data.
+Code `physics/fire_a52.py`, result `physics/fire/a52_outline_qa.json`, terms REF_A52, chart project files
+`wildfire/40_a52_outline_time_check.png`.
+
+- **The scored outline was mis-timed on 4 of 5 spent blind fires.** Outlines sharing a time stamp (within 0.05 h) with
+  an outline more than 10 % different in area, or smaller than an earlier one, are flagged: Palisades 33 of 34 (all
+  stamped 20.0 h, 11.8 to 96 km²), Lahaina 9 of 9, Smokehouse Creek 5 of 5, Eaton 4 of 5, Almeda 0 of 2. The A38 scorer
+  read the last outline at the window's last stamp, so the area ratio it reported is one draw from a wide range:
+  Palisades 0.33 (range 0.33 to 2.68), Eaton 3.17 (1.85 to 3.23), Smokehouse Creek 0.11 (0.08 to 0.20), Lahaina 0.51
+  (0.29 to 0.51). Calibration fires: Camp 1 of 4 flagged (GeoMAC 3.35 h larger than FEDS 6.95 h); Marshall, Tubbs and
+  East Troublesome clean.
+- Search (Gaussian two-part code, fire offsets in, y = ln model/mapped area, all 66 rows): dup_stamp saves 1.6 bits
+  (b −0.46), non_mono 1.6 (b +0.45), ln_hours 1.0 (b +0.44). Planted (fitted dup_stamp effect removed, +0.8 planted) named, refit
+  0.80, 9.8 bits; noise twin (dup_stamp shuffled within fire, 19 times) never as
+  good. So the flags carry real error: mis-timed outlines move the score by a factor of about 1.6 either way.
+- **Growth-rate lead, on usable outlines only (14 rows, 7 fires):** ln_hours saves 20.8 bits, b +0.64: the model's
+  area relative to the map grows like t^0.64 over the first two days. Per fire with two or more usable outlines:
+  Almeda +0.72, Camp +0.76, East Troublesome +0.26, Tubbs −0.75 (Tubbs has only a 35 to 43 h window). So 3 of 4 rise.
+  Early under-reach and later over-reach are both in one fire (Camp 0.35 at 3.4 h, 1.35 at 20 h), which a single
+  outline per fire cannot see. Too few fires for a lead by A45's rule (needs 5 of 7); it goes to research for cycle 2.
+- Reading: part of the "too big both ways" pattern on Eaton and Palisades is the reference, not the model. Eaton is
+  still too big at its one usable outline (1.85 at 4.3 h) and at CAL FIRE's 24 h figure (2.2, A45); Palisades is 1.39
+  at 11.5 h and 0.91 at CAL FIRE's 25 h figure. A52 section 5 (R-QA) fixes the scorer for the TEST look.
+- Limits: 66 rows, 9 fires, rows within a fire share model runs; the 10 % tolerance and the 0.05 h window are my
+  choices; WFIGS daily perimeters copy the ODA time field, so they are not independent of it.

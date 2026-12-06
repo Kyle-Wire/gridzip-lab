@@ -608,3 +608,16 @@ SCREEN_A50_HOUSE = _A50_COMMON + [
     _t("nonres", "b · 1[USA Structures occupancy not Residential]", "commercial, industrial, public and other non-home buildings"),
     _t("occ_none", "b · 1[no USA Structures match within 10 m]", "label of a missing occupancy"),
 ]
+
+
+# PROTOCOL-FIRE A52 step 0: reference-outline quality and the growth-rate term (physics/fire_a52.py). y = ln(model area /
+# mapped area) per outline; fire offsets always in. These name faults in the reference, not physics the model lacks,
+# except ln_hours, which names a growth-rate error (A36's untested lead).
+REF_A52 = [
+    _t("dup_stamp", "b · 1[another outline within 0.05 h of this one's time stamp differs in area by > 10 %]",
+       "the time field is an edit or publish time, not when the shape was mapped (NIFC ODA PolygonDateTime, copied by WFIGS)"),
+    _t("non_mono", "b · 1[area more than 10 % below an earlier-stamped outline of the same fire]",
+       "a burned area cannot shrink: one of the two outlines is mis-timed or incomplete"),
+    _t("ln_hours", "b · ln(hours since ignition)",
+       "growth-rate error: b > 0 = the model starts too small and ends too big (A36's named, untested lead)"),
+]

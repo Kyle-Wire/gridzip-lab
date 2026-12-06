@@ -1670,3 +1670,92 @@ Predicted (fixed before any reading):
   `road_dist` is not.
 - `burned_10y` (if read) is a lead on the over side with b > 0 (recent scars hold less fuel than LANDFIRE says).
 - Houses: `veg15` is a lead with b > 0 on both offsets; `nonres` and `ln_area` are not.
+
+### A52 (6 Dec 2026, 10:40 AM ET): fire cycle 1 under pipeline v1.0: buckets, fix list, rehearsal, the A42 draw, the reference-outline rule and the keep rule, before any M6 run or A42 data
+
+Seen: the owner's adoption of the model development pipeline v1.0 (6 Dec 2026, standing rule 10; CHI docs/library);
+every FINDINGS-FIRE entry through A51; A48's partial result as relayed by the FireSim thread (over side: one global
+curing ≥ 20 % line is the only lead; missed-cell and house searches still running); A50's protocol and code (not run);
+the A52 step 0 outline check below (DEV fires only). No A42 pool list, draw, building point, perimeter or raster has been
+made or opened by anyone: the FireSim thread confirmed no file in gridzip-lab or FireSim carries seed 20261201.
+Written in the thread "Run fire cycle 1 triage", which owns this plan; the FireSim thread owns THE-COW runs and code.
+
+**1. Buckets (logged in the CHI test ledger).**
+- DEV (spent, free for tuning, rehearsal and compressor): the four calibration fires (Camp, Tubbs, Marshall, East
+  Troublesome) and the five A36 blind fires that ran (Almeda, Lahaina AM+PM, Smokehouse Creek, Eaton, Palisades).
+  Chimney Tops 2 never ran and was never read; it stays out of every set (no pre-fire LANDFIRE 1.4.0).
+- TEST: the A42 set (10 fires, drawn by section 4 below). Looks used: 0 of 2. This cycle spends look 1.
+- SEALED: a second set of 10 fires drawn in the same step as A42 (section 4), read once by a frozen release before any
+  buyer-facing or public fire claim. Never read during development.
+
+**2. Cycle-1 fixes (at most 8; each behind an off switch with off bit-identical to M5, each with a sandbox case in
+FireSim `sandbox/CASES.md` whose answer is fixed before its code runs).**
+| id | fix | from | sandbox | state now |
+|---|---|---|---|---|
+| F1 | TG1: a lit house lights burnable cells within 15 m | A49; NFPA/IBHS zones | TG-S1 | passed 4/4 |
+| F2 | C1: herbaceous spread × the CSIRO curing coefficient φC (0 below 20 % curing; 1.036 / (1 + 103.989 e^(−0.0996 (C − 20))) above; Cruz et al. 2015 via CSIRO SPARK model library), curing from the A47 pre-fire Landsat maps, plus LF1b (embers do not light cells with C < 20 %) | A47, A48 over-side lead, A51's edge creep | LF-S2 | rule fixed here, not built |
+| F3 | CR1: torching canopy within 100 m of a house adds to its ember exposure | A46 canopy_ring (7/7 held-out, 5/7 sign, every pass) | CR-S1 | rule fixed here, not built |
+| F4 | S2: house loss probability calibrated, not one share | A34/A36: flat rate beats M5's house part on 3 of 4 calibration and 3 of 3 scored blind fires | CAL-S1 | rule fixed here, not built |
+| F5, F6 | at most two A50 leads (cell or house), each with a published form | A50 | own case, written before its code | wait for A50 |
+| D1 | R-QA: the reference-outline rule (section 5) in every scorer | A52 step 0 | REF-S1 regression | data-path fix: no run of its own |
+Out of cycle 1, with reasons on record: U1/U1b (A44 real fires), N1 (A41), LF1 alone (A47) and LF1b alone (A51: both
+fail their sandboxes and re-enter only inside F2), IG1 (A47, IG-S1 failed), W3 and upper-wind embers, the Cruz crown rate.
+Research only, no fix this cycle: the growth-rate lead of step 0 (model area grows too fast relative to the map
+through the first day; section 6 of the findings) and Almeda's all-or-nothing ignition. Each becomes a sandbox case
+for cycle 2 once a cause is named.
+
+**3. Integrate and rehearse.**
+- M6 = M5 + every fix whose sandbox passed, switches on. Rerun every case in `sandbox/CASES.md` with all switches on and
+  with all off (off must equal M5 bit for bit on every case that has an M5 answer).
+- Rehearsal on three DEV fires, chosen now for cost and spread of regime: Marshall (grass into suburbs), Almeda (town
+  ignition, overshoot) and East Troublesome (timber, undershoot). M6 at 8 seeds; M6 with each fix off in turn at 4 seeds
+  (seeds 0-3); scored by the A41 scorer with D1. The compressor (A45 cell search, A46 house search) is rerun on M6's
+  errors to check the miss list shrinks.
+- Stop rule (no TEST look if any holds): M6's pooled house bits (population B) on the three fires exceed M5's; or median
+  Jaccard over clean outlines (section 5) falls by more than 0.01; or any fire's |ln area ratio| at its clean outlines
+  grows by more than ln 1.25. A fix whose removal improves rehearsal house bits by ≥ 0.005 bits per building or median
+  Jaccard by ≥ 0.01 is dropped from the frozen candidate before stage 4; this is the only use of the ablation.
+- Short runs, by day, CPU. The owner's word is needed before the rehearsal runs, as for every fire run.
+
+**4. The A42 draw, made concrete (A42 leaves the stratification open; this fixes it before any pool list exists).**
+- Pool, from the USGS release's per-fire summary table (doi.org/10.5066/P1QX6UXD), reading only fire identifier, name,
+  ignition date, state and destroyed count: destroyed ≥ 50; ignition on or after 2016-08-23 (HRRR archive start, which
+  also gives pre-fire LANDFIRE 2014/2016 fuels) and before the release's end; not one of section 1's ten fires (matched
+  by name and year; matches listed). The pool is written to `physics/fire/A42_POOL.csv`, sorted by the release's fire
+  identifier, and committed before anything else of those fires is downloaded.
+- Draw: `rng = numpy.random.default_rng(20261201)`; `perm = rng.permutation(len(pool))`. TEST = the first 10 of `perm`;
+  if fewer than 3 are outside California and the pool has more, the latest-drawn California fires in TEST are swapped,
+  one for one, for the earliest non-California fires after position 10 in `perm` until TEST has 3 (or the pool runs
+  out). SEALED = the next 10 fires of `perm` not in TEST, with the same swap rule. Script: FireSim `scripts/a42_draw.py`
+  (written in the cloud; run where the release lives, THE-COW). Output `physics/fire/A42_DRAW.json` (pool hash, perm,
+  TEST, SEALED, swaps) is committed in the same commit as the pool.
+- After the draw, TEST data may be downloaded and prepared under A37/A38's input rules only after M6's FREEZE.json is
+  pushed; SEALED data is not downloaded until a release claim needs it.
+
+**5. The reference-outline rule R-QA (D1), applied to DEV rescoring and the TEST look alike.**
+- An outline is usable only if no other outline of the fire (any source) lies within 0.05 h of its time stamp with an
+  area more than 10 % different, and its area is not more than 10 % below any earlier-stamped outline of the fire.
+  FEDS outlines keep A19's VIIRS-pass time.
+- Jaccard and area ratio are read at every usable outline in the A38 window and averaged per fire (not the last one).
+  A fire with no usable outline in the window reads "area not scored" for G3 and the Jaccard parts of the keep rule;
+  its house scores stand.
+- The A36 blind verdict is not rescored as a blind result (those fires are spent); a DEV rescore under R-QA is reported
+  beside it as exploration.
+
+**6. Keep rule for the one TEST look (M6 frozen vs M5 frozen on the A42 TEST fires, 8 seeds each, A38 run rules, R-QA
+scoring; written before any M6 run).**
+- K1: pooled bits per building (population B) of M6 below M5's, and lower on at least two-thirds of the scored TEST
+  fires.
+- K2: median over fires of mean usable-outline Jaccard not lower than M5's by more than 0.01.
+- K3 (reported, not required): median |ln area ratio| at usable outlines, M6 against M5.
+- The bundle is kept if K1 and K2 hold. Per fix: only fixes the rehearsal left unclear (ablation change under the
+  section 3 thresholds) are ablated at the look, at 4 seeds; such a fix is kept if M6 without it is worse on K1's
+  pooled bits by ≥ 0.005 bits per building. Other fixes keep their rehearsal verdict.
+- The section 5 gate G1-G5 is read and reported unchanged; "passes" in any public sense needs all of G1-G5 on TEST and
+  then the SEALED read.
+- Predicted now: K1 holds (F4 alone should pull M6 toward the base rate where M5 is overconfident); K2 holds (no fix
+  aims at reach, so Jaccard moves by less than 0.02); G1 and G2 uncertain; G3 fails (median Jaccard below 0.51);
+  overall gate: fail.
+
+**7. Step 0 result (exploration, DEV only).** See FINDINGS-FIRE "A52 step 0". Terms REF_A52 in `physlib/terms.py`;
+code `physics/fire_a52.py`; chart project files wildfire/40.
