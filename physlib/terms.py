@@ -544,3 +544,17 @@ FLOOD_RT2 = [
          ("d_bf",), lambda c: np.asarray(c["d_bf"], np.float64)),
 ]
 
+
+# Protocol 26 (physics/PROTOCOL-26.md, 6 Dec 2026): what sets a gauge's measured channel against the Bieger nationwide
+# curve (FloodSim BED-1, 91 non-RT gauges). y = ln(measured / Bieger) for depth or width. Context: area_km2, q2 (m³/s),
+# division (Bieger physiographic division from the state, crude).
+FLOOD_BED = [
+    Term("bed_area", "flood", "b · ln A", "the curve's exponent on drainage area is off for these gauges (Bieger 2015: "
+         "area is a weaker predictor than bankfull discharge)", ("area_km2",), lambda c: np.log(np.asarray(c["area_km2"], np.float64))),
+    Term("bed_runoff", "flood", "b · ln(Q2 / A)", "wetter catchments cut bigger channels for the same area (bankfull "
+         "geometry follows discharge, Leopold & Maddock)", ("q2", "area_km2"),
+         lambda c: np.log(np.asarray(c["q2"], np.float64) / np.asarray(c["area_km2"], np.float64))),
+    Term("bed_division", "flood", "δ per Bieger division", "the regional curve differs by physiographic division (Bieger "
+         "2015 Supplementary Table 1)", ("division",), lambda c: _onehot(c["division"]), group="offset", physics=False),
+]
+DOMAINS["flood_bed"] = FLOOD_BED
