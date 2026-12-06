@@ -1504,3 +1504,43 @@ before any satellite map is built; nothing here reads a real fire's satellite da
   shrub RMSE below 25 % LFMC and beating the NFDRS GSI LFM, the site monthly mean and the simple version on held-out
   sites; grass curing class (< 20, 20 to 80, > 80 %) right on held-out grass sites. Only a passed LF2 feeds fire runs,
   under its own amendment with a keep rule written first.
+
+### A49 (6 Dec 2026, 8:30 AM ET): houses light the vegetation next to them (TG1), sandbox "garden town" first
+
+Numbered A49 because A48 (greenness compressor terms) is being written on the owner's machine. Seen: A46 with real
+heights (FINDINGS-FIRE adfa92c): canopy_ring (vegetation 30-100 m from a house) is the one lead on M5 (7/7 held-out,
+5/7 sign); the audit's item 4 (project files `model-audit/research/fire.md`, TG1 and sandbox TG-S1): FBFM 91 is
+non-burnable, so in M5 a burning house can light other houses but never the gardens and trees beside it, and the
+front cannot re-enter vegetation through a town. Nothing here reads a real fire. CPU only, cloud.
+
+- Setting TG1 (code, FireSim `firesim/structures.py`): when a house lights at time t, each burnable, unburned cell whose
+  centre is within `veg_r` of the house's footprint edge becomes a level-set ignition at t + `tau_v` with chance
+  `p_v` x s_flame of that house. Values, stated choices and not sourced: veg_r = 15 m (the audit's 15 m), tau_v = 10
+  min (same as the ember delay), p_v = 0.5. veg_r = 0 (the default) draws no random numbers and is bit-identical to
+  M5. Embers landing on burnable garden cells already light them through the M5 ember step; that is the canopy_ring
+  path and is not changed.
+- Sandbox TG-S1 "garden town" (from the audit, adapted to one block per run so blocks cannot light each other): each
+  run is 1.5 km across the wind x 3 km along it, 10 m cells, flat. Upwind 1 km of GR2 (columns 0-99), then 2 km of
+  town: FBFM 91 cells, 150 m^2 houses (disc) on a square grid with 4, 10, 20 or 40 m edge-to-edge spacing (one block
+  per run), first house column 15 m inside the town edge. Garden share g of town cells (not under a house) are GR1 or
+  TL1 (half each, fixed random pattern, seed 0); g = 0.30 unless stated. Wind 15 m/s toward +x (20-ft), D1L1 moisture,
+  M5 ember and house priors (`embers.PRIORS`, `structures.PRIORS`), line ignition along column 1, 8 seeds, 4 h.
+- Town front pace (defined now): over houses in the middle 1 km of rows, t_a = median lighting time of the houses
+  within 100 m of the town edge, t_b = median lighting time of the houses 900-1000 m into town; pace = 900 m / (t_b -
+  t_a). If fewer than half the t_b houses light within 4 h, pace is below 900 / (240 - t_a) and is counted at that
+  bound. Median over seeds.
+- Pass, fixed now:
+  1. TG1 on: median town pace in the 4 m and the 10 m blocks is each within 3-30 m/min (the SWUIFT compilation of nine
+     WUI fires, via the audit's R1 note).
+  2. TG1 on, embers off (ember generation 0 and house brands 0): the 40 m block loses <= 5 % of houses beyond the first
+     house column (Purnomo's 40 m limit), in the median seed.
+  3. TG1 on: with every house fire-resistant (s_flame = s_ember = 0.1), the 10 m block loses >= 50 % fewer houses than
+     with ordinary houses (median over seeds).
+  4. With g = 0, TG1 on gives bit-identical house lighting times and arrival grids to TG1 off; and TG1 off with the
+     default arguments reproduces the A44 sandbox U5 house counts in `sandbox/results_town_u1b.json` exactly.
+- Report beside it, not gating: the same four blocks with TG1 off (M5) at g = 0.30, and the share of houses lit by
+  each cause.
+- Predicted (written before any run): rule 4 passes; rule 3 passes; rules 1 and 2 uncertain (the M5 house priors are
+  uncalibrated, and garden embers may carry the 40 m block without house-to-house steps).
+- If TG-S1 passes, TG1 goes to the seven spent fires only under a later amendment with a keep rule written first and
+  the owner's word for the runs (THE-COW, CPU).
