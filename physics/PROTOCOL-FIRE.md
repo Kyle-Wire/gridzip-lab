@@ -1597,3 +1597,24 @@ front cannot re-enter vegetation through a town. Nothing here reads a real fire.
   uncalibrated, and garden embers may carry the 40 m block without house-to-house steps).
 - If TG-S1 passes, TG1 goes to the seven spent fires only under a later amendment with a keep rule written first and
   the owner's word for the runs (THE-COW, CPU).
+
+### A51 (6 Dec 2026, 9:05 AM ET): embers cannot light green cells (LF1b), sandbox LF-S1 again
+
+Numbered A51 because A50 (the screen of new readings, owner's machine) is written there. Seen: LF-S1 under A47 failed
+rule 1 (outside/strip 0.52-0.63 with LF1 on vs 6.3-6.7 off); what still burned outside the strip was ember spot fires
+in the green fields (FINDINGS-FIRE 574715a); A48's partial result (owner's machine) that a single curing line (curing
+>= 20 %) is the one lead on over-burned cells. The owner (6 Dec, 8:45 AM ET) asked to add the missing variables
+together, not one at a time. CPU only, cloud. The LF-S1 scene is synthetic and was seen under A47; this is a re-test of
+a changed setting on the same scene, said here.
+
+- Setting LF1b (code, FireSim `firesim/embers.py`): `Spot(..., green=mask, p_ign_green=p)`: an effective ember that
+  lands on a cell where `mask` is true starts a spot fire with chance p in place of `p_ign`. Default (no mask) draws the
+  same random numbers as M5 and is bit-identical. First value p = 0 (green fuel does not take an ember; stated choice).
+  Reported beside it, not gating: p = 0.1 (one third of `p_ign`).
+- Sandbox LF-S1 as A47 wrote it (scene, wind, seeds, 6 h), LF1 on with LF1b on, same mask (both sides of the strip
+  green). Pass, fixed now (A47's three rules): (1) outside/strip burned area <= 0.25 in >= 7 of 8 seeds; (2) head
+  arrival 5 km down the strip within 10 % of LF1-off (median); (3) with an all-false mask the arrival grid is
+  bit-identical to M5.
+- Predicted: all three pass at p = 0; at p = 0.1 rule 1 is close (about 0.2-0.4).
+- If it passes, LF1 + LF1b join the combined candidate (M6) with the green mask = curing below 20 % from the A47
+  Landsat maps, under the amendment that fixes M6 and its keep rule before any seven-fire run (owner's word for runs).
