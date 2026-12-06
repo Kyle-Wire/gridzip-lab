@@ -1759,3 +1759,18 @@ scoring; written before any M6 run).**
 
 **7. Step 0 result (exploration, DEV only).** See FINDINGS-FIRE "A52 step 0". Terms REF_A52 in `physlib/terms.py`;
 code `physics/fire_a52.py`; chart project files wildfire/40.
+
+### A52b (6 Dec 2026, 9:50 AM ET): Nuns 2017 beside Tubbs, and the destroyed count, after the draw and before any TEST data is opened
+
+Seen: the A42 draw (7763611: pool 79, no swaps; TEST Selman, Four County, CR630 E, Woolsey, SCU Lightning, Fawn, Nuns,
+Road 739, Pearl Hill, Echo Mtn; SEALED Glass, Lilac 5, CZU, Cascade, Rhea, Perryton, Bootleg, Ford Corkscrew, Helena,
+Wall). Only names, dates, states and counts. No TEST or SEALED building point, perimeter or raster has been opened.
+- **Destroyed count** for the pool filter was Direct_Dest_Bldgs + Indirect_Dest_Bldgs (the table has no single column;
+  population B as A3). Recorded as the draw's reading; the draw stands.
+- **Nuns (TEST) burned in the same Oct 2017 wind event as Tubbs (DEV) and meets Tubbs in Sonoma County.** Nuns stays in
+  TEST (section 1: no fire changes set). Its scoring excludes what Tubbs can explain: buildings inside the Tubbs final
+  perimeter used by A41 (DEV data, already open) are dropped from Nuns's populations A and B, and cells inside that
+  perimeter are masked from both the model and the map before Nuns's Jaccard and area ratio. The counts dropped are
+  reported. Nuns runs its own ignition, box and weather by A37/A38; a Tubbs ignition is not added. The shared weather
+  event, on which M5 and M6 were tuned through Tubbs, is disclosed beside Nuns's result and Nuns is also reported
+  left out of K1 and K2 (a second reading, not the rule).
