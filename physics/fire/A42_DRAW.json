@@ -1,0 +1,277 @@
+{
+ "protocol": "gridzip-lab PROTOCOL-FIRE A42 + A52 section 4",
+ "seed": 20261201,
+ "pool_n": 79,
+ "pool_sha256": "02305de51b7f82dd9564163f264caa739b7f9402118e8759bab693e3b2d0a3f4",
+ "section1_excluded": [
+  {
+   "id": "CA_2017_TUBBS",
+   "name": "TUBBS",
+   "date": "2017-10-09",
+   "state": "CA",
+   "destroyed": 5185
+  },
+  {
+   "id": "CA_2018_CAMP",
+   "name": "CAMP",
+   "date": "2018-11-08",
+   "state": "CA",
+   "destroyed": 16493
+  },
+  {
+   "id": "CO_2020_EAST_TROUBLESOME",
+   "name": "EAST TROUBLESOME",
+   "date": "2020-10-14",
+   "state": "CO",
+   "destroyed": 618
+  },
+  {
+   "id": "CO_2021_MARSHALL",
+   "name": "MARSHALL",
+   "date": "2021-12-30",
+   "state": "CO",
+   "destroyed": 1196
+  },
+  {
+   "id": "OR_2020_ALMEDA_DRIVE",
+   "name": "ALMEDA DRIVE",
+   "date": "2020-09-08",
+   "state": "OR",
+   "destroyed": 2402
+  },
+  {
+   "id": "TN_2016_CHIMNEY_TOPS_2",
+   "name": "CHIMNEY TOPS 2",
+   "date": "2016-11-23",
+   "state": "TN",
+   "destroyed": 1517
+  }
+ ],
+ "perm": [
+  55,
+  49,
+  48,
+  16,
+  29,
+  35,
+  7,
+  53,
+  74,
+  61,
+  25,
+  6,
+  24,
+  2,
+  58,
+  69,
+  66,
+  76,
+  5,
+  11,
+  46,
+  65,
+  41,
+  62,
+  70,
+  0,
+  34,
+  73,
+  8,
+  77,
+  36,
+  50,
+  3,
+  19,
+  4,
+  20,
+  37,
+  31,
+  30,
+  33,
+  10,
+  51,
+  39,
+  54,
+  28,
+  14,
+  72,
+  44,
+  38,
+  27,
+  32,
+  47,
+  63,
+  42,
+  52,
+  13,
+  9,
+  78,
+  21,
+  26,
+  68,
+  43,
+  60,
+  45,
+  15,
+  57,
+  1,
+  75,
+  56,
+  12,
+  17,
+  59,
+  18,
+  71,
+  40,
+  67,
+  23,
+  22,
+  64
+ ],
+ "swaps": [],
+ "TEST": [
+  {
+   "id": "OK_2017_OKS_SELMAN",
+   "name": "OKS - SELMAN",
+   "date": "2017-03-07",
+   "state": "OK",
+   "destroyed": 80
+  },
+  {
+   "id": "KS_2021_FOUR_COUNTY",
+   "name": "FOUR COUNTY",
+   "date": "2021-12-15",
+   "state": "KS",
+   "destroyed": 154
+  },
+  {
+   "id": "FL_2017_CR630_E",
+   "name": "CR630 E",
+   "date": "2017-02-15",
+   "state": "FL",
+   "destroyed": 242
+  },
+  {
+   "id": "CA_2018_WOOLSEY",
+   "name": "WOOLSEY",
+   "date": "2018-11-08",
+   "state": "CA",
+   "destroyed": 1508
+  },
+  {
+   "id": "CA_2020_SCU_LIGHTNING_COMPLEX",
+   "name": "SCU LIGHTNING COMPLEX",
+   "date": "2020-08-16",
+   "state": "CA",
+   "destroyed": 338
+  },
+  {
+   "id": "CA_2021_FAWN",
+   "name": "FAWN",
+   "date": "2021-09-22",
+   "state": "CA",
+   "destroyed": 124
+  },
+  {
+   "id": "CA_2017_NUNS",
+   "name": "NUNS",
+   "date": "2017-10-09",
+   "state": "CA",
+   "destroyed": 1025
+  },
+  {
+   "id": "NE_2022_ROAD_739",
+   "name": "ROAD 739",
+   "date": "2022-04-07",
+   "state": "NE",
+   "destroyed": 76
+  },
+  {
+   "id": "WA_2020_PEARL_HILL",
+   "name": "PEARL HILL",
+   "date": "2020-09-07",
+   "state": "WA",
+   "destroyed": 141
+  },
+  {
+   "id": "OR_2020_ECHO_MTN_COMPLEX",
+   "name": "ECHO MTN COMPLEX",
+   "date": "2020-09-08",
+   "state": "OR",
+   "destroyed": 355
+  }
+ ],
+ "SEALED": [
+  {
+   "id": "CA_2020_GLASS",
+   "name": "GLASS",
+   "date": "2020-09-27",
+   "state": "CA",
+   "destroyed": 1237
+  },
+  {
+   "id": "CA_2017_LILAC_5",
+   "name": "LILAC 5",
+   "date": "2017-12-07",
+   "state": "CA",
+   "destroyed": 139
+  },
+  {
+   "id": "CA_2020_CZU_AUG_LIGHTNING",
+   "name": "CZU AUG LIGHTNING",
+   "date": "2020-08-16",
+   "state": "CA",
+   "destroyed": 848
+  },
+  {
+   "id": "CA_2017_CASCADE",
+   "name": "CASCADE",
+   "date": "2017-10-09",
+   "state": "CA",
+   "destroyed": 459
+  },
+  {
+   "id": "OK_2018_RHEA",
+   "name": "RHEA",
+   "date": "2018-04-12",
+   "state": "OK",
+   "destroyed": 429
+  },
+  {
+   "id": "TX_2017_PERRYTON",
+   "name": "PERRYTON",
+   "date": "2017-03-06",
+   "state": "TX",
+   "destroyed": 76
+  },
+  {
+   "id": "OR_2021_BOOTLEG",
+   "name": "BOOTLEG",
+   "date": "2021-07-06",
+   "state": "OR",
+   "destroyed": 160
+  },
+  {
+   "id": "WA_2021_FORD_CORKSCREW",
+   "name": "FORD CORKSCREW",
+   "date": "2021-08-15",
+   "state": "WA",
+   "destroyed": 75
+  },
+  {
+   "id": "CA_2017_HELENA",
+   "name": "HELENA",
+   "date": "2017-08-31",
+   "state": "CA",
+   "destroyed": 146
+  },
+  {
+   "id": "CA_2017_WALL",
+   "name": "WALL",
+   "date": "2017-07-07",
+   "state": "CA",
+   "destroyed": 106
+  }
+ ],
+ "note": "Nothing but id, name, date, state and destroyed count was read. TEST opens only after M6 FREEZE.json; SEALED only for a release claim."
+}
