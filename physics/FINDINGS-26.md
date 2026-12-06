@@ -3,7 +3,7 @@
 Spent (DEV) data only; report only. Full write-up with the fix list and buckets: project files
 `ground-cycle1/GROUND-CYCLE-1-TRIAGE.md`. Run: `python -m physics.ground_triage26 all`; figures `python -m physics.figures26 physics/figures`.
 
-**Amendment, stated before reading part 2 (6 Dec):** the first pass used each station's 200 m mean. The graded
+**Amendment (6 Dec, after a first full pass):** the first pass used each station's 200 m mean (it passed Pawnee's VA1, 5/5 and 4/5, and the compressor named nothing then either). The graded
 statistic is the harness's (`station_harness_radar_mm`, median of reliable cells within the protocol radius), so the
 script now uses it wherever it exists (not at San Francisco's bridged stations: 200 m mean there), and adds
 `stat_gap` = |harness rate − 200 m mean rate|. The calibration rows of part 1 were not recomputed (GNSS sigmas are not
