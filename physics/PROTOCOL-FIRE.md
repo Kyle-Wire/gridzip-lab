@@ -1785,3 +1785,14 @@ both offsets). Nulls: gusts, HRRR vs stations, aspect, road distance, building t
 - **F6 is empty** this cycle. The two missing-data flags (no greenness on town cells, no USA Structures match) become
   report labels, not model inputs.
 - Cycle 1 therefore carries F1-F5 and D1; nothing else in section 3, 4 or 6 changes.
+
+### A52d (6 Dec 2026, 4:55 PM ET): which fires S2 (F4) is fitted on, before any rehearsal score
+
+Seen: the owner's "go rehearsal" (4:49 PM ET); stage 2 regression (FireSim 67db5fa). No rehearsal run has finished.
+- **Rule reading (decides the stop and drop rules):** S2 fitted leave-one-fire-out on the three rehearsal fires using
+  **M6's own** lit shares (fit on two, score the third), as A52 section 2 says. M5 in the comparison keeps S1 (s 0.7121).
+- **Second reading (reported, decides nothing in stage 3):** S2 fitted on the saved **M5** lit shares of every DEV fire
+  with a damage record except the scored one (up to six fires), applied to M6's lit shares.
+- **Frozen candidate's S2 (stage 4):** the second reading's pooled fit (all DEV fires with records, M5 lit shares) if
+  its rehearsal held-out bits are lower than the rule reading's on at least 2 of 3 fires; otherwise the pooled fit on
+  the three rehearsal fires' M6 lit shares. Whichever is chosen is written into FREEZE.json with its fit values.
