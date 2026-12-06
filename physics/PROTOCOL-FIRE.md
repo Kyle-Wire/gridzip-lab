@@ -1618,3 +1618,55 @@ a changed setting on the same scene, said here.
 - Predicted: all three pass at p = 0; at p = 0.1 rule 1 is close (about 0.2-0.4).
 - If it passes, LF1 + LF1b join the combined candidate (M6) with the green mask = curing below 20 % from the A47
   Landsat maps, under the amendment that fixes M6 and its keep rule before any seven-fire run (owner's word for runs).
+
+### A50 (6 Dec 2026, 9:10 AM ET): batch screen of missing fire variables, per cell and per house (exploration)
+
+Seen: the owner (6 Dec, 8:45 AM ET) asked to add the variables FireSim lacks without going one by one; the plan he was
+sent screens them all in one pass (this amendment), then puts the leads together into one candidate with a switch each
+(step 2, which needs his word before its seven-fire run). A48's searches are running; no A50 reading has been computed
+when this is written. A45 already screened roughness, wind × roughness, wind × developed, slope, hour of day, spot
+origin and RH (FINDINGS-FIRE A45); they are not repeated. A49 (TG1, house-lit vegetation within veg_r) is a setting,
+not a reading; the house reading below is its exposure. Nothing here runs a fire or changes M5.
+
+Readings (FireSim `scripts/a50_screen_tables.py`; data already on this machine unless marked):
+- Cells, on the A45 over/miss rows (found again by redoing A45's draw, as A48):
+  - `gust_factor`: mean over the scored window of HRRR 10 m gust / 10 m speed at the cell (Fire._hrrr_at with gust share
+    1 against 0). HRRR gust is a model diagnostic, not a measured gust.
+  - `wind_bias`: ln(HRRR 20-ft speed / station 20-ft speed) at the cell, window mean; stations inverse-distance as the
+    model reads them (ASOS 10 m ÷ 1.15, RAWS as read). The A45/A41 finding that HRRR runs about 3x the Eaton stations is
+    the reason; this asks whether the excess sits where the errors are.
+  - `aspect_sw`: Beers, Dress and Wensel 1966 aspect transform, cos(aspect − 225°) × sin(slope angle), from LANDFIRE
+    elevation on the fire grid (grid north; the grid-to-true-north turn, a few degrees, is not applied).
+  - `sun_inc` (over side only, arrival time known): cosine of the sun's incidence on the slope at the arrival minute,
+    0 when the sun is down (NOAA solar position, low-accuracy form). Shade and night both read 0.
+  - `road_dist`: ln(1 + d/100 m), d = distance to the nearest LANDFIRE thin non-burnable line (FireSim's road rule R1,
+    `landscape.thin_barriers`).
+  - Burn history (needs the owner's yes to two downloads, MTBS perimeters and USFS hazardous fuel treatments; dropped
+    and stated if not): `burned_10y` = 1[an MTBS perimeter ending before ignition and within 10 years covers the cell];
+    `treated_10y` = 1[a USFS hazardous-fuels activity completed before ignition and within 10 years covers the cell].
+- Houses, on the A46 height tables:
+  - `veg15`: share of burnable LANDFIRE fuel within 15 m of the footprint edge (footprint as a disc of the outline's
+    area; 30 m fuel read on the 10 m solver grid); `cc15`: mean canopy cover there.
+  - `ln_area`: ln footprint area (pre-fire outline within 15 m, else the fire's median, as A46).
+  - `nonres`: 1[FEMA USA Structures OCC_CLS not Residential] for the nearest structure centroid within 10 m; `occ_none`
+    marks a house with no match (read columns: OCC_CLS only; no address is read).
+  - `gust_factor`, `wind_bias`, `aspect_sw`, `road_dist` at the house's cell, over the house table's wind hours.
+
+Terms (SCREEN_A50_CELL, SCREEN_A50_HOUSE in `physlib/terms.py`), each b · reading, centred.
+
+Method and rules, fixed now:
+- Cells: A45's search (`physics/fire_a50.py --cells`), no offset, over and miss sides separately. Planted:
+  `gust_factor` (over), `aspect_sw` (miss), 0.8 per sd on the fire with the largest sum p(1−p). Noise twin. Null:
+  y permuted within fire (with no offset this has the law of shuffling the readings).
+- Houses: A46's search (`--houses`), M5 offset and U1b offset, null = readings shuffled within fire, planted `veg15`.
+- Lead: both checks pass, lowers held-out bits on ≥ 5 of 7 fires and keeps its sign on ≥ 5 of 7. A term constant on a
+  fire keeps no sign there.
+- Step 2 (not run here): each lead becomes one switch in a single candidate, built from published constants where one
+  exists, with sandbox cases fixed before its code runs; the seven-fire run of that candidate needs the owner's word.
+
+Predicted (fixed before any reading):
+- Over side: `wind_bias` is a lead with b > 0 (over-burn where HRRR exceeds the stations most); `gust_factor` is not.
+- Miss side: `aspect_sw` is a lead with b < 0 (south-west faces dry out and burn; M5 has no aspect in moisture);
+  `road_dist` is not.
+- `burned_10y` (if read) is a lead on the over side with b > 0 (recent scars hold less fuel than LANDFIRE says).
+- Houses: `veg15` is a lead with b > 0 on both offsets; `nonres` and `ln_area` are not.
