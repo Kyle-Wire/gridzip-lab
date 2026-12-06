@@ -1490,3 +1490,75 @@ Code `physics/fire_a52.py`, result `physics/fire/a52_outline_qa.json`, terms REF
   at 11.5 h and 0.91 at CAL FIRE's 25 h figure. A52 section 5 (R-QA) fixes the scorer for the TEST look.
 - Limits: 66 rows, 9 fires, rows within a fire share model runs; the 10 % tolerance and the 0.05 h window are my
   choices; WFIGS daily perimeters copy the ODA time field, so they are not independent of it.
+
+## A48: pre-fire greenness against M5's errors, per cell and per house (6 Dec 2026)
+
+Exploration on saved runs; no fire run, no model change. Readings: FireSim `scripts/a48_green_tables.py` from A47's
+Landsat 8/9 rasters (runs/a48_cells, runs/a48_houses; town, water, snow and gap cells carry no reading and are marked
+`g_none`). Search: `physics/fire_a48.py`, results `results/a48/cells.json`, `results/a48/houses.json`, logs
+`results/a48_*.log`. The null (readings shuffled within fire) saved 0.000 bits on every search.
+
+**Cells, over side** (burned in the model, not in the record). Checks pass (planted curing on Camp, refit 0.82).
+Winner ndmi_anom (−), ndvi_anom (−), curing (+), dline_global (−), dline_type (+); 0.016 bits per reading.
+**Lead: dline_global (−)**, lowers held-out bits on 5/7, keeps sign on 5/7: cells below the 20 % curing line (green
+herb) are over-burned, which is what treating every herb as cured predicts. dline_type is not a lead (4/7, 4/7), so
+one global line is kept (A48 rule). Shrub and timber have no per-type line yet (no LFMC reading; LF2).
+
+**Cells, miss side** (burned in the record, not in the model). Checks pass (planted ndmi_anom on Marshall, 0.82).
+Winner ndmi_anom (−), g_none (+); 0.070 bits per reading. **Lead: g_none (+)**, 6/7 lower, 7/7 sign: missed cells
+are often cells with no greenness reading (town, mostly). That is a label of where M5 misses, not a greenness effect;
+ndmi_anom is named but not a lead (5/7 lower, 3/7 sign).
+
+**Houses, M5 offset.** Checks pass (planted ring_ndmi_anom on Eaton, 0.80). Winner ring_curing, ring_rg,
+ring_dline_global, ring_dline_type, g_none; 0.024 bits per reading. **Leads: ring_ndmi_anom (−) 5/7 lower, 5/7 sign;
+ring_ndvi_anom (−) 5/7, 6/7**: houses whose ground 30 to 100 m away was browner than its five-year normal were lost
+more than M5 says.
+
+**Houses, U1b offset.** Checks pass (0.80). Winner ring_ndvi_anom, ring_curing, ring_rg, ring_dline_global, g_none;
+0.019 bits. **No lead**: ring_ndmi_anom drops to 4/7 lower (6/7 sign), ring_ndvi_anom to 2/7 sign. U1b's urban
+fuel absorbs what the anomalies carried on M5.
+
+**Predictions (fixed in A48 before any reading).** Over side ndmi_anom lead with b > 0: wrong (b < 0, not a lead;
+the lead is the curing line). Miss side no lead: wrong in form (g_none leads, a missingness label). Houses no lead on
+either offset: wrong on M5, right on U1b. dline_type not better than dline_global: right.
+
+**Reading.** The one greenness signal on cells is the cured line: M5 over-burns green herb. It goes to step 2 as one
+switch (curing below 0.20 slows herb spread, CSIRO grassland curing function) with sandbox cases written first. On
+houses the anomaly leads vanish on U1b, so they do not go forward alone.
+
+## A50: batch screen of missing variables, per cell and per house (6 Dec 2026)
+
+Exploration on saved runs; no fire run, no model change. Readings: FireSim `scripts/a50_screen_tables.py` (runs/a50_cells,
+runs/a50_houses) and `scripts/a50_history.py` (burn history: MTBS perimeters and USFS FACTS hazardous fuel treatments,
+dated strictly before ignition and within 10 years; East Troublesome's window ends on its 14 Oct start). Search:
+`physics/fire_a50.py`, results `results/a50/cells.json` (with burn history; `cells_nohistory.json` is the run before
+it), `results/a50/houses_off_m5.json`, `houses_off_u1b.json`, logs `results/a50_*.log`. Null saved 0.000 bits on every
+search.
+
+**Cells, over side.** Checks pass (planted gust_factor on Camp, refit 0.81). Winner gust_factor (−), wind_bias (−),
+aspect_sw (−), road_dist (+), burned_10y (+15, carried by Camp alone); **no lead**. burned_10y varies on 2 of 7 fires'
+sampled cells (Camp over, Palisades miss), treated_10y on 2 (East Troublesome, Camp, under 2 % of cells), so neither
+can meet 5 of 7. sun_inc is 0 on every Eaton row (night).
+
+**Cells, miss side.** The planted check fails (aspect_sw on Marshall: pooled winner empty, refit 0.84), so under A50 no
+lead can count; the winner is the same four wind and terrain terms plus burned_10y.
+
+**Houses, both offsets.** Checks pass (planted veg15 on Eaton, 0.79 and 0.80; noise twin names nothing). Winner
+aspect_sw, road_dist, veg15, cc15, occ_none (0.058 bits per reading on M5, 0.046 on U1b).
+**Leads on both offsets: cc15 (+), 7/7 lower, 5/7 sign; occ_none (+), 6/7 and 5/7 on M5, 5/7 and 6/7 on U1b.**
+- cc15: tree canopy within 15 m of the outline raises loss beyond either model. Same direction as A46's canopy_ring
+  (30 to 100 m), which was not in this library; whether cc15 is a separate effect or the same canopy signal nearer the
+  wall is not answered here. veg15 (burnable surface fuel share) takes the opposite sign beside it (−, 2/7 sign on U1b).
+- occ_none: houses with no FEMA USA Structures point within 10 m are lost more. That marks a data gap (outbuildings,
+  new builds, offset points), not a material: a label, not a cause.
+- nonres and ln_area are not leads (boot 0.0 to 0.4).
+
+**Predictions (fixed in A50 before any reading).** wind_bias over-side lead with b > 0: wrong (b < 0, not a lead).
+gust_factor not a lead: right. aspect_sw miss-side lead: not testable (check failed); road_dist not a lead: right.
+burned_10y over-side lead: wrong (too few cells). veg15 house lead: wrong; the lead is canopy (cc15), not surface fuel.
+nonres and ln_area not leads: right.
+
+**Reading.** Nothing on the wind, terrain, road or burn-history side survives. On houses, close canopy does, on both
+offsets, joining canopy_ring as the steadiest house signal in A46 to A50. Step 2 candidate switches so far: the curing
+line on herb (A48) and canopy near the house (cc15 with canopy_ring, as one ember/flame-contact term from a published
+form, sandbox first). occ_none goes into reports as a label only.
