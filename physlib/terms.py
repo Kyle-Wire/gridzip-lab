@@ -546,9 +546,9 @@ FLOOD_RT2 = [
 
 
 
-# ============================================================================================================ PROTOCOL-26
+# ============================================================================================================ PROTOCOL-27
 # HeatSim cycle 1 triage (6 Dec 2026). Readings: network-mean street error per city-hour (R1) and the open-site node's
-# error at official stations (R2). Standard forms; constants free. physics/PROTOCOL-26.md.
+# error at official stations (R2). Standard forms; constants free. physics/PROTOCOL-27.md.
 def _h1(n, f, m, fn, keys, group=None, physics=True):
     return Term(n, "heat_c1", f, m, keys, fn, group=group, physics=physics)
 

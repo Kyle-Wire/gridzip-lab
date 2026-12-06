@@ -1,7 +1,7 @@
-# Findings 26: HeatSim cycle 1 triage (protocol 26)
+# Findings 27: HeatSim cycle 1 triage (protocol 27)
 
-6 December 2026. Protocol `PROTOCOL-26.md` (written before the search). Script `physics/heatc1/p26_triage.py`, terms
-`physlib.terms.HEAT_C1` (domain `heat_c1`), numbers `results/physics/p26_heat_cycle1.json`. Spent data only (DEV).
+6 December 2026. Protocol `PROTOCOL-27.md` (written before the search). Script `physics/heatc1/p27_triage.py`, terms
+`physlib.terms.HEAT_C1` (domain `heat_c1`), numbers `results/physics/p27_heat_cycle1.json`. Spent data only (DEV).
 HeatSim 0.7.0 unchanged; candidates built from this are in HeatSim branch `claude/project-thread-c8eyhs`
 (`validation/prereg/2026-12-06_cycle1.md`).
 

@@ -1,9 +1,9 @@
-"""Protocol 26: HeatSim 0.7.0 cycle-1 triage on spent street networks (R1 street level/timing, R2 station stand-in).
+"""Protocol 27: HeatSim 0.7.0 cycle-1 triage on spent street networks (R1 street level/timing, R2 station stand-in).
 
-    python physics/heatc1/p26_triage.py <rescore dir> <forcing dir> <out dir>
+    python physics/heatc1/p27_triage.py <rescore dir> <forcing dir> <out dir>
 <rescore dir> holds phys_all_passing/, obs/ (floor ingest, for reference), obs_centered/ (centred window, CSV) and
 hyperlocal.csv, as on THE-COW (~/.cache/heatsim_rescore). <forcing dir> holds HeatSim's cds_*.parquet forcing cache.
-Level as validation/hybrid/abs_eval.py: hourly median of (ISD - open-site node). Writes p26.json, p26_rows.parquet.
+Level as validation/hybrid/abs_eval.py: hourly median of (ISD - open-site node). Writes p27.json, p27_rows.parquet.
 """
 import glob, json, sys
 from pathlib import Path
@@ -66,7 +66,7 @@ for city, la, lo, yr, M, O, io, om in frames():
                           hbl=np.maximum(f["hbl"].reindex(idx).values, 50.0), cloud=f["cloud"].reindex(idx).values,
                           qf=0.35 * np.cos(2 * np.pi * (hl - 15) / 24), era5_err=(T - io.median(axis=1)).values))
     rows.append(d)
-D = pd.concat(rows).dropna().reset_index(drop=True); D.to_parquet(out / "p26_rows.parquet")
+D = pd.concat(rows).dropna().reset_index(drop=True); D.to_parquet(out / "p27_rows.parquet")
 nets = D.city.values
 folds = [(f"leave out {n}", np.where(nets != n)[0], np.where(nets == n)[0]) for n in sorted(set(nets))]
 G = E.Grid(0.05, -15.0, 15.0)
@@ -93,4 +93,4 @@ for read in ("y1", "y2"):
                          ranked=res["ranked"][:12])
     print(read, "sd", round(float(np.std(y)), 3), "->", round(sd_after, 3), names, np.round(beta, 3), "transfers", res["transfers"], flush=True)
 summary["by_hour"] = D.groupby(D.hl.astype(int))[["y1", "y2", "op", "era5_err"]].mean().round(3).to_dict()
-(out / "p26.json").write_text(json.dumps(summary, indent=1, default=str))
+(out / "p27.json").write_text(json.dumps(summary, indent=1, default=str))

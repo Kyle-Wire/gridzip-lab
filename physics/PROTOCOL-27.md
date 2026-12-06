@@ -1,4 +1,4 @@
-# Protocol 26: HeatSim cycle 1 triage (phase 0 of pipeline v1.0)
+# Protocol 27: HeatSim cycle 1 triage (phase 0 of pipeline v1.0)
 
 Written 6 December 2026, before the compressor search below was run. HeatSim is frozen at 0.7.0; nothing here changes
 the shipped model. All data named here is SPENT (DEV bucket): the 12 FAIRUrbTemp networks and New York 2018-19 used by
@@ -47,4 +47,4 @@ R2 (station stand-in). y = open-site node minus ISD median per city-hour (same f
   error sd drops by at least 25 % with it.
 - Expectation written now: operator wins R1 by day; timing and evening_storage share the evening; R2 is named by sun
   (the node heats with sunlight), not by U.
-- Every result goes to FINDINGS-26.md, nulls included. Findings feed HeatSim cycle 1 candidates; they are not a test.
+- Every result goes to FINDINGS-27.md, nulls included. Findings feed HeatSim cycle 1 candidates; they are not a test.
