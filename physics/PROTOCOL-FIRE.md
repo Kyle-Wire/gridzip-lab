@@ -1558,7 +1558,7 @@ Predicted (fixed before any reading is computed):
 - Houses: no greenness term is a lead on either offset (town loss runs house to house, A46).
 - Danger line: dline_type is not better than dline_global (one global line kept).
 
-### A49 (6 Dec 2026, 8:30 AM ET): houses light the vegetation next to them (TG1), sandbox "garden town" first
+### A49 (6 Dec 2026, 7:55 AM ET): houses light the vegetation next to them (TG1), sandbox "garden town" first
 
 Numbered A49 because A48 (greenness compressor terms) is being written on the owner's machine. Seen: A46 with real
 heights (FINDINGS-FIRE adfa92c): canopy_ring (vegetation 30-100 m from a house) is the one lead on M5 (7/7 held-out,
