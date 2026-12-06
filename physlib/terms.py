@@ -544,3 +544,30 @@ FLOOD_RT2 = [
          ("d_bf",), lambda c: np.asarray(c["d_bf"], np.float64)),
 ]
 
+
+# ---------------------------------------------------------------------------------------- track: cycle 1 live terms
+# Added 6 Dec 2026 for WindSim hurricane cycle 1 triage (pipeline v1.0, phase 0). Same residual convention as TRACK
+# (error at one lead split along / across the real path, scaled by its spread). Every input is known when the forecast
+# is issued, so a winning term is a candidate live fix, not a diagnosis. Inputs: fdisp (our forecast's displacement
+# from the start, projected on the target axis, km), mturn (our forecast's own heading change between its first and
+# last 12 h, deg, right > 0), imot (our first-12 h motion minus the real start motion from the last 6 h best track,
+# projected, km/h), spin (1 - our vortex depth at the lead / our depth at 6 h; > 0 = our vortex spins down), lagd (the
+# 12 h older run's position at the same valid time minus this run's, projected, km), u200m and shrm (our own model's
+# 200 hPa zonal wind and shear at our storm, half way through the lead, m/s).
+TRACK_C1 = [
+    Term("stretch", "track", "b · F · ê", "the forecast moves the storm a fixed share too short (or too far): a multiplicative slow bias",
+         ("fdisp",), lambda c: c["fdisp"] / 100.0, group="speed"),
+    Term("under_turn", "track", "b · Δθ_model", "the model turns the storm the right way but not far enough (damped turns)",
+         ("mturn",), lambda c: c["mturn"] / 90.0, group="turn"),
+    Term("init_motion", "track", "b · (c_model,12h − c₀) · ê", "the forecast starts off at the wrong speed or heading and carries it on",
+         ("imot",), lambda c: c["imot"] / 10.0, group="init"),
+    Term("spin_down_drift", "track", "b · (1 − d_L / d_6)", "our vortex weakens over the lead, so it is steered by too low a layer",
+         ("spin",), lambda c: c["spin"], group="vortex"),
+    Term("lag_disagree", "track", "b · (x_older − x) · ê", "the 12 h older run disagrees, and splitting the difference helps (b ≈ 0.5 = averaging)",
+         ("lagd",), lambda c: c["lagd"] / 100.0, group="lag"),
+    Term("model_westerlies", "track", "b · u₂₀₀(L/2, own)", "our own forecast puts westerlies over the storm mid-lead and handles them badly",
+         ("u200m",), lambda c: c["u200m"] / 10.0, group="steering"),
+    Term("model_shear", "track", "b · |V₂₀₀ − V₈₅₀|(L/2, own)", "our own forecast shears the storm mid-lead", ("shrm",),
+         lambda c: c["shrm"] / 10.0, group="steering"),
+]
+DOMAINS["track_c1"] = TRACK_C1
