@@ -99,21 +99,24 @@ def summarise(res, y, extra=None):
     gd = res["guards"]
     out = {"n": res["n"], "winner": res["winner"]["terms"], "coef": res["winner"]["coef"],
            "bits_saved_per_reading": res["bits_saved_per_reading"], "sd_before": res["sd_before"], "sd_after": res["sd_after"],
-           "transfers": res.get("transfers"), "folds": res.get("folds"), "verdict": Q.verdict(res),
+           "transfers": res.get("transfers"), "holdout": res.get("holdout"), "verdict": Q.verdict(res),
            "null_p": gd.get("null_bits_saved", {}).get("p"), "inclusion": gd.get("inclusion"),
            "median_abs": float(np.median(np.abs(y))), "median": float(np.median(y))}
     if extra: out.update(extra)
     return out
 
 
-def lead_table(res):
-    """Per winning term: inclusion, null p, sign agreement over folds (the protocol's lead rule)."""
+def lead_table(res, folds):
+    """Per winning term: inclusion, null p, sign agreement over folds (the protocol's lead rule). Fold signs come from an
+    ordinary least-squares refit of the winner's plain columns on each fold's training rows."""
     gd = res["guards"]; inc = gd.get("inclusion", {}); p = gd.get("null_bits_saved", {}).get("p", 1.0); out = {}
-    for t, b in zip(res["winner"]["terms"], res["winner"]["coef"]):
+    by = {b.name: b for b in res["_built"]}; names = res["winner"]["terms"]; y = res["_y"]
+    X = np.column_stack([np.ones(len(y))] + [by[t].cols for t in names]) if names else None
+    full = np.linalg.lstsq(X, y, rcond=None)[0] if names else None
+    for q, t in enumerate(names):
         signs = []
-        for f in res.get("folds") or []:
-            fc = dict(zip(f.get("terms", []), f.get("coef", [])))
-            if t in fc: signs.append(np.sign(np.ravel(fc[t])[0]) == np.sign(np.ravel(b)[0]))
+        for _, tr, _te in folds:
+            c = np.linalg.lstsq(X[tr], y[tr], rcond=None)[0]; signs.append(bool(np.sign(c[1 + q]) == np.sign(full[1 + q])))
         out[t] = {"inclusion": inc.get(t, 0.0), "null_p": p, "sign_folds": f"{sum(signs)}/{len(signs)}",
                   "lead": bool(inc.get(t, 0) >= 0.8 and p <= 0.05 and sum(signs) >= 4)}
     return out
@@ -138,9 +141,10 @@ def main():
                                   ("A_all_with_datum", [r for r in rows if not math.isnan(r["datum_acy_m"])], termsA2, keys + ["datum_acy_m", "map_datum"])]:
         y = np.array([r["r"] for r in sub]); ctx = {k: np.array([r[k] for r in sub], float) for k in kk}
         G = E.Grid(0.02, -15.0, 15.0)
-        res = Q.analyse(terms, ctx, y, G, folds=state_folds(sub), bootstrap_B=a.B, null_N=a.N,
+        fl = state_folds(sub)
+        res = Q.analyse(terms, ctx, y, G, folds=fl, bootstrap_B=a.B, null_N=a.N,
                         groups=np.array([r["upper"] for r in sub]), name=f"P26 {name}")
-        out[name] = summarise(res, y, {"leads": lead_table(res), "terms_offered": [t.name for t in terms]})
+        out[name] = summarise(res, y, {"leads": lead_table(res, fl), "terms_offered": [t.name for t in terms]})
         print(name, "n", res["n"], "median|r|", round(float(np.median(np.abs(y))), 2), "winner", res["winner"]["terms"],
               res["winner"]["coef"], "sd", round(res["sd_before"], 3), "->", round(res["sd_after"], 3), "leads", out[name]["leads"])
     out["A_rows"] = rows
@@ -154,9 +158,10 @@ def main():
     for name, key in [("B_lnrD", "rD"), ("B_lnrW", "rW")]:
         y = np.log(np.array([g[key] for g in gs], float))
         G = E.Grid(0.01, -4.0, 4.0)
-        res = Q.analyse(T.FLOOD_BED, ctx, y, G, folds=state_folds([{"state": g["state"]} for g in gs]), bootstrap_B=a.B,
+        fl = state_folds([{"state": g["state"]} for g in gs])
+        res = Q.analyse(T.FLOOD_BED, ctx, y, G, folds=fl, bootstrap_B=a.B,
                         null_N=a.N, name=f"P26 {name}", grammar=False)
-        out[name] = summarise(res, y, {"leads": lead_table(res), "median_ratio": float(np.exp(np.median(y)))})
+        out[name] = summarise(res, y, {"leads": lead_table(res, fl), "median_ratio": float(np.exp(np.median(y)))})
         print(name, "n", res["n"], "median ratio", round(float(np.exp(np.median(y))), 3), "winner", res["winner"]["terms"],
               res["winner"]["coef"], "sd", round(res["sd_before"], 3), "->", round(res["sd_after"], 3), "leads", out[name]["leads"])
     out["B_rows"] = [{"id": g["id"], "state": g["state"], "division": DIVISION.get(g["state"], "other"), "areaKm2": g["areaKm2"],
