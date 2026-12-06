@@ -1453,3 +1453,11 @@ missingness, not a material effect.
 null): houses with more canopy 30 to 100 m away were lost more than the model says. Real heights matter only through
 shelter and the gap terms, and only on top of U1b. DINS materials remain unreadable with these rows. Next: A47
 greenness terms (pre-fire NDMI, NDVI anomaly, curing) on the same house tables.
+
+## A51 LF1b sandbox (6 Dec 2026, FireSim sandbox/REPORT.md): FAIL on rule 1
+
+Embers that cannot light green cells (p 0) cut LF-S1's outside/strip ratio from 0.52-0.63 (LF1 alone) to 0.31-0.35,
+against the 0.25 rule; head and bit-identity pass. Nothing burns beyond 300 m of the strip: the spot fires are gone and
+the remainder is sideways creep into green GR2 (herb 120 %) under the wind's cross component. p 0.1: 0.39-0.51. Not
+passed, so LF1b enters M6 only if the A50 screen shows a greenness lead strong enough to justify a new sandbox rule
+written before a run.
