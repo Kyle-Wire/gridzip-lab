@@ -1,0 +1,3 @@
+ca off_u1b thin 1 {"planted": {"fire": "eaton_2025", "term": "roof_wood", "true_coef_per_sd": 0.8, "pooled_winner": [], "fire_alone_coef_per_sd": 1.5314183212892751, "pass_": false}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+ca off_u1b winner ['roof_wood_unknown', 'window_single_unknown', 'deck_wood_unknown', 'fence_combustible_unknown', 'eaves_unenclosed_unknown'] leads []
+wrote results/a46/search_h.json

@@ -1410,3 +1410,46 @@ FireSim `sandbox/lf_ig.py`, `results_lf_ig.json`, chart `sandbox/a47_lf_ig.png` 
   survive (97 %). Rule 3 FAILS narrowly: continuous GR2 median 167 ha at r_ig = 0 vs 158 ha at 250 m (5.5 % apart vs 5 %).
 - Neither setting goes to the fires under A47. Research note on satellite live fuel moisture (NDVI, NDMI, relative
   greenness, licences): FireSim `docs/research/A47_live_fuel_moisture.md`.
+
+## A46 pass 1b and pass 2: real heights, the readings null, M5 and U1b offsets (6 Dec 2026)
+
+Exploration on saved runs; no fire run, no model change. Tables: FireSim `scripts/a46_tables.py --heights`
+(runs/a46h_tables, runs/a46h_tables_ca). Search: `physics/fire_a46.py --null=readings --thin=auto`, results
+`results/a46/search_h.json`, logs `results/a46h_<lib>_<offset>.log`.
+
+**Heights (share of house rows; median of the real heights).** Pre-fire USGS 3DEP lidar (FireSim
+`scripts/lidar_heights.py`: 90th percentile of first-return surface minus ground per outline, points flown before
+ignition), then FEMA USA Structures NGA heights within 10 m, else the 6 m fill.
+| Fire | Lidar | USA Structures | Fill | Median real height |
+|---|---|---|---|---|
+| Marshall | 96 % | 0 | 4 % | 7.9 m |
+| Palisades | 93 % | 0.3 % | 6.5 % | 7.3 m |
+| Eaton | 97 % | 0.2 % | 2.8 % | 5.6 m |
+| East Troublesome | 87 % | 0 | 13 % | 6.8 m |
+| Tubbs | 89 % | 0 | 11 % | 6.3 m |
+| Camp, Almeda | 0 | 0 | 100 % | (no pre-fire lidar in EPT) |
+Tubbs's first heights were in US survey feet (Sonoma 2013 projects; median 19.4 m); converted and rerun.
+
+**The null now works.** Shuffling the readings within each fire (y and offset kept) saved 0.000 bits per reading in
+all 19 permutations on every search, so "named" is readable again (pass 1's y-permutation null saved 3.9).
+
+**All seven fires, M5 offset (pass 1b).** Checks pass (planted house_embers on Eaton refits at 0.81 per sd; noise twin
+names nothing). Winner rad_dose (−), house_embers, ember_pile_crit (+), shelter (−), lee_cavity; 0.062 bits per reading.
+Named: rad_dose, ember_pile_crit, shelter. **Lead: canopy_ring (+) only**, as in pass 1: lowers held-out bits on 7/7,
+keeps sign on 5/7. house_embers is still not a lead (1/7); shelter's sign is still unstable (2/7) on M5.
+
+**All seven fires, U1b offset (pass 2).** Checks pass (planted refit 0.80). Winner nbr_lit_100, rad_dose, rad_dose_wood,
+ember_pile_crit, canopy_ring; 0.032 bits per reading (U1b already explains part of what M5 missed). Named:
+canopy_ring, ember_pile_crit, rad_dose_wood. **Leads: canopy_ring (+) 7/7 lower, 5/7 sign, bootstrap 1.0;
+gap_regime_far (+) 7/7, 5/7; density_100 (−) 5/7, 5/7; shelter (+) 5/7, 5/7.** With real heights and the U1b offset,
+shelter keeps one sign on 5 of 7 fires; on M5 it did not.
+
+**California, DINS rows (both offsets).** The planted roof_wood check fails again (refit 1.68 and 1.53 per sd: wood
+roofs are too rare on Eaton's DINS rows to carry a planted signal), so under A46 no lead can count, and none is found.
+The winner is again five "Unknown" indicators (0.86 and 0.51 bits per reading, null 0): the outcome leaking through
+missingness, not a material effect.
+
+**Reading.** canopy_ring is the one term that survives every pass (6 m and real heights; M5 and U1b; old and fixed
+null): houses with more canopy 30 to 100 m away were lost more than the model says. Real heights matter only through
+shelter and the gap terms, and only on top of U1b. DINS materials remain unreadable with these rows. Next: A47
+greenness terms (pre-fire NDMI, NDVI anomaly, curing) on the same house tables.
