@@ -1504,3 +1504,56 @@ before any satellite map is built; nothing here reads a real fire's satellite da
   shrub RMSE below 25 % LFMC and beating the NFDRS GSI LFM, the site monthly mean and the simple version on held-out
   sites; grass curing class (< 20, 20 to 80, > 80 %) right on held-out grass sites. Only a passed LF2 feeds fire runs,
   under its own amendment with a keep rule written first.
+
+### A48 (6 Dec 2026, 8:40 AM ET): pre-fire greenness readings against M5's errors, per cell and per house (exploration)
+
+Seen: A47's pre-fire greenness rasters for the seven fires (FireSim `scripts/a47_green.py`, `results/a47_green/`,
+980d2be; Landsat 8/9 OLI Collection 2 Level-2, 16 days before ignition against the same window in the five years
+before). Seen only as maps: the ndmi_anom map is browner than normal around East Troublesome's start and Almeda, and
+greener than normal in the San Gabriel chaparral above Eaton. No reading below has been computed against any outcome
+when this is written. A46 pass 1b/2 (FINDINGS-FIRE, adfa92c) is the house baseline. Nothing here runs a fire or
+changes M5.
+
+Readings (FireSim `scripts/a48_green_tables.py`, from runs/a47_green/<fire>.npz on each fire's own 30 m LANDFIRE grid):
+- Cells: the A45 over/miss tables (same rows: the A45 draw is redone with default_rng(45) and must give back the
+  saved y and fuel group on every row, else the fire stops). Per cell: its own ndmi_anom, ndvi_anom, curing, rg.
+- Houses: the A46 height tables (runs/a46h_tables, all seven fires). A house cell is town (FBFM 91) and carries no
+  greenness, so a house reads the mean over valid cells 30 to 100 m from it (the canopy_ring annulus): ring_ndmi_anom,
+  ring_ndvi_anom, ring_curing, ring_rg.
+- A cell or ring with no valid value (town, water, gap) takes 0 for the anomalies and the fire's median for curing and
+  rg, and a 0/1 column `g_none` marks it (a label, not a switch); g_none enters as its own term.
+
+Terms (GREEN_A48 in `physlib/terms.py`, each b · reading, centred):
+- `ndmi_anom`: NDMI this year minus its 5-year median for the window (canopy water against the place's normal; NDMI per
+  USGS; anomaly form as Costa-Saura 2021's mean-NDMI term).
+- `ndvi_anom`: the same for NDVI.
+- `curing`: CWFIS 1 − (NDVI − 0.2)/(NDVI_peak − 0.2), clipped 0..1, NDVI_peak the 5-year all-month 95th percentile.
+- `rg`: relative greenness (NDVI − min)/(max − min) over the five prior windows (USGS WFPI).
+- Danger line, one global threshold against per-type thresholds, published values only:
+  - `dline_global` = 1[curing ≥ 0.20] on every vegetated cell (CSIRO grassland curing function: no spread below 20 %
+    curing, Cruz et al. 2015 via CSIRO; used as one line for all vegetation);
+  - `dline_type` = 1[curing ≥ 0.20] on grass and grass-shrub cells (FBFM40 GR, GS) only. The chamise line (live fuel
+    moisture ≤ 79 %, Dennison and Moritz 2009) cannot be applied yet: no reading here is live fuel moisture in percent,
+    and no published NDMI-to-LFMC fit transfers to California (A47 research note: Peterson 2008's site fits do not
+    transfer; Costa-Saura 2021 is Valencia). Shrub and timber cells take 0 in dline_type, with that stated beside every
+    result. The per-type comparison becomes complete with LF2.
+  - For houses, both are the share of valid ring cells above the line (ring_dline_global, ring_dline_type).
+- `g_none` as above.
+
+Method and rules, as A45 (cells) and A46 (houses), fixed now:
+- Cells: `physics/fire_a48.py --cells`, A45's search with GREEN_A48 in place of SPREAD_A45, no offset; over and miss
+  sides separately. Planted check on `curing` (over side) and `ndmi_anom` (miss side), 0.8 per sd on the fire with the
+  largest sum p(1−p); noise twin; null = readings shuffled within fire (A46 fix). Lead: both checks pass, lowers
+  held-out bits on ≥ 5 of 7 fires and keeps its sign on ≥ 5 of 7.
+- Houses: `physics/fire_a48.py --houses`, A46's search on M5's offset and on U1b's; planted `ring_ndmi_anom` on the
+  fire with the largest sum p(1−p); same null and lead rule (5 of 7, 5 of 7).
+- Global versus per-type: dline_type is judged better than dline_global only if it is a lead and dline_global is not,
+  or both are leads and dline_type lowers held-out bits on more fires. Otherwise one global line is kept.
+- A lead changes nothing in M5; it feeds LF1's green map only under a later amendment with a keep rule written first.
+
+Predicted (fixed before any reading is computed):
+- Over side: `ndmi_anom` is a lead with b > 0 (cells wetter than normal are over-burned: M5 treats every herb as fully
+  cured); `curing` with b < 0, named but not a lead.
+- Miss side: no greenness term is a lead (missed cells are timber and steep first-day runs, A45).
+- Houses: no greenness term is a lead on either offset (town loss runs house to house, A46).
+- Danger line: dline_type is not better than dline_global (one global line kept).
