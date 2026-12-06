@@ -544,3 +544,31 @@ FLOOD_RT2 = [
          ("d_bf",), lambda c: np.asarray(c["d_bf"], np.float64)),
 ]
 
+
+
+# ============================================================================================================ PROTOCOL-27
+# HeatSim cycle 1 triage (6 Dec 2026). Readings: network-mean street error per city-hour (R1) and the open-site node's
+# error at official stations (R2). Standard forms; constants free. physics/PROTOCOL-27.md.
+def _h1(n, f, m, fn, keys, group=None, physics=True):
+    return Term(n, "heat_c1", f, m, keys, fn, group=group, physics=physics)
+
+
+HEAT_C1 = [
+    _h1("operator", "b · (T_open − T_ERA5) at stations", "the level carries the station stand-in's own error into the streets",
+        lambda c: c["op"], ("op",)),
+    _h1("sun", "b · S", "daytime heating too weak or strong", lambda c: c["S"], ("S",), group="sun"),
+    _h1("sun_lag", "b · dS/dt", "sunlight arrives late or early (ERA5 hour-ending convention)", lambda c: c["dS"], ("dS",)),
+    _h1("sensor_rad", "b · S / √U", "passive-shield radiation error on the street sensors, or real sunlit-street heat", lambda c: c["S"] / np.sqrt(c["U"]),
+        ("S", "U"), group="sun"),
+    _h1("timing", "b · dT_obs/dt", "the model's cycle runs late (b<0 in model−obs) or early: storage or time labels", lambda c: c["dT"], ("dT",)),
+    _h1("evening_storage", "b · [sun down] · e^(−t/3h)", "canyon heat released too slowly or too strongly after sunset", lambda c: c["eve"], ("eve",)),
+    _h1("shallow_bl", "b · [sun down] / h_BL", "the night layer is too shallow or deep for the heat released", lambda c: c["night"] * 100.0 / c["hbl"],
+        ("night", "hbl")),
+    _h1("calm", "b · 1/U", "ventilation too strong or weak", lambda c: 1.0 / c["U"], ("U",)),
+    _h1("clear_night", "b · [sun down] · (1 − cloud)", "clear nights cool more or less than modelled", lambda c: c["night"] * (1 - c["cloud"]),
+        ("night", "cloud")),
+    _h1("qf_shape", "b · (q_f shape − 1)", "anthropogenic heat timing", lambda c: c["qf"], ("qf",)),
+    _h1("diurnal_shape", "a·sin(2πh/24) + b·cos(2πh/24)", "a daily shape with no physics name (control)", lambda c: _harm(c["hl"], 24.0),
+        ("hl",), physics=False),
+]
+DOMAINS["heat_c1"] = HEAT_C1
