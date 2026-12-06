@@ -1,7 +1,6 @@
 # Findings 26: flood cycle 1 triage (post hoc, spent DEV data, leads only)
 
-Run 6 Dec 2026 (`physics/flood_triage_p26.py`, B 200, N 19), after PROTOCOL-26 was committed (bd its commit on this
-branch). Results `results/physics/flood_triage_p26.json`; figure `physics/figures/p26_triage.png`. No RT-2 or RT-3
+Run 6 Dec 2026 (`physics/flood_triage_p26.py`, B 200, N 19), after PROTOCOL-26 was committed. Results `results/physics/flood_triage_p26.json`; figure `physics/figures/p26_triage.png`. No RT-2 or RT-3
 gauge appears in either data set (checked in the script before loading).
 
 ## Part A: E7-E9 gauge pairs (1D connected step) — a null
