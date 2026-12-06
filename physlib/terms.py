@@ -558,3 +558,24 @@ FLOOD_BED = [
          "2015 Supplementary Table 1)", ("division",), lambda c: _onehot(c["division"]), group="offset", physics=False),
 ]
 DOMAINS["flood_bed"] = FLOOD_BED
+
+# Flood cycle 1 (6 Dec 2026, FloodSim benchmarks/cycles/c1; written before any RT-3 level was read): terms for the
+# triage after RT-3, from what cycle 1's sandbox found. r = measured − model (m). Context: area_km2, q2 (m³/s), d_bf
+# (bankfull depth the build used, m), w_bf (m), dx (cell size, m).
+def _bieger_d(A): return 0.30 * np.power(np.asarray(A, np.float64), 0.213)
+
+
+FLOOD_C1 = [
+    Term("bed_law", "flood", "b · D_Bieger(A) · (exp(0.967 + 0.327 ln(Q2/A)) − 1)", "the channel the build carved (or left "
+         "hidden) is smaller than the runoff law from BED-1 says (Protocol 26): the model has too little conveyance and "
+         "reads high, so b < 0", ("area_km2", "q2"),
+         lambda c: _bieger_d(c["area_km2"]) * (np.exp(0.967 + 0.327 * np.log(np.clip(np.asarray(c["q2"], np.float64) /
+                                                np.asarray(c["area_km2"], np.float64), 0.03, 1.5))) - 1.0)),
+    Term("wall_deficit", "flood", "b · d_bf · (0.4 ln(1 + 2 d_bf / w_bf))", "a 2D model has no bank friction (F27); cycle 1's "
+         "sloped-bank perimeter term recovered only 40 % of it (S5 failed), so narrow deep channels still read low: b > 0",
+         ("d_bf", "w_bf"), lambda c: np.asarray(c["d_bf"], np.float64) * 0.4 * np.log1p(2 * np.asarray(c["d_bf"], np.float64) /
+                                                                                       np.maximum(np.asarray(c["w_bf"], np.float64), 0.5))),
+    Term("cells_across", "flood", "b · dx / w_bf", "fewer cells across the channel, larger raster width error (F27)",
+         ("dx", "w_bf"), lambda c: np.asarray(c["dx"], np.float64) / np.maximum(np.asarray(c["w_bf"], np.float64), 0.5)),
+]
+DOMAINS["flood_c1"] = FLOOD_C1

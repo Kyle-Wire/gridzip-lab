@@ -38,3 +38,10 @@ gauged entry), and with the national ×1.90/×2.03 scale where it is not (CANDID
 
 Caveat (as the audit's): BED-1 ratios may be inflated where the measured section included overbank flow; in-bank
 restriction (BED-2) needs USGS channel measurements the cloud cannot reach.
+
+## Terms for after RT-3 (committed before any RT-3 level is read)
+
+`physlib/terms.py` `FLOOD_C1`: `bed_law` (the BED-1 runoff law's extra depth over Bieger, b < 0 expected),
+`wall_deficit` (F27's missing bank friction, still in the model since cycle 1's wall term failed its sandbox, b > 0)
+and `cells_across`. Planted check `physics/flood_c1_planted.py`: 38 synthetic RT-like sites, b = −0.4 planted, 0.25 m
+noise: recovered −0.45, null p 0.05, no false companions.
