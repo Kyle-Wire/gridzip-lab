@@ -545,3 +545,35 @@ CA_A46 = (_feat("roof_wood", "roof_wood", "wood roof, odds +539 %", "Troy et al.
           + _feat("fence_combustible", "fence_comb", "combustible attached fence, +64 %", "Troy 2022")
           + _feat("eaves_unenclosed", "eaves_unenc", "unenclosed eaves; enclosed RR 0.79", "Syphard and Keeley 2019, Fire 2(3):49")
           + _feat("built_2008_on", "built08", "Chapter 7A era; built after 2007 -63 %", "Troy 2022; Knapp 2021"))
+
+
+# PROTOCOL-FIRE A48: pre-fire greenness (FireSim scripts/a47_green.py, Landsat 8/9 OLI C2 L2) per A45 cell and per A46
+# house (mean over valid cells 30 to 100 m away). Missing readings are filled and marked by g_none (its own term).
+def _green(prefix, where):
+    p = prefix
+    return [
+        Term(p + "ndmi_anom", "fire", "b · (NDMI − 5-year median NDMI, same 16-day window)" + where,
+             "canopy water against the place's own normal; b>0 on the over side: wetter-than-normal ground over-burned (M5 "
+             "treats every herb as cured). NDMI per USGS; anomaly form as Costa-Saura 2021's mean-NDMI term",
+             (p + "ndmi_anom",), lambda c, k=p + "ndmi_anom": _c(c[k]), group="g_ndmi"),
+        Term(p + "ndvi_anom", "fire", "b · (NDVI − 5-year median NDVI, same window)" + where,
+             "greenness against the place's own normal", (p + "ndvi_anom",), lambda c, k=p + "ndvi_anom": _c(c[k]), group="g_ndvi"),
+        Term(p + "curing", "fire", "b · clip(1 − (NDVI − 0.2)/(NDVI_peak5y − 0.2), 0, 1)" + where,
+             "herbaceous curing, CWFIS form (Canadian Wildland Fire Information System), peak = 5-year all-month p95 NDVI",
+             (p + "curing",), lambda c, k=p + "curing": _c(c[k]), group="g_cure"),
+        Term(p + "rg", "fire", "b · (NDVI − min)/(max − min) over the five prior windows" + where,
+             "relative greenness (USGS Wildland Fire Potential Index)", (p + "rg",), lambda c, k=p + "rg": _c(c[k]), group="g_rg"),
+        Term(p + "dline_global", "fire", "b · 1[curing ≥ 0.20] on every vegetated cell" + where,
+             "one global danger line: the CSIRO grassland curing function gives no spread below 20 % curing (Cruz et al. 2015)",
+             (p + "dline_global",), lambda c, k=p + "dline_global": _c(c[k]), group="g_line"),
+        Term(p + "dline_type", "fire", "b · 1[curing ≥ 0.20] on FBFM40 GR/GS cells only, 0 on shrub and timber" + where,
+             "the per-type line as far as published values reach: grass 20 % curing (Cruz 2015); the chamise line (LFM ≤ 79 %, "
+             "Dennison and Moritz 2009) waits for a live-fuel-moisture reading (LF2)", (p + "dline_type",),
+             lambda c, k=p + "dline_type": _c(c[k]), group="g_line"),
+        Term("g_none", "fire", "b · 1[no valid greenness reading]" + where,
+             "town, water, snow, cloud gap or never green: the label of a filled reading", ("g_none",), lambda c: _c(c["g_none"]), group="g_none"),
+    ]
+
+
+GREEN_A48_CELL = _green("", " (the cell's own 30 m reading)")
+GREEN_A48_HOUSE = _green("ring_", " (mean over valid cells 30 to 100 m from the house)")
