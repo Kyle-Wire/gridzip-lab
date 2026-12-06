@@ -1774,3 +1774,14 @@ Wall). Only names, dates, states and counts. No TEST or SEALED building point, p
   reported. Nuns runs its own ignition, box and weather by A37/A38; a Tubbs ignition is not added. The shared weather
   event, on which M5 and M6 were tuned through Tubbs, is disclosed beside Nuns's result and Nuns is also reported
   left out of K1 and K2 (a second reading, not the rule).
+
+### A52c (6 Dec 2026, 10:35 AM ET): F5 and F6 after A48 and A50, before any F5 code
+
+Seen: FINDINGS-FIRE A48 and A50 (FireSim thread's summary). Two leads: curing below 20 % on the over side (one global
+line as good as per type: F2 stands as designed) and canopy cover within 15 m of a house (held out 7/7, sign 5/7, on
+both offsets). Nulls: gusts, HRRR vs stations, aspect, road distance, building type and size, MTBS/USFS history.
+- **F5 = CC15**, a separate fix from CR1 (CR-S1's rule was already fixed and running; CR1 stays 30-100 m). Form and
+  sandbox CC-S1 in FireSim `sandbox/CASES.md` (fixed before code). It joins the rehearsal and ablations like F1-F4.
+- **F6 is empty** this cycle. The two missing-data flags (no greenness on town cells, no USA Structures match) become
+  report labels, not model inputs.
+- Cycle 1 therefore carries F1-F5 and D1; nothing else in section 3, 4 or 6 changes.
