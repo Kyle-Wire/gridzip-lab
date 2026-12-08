@@ -621,3 +621,15 @@ REF_A52 = [
     _t("ln_hours", "b · ln(hours since ignition)",
        "growth-rate error: b > 0 = the model starts too small and ends too big (A36's named, untested lead)"),
 ]
+
+
+# PROTOCOL-FIRE A54 read 3b: yard trees from USFS Tree Canopy Cover (Science, the year before each fire) on town
+# (FBFM 91) cells around each house (FireSim scripts/a54_tcc.py). TCC_A54_HOUSE alone; TCC_CC_A54_HOUSE adds A50's cc15
+# (LANDFIRE canopy cover within 15 m) beside it.
+TCC_A54_HOUSE = [
+    _t("tcc15", "b · mean TCC (fraction) over town cells 0-15 m from the footprint edge", "yard trees touching the house"),
+    _t("tcc30", "b · mean TCC over town cells 15-30 m from the footprint edge", "yard trees in the next ring"),
+    _t("tcc100", "b · mean TCC over town cells 30-100 m from the house", "neighbourhood trees (canopy_ring's annulus, town cells)"),
+    _t("tcc_none", "b · 1[a ring with no town cell or no TCC value]", "label of a missing TCC reading"),
+]
+TCC_CC_A54_HOUSE = TCC_A54_HOUSE + [_t("cc15", "b · mean LANDFIRE canopy cover within 15 m of the footprint edge", "A50's canopy reading, beside TCC")]

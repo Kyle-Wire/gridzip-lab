@@ -1676,3 +1676,26 @@ run's hours; blind fires: 72 h), y = ln(M5 8-seed median area / mapped area), x 
 
 **Predictions (A54, before the reads).** Read 2 a lead with c < 0 in every fold: the sign held, the lead did not
 (RG-CAL1). Read 4 a lead with a positive slope: the sign held pooled, the lead did not.
+
+## A54 read 3b: yard trees from USFS Tree Canopy Cover (8 Dec 2026)
+
+Read on the owner's yes (8 Dec, 12:08Z). Source: USFS Percent Tree Canopy, Science version, CONUS v2025-6, the year
+before each fire (2016, 2017, 2019, 2020, 2024), window-read from the published zips to each fire box (17 MB of clips
+kept, `data/<fire>/tcc/`; nothing else stored). Readings: FireSim `scripts/a54_tcc.py` (fd70517) on the A50 house
+tables: mean TCC over FBFM 91 (town) cells 0-15 m (tcc15) and 15-30 m (tcc30) from the footprint edge and 30-100 m
+from the house (tcc100); a ring with no town cell takes the fire's median and tcc_none = 1 (share 2 % Eaton to 76 %
+East Troublesome, 47 % Camp). Search: `physics/fire_a54.py`, A46's on the M5 offset, all seven fires, planted tcc15 on
+Eaton, readings null; `results/a54/houses_tcc.json`, `houses_tcc_cc.json`.
+
+**TCC alone.** Checks pass (planted refit 0.80; noise twin names nothing; null saves 0.000). Winner tcc100 (+),
+tcc_none (−); 0.011 bits per reading. **No lead.** tcc15: lowers held-out bits on 3 of 7, sign on 4 of 7 (+ on
+Marshall, Tubbs, Camp, Eaton; − on Almeda, Palisades, East Troublesome). tcc30 4/7, 4/7; tcc100 3/7, 5/7.
+
+**TCC with cc15.** Checks pass. Winner tcc15 (−), tcc100 (+), tcc_none (−), cc15 (+); 0.020 bits per reading.
+**Lead: cc15 only (7/7 lower, 5/7 sign, bootstrap 1.0), as in A50.** TCC on town cells does not absorb it; the two
+correlate weakly (r 0.20 to 0.33 per fire).
+
+**Reading.** The canopy signal near lost houses is LANDFIRE canopy on any cell within 15 m (mostly wildland and
+treed cells at the town edge), not tree cover on town cells. A52's CC-S1 note guessed that the cc15 lead was yard trees
+LANDFIRE maps as town; TCC says it is not. Predictions (A54): read 3b a lead with b > 0 that absorbs most of cc15:
+wrong on both. Cycle 2 keeps cc15 as the house canopy reading; a yard-tree fuel map is not supported by this read.

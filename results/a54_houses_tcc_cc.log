@@ -1,0 +1,5 @@
+/home/kylew/firesim_ws/gzfire-bern/physlib/bernoulli.py:25: RuntimeWarning: overflow encountered in exp
+  def _lg(z): return 1.0 / (1.0 + np.exp(-z))
+all off_m5 thin 1 {"planted": {"fire": "eaton_2025", "term": "tcc15", "true_coef_per_sd": 0.8, "pooled_winner": ["tcc15", "tcc_none"], "fire_alone_coef_per_sd": 0.8026184216440547, "pass_": true}, "noise_twin": {"pooled_winner": [], "pass_": true}}
+all off_m5 winner ['tcc15', 'tcc100', 'tcc_none', 'cc15'] leads ['cc15']
+wrote results/a54/houses_tcc_cc.json
