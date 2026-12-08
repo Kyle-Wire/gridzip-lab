@@ -579,3 +579,24 @@ FLOOD_C1 = [
          ("dx", "w_bf"), lambda c: np.asarray(c["dx"], np.float64) / np.maximum(np.asarray(c["w_bf"], np.float64), 0.5)),
 ]
 DOMAINS["flood_c1"] = FLOOD_C1
+
+# Riverbed data brief (7 Dec 2026, project files flood-riverbed/RIVERBED-DATA-OPTIONS.md; written before any case ran).
+# For the cycle 2 triage on the 23 DEV sites of FloodSim PR 44. r = measured − model (m). Context: a_meas (in-bank channel
+# area from USGS channel-measurements at the gauge, m²), a_model (area under the build's lidar water plus carve at the same
+# flow, m²), sand (1 where the gauge's channel_material is sand, else 0), q (scored flow, m³/s), q2 (m³/s),
+# big_flood_since_lidar (1 if a flow above Q10 passed between the lidar flight and the event, else 0).
+FLOOD_RIVERBED = [
+    Term("area_deficit", "flood", "b · ln(A_measured / A_model)", "the build's channel holds less area than USGS measured at "
+         "the gauge, so the model reads high: b < 0", ("a_meas", "a_model"),
+         lambda c: np.log(np.maximum(np.asarray(c["a_meas"], np.float64), 1e-3) /
+                          np.maximum(np.asarray(c["a_model"], np.float64), 1e-3))),
+    Term("sand_bed", "flood", "b · [sand] · ln(Q / Q2)", "on sand beds, ripples and dunes wash out as flow rises, so roughness "
+         "falls with flow (USGS Kootenai: ~1 m of stage from bedform change); a fixed n reads high at big flows: b < 0",
+         ("sand", "q", "q2"),
+         lambda c: np.asarray(c["sand"], np.float64) * np.log(np.maximum(np.asarray(c["q"], np.float64), 1e-6) /
+                                                               np.maximum(np.asarray(c["q2"], np.float64), 1e-6))),
+    Term("lidar_age", "flood", "b · [flood > Q10 between lidar and event]", "the channel was scoured or filled after the "
+         "lidar was flown (USGS rating shifts), so the lidar bed is stale", ("big_flood_since_lidar",),
+         lambda c: np.asarray(c["big_flood_since_lidar"], np.float64), group="offset", physics=False),
+]
+DOMAINS["flood_riverbed"] = FLOOD_RIVERBED
