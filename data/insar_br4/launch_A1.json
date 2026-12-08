@@ -1,0 +1,25 @@
+{
+ "amendment": "BR4 A1",
+ "written_utc": "2026-12-08T17:04:33Z",
+ "insar_pipeline_commit": "5b73bbf90f593ede8ee872b861df915a48fbc5f6",
+ "package": "/home/kylew/c1_pkg/insar_pipeline",
+ "paths": {
+  "config_old": "/home/kylew/insar_projects/configs/exp_br4_seattle_asc137_a.yaml",
+  "config_A1": "/home/kylew/insar_projects/configs/exp_br4_seattle_asc137_a_A1.yaml",
+  "protocol_BR4": "/home/kylew/c1_pkg/insar_pipeline/review_2026-12-02/protocol_BR4.yaml"
+ },
+ "sha256": {
+  "config_old": "ced92106865eb89a00f5eac953e0742aee6ba310d89764a3578685b4094bbbef",
+  "config_A1": "6d66d9229f2d1fd950d5513c0ee25ab4e88784a7df6194d274089a309396c12e",
+  "protocol_BR4": "51f3fe7374c47d2751d68a360329c94c6ff1b6e88c6921efc346654cb8a1028f"
+ },
+ "config_diff": "--- /home/kylew/insar_projects/configs/exp_br4_seattle_asc137_a.yaml\t2026-12-02 12:38:57.462543436 -0500\n+++ /home/kylew/insar_projects/configs/exp_br4_seattle_asc137_a_A1.yaml\t2026-12-08 12:03:15.228864746 -0500\n@@ -88,7 +88,9 @@\n esd_coherence_threshold: 0.7\n skip_existing: true\n mintpy_closure_correction: false\n-mintpy_num_workers: 16\n+mintpy_num_workers: 0\n+mintpy_max_memory_gb: 6\n+uncertainty_datum_term: true\n miaplpy_env: miaplpy\n miaplpy_gpu: \"off\"                    # CPU only (PROTOCOL-13 A8 brief): never holds the GPU\n miaplpy_ministack_size: 10\n",
+ "log": "/mnt/c/Users/kylew/sparc-live/logs/Ground--br4-seattle-A1.log",
+ "go": "Kyle, typed 6 Dec 2026 11:18 AM ET: go for it!",
+ "launch_superseded": "~/br4_seattle_A1/ensure.sh -> chain.sh: nice -n 19 ionice -c3 python -m insar_pipeline.scripts.run_pipeline <A1 config> --start mintpy --no-notify (pipeline.launch -> run_from, kind mintpy), purpose experiment",
+ "launch": "8 Dec 2026 17:2xZ change of plan (Kyle): Kyle starts it himself from the insar app on the 5b73bbf code: bash ~/br4_seattle_A1/insar_app_c1.sh (port 8777, nice 19 / ionice idle), project exp_br4_seattle_asc137_a_A1, run kind mintpy (MintPy onward). ~/br4_seattle_A1/ensure.sh and chain.sh were never started. Config not copied: same path and sha256.",
+ "app_launcher": "/home/kylew/br4_seattle_A1/insar_app_c1.sh",
+ "app_code_label": "insar_pipeline 2026.10.16 (code 186060f2b335)",
+ "main_app_switch": "2026-12-08T19:19:38Z: main app moved to main 34ca16a67029d7f962f709ab53c7d8441ac5b6d1 (contains 5b73bbf; no file differs from 5b73bbf); a run started from either icon uses code containing A1. Usual icon (~/insar_pipeline, main) shows code 186060f2b335; cycle 1 icon (~/c1_pkg/insar_pipeline, 5b73bbf) shows code 186060f2b335. Undo: git -C ~/insar_pipeline checkout phase1-assets-monitor (68ba324).",
+ "started": "2026-12-08T19:19:40Z by Kyle from the cycle 1 app (port 8777): kind mintpy, pid 6442, config exp_br4_seattle_asc137_a_A1.yaml, code 186060f2b335, nice 19, log ~/insar_projects/exp_br4_seattle_asc137/logs/mintpy_20261208_141940.log"
+}

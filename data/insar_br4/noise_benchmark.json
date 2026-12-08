@@ -1,0 +1,240 @@
+{
+ "what": "Residual-noise benchmark (OPERA VA2-style): rate differences between pairs of cells of ordinary ground, by distance",
+ "report_only": true,
+ "not_an_evidence_entry": "changes no tier and no release; see validate/noise_benchmark.py, WHAT IT IS NOT",
+ "rule": "In each distance bin, the 68th percentile of |rate_a - rate_b| over pairs of delivered cells on ground not mapped as moving is at or under 5 mm/yr LOS. A bin with fewer than 1000 pairs is not testable. The record meets the requirement when every testable bin does. Report only.",
+ "requirement_mm_yr": 5.0,
+ "requirement_source": "OPERA DISP-S1: 5 mm/yr or better over 0.1 km < L < 50 km (OPERA-Cal-Val/calval-DISP README, read 16 Nov 2026); 68% of residuals under it (arXiv:2511.12051, sec. V)",
+ "share": 0.68,
+ "seed": 20261130,
+ "pairs_per_bin": 50000,
+ "min_pairs": 1000,
+ "project": "exp_br4_seattle_asc137",
+ "backend": "miaplpy",
+ "rate_file": "/home/kylew/insar_projects/exp_br4_seattle_asc137/mintpy/geo/geo_velocity.h5",
+ "temporal_coherence_file": "/home/kylew/insar_projects/exp_br4_seattle_asc137/mintpy/geo/geo_temporalCoherence.h5",
+ "grid": [
+  4300,
+  5594
+ ],
+ "cell_m": [
+  15.03,
+  12.53
+ ],
+ "box_km": [
+  64.6,
+  70.1
+ ],
+ "ground_used": [
+  "1 --exclude file(s), no buffer",
+  "cells with temporal coherence >= 0.7 (the protocol's floor; the product delivers from 0.4). OPERA VA2 uses average interferometric coherence; this run has temporal coherence only, which stands in for it"
+ ],
+ "cells_excluded_as_moving": 2630428,
+ "delivered": {
+  "temporal_coherence_floor": 0.7,
+  "cells": 2966374,
+  "bins": [
+   {
+    "from_km": 0.1,
+    "to_km": 0.2,
+    "pairs": 50000,
+    "median_distance_km": 0.139,
+    "residual_p68_mm_yr": 1.579,
+    "residual_median_mm_yr": 1.031,
+    "residual_rms_mm_yr": 2.63,
+    "share_within_requirement": 0.9627,
+    "reading": "meets"
+   },
+   {
+    "from_km": 0.2,
+    "to_km": 0.5,
+    "pairs": 50000,
+    "median_distance_km": 0.31,
+    "residual_p68_mm_yr": 1.625,
+    "residual_median_mm_yr": 1.056,
+    "residual_rms_mm_yr": 5.126,
+    "share_within_requirement": 0.9618,
+    "reading": "meets"
+   },
+   {
+    "from_km": 0.5,
+    "to_km": 1.0,
+    "pairs": 50000,
+    "median_distance_km": 0.699,
+    "residual_p68_mm_yr": 1.664,
+    "residual_median_mm_yr": 1.08,
+    "residual_rms_mm_yr": 5.509,
+    "share_within_requirement": 0.9612,
+    "reading": "meets"
+   },
+   {
+    "from_km": 1.0,
+    "to_km": 2.0,
+    "pairs": 50000,
+    "median_distance_km": 1.397,
+    "residual_p68_mm_yr": 1.701,
+    "residual_median_mm_yr": 1.116,
+    "residual_rms_mm_yr": 5.883,
+    "share_within_requirement": 0.9585,
+    "reading": "meets"
+   },
+   {
+    "from_km": 2.0,
+    "to_km": 5.0,
+    "pairs": 50000,
+    "median_distance_km": 3.062,
+    "residual_p68_mm_yr": 1.781,
+    "residual_median_mm_yr": 1.163,
+    "residual_rms_mm_yr": 8.875,
+    "share_within_requirement": 0.9533,
+    "reading": "meets"
+   },
+   {
+    "from_km": 5.0,
+    "to_km": 10.0,
+    "pairs": 47513,
+    "median_distance_km": 6.895,
+    "residual_p68_mm_yr": 1.899,
+    "residual_median_mm_yr": 1.24,
+    "residual_rms_mm_yr": 6.994,
+    "share_within_requirement": 0.9462,
+    "reading": "meets"
+   },
+   {
+    "from_km": 10.0,
+    "to_km": 20.0,
+    "pairs": 31275,
+    "median_distance_km": 13.523,
+    "residual_p68_mm_yr": 2.153,
+    "residual_median_mm_yr": 1.411,
+    "residual_rms_mm_yr": 7.219,
+    "share_within_requirement": 0.9195,
+    "reading": "meets"
+   },
+   {
+    "from_km": 20.0,
+    "to_km": 50.0,
+    "pairs": 12132,
+    "median_distance_km": 26.858,
+    "residual_p68_mm_yr": 3.534,
+    "residual_median_mm_yr": 2.181,
+    "residual_rms_mm_yr": 13.396,
+    "share_within_requirement": 0.7976,
+    "reading": "meets"
+   }
+  ],
+  "overall": "meets",
+  "tested_km": [
+   0.1,
+   50.0
+  ],
+  "not_testable_bins": []
+ },
+ "at_opera_coherence": {
+  "temporal_coherence_floor": 0.7,
+  "note": "OPERA's 0.7 is average interferometric coherence, ours temporal coherence: a sensitivity row, not the same mask",
+  "cells": 2966374,
+  "bins": [
+   {
+    "from_km": 0.1,
+    "to_km": 0.2,
+    "pairs": 50000,
+    "median_distance_km": 0.139,
+    "residual_p68_mm_yr": 1.579,
+    "residual_median_mm_yr": 1.031,
+    "residual_rms_mm_yr": 2.63,
+    "share_within_requirement": 0.9627,
+    "reading": "meets"
+   },
+   {
+    "from_km": 0.2,
+    "to_km": 0.5,
+    "pairs": 50000,
+    "median_distance_km": 0.31,
+    "residual_p68_mm_yr": 1.625,
+    "residual_median_mm_yr": 1.056,
+    "residual_rms_mm_yr": 5.126,
+    "share_within_requirement": 0.9618,
+    "reading": "meets"
+   },
+   {
+    "from_km": 0.5,
+    "to_km": 1.0,
+    "pairs": 50000,
+    "median_distance_km": 0.699,
+    "residual_p68_mm_yr": 1.664,
+    "residual_median_mm_yr": 1.08,
+    "residual_rms_mm_yr": 5.509,
+    "share_within_requirement": 0.9612,
+    "reading": "meets"
+   },
+   {
+    "from_km": 1.0,
+    "to_km": 2.0,
+    "pairs": 50000,
+    "median_distance_km": 1.397,
+    "residual_p68_mm_yr": 1.701,
+    "residual_median_mm_yr": 1.116,
+    "residual_rms_mm_yr": 5.883,
+    "share_within_requirement": 0.9585,
+    "reading": "meets"
+   },
+   {
+    "from_km": 2.0,
+    "to_km": 5.0,
+    "pairs": 50000,
+    "median_distance_km": 3.062,
+    "residual_p68_mm_yr": 1.781,
+    "residual_median_mm_yr": 1.163,
+    "residual_rms_mm_yr": 8.875,
+    "share_within_requirement": 0.9533,
+    "reading": "meets"
+   },
+   {
+    "from_km": 5.0,
+    "to_km": 10.0,
+    "pairs": 47513,
+    "median_distance_km": 6.895,
+    "residual_p68_mm_yr": 1.899,
+    "residual_median_mm_yr": 1.24,
+    "residual_rms_mm_yr": 6.994,
+    "share_within_requirement": 0.9462,
+    "reading": "meets"
+   },
+   {
+    "from_km": 10.0,
+    "to_km": 20.0,
+    "pairs": 31275,
+    "median_distance_km": 13.523,
+    "residual_p68_mm_yr": 2.153,
+    "residual_median_mm_yr": 1.411,
+    "residual_rms_mm_yr": 7.219,
+    "share_within_requirement": 0.9195,
+    "reading": "meets"
+   },
+   {
+    "from_km": 20.0,
+    "to_km": 50.0,
+    "pairs": 12132,
+    "median_distance_km": 26.858,
+    "residual_p68_mm_yr": 3.534,
+    "residual_median_mm_yr": 2.181,
+    "residual_rms_mm_yr": 13.396,
+    "share_within_requirement": 0.7976,
+    "reading": "meets"
+   }
+  ],
+  "overall": "meets",
+  "tested_km": [
+   0.1,
+   50.0
+  ],
+  "not_testable_bins": []
+ },
+ "overall": "meets",
+ "made": "2026-12-08T20:19:13Z",
+ "code": {
+  "version": "2026.10.16",
+  "hash": "186060f2b335"
+ }
+}
