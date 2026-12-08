@@ -96,7 +96,7 @@ def checks(F, side):
 
 
 def run_side(d, side, st, save):
-    F = [load(d, fz, side) for fz in ORDER]; names = [f["name"] for f in F]; S = st.setdefault(side, {})
+    F = [load(d, fz, side) for fz in FIRES]; names = [f["name"] for f in F]; S = st.setdefault(side, {})
     S["tables"] = {f["name"]: dict(n=int(len(f["y"])), y_mean=float(f["y"].mean()), meta=f["meta"]) for f in F}
     if "checks" not in S:
         S["checks"] = checks(F, side); save(); print(side, "checks", json.dumps(S["checks"]), flush=True)
@@ -138,12 +138,18 @@ def run_side(d, side, st, save):
     save(); print(side, "winner", w["terms"], {k: round(v, 3) for k, v in w["coef"].items()}, "leads", [t for t, v in terms.items() if v["lead"]], flush=True)
 
 
+FIRES = ORDER
+
+
 def main():
+    global FIRES
+    if "--fires" in sys.argv:   # A52 rehearsal: the three rehearsal fires only (the 5-of-7 lead rule cannot be met; "named" is what is read)
+        FIRES = sys.argv[sys.argv.index("--fires") + 1].split(",")
     d = sys.argv[1]; outp = Path(sys.argv[sys.argv.index("--out") + 1])
     sides = [sys.argv[i + 1] for i, a in enumerate(sys.argv) if a == "--side"] or ["over", "miss"]
     st = json.loads(outp.read_text()) if outp.exists() else {}; t0 = time.time()
     st.update(protocol="PROTOCOL-FIRE A45 step 1 (exploration): cell-level Bernoulli compressor on over-burned and missed cells, no model change",
-              lead_rule=dict(lowers_heldout_at_least=5, keeps_sign_at_least=5, fires=7, needs_checks_pass=True),
+              lead_rule=dict(lowers_heldout_at_least=5, keeps_sign_at_least=5, fires=7, needs_checks_pass=True), fires=FIRES,
               library_all=[dict(name=t.name, formula=t.formula, meaning=t.meaning, group=t.group) for t in T.SPREAD_A45])
     save = lambda: (outp.parent.mkdir(parents=True, exist_ok=True), outp.write_text(json.dumps(st, indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))))
     for side in sides:

@@ -1562,3 +1562,75 @@ nonres and ln_area not leads: right.
 offsets, joining canopy_ring as the steadiest house signal in A46 to A50. Step 2 candidate switches so far: the curing
 line on herb (A48) and canopy near the house (cc15 with canopy_ring, as one ember/flame-contact term from a published
 form, sandbox first). occ_none goes into reports as a label only.
+
+## A52 rehearsal: M6 against M5 on three DEV fires, stop rule holds (7 Dec 2026)
+
+Fire cycle 1, stage 3, scored exactly as PROTOCOL-FIRE A52 sections 3 and 5 and A52d say. Exploration on DEV fires
+(Marshall, East Troublesome, Almeda); no new fire run. Runs: FireSim `results/a52_rehearsal/run.sh` (60 of 60 seed runs
+with result.json, no failed tries; M6 = M5 + F1 TG1 + F2 curing + F3 CR1, 8 seeds; each fix off at seeds 0-3). F5 (CC15)
+is not in M6 because CC-S1 failed (FireSim 3f45c59); F6 is empty (A52c). Scorer FireSim `scripts/a52_score.py`, table and
+chart `scripts/a52_report.py`; outputs `results/a52_rehearsal/score.json`, `TABLE.md`, `a52_rehearsal.png`.
+Self-check: the scorer reproduces A41's stored M5 numbers exactly on all three fires (n, destroyed, house bits, own-rate
+bits, AUC, expected lost). R-QA: every in-window outline of the three fires is usable (2, 3 and 2 outlines).
+
+**Verdict: STOP. No TEST look (A42 look 1 is not spent).** All three stop tests hold:
+
+| stop test | M5 | M6 (8 seeds) | threshold | holds |
+|---|---|---|---|---|
+| pooled house bits per building, population B (34,818 buildings) | 0.5927 | 0.6327 | M6 > M5 | yes |
+| median over fires of mean usable-outline Jaccard | 0.376 | 0.231 | falls > 0.01 | yes |
+| mean abs ln area ratio, Marshall | 0.183 | 0.353 | grows > 0.223 | no (+0.170) |
+| mean abs ln area ratio, East Troublesome | 0.819 | 1.382 | grows > 0.223 | yes (+0.563) |
+| mean abs ln area ratio, Almeda | 0.615 | 0.872 | grows > 0.223 | yes (+0.257) |
+
+Per fire, house bits (M5 S1 / M6 with the A52d rule S2), Jaccard and area ratio (model/observed):
+- Marshall: houses 0.280 / 0.466 (own rate 0.417), AUC 0.879 / 0.457; Jaccard 0.460 / 0.439; area 0.83 / 0.70.
+- East Troublesome: houses 0.808 / 0.564 (own rate 0.498), expected lost 73 / 246 of 618; Jaccard 0.376 / 0.231;
+  area 0.44 / 0.25.
+- Almeda: houses 0.808 / 0.817 (own rate 0.635); Jaccard 0.022 / 0.020; area 1.85 / 0.56.
+
+**Drop rule (removal vs M6 seeds 0-3, S2 rule reading; F4 vs M6 8 seeds):**
+| fix | house bits better when removed | median Jaccard better when removed | verdict |
+|---|---|---|---|
+| F1 TG1 | −0.0295 | 0.0000 | keep |
+| F2 curing | −0.0121 | **+0.151** | **drop** |
+| F3 CR1 | −0.0247 | +0.0001 | keep |
+| F4 S2 (S1 in its place) | **+0.0060** | 0 | **drop** |
+
+**What drives the stop.**
+- Spread: F2 curing alone. With curing off, East Troublesome goes back to Jaccard 0.382 and area 0.45 (M5 0.376, 0.44)
+  and Marshall to 0.145 abs ln area (better than M5). Curing shrinks East Troublesome (timber, already under) to a
+  quarter of the map and turns Almeda's overshoot (1.85) into an undershoot (0.56). A48's over-side curing lead did
+  not carry over into whole-fire spread on these three fires.
+- Houses: the rule-reading S2. Leave-one-fire-out on two fires gives unstable fits: scoring Marshall it is fitted on
+  East Troublesome + Almeda and comes out (a −2.11, b 0.001, c +0.93): no weight on the lit share and loss rising
+  away from wildland (Almeda's town pattern), so Marshall's AUC falls from 0.879 to 0.457 and its expected loss doubles
+  (2,231 vs 1,196 recorded). With S1 in its place M6 is still worse than M5 (0.627 vs 0.593), because S1's share was fitted
+  on M5's lit shares, and M6 lights fewer of Marshall's lost houses (expected 910 of 1,196).
+- Nulls and failures stated plainly: no fix improved median Jaccard; no M6 variant beats M5 on pooled house bits under
+  the rule reading; Almeda's Jaccard stays near 0.02 in every variant (its all-or-nothing ignition, out of cycle 1).
+
+**A52d second reading (reported, decides nothing).** S2 fitted on M5 lit shares of the other DEV fires with a damage
+record (up to six) and applied to M6: pooled 0.5404, below M5's 0.5927, and below the rule reading on all three fires
+(Marshall 0.382, East Troublesome 0.511, Almeda 0.702). The fit is stable across held-out fires (b 0.16 to 0.20, c −0.81
+to −1.20: loss falls with distance from wildland). By A52d the frozen S2 would therefore be the second reading's pooled
+seven-fire fit (a −0.877, b 0.190, c −0.892); moot while the stop rule holds. Under this reading every M6 variant scores
+0.540 to 0.545 pooled, so the house side of the stop comes from the rule reading's two-fire fits, not from TG1 or CR1.
+
+**Reading sensitivity of the keeps (reported, the rule stands as written).** Under S1 instead of the rule S2, removing CR1
+improves pooled house bits by 0.008 (it would be dropped) and removing TG1 worsens them by 0.006 (kept). TG1 is kept
+under both readings; CR1's keep depends on the S2 reading.
+
+**Compressor on M6's errors (A45 cell search, three fires only; `physics/fire/a52_a45_m{5,6}_3fires.json`, tables
+FireSim `runs/a52_cells_m6` built by `scripts/a52_compressor_tables.py`).** `fire_a45.py` takes `--fires` for this; with
+three fires the 5-of-7 lead rule cannot be met, so only "named" terms are read. Over side: the planted check fails on both
+M5 and M6 at three fires, so nothing there counts. Miss side (checks pass): M5 names fuel_grass, fuel_timber, rh_window,
+ign_distance; M6 names the same plus fuel_shrub. **The miss list did not shrink**: missed area at the A45 outline (seed
+mean P ≥ 0.5) Marshall 9.3 → 10.3 km², East Troublesome 422 → 574 km², Almeda unchanged (23.1, every mapped cell
+missed); over-burned area fell (Marshall 4.0 → 2.6, East Troublesome 50.8 → 18.5 km²). M6 trades over-burn for more
+miss. House tables with M6 offsets are written (`runs/a52_houses`, off_m5 self-check 1.0 on all three fires); the A46
+house search on them was not rerun here.
+
+**Next (for the cycle-1 owner, not decided here).** By A52 section 3 the TEST look does not happen with this M6. The
+ablation rule drops F2 and F4 (rule reading); a candidate of M5 + TG1 + CR1 with S1 or with the A52d second-reading S2
+has not been run as a whole and is not scored here.
