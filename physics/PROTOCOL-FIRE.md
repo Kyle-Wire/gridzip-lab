@@ -1939,3 +1939,4 @@ Cycle 3 triage list (DEV only; exploration reads first, nothing on TEST):
 4. cc15 mechanism (from A55 addendum): defensible space or suppression access.
 5. Curing (F2b) only if the FEMS check lands.
 Keep rule K1/K2 for the eventual A42 look is unchanged.
+- Note (8 Dec, 12:40 PM ET): Kyle moved fire to the rule-10 fast loop (FireSim docs/FAST-LOOP.md, 1cf8d20). The A56 list above is worked as fast-loop fixes, each with a log line there instead of its own amendment. RG-SEED1 applies to every fast-loop comparison. The A42 look and keep rule K1/K2 are unchanged.
