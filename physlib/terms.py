@@ -579,3 +579,24 @@ FLOOD_C1 = [
          ("dx", "w_bf"), lambda c: np.asarray(c["dx"], np.float64) / np.maximum(np.asarray(c["w_bf"], np.float64), 0.5)),
 ]
 DOMAINS["flood_c1"] = FLOOD_C1
+
+# Cycle 2 flood triage, lead B1 (FloodSim benchmarks/cycles/c2/BRIDGE-LEAD.md, 8 Dec 2026): a road bridge at the gauge.
+# B1 step 1 passed its line as written (partial rho 0.43, area-matched gap 0.53 m), but through the bridge's presence,
+# not the modelled water-surface step (rho -0.03 within bridge sites; 0.13 with the reach's normal fall removed), and
+# the lidar shows no fill under the decks (fill_h ~ 0). Open mechanism; these terms let later triage test them.
+FLOOD_C2 = [
+    Term("bridge_at_gauge", "flood", "b · 1[road bridge 0-100 m above the gauge]", "rivers whose gauge sits just below a "
+         "bridge read high (B1: 9 DEV sites, median 1.07 vs 0.52 m); b > 0 if the cause is local to bridges", ("bridge",),
+         lambda c: np.asarray(c["bridge"], np.float64)),
+    Term("bridge_ws_step", "flood", "b · (Δh_bridge − S·L)", "the modelled water-surface drop across the bridge beyond the "
+         "reach's normal fall: backwater the model makes at the deck (H1); B1 found rho 0.13", ("ws_step", "slope", "step_len"),
+         lambda c: np.asarray(c["ws_step"], np.float64) - np.asarray(c["slope"], np.float64) * np.asarray(c["step_len"], np.float64)),
+    Term("bridge_fill", "flood", "b · h_fill", "lidar ground under the deck above the bed beside it (H1, a fill or deck "
+         "left in the DEM); B1 found ~0 at every site", ("fill_h",), lambda c: np.asarray(c["fill_h"], np.float64)),
+    Term("scour_below_bridge", "flood", "b · 1[bridge] · exp(−x_g / W)", "a scour hole or constricted section just "
+         "below a bridge that the lidar cannot see (water returns): the model bed at a gauge a few widths below the deck "
+         "is too high, so it reads high; decays with the gauge's distance x_g in bankfull widths W (untested, H5)",
+         ("bridge", "x_gauge", "w_bf"),
+         lambda c: np.asarray(c["bridge"], np.float64) * np.exp(-np.asarray(c["x_gauge"], np.float64) / np.maximum(np.asarray(c["w_bf"], np.float64), 1.0))),
+]
+DOMAINS["flood_c2"] = FLOOD_C2
