@@ -31,3 +31,9 @@ As first fixed (version_1): same grades. Report only: coherence floor 0.5 passes
 4. Compressor (rule 8): add Seattle's 11 stations to the PROTOCOL-26 pool and rerun `physics/ground_triage26.py` with a stated-sigma term in phase 0.
 
 Ops note: the 4 Dec stop was the flood guard's 16 h pause orphaning dask workers, not memory. Resumed without a dask cluster, the inversion took 25 min.
+
+## Erratum (8 Dec 2026, cycle 2 phase 0, FINDINGS-28)
+
+The first chart and the ELSR lines above used the station table's 100 m geo-velocity rates. Fitted to the harness's own
+per-date station readings (what the rows grade), ELSR is +0.9 mm/yr from the east piece, not +7.4, and is not an outlier.
+The Kitsap misses are P426 (-11.4) and KTBW (-6.1). The chart was redrawn from the harness readings.
