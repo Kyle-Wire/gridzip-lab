@@ -1921,7 +1921,7 @@ Cycle-2 candidate, frozen here: **M6c = M5 + TG1 + CR1 + F4b** (s refit on all s
 Rehearsal: Marshall, Almeda, East Troublesome; M6c at 8 seeds; TG1 off and CR1 off at 4 seeds each; F4b on/off at scoring only.
 Scored under the A52 stop and drop rules plus RG-ET1, RG-ALM1 and RG-CAL1, against M5 with S1. Keep rule K1/K2 unchanged. The rehearsal needs Kyle's word before any seed.
 
-## A56: cycle 2 closed, nothing kept; cycle 3 triage list (8 Dec 2026, written after the A55 rehearsal score, before any cycle-3 run)
+### A56 (8 Dec 2026, 12:45 PM ET): cycle 2 closed, nothing kept; cycle 3 triage list (written after the A55 rehearsal score, before any cycle-3 run)
 
 What was seen: the A55 rehearsal (FINDINGS-FIRE "A55 rehearsal", FireSim 616021d) stopped on house bits, M6c 0.6018 against M5 0.5927.
 Spread held within every limit once curing was out. A42 TEST stays unopened (looks 0 of 2); SEALED is unread.
