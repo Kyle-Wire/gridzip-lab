@@ -1797,7 +1797,7 @@ Seen: the owner's "go rehearsal" (4:49 PM ET); stage 2 regression (FireSim 67db5
   its rehearsal held-out bits are lower than the rule reading's on at least 2 of 3 fires; otherwise the pooled fit on
   the three rehearsal fires' M6 lit shares. Whichever is chosen is written into FREEZE.json with its fit values.
 
-### A52e (8 Dec 2026, 10:40 PM ET): candidate M6b after the rehearsal stop, rules before any further score or run
+### A52e (7 Dec 2026, 10:25 PM ET): candidate M6b after the rehearsal stop, rules before any further score or run
 
 Seen: the A52 rehearsal score (FINDINGS-FIRE "A52 rehearsal", FireSim 6a3f893). M6 stopped. Curing (F2) caused the spread
 loss. S2 fitted on two fires was unstable, and the second reading (S2 fitted on M5 lit shares of the other DEV fires)
