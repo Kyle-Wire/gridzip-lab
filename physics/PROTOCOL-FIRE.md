@@ -1819,3 +1819,29 @@ seeds 0-3 under the A52d rule-reading S2 (Marshall 0.479, East Troublesome 0.538
   4 and goes to the A42 TEST look under A52 section 6's keep rule, unchanged. That is look 1 of 2.
 - **Predicted now:** stop rule does not hold (spread equals M5's within the Jaccard limit; house bits under M5's);
   the TG1 + CR1 pair is kept by a small margin (under 0.01 bits); S2 is kept.
+
+### A53 (7 Dec 2026, 11:20 PM ET): cycle 1 closed with nothing kept; cycle 2 opens at triage
+
+The owner chose "Close cycle 1, start cycle 2" on the decision card (7 Dec 2026, 11:16 PM ET). **A52e is withdrawn
+unrun**: no M6b seed runs, and nothing is scored under it.
+- **Stage 6 decision.** No cycle-1 fix is kept. M5 stays the current model. A42 TEST looks used: 0 of 2. SEALED unread.
+  F1 (TG1) and F3 (CR1) carry into cycle 2 as built fixes with passed sandboxes and small rehearsal gains (−0.030 and
+  −0.025 bits). F2 (curing) is out until its input map is checked. F4 returns in a new form (below). F5 (CC15) stays
+  out (CC-S1 failed). D1 (R-QA) stays in every scorer.
+- **Misses that become regression cases (stage 6 rule):**
+  - RG-ET1 (real DEV, no new run): a curing map on East Troublesome must not move M5's usable-outline area ratio by
+    more than ×1.25 when only GR/GS cells change. A52 failed it at 0.44 → 0.25.
+  - RG-ALM1: the same for Almeda (A52: 1.85 → 0.56).
+  - RG-CAL1: a house calibration must not lower any DEV fire's AUC by more than 0.05 against S1. A52's rule-reading S2
+    failed it on Marshall (0.88 → 0.46).
+- **Cycle-2 triage (stage 0, DEV only, no fire runs):**
+  1. Curing map check. Compare the A47 Landsat curing on GR/GS cells with an independent herbaceous reading for each
+     DEV fire's date (NFDRS live herbaceous moisture or the nearest RAWS/WIMS value; source to be opened and its
+     licence checked first). Split the disagreement by cell mix (grass-model cells with shrub or tree cover).
+  2. House calibration. Fit S2 on every DEV fire with a damage record. Read the fit's stability across
+     leave-one-fire-out folds, and how it depends on the number of fires.
+  3. Yard trees. Find an open canopy-height or tree-cover map that sees trees inside LANDFIRE town cells (FBFM 91), and
+     check it against the A50 cc15 lead.
+  4. Growth rate (A52 step 0). Read the area-over-time error on every usable outline after D1.
+  Each lead found becomes a fix with its own sandbox case written before its code. Cycle 2's rules, candidate and
+  keep rule are written in their own amendment before any run.
