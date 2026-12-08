@@ -1699,3 +1699,42 @@ correlate weakly (r 0.20 to 0.33 per fire).
 treed cells at the town edge), not tree cover on town cells. A52's CC-S1 note guessed that the cc15 lead was yard trees
 LANDFIRE maps as town; TCC says it is not. Predictions (A54): read 3b a lead with b > 0 that absorbs most of cc15:
 wrong on both. Cycle 2 keeps cc15 as the house canopy reading; a yard-tree fuel map is not supported by this read.
+
+## A55 rehearsal: M6c against M5 on three DEV fires, stop rule holds on house bits (8 Dec 2026)
+
+Fire cycle 2, scored by the A52 section 3 rules as A55 and its addendum set them (M6c = M5 + F1 TG1 + F3 CR1 + F4b; F2
+curing, F5b and cc15 out). Exploration on DEV fires (Marshall, East Troublesome, Almeda). Runs: FireSim
+`results/a55_rehearsal/run.sh` (M6c 8 seeds; TG1 off and CR1 off at seeds 0-3; 48 of 48 seed runs). M6c seeds 0-3 are A52's
+M6noF2 runs, bit-identical on the smoke seed (Marshall seed 0) and copied in with a provenance file. A power cut stopped the chain
+on Almeda noCR1 seed 1; every finished output was checked (result.json parses, no Traceback, all 324 npz load) and the chain
+reran only that seed onward. Scorer FireSim `scripts/a55_score.py`, table `scripts/a55_report.py`; outputs
+`results/a55_rehearsal/score.json`, `TABLE.md`, `NOTES.md` (FireSim 616021d).
+
+F4b: s = 0.459 (fit_s1 on the saved M5 lit shares of all seven DEV fires, each fire weighted equally; S1 is 0.7121).
+Leave-one-fire-out s: 0.452 / 0.459 / 0.450.
+
+**Verdict: STOP. No A42 look (look 1 is not spent).** One stop test holds:
+
+| stop test | M5 (S1) | M6c (F4b, 8 seeds) | threshold | holds |
+|---|---|---|---|---|
+| pooled house bits per building, population B (34,818 buildings) | 0.5927 | 0.6018 | M6c > M5 | yes |
+| median over fires of mean usable-outline Jaccard | 0.376 | 0.382 | falls > 0.01 | no |
+| mean abs ln area ratio, Marshall | 0.183 | 0.148 | grows > 0.223 | no |
+| mean abs ln area ratio, East Troublesome | 0.819 | 0.806 | grows > 0.223 | no |
+| mean abs ln area ratio, Almeda | 0.615 | 0.687 | grows > 0.223 | no |
+
+Drop rule: TG1 removed improves house bits by +0.0130 (Jaccard +0.0015), **drop**; CR1 removed +0.0259 (Jaccard -0.0014),
+**drop**; F4b removed (M6c with S1) +0.0040, keep (under 0.005). Regression cases all pass: RG-ET1 area ratio 0.44 -> 0.45
+(x1.014), RG-ALM1 1.85 -> 1.99 (x1.075), RG-CAL1 AUC Marshall 0.879 -> 0.875, East Troublesome 0.530 -> 0.546, Almeda
+0.428 -> 0.411.
+
+Per fire (M5 S1 / M6c F4b): house bits Marshall 0.280 / 0.286, East Troublesome 0.808 / 0.795, Almeda 0.808 / 0.829;
+Jaccard 0.460 / 0.451, 0.376 / 0.382, 0.022 / 0.019; area ratio 0.83 / 0.86, 0.44 / 0.45, 1.85 / 1.99.
+
+Readings (not rules):
+- With curing out, the spread harm of A52 is gone: TG1 and CR1 barely move burned area. The loss is on houses.
+- M6c is worse than M5 even with S1 (0.5978), so the loss is not F4b's alone.
+- F4b's one s does not carry to these fires: on M5's own runs F4b is already worse than S1 (0.5953). Marshall's expected loss
+  is 1239 at S1 against 1196 recorded, 798 at F4b. The pooled s is set by the other four DEV fires.
+- Seed count (4 against 8: 0.6309 against 0.6018) moves house bits more than any fix; ablations are paired 4 against 4.
+- Almeda's house AUC is below 0.5 in every variant (0.41-0.45). No cycle-2 fix touches the inverted ranking there.
