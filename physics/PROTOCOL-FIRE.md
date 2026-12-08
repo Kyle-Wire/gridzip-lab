@@ -1796,3 +1796,26 @@ Seen: the owner's "go rehearsal" (4:49 PM ET); stage 2 regression (FireSim 67db5
 - **Frozen candidate's S2 (stage 4):** the second reading's pooled fit (all DEV fires with records, M5 lit shares) if
   its rehearsal held-out bits are lower than the rule reading's on at least 2 of 3 fires; otherwise the pooled fit on
   the three rehearsal fires' M6 lit shares. Whichever is chosen is written into FREEZE.json with its fit values.
+
+### A52e (8 Dec 2026, 10:40 PM ET): candidate M6b after the rehearsal stop, rules before any further score or run
+
+Seen: the A52 rehearsal score (FINDINGS-FIRE "A52 rehearsal", FireSim 6a3f893). M6 stopped. Curing (F2) caused the spread
+loss. S2 fitted on two fires was unstable, and the second reading (S2 fitted on M5 lit shares of the other DEV fires)
+beat M5 on pooled house bits (0.540 vs 0.593). Seen and disclosed: the M6-minus-curing ablation (= M5 + TG1 + CR1) at
+seeds 0-3 under the A52d rule-reading S2 (Marshall 0.479, East Troublesome 0.538, Almeda as in TABLE.md; Jaccard
+0.451, 0.382 and Almeda's). Not yet seen: any score of M5 + TG1 + CR1 under the second-reading S2.
+- **M6b** = M5 + F1 (TG1) + F3 (CR1) + F4 in its second-reading form: S2 fitted on the saved M5 lit shares of every DEV
+  fire with a damage record except the scored one, applied to the candidate's lit shares. The frozen S2 is the pooled
+  fit on all seven such fires, (a, b, c) = (−0.877, 0.190, −0.892) per A52d. F2 and D1's scorer change: F2 out; D1 stays.
+- **Runs (owner's word needed):** seeds 4-7 of M6-minus-curing on Marshall, East Troublesome and Almeda (12 runs, the
+  A52 run.sh flags without --curing). With the existing seeds 0-3 that makes M6b at 8 seeds.
+- **Stop rule (unchanged form):** compared with M5 (S1): pooled house bits higher; or median Jaccard lower by more than
+  0.01; or any fire's |ln area ratio| larger by more than ln 1.25.
+- **Drop rule:** two scoring-only comparisons, so no new runs. TG1 + CR1 together: M6b against M5 with the same S2 (M5's
+  own lit shares). The pair is dropped if M5 + S2 is better on pooled house bits by at least 0.005. S2: M6b against
+  M6b with S1; S2 is dropped if S1 is better by at least 0.005. If the pair is dropped and S2 kept, the candidate is
+  M5 + S2 (scoring only) and needs no new freeze run.
+- **Freeze and look:** if the stop rule does not hold, M6b (or what survives the drop rule) is frozen under A52 section
+  4 and goes to the A42 TEST look under A52 section 6's keep rule, unchanged. That is look 1 of 2.
+- **Predicted now:** stop rule does not hold (spread equals M5's within the Jaccard limit; house bits under M5's);
+  the TG1 + CR1 pair is kept by a small margin (under 0.01 bits); S2 is kept.
