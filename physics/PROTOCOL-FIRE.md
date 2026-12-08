@@ -1908,3 +1908,15 @@ must pass. Since the curing map is not used, RG-ET1 and RG-ALM1 pass trivially.
 **Keep rule for the A42 look (unchanged):** A52 section 6 K1 and K2, with M5 under S1 as the baseline.
 **Predicted now:** CC-S2 passes. The rehearsal does not stop: house bits fall through F4b's level and F5b, and spread
 is unchanged without curing. The candidate is M5 + F1 + F3 + F4b + F5b.
+
+### A55 addendum (8 Dec 2026, after CAL-S2 and CC-S2, before any rehearsal seed)
+
+Sandbox results from the FireSim thread (FireSim sandbox/REPORT):
+- CAL-S2 PASS: the one-share refit recovers s = 0.555 against the planted 0.55, and F4b off reproduces S1 exactly.
+- CC-S2: rule 1 reads 1.00 only because the scene is saturated. In code, CC30 equals M5: the house flame step uses fli = i_final, which already carries crown intensity. CC30 adds nothing that M5 lacks, so F5b is out and CC30 is not coded.
+- cc15 (LANDFIRE canopy within 15 m) stays the steady house lead but has no mechanism yet. It moves to cycle 3 as unexplained (candidates: defensible space, suppression access).
+- F2b curing stays out of cycle 2 unless the FEMS check lands first (needs Kyle's FEMS account).
+
+Cycle-2 candidate, frozen here: **M6c = M5 + TG1 + CR1 + F4b** (s refit on all seven DEV fires at scoring).
+Rehearsal: Marshall, Almeda, East Troublesome; M6c at 8 seeds; TG1 off and CR1 off at 4 seeds each; F4b on/off at scoring only.
+Scored under the A52 stop and drop rules plus RG-ET1, RG-ALM1 and RG-CAL1, against M5 with S1. Keep rule K1/K2 unchanged. The rehearsal needs Kyle's word before any seed.
