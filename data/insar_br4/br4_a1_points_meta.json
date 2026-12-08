@@ -1,0 +1,36 @@
+{
+ "run": "BR4-A1",
+ "grid": "geo (EPSG:4326)",
+ "grid_shape": [
+  4300,
+  5594
+ ],
+ "points": 217360,
+ "within_2km": 177360,
+ "within_2km_before_thinning": 709505,
+ "thinned_2km_every_2nd_row_col": true,
+ "random_others": 40000,
+ "valid_cells": 13248777,
+ "dates": 124,
+ "first": "20211008",
+ "last": "20251104",
+ "stated_sigma_source": "deliverables/los_velocity_uncertainty_1sigma_EMPIRICAL_mm_per_yr.tif",
+ "reference_lat_lon": [
+  47.440193,
+  -122.28976
+ ],
+ "station_series_source": "validation/protocol_BR4_BR4-A/validation_epochs.csv (harness): insar_los_mm, gnss_los_mm",
+ "station_points_200m": {
+  "SEAT": 665,
+  "SSHO": 628,
+  "SMAI": 665,
+  "WAPS": 663,
+  "CBLV": 666,
+  "WARM": 665,
+  "P426": 672,
+  "WAPO": 674,
+  "UFDA": 672,
+  "KTBW": 666,
+  "ELSR": 667
+ }
+}
