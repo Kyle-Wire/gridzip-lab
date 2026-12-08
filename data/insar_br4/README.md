@@ -58,28 +58,6 @@ run reference), reliable = temporal coherence >= 0.4. Rule fixed before reading 
 | KTBW | 1 | -4.84 | 166 | -30.95 | 14467 | 26.11 | local | yes (region 1) |
 | ELSR | 1 | 1.96 | 167 | 0.35 | 15091 | 1.62 | not local | yes (region 1) |
 
-ELSR GNSS steps (NGL steps.txt): one in the radar window, 2022-05-13 antenna type changed; the harnesss
-
-## G2 ring check (ground cycle 2, report only)
-
-`g2_ring_check.py` -> `g2_ring_check.json`. Read only on `_kept/br4_seattle_A1`, geo_velocity.h5 (LOS mm/yr, the
-run reference), reliable = temporal coherence >= 0.4. Rule fixed before reading (CYCLE2_PLAN G2): "local" if
-|disc(<=100 m) - ring(300-1000 m)| > 3 mm/yr.
-
-| station | piece | disc 100 m | n | ring 300-1000 m | n | disc - ring | verdict | bridged |
-|---|---|---|---|---|---|---|---|---|
-| SEAT | 0 | 2.51 | 168 | 2.01 | 13479 | 0.51 | not local | no |
-| SSHO | 0 | 0.70 | 156 | 2.29 | 15192 | -1.59 | not local | no |
-| SMAI | 0 | -1.57 | 166 | -0.41 | 14934 | -1.16 | not local | no |
-| WAPS | 0 | 0.17 | 170 | -1.59 | 14939 | 1.76 | not local | no |
-| CBLV | 0 | 2.52 | 165 | 1.86 | 15159 | 0.66 | not local | no |
-| WARM | 0 | 2.97 | 166 | 3.04 | 15181 | -0.07 | not local | no |
-| P426 | 1 | -20.82 | 166 | -26.87 | 14672 | 6.05 | local | yes (region 1) |
-| WAPO | 1 | 2.28 | 167 | -43.79 | 14554 | 46.07 | local | yes (region 1) |
-| UFDA | 1 | -4.85 | 167 | -0.32 | 14971 | -4.53 | local | yes (region 1) |
-| KTBW | 1 | -4.84 | 166 | -30.95 | 14467 | 26.11 | local | yes (region 1) |
-| ELSR | 1 | 1.96 | 167 | 0.35 | 15091 | 1.62 | not local | yes (region 1) |
-
 ELSR GNSS steps (NGL steps.txt): one in the radar window, 2022-05-13 antenna type changed; the harness's step check
 moves its LOS rate by -3.03 mm/yr (E +1.70, N -0.29, U -2.59). P426 has two in the window (2023-09-29 receiver,
 2025-08-20 antenna; harness +2.68 mm/yr). No NGL/SOPAC site log is on THE-COW offline.
