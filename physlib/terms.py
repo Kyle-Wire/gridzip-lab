@@ -600,3 +600,20 @@ FLOOD_C2 = [
          lambda c: np.asarray(c["bridge"], np.float64) * np.exp(-np.asarray(c["x_gauge"], np.float64) / np.maximum(np.asarray(c["w_bf"], np.float64), 1.0))),
 ]
 DOMAINS["flood_c2"] = FLOOD_C2
+
+# Flood cycle 2 triage (Protocol 29, physics/PROTOCOL-29.md, 8 Dec 2026). r = model − measured at the RT-3 intermediate
+# high row (m), 23 DEV gauges. Context: deficit (model's lowest bed at the gauge − lowest measured stage, m; > 0 = the
+# measured water ran below the model's bed, so the bed is too high), d_flight (BED-3 mean depth at 0.1·Q2, m: the water
+# the lidar was flown over and could not see), d_bf (BED-3 bankfull depth), S, q_top, q2, bridge, x_gauge, w_bf.
+FLOOD_C2B = [
+    Term("bed_deficit", "flood", "b · (z_bed,model − z_obs,min)", "the measured river ran below the model's lowest bed at "
+         "the gauge: the bed is too high there (hidden channel or scour), so the model reads high: b > 0", ("deficit",),
+         lambda c: np.asarray(c["deficit"], np.float64)),
+    Term("flight_depth", "flood", "b · D_BED3(0.1·Q2)", "the hidden part of the channel is the water the lidar was flown "
+         "over (a low flow), not the bankfull section F1b carved; a deeper flight-day river hides more: b > 0", ("d_flight",),
+         lambda c: np.asarray(c["d_flight"], np.float64)),
+    Term("flight_share", "flood", "b · D_BED3(0.1·Q2) / D_BED3(Q2)", "the share of the bankfull section hidden on the flight "
+         "day; a larger share means more conveyance missing at the scored flows: b > 0", ("d_flight", "d_bf"),
+         lambda c: np.asarray(c["d_flight"], np.float64) / np.maximum(np.asarray(c["d_bf"], np.float64), 0.1)),
+]
+DOMAINS["flood_c2b"] = FLOOD_C2B
