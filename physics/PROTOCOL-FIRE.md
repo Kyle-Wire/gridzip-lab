@@ -1920,3 +1920,22 @@ Sandbox results from the FireSim thread (FireSim sandbox/REPORT):
 Cycle-2 candidate, frozen here: **M6c = M5 + TG1 + CR1 + F4b** (s refit on all seven DEV fires at scoring).
 Rehearsal: Marshall, Almeda, East Troublesome; M6c at 8 seeds; TG1 off and CR1 off at 4 seeds each; F4b on/off at scoring only.
 Scored under the A52 stop and drop rules plus RG-ET1, RG-ALM1 and RG-CAL1, against M5 with S1. Keep rule K1/K2 unchanged. The rehearsal needs Kyle's word before any seed.
+
+## A56: cycle 2 closed, nothing kept; cycle 3 triage list (8 Dec 2026, written after the A55 rehearsal score, before any cycle-3 run)
+
+What was seen: the A55 rehearsal (FINDINGS-FIRE "A55 rehearsal", FireSim 616021d) stopped on house bits, M6c 0.6018 against M5 0.5927.
+Spread held within every limit once curing was out. A42 TEST stays unopened (looks 0 of 2); SEALED is unread.
+
+Decisions under rule 10 step 6:
+- M5 with S1 (s = 0.7121) stays the fire model. Nothing from cycle 2 is kept.
+- TG1 and CR1 have now worsened house bits on two rehearsals (A52 and A55), so both are retired. A new version would need a new mechanism, not a re-run.
+- F4b passed the drop rule in M6c (+0.0040, under 0.005), but on M5's own runs it is worse than S1 (0.5953 against 0.5927). It undercounts Marshall (798 expected against 1,196 lost), so it is not carried.
+- New regression case, RG-SEED1: every house-bits comparison is paired at equal seed counts. The fixed reading is 4 against 8 seeds of M6c, which moves house bits by 0.029, more than any cycle-2 fix. A rule written for cycle 3 must state its seed count.
+
+Cycle 3 triage list (DEV only; exploration reads first, nothing on TEST):
+1. Ensemble noise in house probability. Score the saved M5 runs with the lit share smoothed (for example a beta prior or a spatial kernel) and with 16 seeds against 8. This is a data-path fix: if it pays, it rides in the next candidate.
+2. Almeda's inverted house ranking (AUC 0.41-0.45 in every variant). Run a compressor search on Almeda's house misses (which destroyed houses the model rates low). Rules and terms are to be written before the read.
+3. Per-fire house share. Find what sets the best s on each of the seven DEV fires (house density, wind, suppression, town ignition). There are only 7 points, so this is a lead search, not a fit.
+4. cc15 mechanism (from A55 addendum): defensible space or suppression access.
+5. Curing (F2b) only if the FEMS check lands.
+Keep rule K1/K2 for the eventual A42 look is unchanged.
