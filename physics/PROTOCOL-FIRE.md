@@ -1845,3 +1845,29 @@ unrun**: no M6b seed runs, and nothing is scored under it.
   4. Growth rate (A52 step 0). Read the area-over-time error on every usable outline after D1.
   Each lead found becomes a fix with its own sandbox case written before its code. Cycle 2's rules, candidate and
   keep rule are written in their own amendment before any run.
+
+### A54 (8 Dec 2026, 12:30 AM ET): cycle-2 triage reads 2, 3b and 4 on saved runs, lead rules before any computation
+
+Seen: A53; FINDINGS "A52 rehearsal" (d15ef24); A52 step 0 (growth ~t^0.64 on usable outlines); A50 cc15 lead. These
+are DEV-only reads of saved M5 runs. No fire run happens, and no A42 TEST or SEALED data is opened. Each read runs on the
+owner's machine, by day, on the owner's word.
+- **Read 2, S2 on all DEV fires.** Fires: every DEV fire with a damage record and saved M5 8-seed lit shares (Camp,
+  Tubbs, Marshall, East Troublesome, Almeda, Eaton, Palisades; Lahaina and Smokehouse Creek if their records match
+  population B). S2 as A52 fixed it (a, b, c; d to the nearest burnable non-urban cell), leave-one-fire-out. Report:
+  per-fold a, b, c; held-out bits and AUC per fire against S1 (s refit on the training folds); a learning curve
+  (pooled fit on 3, 5 and all fires, every subset of that size, median and range of c). **S2 is a lead for cycle 2**
+  if (i) held-out bits beat S1 on at least two-thirds of the fires, (ii) RG-CAL1 holds (no fire's AUC is more than
+  0.05 below S1's), and (iii) the sign of c is the same in every fold. Otherwise the house calibration stays S1.
+- **Read 4, growth rate.** On every R-QA-usable outline of every DEV fire: ln(model area / mapped area) against
+  ln(hours since ignition), with the M5 8-seed median area. Fit a slope per fire and a pooled slope with fire
+  intercepts. **Growth error is a lead** if the pooled slope differs from 0 by more than twice its fire-cluster
+  bootstrap SE, and the per-fire slope has that sign on at least two-thirds of the fires with two or more usable
+  outlines. The step-0 reading (~t^0.64, 3 of 4 fires) is said here as seen.
+- **Read 3b, yard trees (TCC).** Only after the owner's word on the download. USFS Tree Canopy Cover, Science version,
+  for the year before each DEV fire, clipped to each fire box. House reading: mean TCC over FBFM 91 cells in the
+  0-15 m and 15-30 m edge rings (ring 30-100 m beside them, as canopy_ring). The A46/A50 house search on the M5 offset,
+  with the usual planted check and readings null. **TCC is a lead** if its 0-15 m term saves held-out bits on at least
+  5 of 7 fires with the same sign on at least 5, matching cc15's rule. It is reported beside cc15 (LANDFIRE CC) and
+  with both together.
+- Predictions, written before any read: read 2 is a lead, with c negative in every fold; read 4 is a lead with a
+  positive slope (the model grows too fast); read 3b is a lead with a positive sign, and it absorbs most of cc15.
