@@ -1634,3 +1634,45 @@ house search on them was not rerun here.
 **Next (for the cycle-1 owner, not decided here).** By A52 section 3 the TEST look does not happen with this M6. The
 ablation rule drops F2 and F4 (rule reading); a candidate of M5 + TG1 + CR1 with S1 or with the A52d second-reading S2
 has not been run as a whole and is not scored here.
+
+## A54: cycle-2 triage reads on saved M5 runs (8 Dec 2026)
+
+DEV fires only, saved M5 8-seed runs, no fire run, no A42 data. FireSim `scripts/a54_reads.py` (3e74e8a), results
+`results/a54/read2_s2.json`, `read4_growth.json` and logs. Read 3b (TCC yard trees) waits for the owner's word on the
+download and is reported below when run.
+
+**Read 2, S2 on all DEV fires: not a lead.** Population B rows of the seven fires with an open damage record (Marshall,
+East Troublesome, Tubbs, Camp, Almeda, Eaton, Palisades; Lahaina and Smokehouse Creek have none). Leave-one-fire-out,
+each fire's houses weighted equally; S1's s refitted on the same training folds (0.33 to 0.64; 0.45 typical).
+| held-out fire | a | b | c | S2 bits | S1 bits | own-rate bits | S2 AUC | S1 AUC |
+|---|---|---|---|---|---|---|---|---|
+| Marshall | -0.845 | 0.159 | -0.810 | 0.380 | **0.283** | 0.417 | 0.888 | 0.879 |
+| East Troublesome | -0.800 | 0.175 | -0.973 | **0.509** | 0.804 | 0.498 | 0.589 | 0.530 |
+| Tubbs | -0.822 | 0.176 | -0.927 | 0.544 | **0.522** | 0.629 | 0.783 | 0.811 |
+| Camp | -1.562 | 0.137 | -0.100 | **1.402** | 1.564 | 0.993 | 0.768 | 0.766 |
+| Almeda | -0.758 | 0.200 | -1.196 | **0.710** | 0.814 | 0.635 | 0.354 | 0.428 |
+| Eaton | -0.739 | 0.300 | -0.350 | **1.093** | 1.268 | 0.595 | 0.488 | 0.413 |
+| Palisades | -0.721 | 0.210 | -1.652 | **0.935** | 1.069 | 0.793 | 0.515 | 0.621 |
+- (i) S2 beats S1 on 5 of 7 (needs 5): holds. (iii) c < 0 in every fold: holds. (ii) RG-CAL1 fails: S2's AUC is 0.074
+  below S1's on Almeda and 0.106 below on Palisades (the distance term ranks those houses worse than lit share alone).
+- Learning curve, c: 3 fires (35 subsets) median -0.55, range -3.31 to +0.78; 5 fires (21) median -0.79, -2.43 to
+  +0.38; all 7: -0.892 (pooled theta -0.877, 0.190, -0.892, as A52d's second reading). c only settles near -0.8 with
+  five or more fires; with three it can take either sign.
+- Where S2 wins, it mostly wins by moving the expected count toward the base rate (East Troublesome expected 947 vs
+  S1's 47, 618 recorded), not by ranking: on four of seven fires both readings rank no better than a coin (AUC < 0.62).
+  **The house calibration stays S1 for cycle 2.**
+
+**Read 4, growth rate: not a lead.** Every R-QA-usable outline inside each fire's saved run (calibration fires: the
+run's hours; blind fires: 72 h), y = ln(M5 8-seed median area / mapped area), x = ln(hours).
+- Usable outlines: Marshall 1, East Troublesome 3, Tubbs 3, Camp 3, Almeda 2, Eaton 1, Palisades 1, Lahaina 0,
+  Smokehouse Creek 0. R-QA removes most of the blind fires' operational outlines (same time stamp, areas 10 % apart:
+  Palisades keeps 1 of 34, Eaton 1 of 5, Lahaina and Smokehouse Creek none).
+- Per-fire slopes: East Troublesome +0.27, Camp +0.72, Tubbs -0.77, Almeda -0.28 (Almeda's median seed barely spreads,
+  A52's all-or-nothing ignition, so its ratios are near 0). Pooled slope with fire intercepts **+0.32, fire-cluster
+  bootstrap SE 0.32** (2,000 resamples): not beyond 2 SE; same sign on 2 of 4 fires (needs 3).
+- Step 0's ~t^0.64 (3 of 4 fires) used the seed-mean area and A34/A38's outline sets; with the median and R-QA's
+  stricter outline set, too few fires carry two usable outlines for a growth slope to be read. Not a lead; the
+  cycle-2 research note stays open, now with "more usable outlines" as its first need.
+
+**Predictions (A54, before the reads).** Read 2 a lead with c < 0 in every fold: the sign held, the lead did not
+(RG-CAL1). Read 4 a lead with a positive slope: the sign held pooled, the lead did not.
