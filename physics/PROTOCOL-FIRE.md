@@ -1871,3 +1871,40 @@ owner's machine, by day, on the owner's word.
   with both together.
 - Predictions, written before any read: read 2 is a lead, with c negative in every fold; read 4 is a lead with a
   positive slope (the model grows too fast); read 3b is a lead with a positive sign, and it absorbs most of cc15.
+
+### A55 (8 Dec 2026, 7:50 AM ET): cycle 2 fix list, sandbox rules, rehearsal and keep rule, before any cycle-2 code
+
+Seen: A53 and every A54 result (FINDINGS-FIRE "A54", "A54 read 3b"). No A42 data has been opened; looks used 0 of 2.
+Triage outcome:
+- No new lead from S2 on all fires, growth rate or USFS TCC.
+- cc15 (LANDFIRE canopy within 15 m) is still the one house lead. TCC absorbs none of it, so it points to wildland or
+  treed-edge canopy, not yard trees.
+- S2's gain on all fires came from the overall loss level, not from ranking.
+- The curing map's fault is unexplained until the FEMS check runs.
+
+**Fixes (each off = bit-identical to M5; sandbox answers fixed below before code):**
+| id | fix | sandbox | note |
+|---|---|---|---|
+| F1 | TG1 (built) | TG-S1 passed | rehearsal gain −0.030 bits (A52) |
+| F3 | CR1 (built) | CR-S1 passed | rehearsal gain −0.025 bits under S2; would drop under S1 |
+| F4b | S1 refit: one loss share s, fitted by maximum likelihood on all seven DEV fires with damage records, each fire weighted equally (A35's method on more fires) | CAL-S2 | scoring only; replaces S2, whose gain A54 traced to level |
+| F5b | CC30: a canopy cell (CBD > 0) whose 30 m footprint edge is within 15 m of a house, burning as passive or active crown fire, enters the house's flame and radiation exposure with its crown fireline intensity (Byram, as FireSim computes for crown cells) instead of its surface intensity | CC-S2 | the A54 question: why cc15 holds on real fires when CC-S1 (10 m cells) showed nothing |
+| F2b | curing with a corrected map: enters only if the FEMS fuel-moisture check names a map fault and a correction, under its own amendment with RG-ET1 and RG-ALM1 as its sandbox | RG-ET1, RG-ALM1 | slot held; out if the check is not done in this cycle |
+Out: F5 CC15 (CC-S1 failed), S2 (RG-CAL1 failed on all-fire fit), U1/U1b, N1, IG1.
+
+**New sandbox cases (FireSim sandbox/CASES.md, same rules):**
+- CAL-S2: six synthetic fires (seeds 40-45) with houses lost at a planted single share s = 0.55 given lit; the fit
+  must recover s within 0.02, and F4b off = S1 with s 0.7121 exactly.
+- CC-S2 "30 m canopy edge": TG-S1's 20 m block, laid out on 30 m fuel cells (the solver's 10 m grid splitting each
+  30 m cell 3 × 3, as on real fires). Upwind of every second house column is one 30 m column of TU5 (CBH 2 m, CBD 0.15)
+  whose edge is 5 m from the houses; the other columns have GR1 there. Embers on, TG1 off, 8 seeds. Pass if (1) with
+  CC30 off, houses lost in the canopy columns over the grass columns is below 1.2 (the gap is real in M5 at 30 m;
+  if it is ≥ 1.2, CC30 has no gap to fill and stays out without a further run); (2) with CC30 on, the ratio is 1.2
+  to 4; (3) CC30 on equals off within 2 % when CBH is 20 m (no crown fire). Predicted: (1) holds near 1.0, (2) holds near 1.6.
+
+**Integrate and rehearse:** as A52 section 3 and A52's stop rule. Same three DEV fires (Marshall, Almeda, East
+Troublesome), and every fix off in turn at 4 seeds (F4b by scoring). The regression cases RG-ET1, RG-ALM1 and RG-CAL1
+must pass. Since the curing map is not used, RG-ET1 and RG-ALM1 pass trivially.
+**Keep rule for the A42 look (unchanged):** A52 section 6 K1 and K2, with M5 under S1 as the baseline.
+**Predicted now:** CC-S2 passes. The rehearsal does not stop: house bits fall through F4b's level and F5b, and spread
+is unchanged without curing. The candidate is M5 + F1 + F3 + F4b + F5b.
