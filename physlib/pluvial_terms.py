@@ -9,7 +9,8 @@ are missing.
 Sources opened: FloodSim docs/METHODS.md 5.9-5.11 (Forest Hills: a synthetic sewer sized for the 10-yr storm never
 surcharged; rain 0.8 of gauges), FloodSim benchmarks/physics/street/REPORT.md (F12 2 m cells close 1 m gaps, F16
 "sized for the 10-yr storm is not a 10-yr sewer", F21 grates on a grade take under half of HEC-22, F23 surface-only
-is a ceiling), Montalvo et al. 2024 J. Hydrol. (virtual sewer vs real: over-estimates drainage capacity in zones).
+is a ceiling), "Urban pluvial flood modelling in the absence of sewer drainage network data", J. Hydrol. 2024
+(virtual sewer vs real: over-estimates drainage capacity in zones).
 """
 import numpy as np
 
