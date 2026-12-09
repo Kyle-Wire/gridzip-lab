@@ -545,6 +545,89 @@ FLOOD_RT2 = [
 ]
 
 
+
+# ============================================================================================================ PROTOCOL-27
+# HeatSim cycle 1 triage (6 Dec 2026). Readings: network-mean street error per city-hour (R1) and the open-site node's
+# error at official stations (R2). Standard forms; constants free. physics/PROTOCOL-27.md.
+def _h1(n, f, m, fn, keys, group=None, physics=True):
+    return Term(n, "heat_c1", f, m, keys, fn, group=group, physics=physics)
+
+
+HEAT_C1 = [
+    _h1("operator", "b · (T_open − T_ERA5) at stations", "the level carries the station stand-in's own error into the streets",
+        lambda c: c["op"], ("op",)),
+    _h1("sun", "b · S", "daytime heating too weak or strong", lambda c: c["S"], ("S",), group="sun"),
+    _h1("sun_lag", "b · dS/dt", "sunlight arrives late or early (ERA5 hour-ending convention)", lambda c: c["dS"], ("dS",)),
+    _h1("sensor_rad", "b · S / √U", "passive-shield radiation error on the street sensors, or real sunlit-street heat", lambda c: c["S"] / np.sqrt(c["U"]),
+        ("S", "U"), group="sun"),
+    _h1("timing", "b · dT_obs/dt", "the model's cycle runs late (b<0 in model−obs) or early: storage or time labels", lambda c: c["dT"], ("dT",)),
+    _h1("evening_storage", "b · [sun down] · e^(−t/3h)", "canyon heat released too slowly or too strongly after sunset", lambda c: c["eve"], ("eve",)),
+    _h1("shallow_bl", "b · [sun down] / h_BL", "the night layer is too shallow or deep for the heat released", lambda c: c["night"] * 100.0 / c["hbl"],
+        ("night", "hbl")),
+    _h1("calm", "b · 1/U", "ventilation too strong or weak", lambda c: 1.0 / c["U"], ("U",)),
+    _h1("clear_night", "b · [sun down] · (1 − cloud)", "clear nights cool more or less than modelled", lambda c: c["night"] * (1 - c["cloud"]),
+        ("night", "cloud")),
+    _h1("qf_shape", "b · (q_f shape − 1)", "anthropogenic heat timing", lambda c: c["qf"], ("qf",)),
+    _h1("diurnal_shape", "a·sin(2πh/24) + b·cos(2πh/24)", "a daily shape with no physics name (control)", lambda c: _harm(c["hl"], 24.0),
+        ("hl",), physics=False),
+]
+DOMAINS["heat_c1"] = HEAT_C1
+# Protocol 28 (physics/PROTOCOL-28.md, 6 Dec 2026): what sets a gauge's measured channel against the Bieger nationwide
+# curve (FloodSim BED-1, 91 non-RT gauges). y = ln(measured / Bieger) for depth or width. Context: area_km2, q2 (m³/s),
+# division (Bieger physiographic division from the state, crude).
+FLOOD_BED = [
+    Term("bed_area", "flood", "b · ln A", "the curve's exponent on drainage area is off for these gauges (Bieger 2015: "
+         "area is a weaker predictor than bankfull discharge)", ("area_km2",), lambda c: np.log(np.asarray(c["area_km2"], np.float64))),
+    Term("bed_runoff", "flood", "b · ln(Q2 / A)", "wetter catchments cut bigger channels for the same area (bankfull "
+         "geometry follows discharge, Leopold & Maddock)", ("q2", "area_km2"),
+         lambda c: np.log(np.asarray(c["q2"], np.float64) / np.asarray(c["area_km2"], np.float64))),
+    Term("bed_division", "flood", "δ per Bieger division", "the regional curve differs by physiographic division (Bieger "
+         "2015 Supplementary Table 1)", ("division",), lambda c: _onehot(c["division"]), group="offset", physics=False),
+]
+DOMAINS["flood_bed"] = FLOOD_BED
+
+# Flood cycle 1 (6 Dec 2026, FloodSim benchmarks/cycles/c1; written before any RT-3 level was read): terms for the
+# triage after RT-3, from what cycle 1's sandbox found. r = measured − model (m). Context: area_km2, q2 (m³/s), d_bf
+# (bankfull depth the build used, m), w_bf (m), dx (cell size, m).
+def _bieger_d(A): return 0.30 * np.power(np.asarray(A, np.float64), 0.213)
+
+
+FLOOD_C1 = [
+    Term("bed_law", "flood", "b · D_Bieger(A) · (exp(0.967 + 0.327 ln(Q2/A)) − 1)", "the channel the build carved (or left "
+         "hidden) is smaller than the runoff law from BED-1 says (Protocol 28): the model has too little conveyance and "
+         "reads high, so b < 0", ("area_km2", "q2"),
+         lambda c: _bieger_d(c["area_km2"]) * (np.exp(0.967 + 0.327 * np.log(np.clip(np.asarray(c["q2"], np.float64) /
+                                                np.asarray(c["area_km2"], np.float64), 0.03, 1.5))) - 1.0)),
+    Term("wall_deficit", "flood", "b · d_bf · (0.4 ln(1 + 2 d_bf / w_bf))", "a 2D model has no bank friction (F27); cycle 1's "
+         "sloped-bank perimeter term recovered only 40 % of it (S5 failed), so narrow deep channels still read low: b > 0",
+         ("d_bf", "w_bf"), lambda c: np.asarray(c["d_bf"], np.float64) * 0.4 * np.log1p(2 * np.asarray(c["d_bf"], np.float64) /
+                                                                                       np.maximum(np.asarray(c["w_bf"], np.float64), 0.5))),
+    Term("cells_across", "flood", "b · dx / w_bf", "fewer cells across the channel, larger raster width error (F27)",
+         ("dx", "w_bf"), lambda c: np.asarray(c["dx"], np.float64) / np.maximum(np.asarray(c["w_bf"], np.float64), 0.5)),
+]
+DOMAINS["flood_c1"] = FLOOD_C1
+
+# Riverbed data brief (7 Dec 2026, project files flood-riverbed/RIVERBED-DATA-OPTIONS.md; written before any case ran).
+# For the cycle 2 triage on the 23 DEV sites of FloodSim PR 44. r = measured − model (m). Context: a_meas (in-bank channel
+# area from USGS channel-measurements at the gauge, m²), a_model (area under the build's lidar water plus carve at the same
+# flow, m²), sand (1 where the gauge's channel_material is sand, else 0), q (scored flow, m³/s), q2 (m³/s),
+# big_flood_since_lidar (1 if a flow above Q10 passed between the lidar flight and the event, else 0).
+FLOOD_RIVERBED = [
+    Term("area_deficit", "flood", "b · ln(A_measured / A_model)", "the build's channel holds less area than USGS measured at "
+         "the gauge, so the model reads high: b < 0", ("a_meas", "a_model"),
+         lambda c: np.log(np.maximum(np.asarray(c["a_meas"], np.float64), 1e-3) /
+                          np.maximum(np.asarray(c["a_model"], np.float64), 1e-3))),
+    Term("sand_bed", "flood", "b · [sand] · ln(Q / Q2)", "on sand beds, ripples and dunes wash out as flow rises, so roughness "
+         "falls with flow (USGS Kootenai: ~1 m of stage from bedform change); a fixed n reads high at big flows: b < 0",
+         ("sand", "q", "q2"),
+         lambda c: np.asarray(c["sand"], np.float64) * np.log(np.maximum(np.asarray(c["q"], np.float64), 1e-6) /
+                                                               np.maximum(np.asarray(c["q2"], np.float64), 1e-6))),
+    Term("lidar_age", "flood", "b · [flood > Q10 between lidar and event]", "the channel was scoured or filled after the "
+         "lidar was flown (USGS rating shifts), so the lidar bed is stale", ("big_flood_since_lidar",),
+         lambda c: np.asarray(c["big_flood_since_lidar"], np.float64), group="offset", physics=False),
+]
+DOMAINS["flood_riverbed"] = FLOOD_RIVERBED
+
 # ---------------------------------------------------------------------------------------- track: cycle 1 live terms
 # Added 6 Dec 2026 for WindSim hurricane cycle 1 triage (pipeline v1.0, phase 0). Same residual convention as TRACK
 # (error at one lead split along / across the real path, scaled by its spread). Every input is known when the forecast
