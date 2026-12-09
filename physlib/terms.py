@@ -545,6 +545,33 @@ FLOOD_RT2 = [
 ]
 
 
+
+# ============================================================================================================ PROTOCOL-27
+# HeatSim cycle 1 triage (6 Dec 2026). Readings: network-mean street error per city-hour (R1) and the open-site node's
+# error at official stations (R2). Standard forms; constants free. physics/PROTOCOL-27.md.
+def _h1(n, f, m, fn, keys, group=None, physics=True):
+    return Term(n, "heat_c1", f, m, keys, fn, group=group, physics=physics)
+
+
+HEAT_C1 = [
+    _h1("operator", "b · (T_open − T_ERA5) at stations", "the level carries the station stand-in's own error into the streets",
+        lambda c: c["op"], ("op",)),
+    _h1("sun", "b · S", "daytime heating too weak or strong", lambda c: c["S"], ("S",), group="sun"),
+    _h1("sun_lag", "b · dS/dt", "sunlight arrives late or early (ERA5 hour-ending convention)", lambda c: c["dS"], ("dS",)),
+    _h1("sensor_rad", "b · S / √U", "passive-shield radiation error on the street sensors, or real sunlit-street heat", lambda c: c["S"] / np.sqrt(c["U"]),
+        ("S", "U"), group="sun"),
+    _h1("timing", "b · dT_obs/dt", "the model's cycle runs late (b<0 in model−obs) or early: storage or time labels", lambda c: c["dT"], ("dT",)),
+    _h1("evening_storage", "b · [sun down] · e^(−t/3h)", "canyon heat released too slowly or too strongly after sunset", lambda c: c["eve"], ("eve",)),
+    _h1("shallow_bl", "b · [sun down] / h_BL", "the night layer is too shallow or deep for the heat released", lambda c: c["night"] * 100.0 / c["hbl"],
+        ("night", "hbl")),
+    _h1("calm", "b · 1/U", "ventilation too strong or weak", lambda c: 1.0 / c["U"], ("U",)),
+    _h1("clear_night", "b · [sun down] · (1 − cloud)", "clear nights cool more or less than modelled", lambda c: c["night"] * (1 - c["cloud"]),
+        ("night", "cloud")),
+    _h1("qf_shape", "b · (q_f shape − 1)", "anthropogenic heat timing", lambda c: c["qf"], ("qf",)),
+    _h1("diurnal_shape", "a·sin(2πh/24) + b·cos(2πh/24)", "a daily shape with no physics name (control)", lambda c: _harm(c["hl"], 24.0),
+        ("hl",), physics=False),
+]
+DOMAINS["heat_c1"] = HEAT_C1
 # Protocol 28 (physics/PROTOCOL-28.md, 6 Dec 2026): what sets a gauge's measured channel against the Bieger nationwide
 # curve (FloodSim BED-1, 91 non-RT gauges). y = ln(measured / Bieger) for depth or width. Context: area_km2, q2 (m³/s),
 # division (Bieger physiographic division from the state, crude).
@@ -617,3 +644,51 @@ FLOOD_C2B = [
          lambda c: np.asarray(c["d_flight"], np.float64) / np.maximum(np.asarray(c["d_bf"], np.float64), 0.1)),
 ]
 DOMAINS["flood_c2b"] = FLOOD_C2B
+
+# Riverbed data brief (7 Dec 2026, project files flood-riverbed/RIVERBED-DATA-OPTIONS.md; written before any case ran).
+# For the cycle 2 triage on the 23 DEV sites of FloodSim PR 44. r = measured − model (m). Context: a_meas (in-bank channel
+# area from USGS channel-measurements at the gauge, m²), a_model (area under the build's lidar water plus carve at the same
+# flow, m²), sand (1 where the gauge's channel_material is sand, else 0), q (scored flow, m³/s), q2 (m³/s),
+# big_flood_since_lidar (1 if a flow above Q10 passed between the lidar flight and the event, else 0).
+FLOOD_RIVERBED = [
+    Term("area_deficit", "flood", "b · ln(A_measured / A_model)", "the build's channel holds less area than USGS measured at "
+         "the gauge, so the model reads high: b < 0", ("a_meas", "a_model"),
+         lambda c: np.log(np.maximum(np.asarray(c["a_meas"], np.float64), 1e-3) /
+                          np.maximum(np.asarray(c["a_model"], np.float64), 1e-3))),
+    Term("sand_bed", "flood", "b · [sand] · ln(Q / Q2)", "on sand beds, ripples and dunes wash out as flow rises, so roughness "
+         "falls with flow (USGS Kootenai: ~1 m of stage from bedform change); a fixed n reads high at big flows: b < 0",
+         ("sand", "q", "q2"),
+         lambda c: np.asarray(c["sand"], np.float64) * np.log(np.maximum(np.asarray(c["q"], np.float64), 1e-6) /
+                                                               np.maximum(np.asarray(c["q2"], np.float64), 1e-6))),
+    Term("lidar_age", "flood", "b · [flood > Q10 between lidar and event]", "the channel was scoured or filled after the "
+         "lidar was flown (USGS rating shifts), so the lidar bed is stale", ("big_flood_since_lidar",),
+         lambda c: np.asarray(c["big_flood_since_lidar"], np.float64), group="offset", physics=False),
+]
+DOMAINS["flood_riverbed"] = FLOOD_RIVERBED
+
+# ---------------------------------------------------------------------------------------- track: cycle 1 live terms
+# Added 6 Dec 2026 for WindSim hurricane cycle 1 triage (pipeline v1.0, phase 0). Same residual convention as TRACK
+# (error at one lead split along / across the real path, scaled by its spread). Every input is known when the forecast
+# is issued, so a winning term is a candidate live fix, not a diagnosis. Inputs: fdisp (our forecast's displacement
+# from the start, projected on the target axis, km), mturn (our forecast's own heading change between its first and
+# last 12 h, deg, right > 0), imot (our first-12 h motion minus the real start motion from the last 6 h best track,
+# projected, km/h), spin (1 - our vortex depth at the lead / our depth at 6 h; > 0 = our vortex spins down), lagd (the
+# 12 h older run's position at the same valid time minus this run's, projected, km), u200m and shrm (our own model's
+# 200 hPa zonal wind and shear at our storm, half way through the lead, m/s).
+TRACK_C1 = [
+    Term("stretch", "track", "b · F · ê", "the forecast moves the storm a fixed share too short (or too far): a multiplicative slow bias",
+         ("fdisp",), lambda c: c["fdisp"] / 100.0, group="speed"),
+    Term("under_turn", "track", "b · Δθ_model", "the model turns the storm the right way but not far enough (damped turns)",
+         ("mturn",), lambda c: c["mturn"] / 90.0, group="turn"),
+    Term("init_motion", "track", "b · (c_model,12h − c₀) · ê", "the forecast starts off at the wrong speed or heading and carries it on",
+         ("imot",), lambda c: c["imot"] / 10.0, group="init"),
+    Term("spin_down_drift", "track", "b · (1 − d_L / d_6)", "our vortex weakens over the lead, so it is steered by too low a layer",
+         ("spin",), lambda c: c["spin"], group="vortex"),
+    Term("lag_disagree", "track", "b · (x_older − x) · ê", "the 12 h older run disagrees, and splitting the difference helps (b ≈ 0.5 = averaging)",
+         ("lagd",), lambda c: c["lagd"] / 100.0, group="lag"),
+    Term("model_westerlies", "track", "b · u₂₀₀(L/2, own)", "our own forecast puts westerlies over the storm mid-lead and handles them badly",
+         ("u200m",), lambda c: c["u200m"] / 10.0, group="steering"),
+    Term("model_shear", "track", "b · |V₂₀₀ − V₈₅₀|(L/2, own)", "our own forecast shears the storm mid-lead", ("shrm",),
+         lambda c: c["shrm"] / 10.0, group="steering"),
+]
+DOMAINS["track_c1"] = TRACK_C1
