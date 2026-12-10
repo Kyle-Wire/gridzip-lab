@@ -1,4 +1,4 @@
-"""Planted tests for physlib.causal under physics/PROTOCOL-38.md. `python -m physlib.test_causal V1 V2 ...`
+"""Planted tests for physlib.causal under physics/PROTOCOL-38C.md. `python -m physlib.test_causal V1 V2 ...`
 Results: results/physics/sweep38/planted_<V>.json. Seeds and designs are fixed here, before scoring."""
 import json, sys, pathlib, multiprocessing as mp
 import numpy as np

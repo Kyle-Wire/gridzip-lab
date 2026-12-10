@@ -1,7 +1,7 @@
 """Protocol 38 upgrades: from "what does the error follow" to "what would a fix buy, and is it a cause".
 
 Written fresh for SPARC / gridzip-lab (numpy, scipy; scikit-learn only for `importance`). Each pass is tested on
-planted data in `physlib/test_causal.py` under the pass rules of physics/PROTOCOL-38.md.
+planted data in `physlib/test_causal.py` under the pass rules of physics/PROTOCOL-38C.md.
 
   gain_forecast   V1  drop in typical miss if a named term were fixed, groups left out, interval by group resampling
   bma             V2  random-intercept Bayesian model averaging: posterior inclusion probability and effect per input
