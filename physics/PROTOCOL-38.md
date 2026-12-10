@@ -85,3 +85,17 @@ tuned to the seeds that showed the miss); pass rules unchanged:
   likelihood, with the effective sample n / (1 + (rows per group - 1) ICC) in the penalty.
 - V5 used a 5-95 % interval, nominally 10 % false and worse with 20 groups. Now 2.5-97.5 %.
 If either misses again it is reported as missed and not used in the grade.
+
+## Amendment A3 (10 Dec, after the V2 and V5 reruns)
+
+Reruns on fresh seeds: V5 passes (false 6.5 %, power 100 %). V3 passes (true cause kept 100 %, its noisy copy
+kept 2.5 %, false edges 5.5 %, leaks caught 100 %, clean input flagged 0 %; a copy of the model output itself is
+wrongly flagged 23 % of the time, so `leak_check` output is a prompt to look, not a verdict).
+**V2 missed again at PIP >= 0.5**: power now 88 %, but false finds 14.5 % (18 % when every input is group-level).
+Reported as missed at 0.5.
+
+Descriptive read of the same runs: at PIP >= 0.8 false finds 3.5 %, power 80 %. Because that threshold was
+picked after seeing those seeds, it counts only if it holds on new ones: seeds moved by a further +10000,
+same designs, rule **false <= 10 % of 200 and power >= 70 % of 40 at PIP >= 0.8**
+(`results/physics/sweep38/planted_V2_confirm.json`). If it holds, "PIP >= 0.8" replaces "PIP >= 0.5" in grade
+check (1) and PIPs between 0.5 and 0.8 are labelled "possible". If not, PIPs are shown for information only.
