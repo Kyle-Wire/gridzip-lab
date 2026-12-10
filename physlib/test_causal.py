@@ -87,6 +87,24 @@ def v4b(s, kind, base=40000):
     return [hit, min(v["fam_p"] for v in r.values()) <= 0.05, lt == a and lin[a]["fam_p"] <= 0.05]
 
 
+def v8(s, kind, base=60000):
+    """A7: 4 groups x (40 x 40) grid; error and 5 inputs are independent smooth fields (sigma 3 cells)."""
+    from scipy.ndimage import gaussian_filter
+    rng = np.random.default_rng(base + s + {"noise": 0, "power": 1000, "step": 2000}[kind]); G, L = 4, 40
+    def field():
+        f = np.stack([gaussian_filter(rng.normal(size=(L, L)), 3, mode="wrap") for _ in range(G)]); return (f / f.std()).ravel()
+    c = np.repeat(np.arange(G), L * L); rr, cc = np.divmod(np.tile(np.arange(L * L), G), L); xy = np.column_stack([cc, rr])
+    y = field() + 0.7 * rng.normal(size=G)[c]; X = {f"x{j}": field() for j in range(5)}
+    if kind == "power": y = y + 0.5 * X["x0"]
+    if kind == "step": y = y + 1.0 * (X["x0"] > 0.5)
+    fam = lambda r: min(v["fam_p"] for v in r.values()); first = lambda r: min(r, key=lambda q: r[q]["fam_p"]) == "x0" and r["x0"]["fam_p"] <= 0.05
+    row = scan.screen(y, X, c, n_perm=199, seed=s)["signals"]; out = [fam(row) <= 0.05]
+    for pg in (16, 9, 36):
+        yt, Xt, gt, od, _ = C.blocked(y, X, c, xy, per_group=pg); a = scan.screen(yt, Xt, gt, n_perm=199, seed=s, order=od, shift=True)["signals"]; b = C.shape_screen(yt, Xt, gt, seed=s, order=od, shift=True)["inputs"]
+        out += [fam(a) <= 0.05, fam(b) <= 0.05, first(a), next(iter(b)) == "x0" and b["x0"]["fam_p"] <= 0.05]
+    return out
+
+
 def v7(s, b):
     rng = np.random.default_rng(4400 + s); n = 10; X = {f"x{j}": rng.normal(size=n) for j in range(5)}
     before = 1.0 + 0.2 * rng.normal(size=n); after = before - (b * X["x0"] + 0.1 * rng.normal(size=n))
@@ -115,6 +133,11 @@ def run(name):
             st, u, nz, gs, gu = R("step", 40), R("u", 40), R("noise", 100), R("gstep", 40), R("gu", 40)
             o = dict(step=st[0], u=u[0], false=nz[1], group_step=gs[0], group_u=gu[0], linear_screen_on_u=u[2], linear_screen_on_step=st[2])
             o["keep"] = o["step"] >= 0.9 and o["u"] >= 0.8 and o["false"] <= 0.10
+        elif name.startswith("V8"):
+            base = 70000 if name.endswith("2") else 60000; nz = M(v8, [(s, "noise", base) for s in range(100)]).mean(0); pw = M(v8, [(s, "power", base) for s in range(40)]).mean(0); st = M(v8, [(s, "step", base) for s in range(40)]).mean(0)
+            o = dict(false_rows=nz[0], false_tiles=nz[1], false_tiles_shape=nz[2], power_tiles=pw[3], step_found_shape=st[4],
+                     per_group_9=dict(false=nz[5], false_shape=nz[6], power=pw[7]), per_group_36=dict(false=nz[9], false_shape=nz[10], power=pw[11]))
+            o["keep"] = o["false_rows"] > 0.30 and o["false_tiles"] <= 0.10 and o["false_tiles_shape"] <= 0.10 and o["power_tiles"] >= 0.70
         elif name == "V5":
             a = M(v5, [(s, 1.0) for s in range(200)]).mean(0); b = M(v5, [(s, 0.7) for s in range(40)]).mean(0)
             o = dict(false=a[0], old_bland_altman_false=a[2], power=b[1]); o["keep"] = o["false"] <= 0.10 and o["power"] >= 0.80

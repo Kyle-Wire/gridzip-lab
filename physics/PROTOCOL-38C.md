@@ -169,3 +169,12 @@ Reported, not in the rule: per_group 9 and 36; a planted step found by the tiled
 
 If it passes, every table with coordinates and more than 30 rows per group is rerun tiled and its leads are
 re-graded on the tiled values. One fix and one rerun on base 70000 if it misses; a second miss drops it.
+
+## Amendment A8 (10 Dec, after the first V8 score)
+
+First score (`planted_V8_first.json`): the fault is confirmed (row-level check cries wolf on 100 % of pure-noise
+seeds), tiled `shape_screen` false 7 %, power 82.5 %, but the tiled `scan.screen` false rate is **14 % (bar 10 %):
+missed.** Cause: neighboring tiles are still alike, and shuffling tiles freely ignores that. One fix, as
+allowed: the tiles of a group are numbered in raster order and the null **rotates** them (the Protocol 37
+rotation null, `order=`, `shift=True`), which keeps side-by-side and up-down neighbors together except at the
+seam. `blocked` now also returns that order. Rerun on base 70000, same rule. A second miss drops V8.

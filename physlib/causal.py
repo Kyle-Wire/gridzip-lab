@@ -37,6 +37,28 @@ def _boot_groups(rng, c, G, n):
     return np.concatenate([order[b[g]:b[g + 1]] for g in pick])
 
 
+# ------------------------------------------------------------------------------------------- V8 spatial tiles
+def blocked(y, X, groups, coords, per_group=16):
+    """Tile table for rows that are neighbors in space (A7): each group is cut into about per_group tiles
+    (equal-count strips along x, then equal-count cuts along y inside each strip) and the error and every input are
+    averaged per tile. Returns (y_tile, X_tile, group_of_tile, raster_order, rows_per_tile); feed these to scan.screen,
+    shape_screen, bma or graph with order=raster_order, shift=True (A8): tiles are rotated, not shuffled, so
+    neighboring tiles stay neighbors."""
+    y = np.asarray(y, float); n = len(y); c, G = scan._codes(groups, n)
+    if c is None: c, G = np.zeros(n, int), 1
+    xy = np.asarray(coords, float); k = max(2, int(round(math.sqrt(per_group)))); tile = np.zeros(n, int); nt = 0
+    for g in range(G):
+        idx = np.flatnonzero(c == g)
+        if len(idx) < 2 * k * k: tile[idx] = nt; nt += 1; continue
+        sx = np.minimum(k - 1, (np.argsort(np.argsort(xy[idx, 0], kind="stable")) * k) // len(idx))
+        for a in range(k):
+            sub = idx[sx == a]; sy = np.minimum(k - 1, (np.argsort(np.argsort(xy[sub, 1], kind="stable")) * k) // max(len(sub), 1))
+            tile[sub] = nt + a * k + sy
+        nt += k * k
+    u, inv = np.unique(tile, return_inverse=True); cnt = np.bincount(inv).astype(float); m = lambda v: np.bincount(inv, weights=np.asarray(v, float)) / cnt
+    gt = np.zeros(len(u), int); gt[inv] = c
+    return m(y), {a: m(v) for a, v in X.items()}, gt, u.astype(float), cnt
+
 # ------------------------------------------------------------------------------------------- V4b curved-effect read
 def _edges(x, k):
     """Inner bin edges for up to k equal-count bins (the distinct values themselves when there are k or fewer)."""
