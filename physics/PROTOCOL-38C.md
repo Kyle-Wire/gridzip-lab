@@ -146,3 +146,26 @@ Also reported, not part of the rule: the same three with a group-level input car
 
 If it passes it joins the run and the pages (a "bent" column beside rho, with the curve drawn for the top
 input). If it misses, one fix and one rerun on base 50000; a second miss drops it for good.
+
+## Amendment A7 (10 Dec, loop cycle 2; written and pushed before any score)
+
+Fault seen in cycle 1: on tables whose rows are neighbors in space (fire spread: 15,035 points in 4 fires), the
+within-group shuffle treats every row as independent, so smooth fields "pass" with z in the hundreds.
+`scan.screen` has the same weakness there. Serial tables already use the rotation null; this is the 2-D case.
+
+**V8 `causal.blocked(y, X, groups, coords, per_group=16)`**: cut each group into about `per_group` spatial tiles
+(equal-count cuts along x, then along y inside each strip), average the error and every input per tile, and
+hand the tile table (group labels kept) to `scan.screen`, `shape_screen`, `bma`, `graph`. The tile is the unit
+that gets shuffled. No model is fitted.
+
+Planted design: 4 groups, each a 40 x 40 grid; the error and 5 inputs are independent smooth random fields
+(Gaussian filter, sigma 3 cells, unit variance), plus a group offset on the error. Seeds from base 60000.
+
+Pass rule, all three:
+1. Fault shown: row-level `scan.screen` cries wolf (any family p <= 0.05) on > 30 % of 100 pure-noise seeds.
+2. Tiled: any family p <= 0.05 on <= 10 % of 100 pure-noise seeds, for `scan.screen` and for `shape_screen`.
+3. Power: planted `y += 0.5 * x0`: x0 ranked first with family p <= 0.05 by the tiled `scan.screen` in >= 70 % of 40 seeds.
+Reported, not in the rule: per_group 9 and 36; a planted step found by the tiled `shape_screen`.
+
+If it passes, every table with coordinates and more than 30 rows per group is rerun tiled and its leads are
+re-graded on the tiled values. One fix and one rerun on base 70000 if it misses; a second miss drops it.
