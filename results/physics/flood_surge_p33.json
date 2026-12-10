@@ -1,0 +1,143 @@
+{
+ "protocol": "33 (storm surge: gauge peak vs Sandy marks; DEV only; leads only)",
+ "app_gauge": false,
+ "n": 836,
+ "winner": [
+  "gauge_gradient"
+ ],
+ "coef": {
+  "level": 0.04642583732057415,
+  "gauge_gradient": 0.835052304280222
+ },
+ "bits_saved_per_reading": 0.00965136236663966,
+ "sd_before": 0.375,
+ "sd_after": 0.375,
+ "transfers": false,
+ "holdout": [
+  {
+   "fold": "leave out ['CT', 'MA']",
+   "formula_bpr": 8.259100178325628,
+   "one_correction_bpr": 8.292871006167584,
+   "transfers": true
+  },
+  {
+   "fold": "leave out ['PA', 'VA']",
+   "formula_bpr": 7.601213025797993,
+   "one_correction_bpr": 7.641898829967549,
+   "transfers": true
+  },
+  {
+   "fold": "leave out ['NJ']",
+   "formula_bpr": 7.993412006588752,
+   "one_correction_bpr": 7.988468656810992,
+   "transfers": false
+  },
+  {
+   "fold": "leave out ['NY']",
+   "formula_bpr": 8.100756701475172,
+   "one_correction_bpr": 8.024459989304408,
+   "transfers": false
+  },
+  {
+   "fold": "leave out ['RI']",
+   "formula_bpr": 8.215522692455062,
+   "one_correction_bpr": 8.238059178292817,
+   "transfers": true
+  }
+ ],
+ "verdict": [
+  [
+   "gauge_gradient",
+   "named; no look-alike within 10:1"
+  ]
+ ],
+ "null_p": 0.02,
+ "inclusion": {
+  "gauge_gradient": 0.9999993962920417
+ },
+ "median_abs": 0.273,
+ "median": -0.001,
+ "leads": {
+  "gauge_gradient": {
+   "inclusion": 0.9999993962920417,
+   "null_p": 0.02,
+   "sign_folds": "5/5",
+   "lead": true
+  }
+ },
+ "terms_offered": [
+  "gauge_gradient",
+  "gauge_distance",
+  "open_coast_waves",
+  "wave_runup_debris",
+  "indoor_stilling",
+  "back_bay_throttle",
+  "tidal_river",
+  "sound_funnel",
+  "onshore_wind_side",
+  "poor_mark"
+ ],
+ "fitted_median_abs": 0.24798386062005218,
+ "alone": {
+  "gauge_gradient": {
+   "coef": [
+    0.835052304280222
+   ],
+   "median_abs_after": 0.23890204248044217
+  },
+  "gauge_distance": {
+   "coef": [
+    -0.014925418115439798
+   ],
+   "median_abs_after": 0.26309711197396224
+  },
+  "open_coast_waves": {
+   "coef": [
+    0.5610886092014806
+   ],
+   "median_abs_after": 0.2734851612903226
+  },
+  "wave_runup_debris": {
+   "coef": [
+    0.6608937949244539
+   ],
+   "median_abs_after": 0.267
+  },
+  "indoor_stilling": {
+   "coef": [
+    -0.2040662037037036
+   ],
+   "median_abs_after": 0.2550462962962963
+  },
+  "back_bay_throttle": {
+   "coef": [
+    -0.05885163732293394
+   ],
+   "median_abs_after": 0.2669568733153639
+  },
+  "tidal_river": {
+   "coef": [
+    -0.059062919724354686
+   ],
+   "median_abs_after": 0.27049999999999996
+  },
+  "sound_funnel": {
+   "coef": [
+    0.005685797723834231
+   ],
+   "median_abs_after": 0.26121874316176613
+  },
+  "onshore_wind_side": {
+   "coef": [
+    -0.4973001088716364
+   ],
+   "median_abs_after": 0.26015144035022636
+  },
+  "poor_mark": {
+   "coef": [
+    0.34914607332742587
+   ],
+   "median_abs_after": 0.3134780405405406
+  }
+ }
+}
