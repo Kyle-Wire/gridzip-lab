@@ -54,3 +54,19 @@ run, figures), `results/physics/sweep37/*.json`, `physics/FINDINGS-37.md`, chart
   within-group term found by the shuffle in at least 80 % of seeds is found by the rotation in at least 60 %.
 - False-find lines use 200 seeds (a 10 % line read on 40 seeds is too coarse); power lines keep 40.
 - Planted tests use 199 shuffles per test for speed; the real sweep uses 999 (499 for interactions and symbolic).
+
+## Amendment A2 (10 Dec 2026, after the planted tests of U1 to U7 were read)
+
+- U1 failed its power line as written (found in 15 % of seeds at the strength where the row shuffle "finds" 80 %).
+  That line was badly posed: the row shuffle flags clustered noise in 56 % of seeds, so its 80 % is not power. Post
+  hoc and labelled as such: against a valid test of the same question (t test on the 12 group means) the two-level
+  null keeps 0.76 to 0.94 of the power at every strength tried (0.69 vs 0.81 at b 0.8). U1 stays DROPPED under the
+  written rule; it is used in the sweep anyway because the alternative is known to be wrong on clustered tables, and
+  the sweep shows the old row p beside it.
+- U7 failed by one seed (pooled 31 of 40, line 32). Dropped: no pooled p is reported. The per-table roles are
+  still listed, as description.
+- U1c, new, rule fixed here before it runs: the engine's own null search (`guards.null_search`) gets a `clusters`
+  option that draws the same clustered surrogates. Keeps if, on clustered noise (12 groups x 20 rows, half the
+  variance in group offsets, six group-level library terms), the engine's null p falls under 0.05 in no more than
+  10 % of 100 seeds where the row shuffle exceeds 30 %; and a planted group-level term at b = 1.0 keeps a null p
+  under 0.05 in at least 70 % of 40 seeds.
