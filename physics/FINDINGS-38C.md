@@ -269,3 +269,16 @@ the other 85 points average about -0.2 (model ~20 % too fast). The lee class mis
 at y <= 0.02: +2.09, +1.84; other lee points +0.1 to +0.2). Ceilings on the all-point median |ln| (0.309): fixing
 the open class (17 points) 0.001; a level fix on the wall-side class (63 points, -0.23) 0.145 (0.10 to 0.18);
 removing the all-point mean makes it worse. One case, positions not independent.
+
+### Wind on grids that resolve the canyon (10 Dec 3 PM ET; `physics/sweep38/wind_grids.py`, `wind_grids.json`)
+
+The wind thread traced the 8-cell "two rows 4 to 5 times too slow" to grid resolution (canyon median ln +1.57 at
+8 cells/H, +0.53 at 16, about 0 at 24, 32 and refined 16). On the 2 Dec runs at 24, 32 and refined 16 cells/H
+(before the force fix and slip walls; same 105 points): median |ln| 0.18 to 0.22, 50 to 58 % of points within
+25 %. What is left, the same on all three grids: (1) the row beside the canyon axis (y 0.04, 10 points) runs
+45 to 60 % too fast and does not improve with refinement; (2) on the vertical profile the model is 15 to 40 %
+too fast inside the canyon (z 0.03 to 0.07) and 20 to 45 % too slow at roof level (z 0.09 to 0.11): too much
+mixing across the roof shear layer; (3) a general level about 8 % fast. Near-wall is a small step
+(+0.06 to +0.16 against -0.16) and a perfect fix buys under 0.04 ln. No single-input fix on the pedestrian plane
+buys more than 0.04 of a ~0.2 miss. Lesson for the record: the 8-cell sandbox ceilings logged earlier today
+(lee, side wall, open class, wall-side level) describe that grid, not the model.
