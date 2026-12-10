@@ -204,3 +204,24 @@ time. Leads counted under that rule alone (canopy ring A46, g_none A48, curing l
 than recorded; canopy ring and curing are already scored as misses in `sweep38/leads.json`. Fire leads now must
 be named by the pooled winner and pass the tiled check (`causal.blocked`). A second, independent case of the
 same fault as Protocol 37: a vote count across few groups is not a chance check.
+
+## Loop cycle 3 (10 Dec): the forecast record (`physics/sweep38/calibration.py`, `calibration.json`, chart `p38_forecast_record.png`)
+
+Does `gain_forecast` tell a thread what a fix will buy? Four fixes that already ran, forecast from the table as
+it stood before each fix (retro: computed after the fact, disclosed):
+
+| fix | forecast (10-90 %) | measured | |
+|---|---|---|---|
+| wind slip walls (near-wall term), T21 | 0.224 ln (0.164 to 0.319) | 0.212 | inside |
+| wind inflow turbulence (lee term, bent) | 0.053 ln (-0.003 to 0.123) | 0.013 | inside |
+| river bed carve G1 (capped) | 0.071 m (0.00 to 0.27) | 0.061 | inside |
+| river carve on top of G3, G13 (capped) | 0.285 m (0.075 to 0.455) | -0.032 | **missed** |
+
+3 of 4 inside. The miss used `bed_deficit`, an input built from the measured stage (tagged USES_OBS): after G3
+the roughness fix had already absorbed part of what the deficit stood for, and the forecast could not know.
+Rule added: no gain forecast is handed over for an input tagged as built from the measurement, and a forecast
+made before fix A is void after fix A lands (re-forecast from the new table).
+
+Forward forecasts now on record, written before their runs: G36 full survey carve 0.08 m (-0.32 to 0.39) and
+K 0.4 0.52 m (0.14 to 1.06); wind T9 lee fix at most 0.055 ln (-0.004 to 0.098); a wind side-wall switch at
+most 0.063 ln (-0.067 to 0.095). The wind numbers are ceilings for a perfect fix on one case.
