@@ -1,0 +1,230 @@
+{
+ "hard_yuma_az": {
+  "PHOTO": {
+   "tree_iou": 0.3440192551434534,
+   "agree": 0.8834202432195878
+  },
+  "MF hidden": {
+   "tree_iou": 0.21282251159699947,
+   "agree": 0.8921965152784597
+  },
+  "MF clean": {
+   "tree_iou": 0.7730392027975705,
+   "agree": 0.9680536011435396
+  },
+  "MF stale+coarse": {
+   "tree_iou": 0.35640393764084183,
+   "agree": 0.9095326484702831
+  },
+  "rule stale+coarse": {
+   "tree_iou": 0.3130010705364577,
+   "agree": 0.8492354070522657
+  },
+  "MF coarse only": {
+   "tree_iou": 0.33956912177775317,
+   "agree": 0.9158394089352431
+  },
+  "rule coarse only": {
+   "tree_iou": 0.312403349168977,
+   "agree": 0.9067289134604056
+  },
+  "MF stale only": {
+   "tree_iou": 0.5116506755433718,
+   "agree": 0.9220556610923999
+  },
+  "rule stale only": {
+   "tree_iou": 0.6394667194340696,
+   "agree": 0.9185142075289766
+  }
+ },
+ "hard_lakehavasu_az": {
+  "PHOTO": {
+   "tree_iou": 0.33095409201086495,
+   "agree": 0.8612324355326142
+  },
+  "MF hidden": {
+   "tree_iou": 0.09098603470165044,
+   "agree": 0.8401690736413786
+  },
+  "MF clean": {
+   "tree_iou": 0.7051990251827782,
+   "agree": 0.9579958732728239
+  },
+  "MF stale+coarse": {
+   "tree_iou": 0.09959376228541475,
+   "agree": 0.8567408866694155
+  },
+  "rule stale+coarse": {
+   "tree_iou": 0.11556582807360655,
+   "agree": 0.7945451521985173
+  },
+  "MF coarse only": {
+   "tree_iou": 0.057833590759519174,
+   "agree": 0.8637068598355079
+  },
+  "rule coarse only": {
+   "tree_iou": 0.0472991277022268,
+   "agree": 0.8294560423804022
+  },
+  "MF stale only": {
+   "tree_iou": 0.24124649407385387,
+   "agree": 0.8749420951624645
+  },
+  "rule stale only": {
+   "tree_iou": 0.4928486216760522,
+   "agree": 0.9107629185056225
+  }
+ },
+ "hard_champaign_il": {
+  "PHOTO": {
+   "tree_iou": 0.12374372920291202,
+   "agree": 0.9107669547745509
+  },
+  "MF hidden": {
+   "tree_iou": 0.2068092031867281,
+   "agree": 0.8657623555044996
+  },
+  "MF clean": {
+   "tree_iou": 0.6989125172246844,
+   "agree": 0.9577850593666148
+  },
+  "MF stale+coarse": {
+   "tree_iou": 0.17959393973152118,
+   "agree": 0.9163483915271696
+  },
+  "rule stale+coarse": {
+   "tree_iou": 0.16259144790892374,
+   "agree": 0.8763317748095648
+  },
+  "MF coarse only": {
+   "tree_iou": 0.1796504609786393,
+   "agree": 0.927353575773504
+  },
+  "rule coarse only": {
+   "tree_iou": 0.25709906112282044,
+   "agree": 0.937873399263269
+  },
+  "MF stale only": {
+   "tree_iou": 0.3052680071540838,
+   "agree": 0.9269733411895366
+  },
+  "rule stale only": {
+   "tree_iou": 0.3532477824854452,
+   "agree": 0.9186815143255604
+  }
+ },
+ "hard_siouxfalls_sd": {
+  "PHOTO": {
+   "tree_iou": 0.4722031106945701,
+   "agree": 0.8357674891947555
+  },
+  "MF hidden": {
+   "tree_iou": 0.32915449146950704,
+   "agree": 0.8188262391221696
+  },
+  "MF clean": {
+   "tree_iou": 0.849156402901974,
+   "agree": 0.9467009088824472
+  },
+  "MF stale+coarse": {
+   "tree_iou": 0.33934877112027123,
+   "agree": 0.8333883644566479
+  },
+  "rule stale+coarse": {
+   "tree_iou": 0.2788681231227377,
+   "agree": 0.6889827408551201
+  },
+  "MF coarse only": {
+   "tree_iou": 0.3369958085895864,
+   "agree": 0.8437021435858788
+  },
+  "rule coarse only": {
+   "tree_iou": 0.30169879527993476,
+   "agree": 0.6968614457601522
+  },
+  "MF stale only": {
+   "tree_iou": 0.5695887549323466,
+   "agree": 0.8776032935597479
+  },
+  "rule stale only": {
+   "tree_iou": 0.5832130450097036,
+   "agree": 0.9060968409309486
+  }
+ },
+ "hard_coeurdalene_id": {
+  "PHOTO": {
+   "tree_iou": 0.374964323405837,
+   "agree": 0.7115632896959854
+  },
+  "MF hidden": {
+   "tree_iou": 0.27996179752689254,
+   "agree": 0.6766799729071493
+  },
+  "MF clean": {
+   "tree_iou": 0.819063254755584,
+   "agree": 0.9116752723484228
+  },
+  "MF stale+coarse": {
+   "tree_iou": 0.4696745610179144,
+   "agree": 0.7536046800441148
+  },
+  "rule stale+coarse": {
+   "tree_iou": 0.4792503487116024,
+   "agree": 0.6543487161837397
+  },
+  "MF coarse only": {
+   "tree_iou": 0.4735800036040228,
+   "agree": 0.7624081610854773
+  },
+  "rule coarse only": {
+   "tree_iou": 0.5002926477871324,
+   "agree": 0.6441825393528742
+  },
+  "MF stale only": {
+   "tree_iou": 0.5797996156375068,
+   "agree": 0.7982303180527734
+  },
+  "rule stale only": {
+   "tree_iou": 0.6533615224032956,
+   "agree": 0.8947528370775325
+  }
+ },
+ "hard_kalispell_mt": {
+  "PHOTO": {
+   "tree_iou": 0.40467023307578087,
+   "agree": 0.7723425124258118
+  },
+  "MF hidden": {
+   "tree_iou": 0.06849228533977669,
+   "agree": 0.6370556654326336
+  },
+  "MF clean": {
+   "tree_iou": 0.861613816741009,
+   "agree": 0.9357375926266593
+  },
+  "MF stale+coarse": {
+   "tree_iou": 0.2901277378395471,
+   "agree": 0.7763163137365939
+  },
+  "rule stale+coarse": {
+   "tree_iou": 0.5064807578416765,
+   "agree": 0.7508369355400683
+  },
+  "MF coarse only": {
+   "tree_iou": 0.271301487862177,
+   "agree": 0.7867567084124208
+  },
+  "rule coarse only": {
+   "tree_iou": 0.5337578055893712,
+   "agree": 0.7779728060589979
+  },
+  "MF stale only": {
+   "tree_iou": 0.49003923842898217,
+   "agree": 0.8236081522480907
+  },
+  "rule stale only": {
+   "tree_iou": 0.6928388821956452,
+   "agree": 0.9021737011074084
+  }
+ }
+}

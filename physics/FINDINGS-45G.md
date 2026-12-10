@@ -59,3 +59,62 @@ with 8 m correlation, harsher than real lidar's yard-to-yard repeatability. One 
   with `ROLLOUT_TERMS` before and after.
 - The hurricane model needs no more rollout work.
 - A picture-reading network is good enough for cover inputs; it is not the limit on the flood answer. Ground height is.
+
+## S4 (amendment A1): real networks stepping FloodSim's own output
+48 random 48 m lots run in FloodSim's CPU solver (`s4_gen.mjs`; 2 to 100-yr 60-min storms, 90 min, 30 s frames; true
+peak depth averages 0.050 m = 2.0 in over cells that pond). Train 36, DEV 4 (noise level only), TEST 8. Small CNN
+(`s4_train.py`), 3 seeds. Depth RMSE over wet cells, metres, TEST:
+
+| arm | 90 min, seeds 0/1/2 | vs TF | peak map (median) | volume error at 90 min (median) | rule (>= 20 % lower in all 3) |
+|---|---|---|---|---|---|
+| predict no water | 0.0587 | | 0.0606 | 100 % | |
+| TF | 0.0516, 0.0446, 0.0507 | | 0.0513 | 64 % | baseline |
+| PUSH (k = 4) | 0.0461, 0.0498, 0.0543 | -11, +12, +7 % | 0.0523 | 56 % | FAIL |
+| NOISE | 0.0371, 0.0347, 0.0382 | -28, -22, -25 % | 0.0427 | 58 % | PASS |
+| FLUX | 0.0534, 0.0497, 0.0526 | +4, +12, +4 % | 0.0551 | 82 % (one seed 684 %) | FAIL |
+| FLUX+NOISE | 0.0494, 0.0484, 0.0550 | -4, +9, +8 % | 0.0497 | 69 % | FAIL |
+
+Expectation (NOISE and FLUX+NOISE help; PUSH helps too): right on NOISE, wrong on the other two.
+
+Read it with these in mind:
+- **Every network is poor.** The best one (NOISE, 1.4 in at 90 min) is only about a third better than predicting no
+  water at all (2.3 in), on puddles that average 2 in. This is a recipe comparison, not an emulator.
+- Departures from A1 as written, all made for CPU time before any TEST score was read: network 32 channels (not the
+  size first planned), 2,500 steps, batch 8, two noise levels (0.15, 0.5). The DEV choice of noise level is unstable
+  (seed 2 picked 0.5, seeds 0 and 1 picked 0.15) because DEV is 4 lots.
+- The flow-form arm did not conserve better here: its limiter stops a cell giving more water than it has, but rain,
+  infiltration and outflow enter through a learned sink, so the books are no tighter than the plain network's. S1's
+  flow-form win came from an exact flux form; this one is not exact. One FLUX seed blew up during the rain.
+- No ROLLOUT_TERMS read was made on these curves: the rain stops at 60 min, so the error-vs-lead curve mixes forcing
+  with rollout growth and the growth terms do not apply cleanly.
+
+## S5 (amendment A1): modality forcing on the nature map
+Two networks from the nature code (UNet2, 16 channels), same 10 training places, 3,000 steps, 1 seed (`s5_modality.py`).
+PHOTO sees the photo only. MF also gets the lidar height layer and a flag, and in training the layer is clean, hidden
+or degraded a third of the time each. Scored on the central 1,536 px window of six already-spent hard places. Tree IoU:
+
+| reading | Yuma | Lake Havasu | Champaign | Sioux Falls | Coeur d'Alene | Kalispell | mean |
+|---|---|---|---|---|---|---|---|
+| PHOTO | 0.34 | 0.33 | 0.12 | 0.47 | 0.37 | 0.40 | 0.342 |
+| MF, lidar hidden | 0.21 | 0.09 | 0.21 | 0.33 | 0.28 | 0.07 | 0.198 |
+| MF, clean lidar | 0.77 | 0.71 | 0.70 | 0.85 | 0.82 | 0.86 | 0.784 |
+| MF, old + coarse lidar | 0.36 | 0.10 | 0.18 | 0.34 | 0.47 | 0.29 | 0.289 |
+| round 9 rule, old + coarse lidar | 0.31 | 0.12 | 0.16 | 0.28 | 0.48 | 0.51 | 0.309 |
+| MF / rule, coarse only | | | | | | | 0.276 / 0.325 |
+| MF / rule, old only | | | | | | | 0.450 / 0.569 |
+
+- Rule 1 (MF with lidar hidden within 0.02 of PHOTO): **FAIL**, 0.144 lower.
+- Rule 2 (MF beats PHOTO and the round 9 rule on degraded lidar at >= 5 of 6 places): **FAIL**, 2 of 6.
+- "MF, clean lidar" is not a result: the reference labels are built from that same lidar.
+
+Why, most likely (not tested): the height layer nearly is the label, so the network takes that shortcut and learns
+less from the photo; with on/off hiding it only sees a photo-only problem on a third of its steps. The paper's version
+uses a graded noise level per input and far more training. Limits: 1 seed, a small short run (the PHOTO arm itself
+scores 0.34 here; the round 7 net with 44 places did better), degraded lidar is simulated (blur 3 to 10 m, 5 to 30 %
+of area swapped to missing or phantom crowns). Round 9's design (network says alive, lidar gives heights) stands.
+
+## What A1 changes
+- Noise-trained inputs keep their place as the first recipe for any time-stepping emulator (S1 and S4 agree).
+- Flow form only helps when it is exact (S1), not as a learned approximation (S4).
+- Modality forcing drops from first to "not shown": the cheap form does not work on the nature map. A fair retry is a
+  training programme (graded noise per input, more places, more steps), which belongs after launch.
