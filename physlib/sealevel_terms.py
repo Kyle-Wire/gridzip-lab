@@ -60,3 +60,31 @@ FLOOD_SEALEVEL = [
          "where floods are rare the count is a few storms, not tides: chance, not a method error", ("pred",),
          lambda c: 1.0 / (_v(c, "pred") + 1.0)),
 ]
+
+
+# ---- Protocol 43 (10 Dec 2026): what a short sea-level forecast misses -------------------------------------------------
+# Residual: measured mean sea of the five years after an origin year minus the forecast "sea measured over the last N
+# years, carried forward on NOAA's Intermediate curve" (FloodSim slrMeasured), m. Conventions: year is the target's
+# middle year; gt the great diurnal range (m); lead the years from the anchor window's middle to the target;
+# anom the anchor window's mean minus the gauge's own 30-year trend line at the window's middle (m); last the origin
+# year's mean sea minus the anchor window's mean (m); own_rate the gauge's 30-year linear trend to the origin (m/yr);
+# scen_rate the scenario's mean rate from anchor to target (m/yr); rate10 the gauge's last-10-year trend (m/yr).
+# Sources as above; Sweet et al. 2022 section 2 for observed-trend extrapolations against the scenarios.
+FLOOD_SEALEVEL_FORECAST = [
+    FLOOD_SEALEVEL[0],   # nodal_cycle: the 18.6-year swing also moves annual mean levels a little
+    Term("anchor_high", "sealevel", "b · anom",
+         "the anchor years stood high (or low) against the gauge's long trend and the sea falls back toward it: the "
+         "window is too short to average out ocean and weather swings", ("anom",), lambda c: _v(c, "anom"), group="window"),
+    Term("last_year", "sealevel", "b · last",
+         "the newest year stands above the window's mean and the sea keeps that step: the window is too long and lags",
+         ("last",), lambda c: _v(c, "last"), group="window"),
+    Term("own_trend", "sealevel", "b · (own_rate − scen_rate) · lead",
+         "the gauge's own 30-year trend carries the sea forward better than the scenario's curve does",
+         ("own_rate", "scen_rate", "lead"), lambda c: (_v(c, "own_rate") - _v(c, "scen_rate")) * _v(c, "lead"), group="carry"),
+    Term("recent_accel", "sealevel", "b · (rate10 − own_rate) · lead",
+         "the last ten years rose faster (or slower) than the long trend and that pace continues",
+         ("rate10", "own_rate", "lead"), lambda c: (_v(c, "rate10") - _v(c, "own_rate")) * _v(c, "lead"), group="carry"),
+    Term("lead_drift", "sealevel", "b · lead",
+         "the miss grows with the years carried, the same at every gauge: the scenario's near-term rate is off overall",
+         ("lead",), lambda c: _v(c, "lead"), group="carry"),
+]
