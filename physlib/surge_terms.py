@@ -63,4 +63,15 @@ FLOOD_SURGE = [
     Term("poor_mark", "flood", "b · [quality fair or poor]",
          "a bookkeeping term: marks surveyed to ±0.2 ft or worse, or read from a smeared line; a non-zero mean says "
          "the poor marks are biased, not just noisy", ("poor",), lambda c: _v(c, "poor")),
+    Term("reanalysis_reach", "flood", "b · d_node",
+         "the regional reanalysis (NOAA CORA, ~500 m at the coast) has no node up a creek or behind a marsh: the "
+         "further the mark is from its nearest reanalysis node, the less the reanalysis shape says about it",
+         ("cora_km",), lambda c: _v(c, "cora_km")),
+    Term("unseen_gauge_zone", "flood", "b · [nearest gauge by position stopped before its peak]",
+         "a reanalysis that assimilates gauges is pulled toward a dead gauge's truncated record or has nothing to "
+         "pull on: its peak is short around that gauge (Raritan Bay and Sandy Hook, Sandy)", ("dead_zone",),
+         lambda c: _v(c, "dead_zone")),
+    Term("reanalysis_lift", "flood", "b · (ζ_site − ζ_gauge)",
+         "a coefficient away from 0 on the lift already applied says the reanalysis under- or over-states the "
+         "difference between gauge and site (b > 0: it is too timid)", ("lift",), lambda c: _v(c, "lift")),
 ]
