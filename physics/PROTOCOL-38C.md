@@ -119,3 +119,30 @@ V4 rerun on fresh seeds: false 3 %, but the planted step ranked first (and above
 **V4 missed twice and is dropped**: importances and effect curves are left off the charts and out of the run. The
 Protocol 37 any-shape ceiling stays as the only "curved effect" read. The chart slot shows instead what each
 table can and cannot see (V6). Final tally: V1, V2 (at 0.8), V3 graph, V3 leak guard, V5, V6, V7 kept; V4 dropped.
+
+## Amendment A6 (10 Dec, loop cycle 1; written and pushed before any V4b score)
+
+The gap V4 left open: no trustworthy read of **which input carries a curved effect** (river: a straight line
+explains 27 % of the error, any shape 72 %; heat: the straight-line fix buys nothing). A second attempt, without
+a fitted model this time.
+
+**V4b `causal.shape_screen(y, X, groups)`.** Per input: cut it into up to 5 equal-count bins (its own values if
+it has 5 or fewer) and measure how much of the error's spread sits between bins (eta squared). Done at two
+levels like `scan.screen`: between groups (group means; bins = min(5, groups // 4), skipped below 8 groups) and
+within groups (deviations from group means; null = shuffle within group). Each statistic is standardized
+against its own shuffles and the family p is the max over every input and level. Output per input: p, family p,
+level, and the binned-mean curve with counts. `gain_forecast(..., bins=k)` removes the left-group-out binned
+mean instead of a straight line.
+
+Planted design: `test_scan.table` style, 20 groups x 15 rows, 3 group-level and 5 row-level inputs, clustered
+noise. Seeds from base 40000 (never used).
+
+Pass rule, all three:
+1. Planted step `y += 1.2 * (x_row2 > 0.5)`: that input ranked first with family p <= 0.05 in >= 90 % of 40 seeds.
+2. Planted U `y += 0.8 * (x_row2**2 - 1)` (invisible to rank correlation): found, same rule, in >= 80 % of 40 seeds.
+3. Pure clustered noise: any family p <= 0.05 in <= 10 % of 100 seeds.
+Also reported, not part of the rule: the same three with a group-level input carrying the effect, and
+`scan.screen`'s hit rate on the U (expected near chance; shows what V4b adds).
+
+If it passes it joins the run and the pages (a "bent" column beside rho, with the curve drawn for the top
+input). If it misses, one fix and one rerun on base 50000; a second miss drops it for good.
