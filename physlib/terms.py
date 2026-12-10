@@ -751,3 +751,17 @@ HEAT_SITE_CELL = [
     _hs("built_sub", "b · (f_built(100 m) − f_built(cell))", "paving at the sensor that the 300 m cell averages away", lambda c: c["built100"] - c["built_cell"], ("built100", "built_cell"), group="built"),
 ]
 DOMAINS["heat_site"] = HEAT_SITE + HEAT_SITE_CELL
+
+
+# Protocol 42 (heat cycle 2, fix 4): is the slab-lag pair's correction the right strength? ctx["pshift"] is, per city-hour,
+# the network-mean street air (with station level) with the pair minus without it.
+def _hp(n, f, m, fn, keys):
+    return Term(n, "heat_pair", f, m, keys, fn, physics=True)
+
+
+HEAT_PAIR = [
+    _hp("pair_shift", "b · ΔT_pair", "the slab-lag pair moves street air by the wrong amount (b > 0: too strong)", lambda c: c["pshift"], ("pshift",)),
+    _hp("pair_shift_day", "b · [sun up] · ΔT_pair", "the pair's daytime correction is the wrong size", lambda c: (1 - c["night"]) * c["pshift"], ("night", "pshift")),
+    _hp("pair_shift_night", "b · [sun down] · ΔT_pair", "the pair's night correction is the wrong size", lambda c: c["night"] * c["pshift"], ("night", "pshift")),
+]
+DOMAINS["heat_pair"] = HEAT_PAIR
