@@ -1940,3 +1940,28 @@ Cycle 3 triage list (DEV only; exploration reads first, nothing on TEST):
 5. Curing (F2b) only if the FEMS check lands.
 Keep rule K1/K2 for the eventual A42 look is unchanged.
 - Note (8 Dec, 12:40 PM ET): Kyle moved fire to the rule-10 fast loop (FireSim docs/FAST-LOOP.md, 1cf8d20). The A56 list above is worked as fast-loop fixes, each with a log line there instead of its own amendment. RG-SEED1 applies to every fast-loop comparison. The A42 look and keep rule K1/K2 are unchanged.
+
+### A57 (10 Dec 2026, 9:20 AM ET): corridor compressor search on house misses, rules before any read
+
+Step 2 of the fast-loop order (FireSim docs/FAST-LOOP.md 470922b: research, compressor, sandbox, then real fires). The
+lead comes from FL0: on Almeda, burned houses follow I-5 and Bear Creek on the valley floor while the model's share is flat.
+Before anything is built, the question is whether the corridor carries house loss the model misses on fires other than Almeda.
+
+- Data: saved M5 runs (8 seeds, S1 s = 0.7121) for all seven DEV fires, scoring only, no new runs. Rows are 250 m cells
+  (>= 5 scored houses, reached by the model or the record). r = real share destroyed - modelled share.
+- Terms: physlib FIRE_CORRIDOR (road_near, stream_near, valley_floor, ln_road, ln_stream, road_downwind, stream_downwind,
+  valley_x_stream) searched together with FIRE_HOUSE_DENS (contrast, dens100, cell_n, spacing, exposure, dens_x_model),
+  so that a corridor term has to beat density and contrast. Inputs: TIGER 2023 primary roads, GNIS-named NHD flowlines,
+  HAND from LANDFIRE's 30 m DEM (D8 channel >= 30 km2), and the first-12 h mean HRRR wind at the ignition point.
+  The two wind-alignment terms are left out if any fire lacks an HRRR file.
+- Folds: leave one fire out (7 folds).
+- **Lead rule:** a corridor term is a lead if (1) it is in the pooled winner, (2) the engine reports that the winner
+  transfers across the folds, and (3) its slope has the same sign in at least 5 of 7 single-fire fits (term plus a level
+  per fire). Named without (2) or (3) = Almeda-only, and it is not built as a switch.
+- Read beside it, not deciding: the same search on Almeda alone and with Almeda left out.
+- **Planted check (before the real read, same cell table):** add 0.15 x stream_near (centred) to r. Pass = stream_near or
+  valley_x_stream is named. **Noise twin:** shuffle every corridor input across cells inside each fire. Pass = no
+  corridor term is named. If either check fails, the real read is not reported as a lead or a null.
+- Prediction (written now): road_near or valley_x_stream is named pooled but does not transfer. Almeda dominates, and
+  Camp and Tubbs runs carry no corridor (Camp burned across a ridge town, Tubbs ran over US-101 into Coffey Park).
+- Script: FireSim scripts/fl7_corridor.py. Output: results/fl7_corridor/score.json. Run on THE-COW CPU, minutes.

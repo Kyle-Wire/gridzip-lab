@@ -1142,3 +1142,36 @@ FIRE_HOUSE_DENS = [
          ("pmod", "ln_n100"), lambda c: _c(c["pmod"] * c["ln_n100"])),
 ]
 DOMAINS["fire_house_dens"] = FIRE_HOUSE_DENS
+
+# ------------------------------------------------------------------- fire houses: valley / road corridors (A57, 10 Dec 2026)
+# FL0 (FireSim results/fl0_almeda): Almeda's burned houses sit along I-5 and Bear Creek on the valley floor (nearness to
+# I-5 alone ranks them at AUC 0.865), while the model's share is flat across the corridor. Rows: 250 m cells as in
+# FIRE_HOUSE_DENS (r = real share destroyed - modelled share). Inputs from public lines and the 30 m DEM, no outcome:
+# road_d (m to the nearest TIGER primary road), stream_d (m to the nearest GNIS-named NHD flowline), hand (m above the
+# nearest D8 channel draining >= 30 km2), align_road / align_stream (|cos| between the fire's first-12 h mean HRRR wind
+# and the local bearing of that line; 1 = wind blowing along it). Plain slopes and gates; a win says the corridor carries
+# loss the model does not.
+def _fc(name, formula, meaning, keys, f):
+    return Term(name, "fire", formula, meaning, keys, lambda c: _c(f(c)))
+
+
+FIRE_CORRIDOR = [
+    _fc("road_near", "b · e^(−d_road / 500 m)", "houses near a primary road lose more than modelled (road verge as fuel path)",
+        ("road_d",), lambda c: np.exp(-c["road_d"] / 500.0)),
+    _fc("stream_near", "b · e^(−d_stream / 500 m)", "houses near a named stream lose more (riparian strip as fuel path)",
+        ("stream_d",), lambda c: np.exp(-c["stream_d"] / 500.0)),
+    _fc("valley_floor", "b · e^(−HAND / 10 m)", "low houses on the valley floor lose more (fire held in the valley)",
+        ("hand",), lambda c: np.exp(-np.maximum(c["hand"], 0.0) / 10.0)),
+    _fc("ln_road", "b · ln(1 + d_road / 100 m)", "loss falls off with distance from a primary road", ("road_d",),
+        lambda c: np.log1p(c["road_d"] / 100.0)),
+    _fc("ln_stream", "b · ln(1 + d_stream / 100 m)", "loss falls off with distance from a named stream", ("stream_d",),
+        lambda c: np.log1p(c["stream_d"] / 100.0)),
+    _fc("road_downwind", "b · |cos(wind, road)| · e^(−d_road / 500 m)", "a road corridor aligned with the wind carries the fire",
+        ("road_d", "align_road"), lambda c: c["align_road"] * np.exp(-c["road_d"] / 500.0)),
+    _fc("stream_downwind", "b · |cos(wind, stream)| · e^(−d_stream / 500 m)", "a stream corridor aligned with the wind (down-valley run)",
+        ("stream_d", "align_stream"), lambda c: c["align_stream"] * np.exp(-c["stream_d"] / 500.0)),
+    _fc("valley_x_stream", "b · e^(−HAND / 10 m) · e^(−d_stream / 500 m)", "the valley-floor strip along the stream (Almeda's corridor)",
+        ("hand", "stream_d"), lambda c: np.exp(-np.maximum(c["hand"], 0.0) / 10.0) * np.exp(-c["stream_d"] / 500.0)),
+]
+DOMAINS["fire_corridor"] = FIRE_CORRIDOR
+DOMAINS["fire_house_corridor"] = FIRE_HOUSE_DENS + FIRE_CORRIDOR
