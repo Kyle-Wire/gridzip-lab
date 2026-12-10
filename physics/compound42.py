@@ -1,10 +1,10 @@
-"""Protocol 39 step 1: can the compressor name each compound-flood term (physlib/compound_terms.py) when it is planted,
+"""Protocol 42 step 1: can the compressor name each compound-flood term (physlib/compound_terms.py) when it is planted,
 and does it stay quiet when nothing is planted?  Synthetic only; CPU, minutes.
-python -m physics.compound39 > results/physics/compound39.json
+python -m physics.compound42 > results/physics/compound42.json
 
 n = 240 readings in 12 groups (sites); ctx drawn from plausible ranges; library = the compound terms plus two decoys
 (group offsets and a random column).  Plant: y = 1.0 sd-unit x term (standardised) + N(0, 1).
-Pass (fixed in PROTOCOL-39 before running): the planted term is the first winner in >= 4 of 5 seeds for every term,
+Pass (fixed in PROTOCOL-42 before running): the planted term is the first winner in >= 4 of 5 seeds for every term,
 and the no-plant run names no physics term in >= 4 of 5 seeds.
 """
 import json
