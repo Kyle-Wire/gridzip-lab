@@ -209,3 +209,7 @@ for grouped tables in the model threads' `analyse` runs; if it misses, the engin
 U1d (`planted_U1d.json`): clustered false 2 % (row shuffle 68 %), power **62.5 % (bar 70 %): missed.** More
 null copies moved power from 52.5 % to 62.5 %, not enough. One run was the rule, so it stops here: the formula
 search's own p stays descriptive on grouped tables and `scan.screen` / `shape_screen` remain the chance checks.
+
+### A12 (10 Dec, 4:27 PM ET, before opening the heat afternoon table)
+
+Heat afternoons, Zurich and Basel (c3f model, `p43_c3f_afternoon_zurich_basel.parquet`). A weather input (level, U, wdir, S, cloud, contrast_model) is named only if its day-clustered family p is at most 0.05 in both cities with the same sign, and `gain_forecast` gives at least 0.05 K in each. A site input (built, tree, water_dist) is read on per-sensor afternoon means with sensors as rows, same p rule. Anything else is reported as not found. The Melbourne table, when it arrives, gets the sea-breeze test: afternoon error on onshore-wind days (wind from 135 to 270 degrees) minus offshore days, day-clustered, named if p at most 0.05 and the difference is at least 0.3 K.
