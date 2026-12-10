@@ -108,6 +108,9 @@ if __name__ == "__main__":
     P[-1].update(before=1.296, measured=0.058, scored="2026-12-10")
     P.append(dict(id="heat distance-weighted anchor, 7 DEV cities", model="Heat", unit="K", kind="forward", made="2026-12-10", scored="2026-12-10", what="heat: anchor weighted by distance to the station (7 DEV cities pooled)", term="weighted median, exp(-d / 5 km)",
                   before=1.732, measured=0.046, forecast=0.0, lo=-0.03, hi=0.03, note="better than the range, but one city (Basel) carries it and Ghent got 0.175 worse: rule failed"))
+    # A14 station QC, written ~5:40 PM ET before the heat thread scores it
+    P.append(dict(id="heat station QC, Melbourne", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: drop stations far from their neighbors before the anchor median (Melbourne)", term="window-mean departure > 1.5 K", before=1.296, measured=None, forecast=0.04, lo=0.01, hi=0.08))
+    P.append(dict(id="heat station QC, 7 DEV cities", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: drop stations far from their neighbors before the anchor median (7 DEV cities)", term="window-mean departure > 1.5 K", before=1.732, measured=None, forecast=0.0, lo=-0.01, hi=0.02, p_pass=0.8))
     # Contrast: removing the model's within-network afternoon spread (k = 0, fitted in the other city) buys 0.098 K (Basel) and 0.116 K (Zurich) on afternoon RMSE;
     # as a pooled all-hours gain on the 7 DEV cities, afternoons only: about 0.03 K.
     P.append(dict(id="heat daytime contrast spread scaled down", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: model's afternoon street-to-street spread scaled toward 0", term="contrast_model minus its network-hour mean",

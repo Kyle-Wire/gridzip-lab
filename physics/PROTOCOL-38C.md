@@ -221,3 +221,11 @@ Seen so far (diagnostic only, Melbourne afternoons, spent set): per-station incr
 Anchor rule to test, fixed now: (1) stations within 1 km of each other are averaged into one first; (2) the hourly increment at a target point is the weighted median of station increments with weight exp(-d / 5 km), d = distance from station to the target point (for a network score, to each sensor). No water or wind term. L = 5 km is chosen with Melbourne in view, so Melbourne is a fit, not a test.
 
 Pass rule (the heat thread's line): Melbourne pooled sensor-hour RMSE at least 0.05 K better than night04; on the 7 DEV cities rescored with the same rule, no city worse by more than 0.02 K. My Melbourne number below covers afternoons only (the rows I hold); the heat thread scores all hours and DEV. A real test still needs a coastal city not yet used for this (Sydney, spent, as DEV).
+
+### A14 (10 Dec, about 5:40 PM ET): station QC before the anchor median, rule before scoring
+
+Seen: the heat thread's station table (each station as lone anchor, 22 rows). Two stations stand far from their neighbors: Zurich LAEGEREN (afternoon bias -5.3 K against about -1.2) and Melbourne 94864 "ESSENDON" (night -2.9 K against +0.25 at the airport id 95866 on the same field; my check of the hourly file shows no clock shift, lag 0 fits best, but its nights run 3 K colder and its afternoons 1 K warmer than 95866, the behavior of a more open inland site or of stale station metadata).
+
+Rule, fixed now: in a city with 3 or more stations, for each station take its increment minus the median increment of the other stations, averaged over the run within each of the four windows; drop the station if any window's mean departure exceeds 1.5 K in size; then the plain hourly median of what is left. Cities with 1 or 2 stations are untouched. The 1.5 K is set with these 5 cities in view, so this is a fit.
+
+Expected drops from the table: LAEGEREN and 94864 only. Pass rule (heat thread's line): no DEV city worse by more than 0.02 K. Forecasts: Melbourne pooled gain 0.04 K (0.01 to 0.08; spent set, reported only); 7 DEV cities pooled 0.00 K (-0.01 to +0.02); about 80 % chance the rule passes. The real referee is the station-only cross-check on cities not used here.
