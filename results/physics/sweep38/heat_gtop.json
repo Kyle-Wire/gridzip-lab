@@ -1,0 +1,108 @@
+{
+ "basis": "pooled sensor-hour RMSE, K",
+ "rmse_k050": 1.790311910043454,
+ "rmse_c3f": 1.732072260601396,
+ "linearity_check": {
+  "night_c3e_actual": -0.33598594552227184,
+  "night_c3e_linear": -0.3156678549948668
+ },
+ "by_scale": {
+  "0.2": {
+   "rmse": 1.735993041946731,
+   "gain_vs_c3f": -0.003920781345335023,
+   "cities_better": 4,
+   "worst_window_change": 0.010409186520234481,
+   "night_mean": -0.02056910615430309,
+   "evening_mean": -0.18142589955509925
+  },
+  "0.25": {
+   "rmse": 1.7339059161128318,
+   "gain_vs_c3f": -0.0018336555114357722,
+   "cities_better": 4,
+   "worst_window_change": 0.006104730261963676,
+   "night_mean": -0.0697522309610638,
+   "evening_mean": -0.21262293838133703
+  },
+  "0.3": {
+   "rmse": 1.732555751788432,
+   "gain_vs_c3f": -0.00048349118703594485,
+   "cities_better": 5,
+   "worst_window_change": 0.0029308399472995905,
+   "night_mean": -0.11893535576782444,
+   "evening_mean": -0.24381997720757467
+  },
+  "0.35": {
+   "rmse": 1.7319442725041019,
+   "gain_vs_c3f": 0.00012798809729419602,
+   "cities_better": 5,
+   "worst_window_change": 0.000894439182956619,
+   "night_mean": -0.16811848057458495,
+   "evening_mean": -0.2750170160338123
+  },
+  "0.4": {
+   "rmse": 1.732072260601396,
+   "gain_vs_c3f": 0.0,
+   "cities_better": 0,
+   "worst_window_change": 0.0,
+   "night_mean": -0.21730160538134563,
+   "evening_mean": -0.30621405486005
+  },
+  "0.45": {
+   "rmse": 1.7329395522378683,
+   "gain_vs_c3f": -0.000867291636472256,
+   "cities_better": 2,
+   "worst_window_change": 0.003595452276464739,
+   "night_mean": -0.2664847301881062,
+   "evening_mean": -0.33741109368628763
+  },
+  "0.5": {
+   "rmse": 1.7345450384341192,
+   "gain_vs_c3f": -0.0024727778327231498,
+   "cities_better": 1,
+   "worst_window_change": 0.009405304692032157,
+   "night_mean": -0.3156678549948668,
+   "evening_mean": -0.36860813251252533
+  },
+  "0.55": {
+   "rmse": 1.7368866721473057,
+   "gain_vs_c3f": -0.004814411545909669,
+   "cities_better": 1,
+   "worst_window_change": 0.017403016152139017,
+   "night_mean": -0.36485097980162745,
+   "evening_mean": -0.39980517133876303
+  },
+  "0.6": {
+   "rmse": 1.7399614812661655,
+   "gain_vs_c3f": -0.00788922066476938,
+   "cities_better": 1,
+   "worst_window_change": 0.02755273901042843,
+   "night_mean": -0.414034104608388,
+   "evening_mean": -0.43100221016500057
+  },
+  "0.65": {
+   "rmse": 1.74376558733605,
+   "gain_vs_c3f": -0.011693326734653953,
+   "cities_better": 1,
+   "worst_window_change": 0.03981009677744063,
+   "night_mean": -0.4632172294151487,
+   "evening_mean": -0.4621992489912384
+  },
+  "0.7": {
+   "rmse": 1.7482942297409252,
+   "gain_vs_c3f": -0.016221969139529113,
+   "cities_better": 1,
+   "worst_window_change": 0.054123107100714885,
+   "night_mean": -0.5124003542219093,
+   "evening_mean": -0.4933962878174759
+  }
+ },
+ "forecast": {
+  "best_scale": 0.35,
+  "gain_vs_c3f": 0.00012798809729419602,
+  "lo": 0.00011900652766099201,
+  "hi": 0.02137091718296449,
+  "pick_lo": 0.2,
+  "pick_hi": 0.65,
+  "p_bar_005": 0.0
+ }
+}

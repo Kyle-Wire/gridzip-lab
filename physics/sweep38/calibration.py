@@ -37,8 +37,8 @@ if __name__ == "__main__":
                   **pick(C.gain_forecast(y8, X["side_wall"], None, n_boot=1000, seed=38, bins=5))))
     # scored 10 Dec 12:44 PM ET from the wind thread's T9 tables (seed 0; before = t8 seed 0, 0.309): the forecast was written at 12:25 PM ET
     t9 = next(q for q in P if q["id"] == "wind lee fix T9"); s0 = C._typ(wget("t8/blocks_s1.303_seed0/score.json")["residual"])
-    t9.update(id="wind lee fix T9, Cs 0.076", what="lee-side fix T9, Cs 0.076 (lee points improved)", measured=s0 - C._typ(wget("t9/cs0.076/score.json")["residual"]), scored="2026-12-10")
-    P.insert(P.index(t9) + 1, dict(t9, id="wind lee fix T9, Cs 0.05", what="lee-side fix T9, Cs 0.05 (tuner's pick, on its bound)", measured=s0 - C._typ(wget("t9/cs0.05/score.json")["residual"])))
+    t9.update(id="wind lee fix T9, Cs 0.076", what="lee-side fix T9, Cs 0.076", measured=s0 - C._typ(wget("t9/cs0.076/score.json")["residual"]), scored="2026-12-10")
+    P.insert(P.index(t9) + 1, dict(t9, id="wind lee fix T9, Cs 0.05", what="lee-side fix T9, Cs 0.05 (tuner's pick)", measured=s0 - C._typ(wget("t9/cs0.05/score.json")["residual"])))
     sw = next(q for q in P if q["id"] == "wind side-wall switch")           # scored 10 Dec 2:25 PM ET: T10 (Spalding B tuned 3.2 to 8.0), best B 8.0, seed 0
     sw.update(what="wall-side fix T10 (wall-law constant tuned)", measured=s0 - C._typ(wget("t10/B8.0/score.json")["residual"]), scored="2026-12-10")
     W = json.loads((OUT / "wind_t11_open.json").read_text()); cc = W["class_ceilings"]; ko = next(k for k in cc if k.startswith("remove open")); ks = next(k for k in cc if k.startswith("remove side"))
@@ -59,16 +59,31 @@ if __name__ == "__main__":
             i = rng.integers(0, len(m), len(m)); bs.append(med((m - o)[i]) - med(new[i]))
         return dict(forecast=g, lo=float(np.quantile(bs, 0.1)), hi=float(np.quantile(bs, 0.9)), p_bar=float((np.array(bs) >= 1.0).mean()), mean_abs_gain=float(np.mean(np.abs(m - o)) - np.mean(np.abs(new))))
     a, b = rsf(1.0), rsf(0.5); print("pluvial RS: full", a, "half", b)
-    P.append(dict(id="street ponding roofs to sewer (RS)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: roofs drain to the sewer (7 sensors)", term="roof_share_pct (physical limit)", before=med(m - o), measured=None,
+    P.append(dict(id="street ponding roofs to sewer (RS)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: roofs drain to the sewer", term="roof_share_pct (physical limit)", before=med(m - o), measured=None,
                   forecast=a["forecast"], lo=min(a["lo"], b["lo"]), hi=max(a["hi"], b["hi"]), p_bar=a["p_bar"], half_power=b, full=a, bar=1.0))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
     H = json.loads((OUT / "heat_p43.json").read_text()); w = H["what_if"]; hb = H["pooled_rmse_all_hours"]
-    for nm, what in (("heat c3a blending height", "heat nights: background at blending height (c3a)"), ("heat c3c station node", "heat nights: station node, stability-aware (c3c)")):
+    for nm, what in (("heat c3a blending height", "heat nights: background at blending height (c3a)"), ("heat c3c station node", "night fix: stability-aware station node (c3c)")):
         P.append(dict(id=nm, model="Heat", unit="K", kind="forward", made="2026-12-10", what=what, term="night mean (ceiling)", before=hb, measured=None, forecast=0.55 * w["remove whole night mean"]["pooled_gain"], lo=0.0, hi=w["remove whole night mean"]["pooled_gain"], bar=0.05))
     P.append(dict(id="heat stable-night slab knob", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat nights: weaker slab pull on calm, clear, shallow nights (not built)", term="stable-shallow-clear class", before=hb, measured=None,
                   forecast=w["50 % of that"]["pooled_gain"], lo=w["25 % of that"]["pooled_gain"], hi=w["zero the stable-shallow-clear class"]["pooled_gain"], bar=0.05))
+    # heat cycle 3 scored 10 Dec 3:15 PM ET, on the basis the forecasts were made on (city-hour pooled RMSE, recomputed from the heat
+    # thread's p43_<label>_sensorhour tables): k050 1.1397, c3c 1.1472, c3f 1.0040. c3a was not run and the slab knob was never built: void.
+    for q in P:
+        if q["id"] == "heat c3c station node": q.update(measured=1.1397 - 1.1472, scored="2026-12-10")
+        if q["id"] in ("heat c3a blending height", "heat stable-night slab knob"): q.update(kind="void", note="not run; table changed after c3f landed")
+    P.append(dict(id="heat c3f canyon-top exchange, dark hours", model="Heat", unit="K", kind="forward", made="2026-12-10", scored="2026-12-10", what="night canyon-top exchange x0.4 (c3f)", term="night mean (ceiling)",
+                  before=hb, measured=1.1397 - 1.0040, forecast=0.55 * w["remove whole night mean"]["pooled_gain"], lo=0.0, hi=w["remove whole night mean"]["pooled_gain"],
+                  note="not a named forecast: the night-only ceiling written before the run, applied to a fix that also lifted the evening window"))
+    GT = json.loads((OUT / "heat_gtop.json").read_text()); gf = GT["forecast"]      # written ~3:20 PM ET before the sweep; basis = heat thread's sensor-hour RMSE
+    P.append(dict(id="heat GTOP_SCALE_NIGHT sweep", model="Heat", unit="K", kind="forward", made="2026-12-10", what="tuning the night canyon-top scale 0.2 to 0.7 (over c3f)", term="linear response between scale 1.0 and 0.4",
+                  before=GT["rmse_c3f"], measured=None, forecast=gf["gain_vs_c3f"], lo=min(0.0, gf["lo"]), hi=gf["hi"], bar=0.05))
+    # 10 Dec 3 PM ET: the wind thread showed the 8 cells/H sandbox table is dominated by a grid effect (canyon rows) and discounted it;
+    # T11 was stopped at 3 of 8 runs. Ceilings written on that table for fixes that will not be run are void (no outcome existed when voided).
+    for q in P:
+        if q["id"] in ("wind open-point fix T11", "wind wall-side level fix", "wind side-wall switch on Cs 0.076"): q.update(kind="void", note="8-cell sandbox only; that table was discounted by the wind thread before any run")
     for p in P:
         p["inside"] = None if p["measured"] is None else bool(p["lo"] <= p["measured"] <= p["hi"])
         print(f"{p['id']:32s} {p['kind']:7s} before {p['before']:.3f} forecast {p['forecast']:+.3f} ({p['lo']:+.3f}..{p['hi']:+.3f}) measured {p['measured'] if p['measured'] is None else round(p['measured'], 3)} inside {p['inside']}")

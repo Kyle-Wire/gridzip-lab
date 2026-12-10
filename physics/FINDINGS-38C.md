@@ -282,3 +282,31 @@ mixing across the roof shear layer; (3) a general level about 8 % fast. Near-wal
 (+0.06 to +0.16 against -0.16) and a perfect fix buys under 0.04 ln. No single-input fix on the pedestrian plane
 buys more than 0.04 of a ~0.2 miss. Lesson for the record: the 8-cell sandbox ceilings logged earlier today
 (lee, side wall, open class, wall-side level) describe that grid, not the model.
+
+### Heat cycle 3 scored (10 Dec 3:15 PM ET) and the sweep forecast
+
+Scored on the basis the forecasts were made on (city-hour pooled RMSE, before 1.140 K), recomputed from the heat
+thread's tables:
+
+| forecast | range | measured | |
+|---|---|---|---|
+| c3c station node | 0.042 (0 to 0.077) | -0.008 | **below the range** |
+| c3f canyon-top exchange x0.4 in the dark (night-only ceiling 0.077, not a named forecast) | 0 to 0.077 | 0.136 | **above the range** |
+| c3a blending height; stable-night slab knob | | not run / never built | void |
+
+Record: **5 of 9 inside.** Two faults of mine, both about the yardstick rather than the statistics: (1) the
+ceiling covered the night window only, and c3f also lifted the evening (-0.73 to -0.36 K), so a "ceiling" was
+beaten; (2) I forecast on city-hour means while the thread scores sensor-hours (its c3f gain is 0.058 K, mine
+0.136 K for the same run). The range also had no room below zero for a fix that does nothing. Rules added: a
+forecast is made on the thread's own score and scoring windows, and a ceiling states which rows the fix may
+touch. The heat thread's own read, which the table could not have told me: knobs that move the slab or the
+background cancel through the station anchor; only street-versus-slab physics moves the anchored error.
+
+Also void: three ceilings written on the 8 cells/H wind table (open points, wall-side level, side wall on Cs
+0.076). The wind thread showed that table is dominated by a grid effect and stopped T11; no outcome existed.
+
+**Forecast on record for the heat sweep of GTOP_SCALE_NIGHT 0.2 to 0.7** (`physics/sweep38/heat_gtop.py`, on the
+heat thread's sensor-hour RMSE; each sensor-hour moves linearly between scale 1.0 and 0.4; a third run, c3e,
+checks the line: night mean predicted -0.32, actual -0.34): the curve is flat at the bottom. Best scale 0.35,
+gain over c3f **0.000 K (0 to 0.021)**, no chance of 0.05. Scale 0.2 brings the night mean to about zero but the
+pooled error does not fall (1.736 against 1.732) and only 4 of 7 cities improve; above 0.5 it gets worse.
