@@ -91,6 +91,8 @@ if __name__ == "__main__":
     # T11 was stopped at 3 of 8 runs. Ceilings written on that table for fixes that will not be run are void (no outcome existed when voided).
     for q in P:
         if q["id"] in ("wind open-point fix T11", "wind wall-side level fix", "wind side-wall switch on Cs 0.076"): q.update(kind="void", note="8-cell sandbox only; that table was discounted by the wind thread before any run")
+    # Melbourne exam scored once by the heat thread, 10 Dec 4:23 PM ET: pooled change -0.060 K (PASS), halfpair night bias -0.84 K, 9 sensors.
+    P[-1].update(measured=0.060, scored="2026-12-10")
     # wind roof shear layer (wind thread ask, ~4:10 PM ET, physics/sweep38/wind_roof.py): what a shear-aware eddy viscosity (WALE/Vreman) can buy
     # on the pedestrian plane of the refined grid (RB_A16, a table from before the force fix: re-forecast on t12). It may touch the 30 points
     # inside cross-flow canyons: a uniform slow-down there buys about 0 (mid-canyon too fast, wall-side too slow), all 30 made exact buys 0.058.

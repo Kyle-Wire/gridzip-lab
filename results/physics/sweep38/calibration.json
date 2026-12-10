@@ -308,13 +308,14 @@
   "term": "DEV line: gain vs night bias, read at Sydney's night bias",
   "before": 1.1166666666666665,
   "note": "share-of-miss uses the Sydney exam level (2.01 F) until the Melbourne halfpair RMSE is known",
-  "measured": null,
+  "measured": 0.06,
   "forecast": 0.0664422571327768,
   "lo": -0.024286404323972645,
   "hi": 0.1615905450685431,
   "bar": 0.05,
   "p_pass": 0.5147759771210677,
-  "inside": null
+  "scored": "2026-12-10",
+  "inside": true
  },
  {
   "id": "wind shear-aware SGS, pedestrian plane",
