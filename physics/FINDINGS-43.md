@@ -26,4 +26,7 @@ Lessons:
 3. Sandbox: the new knobs add no new sandbox failure. K2 (cycle 1 plume ordering, col 4 0.649 K vs col 8 0.663 K)
    fails in every run since 10 Dec including the baseline: pre-existing, to be looked at separately. D3b at
    TAU_BG 6 h: 5.6 % vs 5 % (flagged marginal beforehand).
-Next: BO on HEATSIM_GTOP_SCALE_NIGHT (0.2-0.7); then an intermediate exam on a fresh held-out set (TEST-H1 is spent).
+Strength check (c3g, 0.25): pooled -0.041 K (night -0.13, evening -0.05), 6/7 cities, but WORSE than 0.4 (night bias
+overshoots to +0.18 K; Zurich +0.08). The compressor thread forecast a flat curve (best 0.35, no gain over 0.4); the
+real curve turns up faster below 0.4. 0.4 is kept; no further sweep. Next: an intermediate exam on a fresh held-out
+street set (TEST-H1 is spent; TEST-H2 is open-site airports only, so it cannot test a street-air change).
