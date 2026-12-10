@@ -42,7 +42,7 @@ if __name__ == "__main__":
     y9 = np.asarray(wget("t9/cs0.076/score.json")["residual"], float)
     P.append(dict(id="wind side-wall switch on Cs 0.076", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="side-wall switch on the Cs 0.076 run (best case)", term="side_wall (bent)", before=C._typ(y9), measured=None,
                   **pick(C.gain_forecast(y9, X["side_wall"], None, n_boot=1000, seed=38, bins=5))))
-    # street ponding probe RS (roofs drain to the sewer), forecast written 10 Dec ~1:10 PM ET before the 7 runs. Physical-limit forecast,
+    # street ponding probe RS (roofs drain to the sewer), forecast written 10 Dec ~1:00 PM ET before the 7 runs. Physical-limit forecast,
     # nothing fitted: taking the roof share of the rain off the street lowers the model's ponded depth by at most that share
     # (depth ~ volume^1) and by about half of it if pools widen as they fill (depth ~ volume^0.5). Judged on the 7 rows with never_wet = 0.
     import csv, io
@@ -56,7 +56,7 @@ if __name__ == "__main__":
     a, b = rsf(1.0), rsf(0.5); print("pluvial RS: full", a, "half", b)
     P.append(dict(id="street ponding roofs to sewer (RS)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: roofs drain to the sewer (7 sensors)", term="roof_share_pct (physical limit)", before=med(m - o), measured=None,
                   forecast=a["forecast"], lo=min(a["lo"], b["lo"]), hi=max(a["hi"], b["hi"]), p_bar=a["p_bar"], half_power=b, full=a, bar=1.0))
-    # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:20 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
+    # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
     H = json.loads((OUT / "heat_p43.json").read_text()); w = H["what_if"]; hb = H["pooled_rmse_all_hours"]
