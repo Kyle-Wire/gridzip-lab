@@ -25,3 +25,19 @@ Then it becomes an off-by-default switch for the next round. Origins overlap, so
 independent; that is why folds and nulls are whole gauges.
 
 **Tool check (planted).** Add 0.5 × anom to the residual: `anchor_high` must be named.
+
+## Amendment A1 (10 Dec 2026, after round 1, written before round 2 was computed)
+**Round 1 as scored:** BO best N = 4, c = 1.13, H 0.0158 m against 0.0182 m as built: a gain of 0.0024 m, under the
+0.003 m rule, so nothing changes on round 1. Compressor: `anchor_high` selected (coefficient −0.62, null p = 0.05) but it
+did not transfer across gauges: a lead, not a switch. The post-BO table (every N at c = 1, not used by BO) is jagged at
+the ±0.003 m level and lowest at N = 9 … 12 (0.011 … 0.015), which BO's 12 runs did not find.
+**Tool check as written failed for a known reason:** planting +0.5 × anom cancels the real −0.62 × anom, and nothing
+is named. Replacement check: plant 0.03 · gt · cos(2πt/18.61); `nodal_cycle` must be named.
+**Round 2 (the loop's step 3: the lead becomes a knob).** New knob s, 0 … 1: the anchor is pulled toward the gauge's own
+30-year trend line at the window's middle, anchor' = anchor − s · (anchor − line). c stays 1. BO over (N, s), 16 runs,
+starting from the built setting (5, 0). Because one evaluation costs milliseconds the full grid (N 1 … 15 × s 0, 0.1 … 1)
+is also computed, as the check on BO.
+**Adopt rule (guards against picking a lucky bump):** leave one gauge out: pick (N, s) on the other nine from the grid,
+score the held-out gauge at that pick; LOGO-H = the median of those ten. **Adopt only if LOGO-H ≤ H as built − 0.003 m.**
+If adopted, the pin is the lower of BO's best and the grid's best on all ten; else the pin stays N = 5, s = 0.
+Compressor again at the pin; same naming rule.
