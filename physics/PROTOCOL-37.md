@@ -45,3 +45,12 @@ A dropped upgrade is still listed in the findings with its numbers. Upgrades run
 
 `physlib/scan.py` (upgrades), `physlib/test_scan.py` (planted tests, the table above), `physics/sweep37/` (tables,
 run, figures), `results/physics/sweep37/*.json`, `physics/FINDINGS-37.md`, charts in `physics/figures/p37_*.png`.
+
+## Amendment A1 (10 Dec 2026, before any planted test ran)
+
+- U1b, an extra line for serially correlated rows (hourly sensors): the within-group null may rotate each group's
+  rows in time order instead of shuffling them. Keeps if, on AR(1) rows (rho 0.8) with an AR(1) input and nothing
+  planted, the rotation flags at 5 % in no more than 10 % of seeds where the shuffle exceeds 30 %; and a planted
+  within-group term found by the shuffle in at least 80 % of seeds is found by the rotation in at least 60 %.
+- False-find lines use 200 seeds (a 10 % line read on 40 seeds is too coarse); power lines keep 40.
+- Planted tests use 199 shuffles per test for speed; the real sweep uses 999 (499 for interactions and symbolic).
