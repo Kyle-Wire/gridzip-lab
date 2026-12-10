@@ -259,3 +259,13 @@ switch on that table: at most 0.100 ln (0.030 to 0.147) of a 0.308 typical miss;
   hours) run -1.31 K against -0.66 K on other nights, in 5 of 7 cities (not Bern or Zurich). Against the heat
   thread's 0.05 K pooled bar: removing the whole night mean buys at most 0.077 K; a knob acting only on the
   calm-clear-shallow class at most 0.047 K (0.035 K if it does half). Forecasts logged for c3a, c3c and that knob.
+
+### Wind T10 scored and the T11 read (10 Dec 2:25 PM ET; `results/physics/sweep38/wind_t11_open.json`)
+
+T10 (wall-law constant tuned) delivered 0.003 ln against the side-wall ceiling 0.063 (-0.067 to 0.095): inside.
+Record: 5 of 7. Read for T11 on the t8 seed 0 table (105 points): the error is not spread by wall class, it is
+concentrated in **the two rows at y <= 0.02 (20 points): mean +1.65 and +1.27 ln (model 4 to 5 times too slow)**;
+the other 85 points average about -0.2 (model ~20 % too fast). The lee class miss is the same thing (lee points
+at y <= 0.02: +2.09, +1.84; other lee points +0.1 to +0.2). Ceilings on the all-point median |ln| (0.309): fixing
+the open class (17 points) 0.001; a level fix on the wall-side class (63 points, -0.23) 0.145 (0.10 to 0.18);
+removing the all-point mean makes it worse. One case, positions not independent.

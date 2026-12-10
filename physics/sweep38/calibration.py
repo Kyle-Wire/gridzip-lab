@@ -39,6 +39,11 @@ if __name__ == "__main__":
     t9 = next(q for q in P if q["id"] == "wind lee fix T9"); s0 = C._typ(wget("t8/blocks_s1.303_seed0/score.json")["residual"])
     t9.update(id="wind lee fix T9, Cs 0.076", what="lee-side fix T9, Cs 0.076 (lee points improved)", measured=s0 - C._typ(wget("t9/cs0.076/score.json")["residual"]), scored="2026-12-10")
     P.insert(P.index(t9) + 1, dict(t9, id="wind lee fix T9, Cs 0.05", what="lee-side fix T9, Cs 0.05 (tuner's pick, on its bound)", measured=s0 - C._typ(wget("t9/cs0.05/score.json")["residual"])))
+    sw = next(q for q in P if q["id"] == "wind side-wall switch")           # scored 10 Dec 2:25 PM ET: T10 (Spalding B tuned 3.2 to 8.0), best B 8.0, seed 0
+    sw.update(what="wall-side fix T10 (wall-law constant tuned)", measured=s0 - C._typ(wget("t10/B8.0/score.json")["residual"]), scored="2026-12-10")
+    W = json.loads((OUT / "wind_t11_open.json").read_text()); cc = W["class_ceilings"]; ko = next(k for k in cc if k.startswith("remove open")); ks = next(k for k in cc if k.startswith("remove side"))
+    P.append(dict(id="wind open-point fix T11", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="open-point fix T11 (best case)", term="open class mean", before=s0, measured=None, forecast=cc[ko][0], lo=cc[ko][1], hi=cc[ko][2]))
+    P.append(dict(id="wind wall-side level fix", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="wall-side points 26 % too fast: level fix (best case, not built)", term="side class mean", before=s0, measured=None, forecast=cc[ks][0], lo=cc[ks][1], hi=cc[ks][2]))
     y9 = np.asarray(wget("t9/cs0.076/score.json")["residual"], float)
     P.append(dict(id="wind side-wall switch on Cs 0.076", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="side-wall switch on the Cs 0.076 run (best case)", term="side_wall (bent)", before=C._typ(y9), measured=None,
                   **pick(C.gain_forecast(y9, X["side_wall"], None, n_boot=1000, seed=38, bins=5))))
