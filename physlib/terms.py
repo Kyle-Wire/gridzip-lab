@@ -1175,3 +1175,14 @@ FIRE_CORRIDOR = [
 ]
 DOMAINS["fire_corridor"] = FIRE_CORRIDOR
 DOMAINS["fire_house_corridor"] = FIRE_HOUSE_DENS + FIRE_CORRIDOR
+
+# PROTOCOL-FIRE A58 (10 Dec 2026): AG1, green irrigated farmland on M5's over-burned cells (FireSim scripts/ag1_tables.py).
+# FL8: Almeda's escaped seeds burn 24 km2 of farmland in 6 h; the A47 map shows irrigated valley fields green. COR-S2
+# (FireSim sandbox) shows green fields holding a corridor fire. Same A48 cell rows; the A48 greenness terms stay in.
+AG1_CELL = GREEN_A48_CELL + [
+    _t("ag", "b · 1[EVT Agricultural]", "farmland of any greenness over-burns (or not) against the model"),
+    _t("ag_green", "b · 1[EVT Agricultural and curing < 0.20]", "green (irrigated) farmland is burned by the model but not by the real fire"),
+    _t("ring_ag_green", "b · share of green farmland in the 150 m square", "green fields around the cell"),
+    _t("path_ag_green", "b · share of green farmland on the straight line from the ignition", "green fields between the start and the cell should have held the fire"),
+    _t("path_ag", "b · share of farmland of any greenness on that line", "farmland on the way, green or not"),
+]
