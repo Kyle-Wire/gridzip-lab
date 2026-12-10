@@ -190,7 +190,8 @@
   "what": "street ponding: roofs drain to the sewer",
   "term": "roof_share_pct (physical limit)",
   "before": 3.9000000000000004,
-  "measured": null,
+  "measured": -0.22999999999999998,
+  "scored": "2026-12-10",
   "forecast": -0.7632500000000002,
   "lo": -1.7668000000000004,
   "hi": 1.554450000000001,
@@ -210,7 +211,7 @@
    "mean_abs_gain": 0.8237485714285722
   },
   "bar": 1.0,
-  "inside": null
+  "inside": true
  },
  {
   "id": "heat c3a blending height",

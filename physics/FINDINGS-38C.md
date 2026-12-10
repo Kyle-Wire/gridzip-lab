@@ -389,3 +389,14 @@ The heat thread's extra check matters: the same rule on station readings alone (
 - QC on readings alone does nothing (-0.014 K), matching the heat thread's finding that the QC which passed has to be judged against the model.
 - Forecasts: R2 and R4 came out as written; R3 inside (within 0.03 K); R1 outside on the good side on the mean (0.69 against 0.02 to 0.10) because mountain clusters are 43 % of the sample, which I did not anticipate. Record: 9 of 17 inside.
 - Limits: a station is not a street; the sample leans on Swiss, US, Canadian and Australian places; one summer.
+
+## Loop cycle 6: street ponding, roofs to the sewer (10 Dec, about 6:30 PM ET)
+
+Scored by the street ponding thread on 7 New York sensors, storm of 30 Oct 2025 (rows: branch `claude/project-thread-0nuguk`, `physics/pluvial_round2/probe3-rows.csv`). Read here with `physics/sweep38/pluvial_rs.py` (`results/physics/sweep38/pluvial_rs.json`). Chart: `figures/p38_ponding_rs.png`.
+
+- **Forecast held.** Median |miss| 3.90 to 4.13 in: gain -0.23 in against a forecast of -0.76 (range -1.77 to +1.55). Mean |miss| 5.49 to 5.10, bias +4.57 to +2.95 in. Forecast record: 10 of 18 inside.
+- **The mechanism matched its physical limit.** Depth drop tracks roof share (rho +0.96). Drop over share is 0.4 to 0.9 at six sites, between the half and full limits. Ocean Pkwy dropped 2.5 times its share because its sewer stopped surcharging (1114 s to 0).
+- **Paired read (`causal.delta_screen`, exact permutation, 17 inputs): nothing named**, family p 0.32. `to_net_m3` alone reaches rho -0.82 (p 0.03) and does not survive the family. No lead.
+- **Left over:** five sites too deep (Linden +11.5, Utica +6.2, Gun Hill +5.1, 51st +2.9, E 108th +2.5 in; three of them sensors that read 0) and two too shallow (Bell -4.1, Ocean -3.4). Seven rows from one storm cannot name a cause.
+- **Asked for in the second storm's rows** (inputs first, per the residual gate): the dip's depth in a second independent ground source, model depth at the sensor's own cell and its distance to the pool maximum, first-wet time for model and sensor, and every probe-3 column with the event id.
+- **Declared before the second storm (20 Aug 2026, runs overnight):** at the 7 common sensors the residual keeps its sign at 5 or more (chance alone 23 %), so the error is mostly site-fixed. Under 5, rain input or sewer state leads instead.

@@ -59,8 +59,10 @@ if __name__ == "__main__":
             i = rng.integers(0, len(m), len(m)); bs.append(med((m - o)[i]) - med(new[i]))
         return dict(forecast=g, lo=float(np.quantile(bs, 0.1)), hi=float(np.quantile(bs, 0.9)), p_bar=float((np.array(bs) >= 1.0).mean()), mean_abs_gain=float(np.mean(np.abs(m - o)) - np.mean(np.abs(new))))
     a, b = rsf(1.0), rsf(0.5); print("pluvial RS: full", a, "half", b)
-    P.append(dict(id="street ponding roofs to sewer (RS)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: roofs drain to the sewer", term="roof_share_pct (physical limit)", before=med(m - o), measured=None,
+    P.append(dict(id="street ponding roofs to sewer (RS)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: roofs drain to the sewer", term="roof_share_pct (physical limit)", before=med(m - o), measured=3.90 - 4.13, scored="2026-12-10",
                   forecast=a["forecast"], lo=min(a["lo"], b["lo"]), hi=max(a["hi"], b["hi"]), p_bar=a["p_bar"], half_power=b, full=a, bar=1.0))
+    # RS scored 10 Dec 6:23 PM ET by the street ponding thread (probe3-rows.csv, b831b24): median |miss| 3.90 -> 4.13 in (no drop, as forecast),
+    # mean 5.49 -> 5.10, bias +4.57 -> +2.95; surcharge fell everywhere, backflow 0. Dropped as a fix, kept as the New York setup.
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
