@@ -1,0 +1,21 @@
+{
+ "shield_and_shade": {
+  "shield_removed": 0.9813376147750967,
+  "shade_kept": 1.025298798205664,
+  "shade_removed": -0.025298798205664053,
+  "max_network_mean_change_K": 0.061235812994611234,
+  "peak_planted_shield_K": 4.063072469671769,
+  "spread_before_K": 0.47875952568430613,
+  "spread_after_K": 0.41565525520805996
+ },
+ "shade_only": {
+  "shield_removed": null,
+  "shade_kept": 1.022715709568238,
+  "shade_removed": -0.022715709568237985,
+  "max_network_mean_change_K": 0.00671903197243661,
+  "peak_planted_shield_K": 0.0,
+  "spread_before_K": 0.40936803400452226,
+  "spread_after_K": 0.41538641000439724
+ },
+ "pass": false
+}

@@ -33,3 +33,9 @@ Then all 13 networks. One-line pass rule: on even days, sensor-to-sensor RMS spr
 falls >= 20 % in >= 9 of 13 networks AND the NYC tree-vs-pole gap in sun gain shrinks >= 70 % in both years AND the
 city-hour mean error changes by < 0.05 K everywhere. Pass -> port to HeatSim validation as an off-by-default scoring
 switch and log in the test ledger; fail -> report and drop.
+
+## Amendment A1 (10 Dec 2026, about 14:35 UTC, after the first sandbox run)
+The sandbox caught an implementation bug: subtracting (c_i - median c) . X moved the network mean by up to 0.06 K
+(rule: < 0.01 K), because mean c != median c and sensors drop in and out. Fix, matching the stated intent ("only relative
+to the network"): subtract c_i . X minus its hourly mean over the sensors present that hour. Pass rules unchanged.
+First-run numbers are kept in results/physics/p39_sandbox_run1.json.
