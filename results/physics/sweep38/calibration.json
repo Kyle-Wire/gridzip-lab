@@ -377,11 +377,12 @@
   "what": "heat: drop stations far from their neighbors before the anchor median (Melbourne)",
   "term": "window-mean departure > 1.5 K",
   "before": 1.296,
-  "measured": null,
+  "measured": 0.15,
   "forecast": 0.04,
   "lo": 0.01,
   "hi": 0.08,
-  "inside": null
+  "scored": "2026-12-10",
+  "inside": false
  },
  {
   "id": "heat station QC, 7 DEV cities",
@@ -392,12 +393,14 @@
   "what": "heat: drop stations far from their neighbors before the anchor median (7 DEV cities)",
   "term": "window-mean departure > 1.5 K",
   "before": 1.732,
-  "measured": null,
+  "measured": 0.032,
   "forecast": 0.0,
   "lo": -0.01,
   "hi": 0.02,
   "p_pass": 0.8,
-  "inside": null
+  "scored": "2026-12-10",
+  "note": "Zurich 0.063 better: dropping one of five stations moved the median more than I allowed",
+  "inside": false
  },
  {
   "id": "heat daytime contrast spread scaled down",

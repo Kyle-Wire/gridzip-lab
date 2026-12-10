@@ -111,6 +111,10 @@ if __name__ == "__main__":
     # A14 station QC, written ~5:40 PM ET before the heat thread scores it
     P.append(dict(id="heat station QC, Melbourne", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: drop stations far from their neighbors before the anchor median (Melbourne)", term="window-mean departure > 1.5 K", before=1.296, measured=None, forecast=0.04, lo=0.01, hi=0.08))
     P.append(dict(id="heat station QC, 7 DEV cities", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: drop stations far from their neighbors before the anchor median (7 DEV cities)", term="window-mean departure > 1.5 K", before=1.732, measured=None, forecast=0.0, lo=-0.01, hi=0.02, p_pass=0.8))
+    # A14 scored by the heat thread (its Protocol 46), 10 Dec ~5:45 PM ET: PASS. Both of my ranges were too low and too narrow.
+    for q in P:
+        if q["id"] == "heat station QC, Melbourne": q.update(measured=0.150, scored="2026-12-10")
+        if q["id"] == "heat station QC, 7 DEV cities": q.update(measured=0.032, scored="2026-12-10", note="Zurich 0.063 better: dropping one of five stations moved the median more than I allowed")
     # Contrast: removing the model's within-network afternoon spread (k = 0, fitted in the other city) buys 0.098 K (Basel) and 0.116 K (Zurich) on afternoon RMSE;
     # as a pooled all-hours gain on the 7 DEV cities, afternoons only: about 0.03 K.
     P.append(dict(id="heat daytime contrast spread scaled down", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: model's afternoon street-to-street spread scaled toward 0", term="contrast_model minus its network-hour mean",
