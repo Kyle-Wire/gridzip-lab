@@ -53,3 +53,26 @@ without lidar could explain.
 
 If a lead passes, its cheapest fix is tried on spent DEV places only, with a one-line pass rule appended here
 (dated) before scoring. No fresh place is opened by this protocol.
+
+## Amendment A1 (10 Dec 2026, 1:05 PM ET): what the screen showed, and the sandbox rule, written before the sandbox runs
+
+Seen so far (results/physics/nature44/): every block-level term passes the within-place family test (2,046 rows),
+so p values rank nothing; sizes decide. `gain_forecast` is built for errors centred on zero and is not meaningful
+for `miss` (always positive), so its numbers are not used; left-place-out explained share (`scan.ceiling`) is the
+size measure instead: PHOTO terms 12 %, everything knowable without lidar 21 %, with SCENE terms 68 %.
+BMA keeps crown edge, tree share and near-infrared texture. Decomposition: crown size and top height explain
+31 % of the between-place spread in tree recall; the rest is a place effect (Champaign, Kalispell, Sioux Falls,
+Yuma find fewer trees at every crown size). That place effect ranks with one term, near-infrared texture of
+plant cells (rho +0.69, single p 0.009, family p 0.19 over 32 terms, 14 places). By the rule fixed above that is
+NOT a lead from the table alone (family p > 0.05). It is cheap to test directly, which is stronger than any
+table pattern (Protocol 38C, V7), so it goes to the sandbox as a hypothesis: soft, low-contrast photos make the
+network miss whole crowns.
+
+Sandbox (round-7 vote unchanged, inference only, one 2,048-cell window per place, spent places only):
+
+- SOFTEN: Gaussian blur of all four bands at the three sharpest passing places (Spokane, Flagstaff, Dallas),
+  to texture 14 and 11. Cause confirmed if tree recall falls by >= 0.10 at texture 11 at >= 2 of 3 places.
+- SHARPEN: unsharp mask (sigma 1.5 cells) at the four softest places (Champaign, Kalispell, Yuma, Sioux Falls),
+  to texture 16 and 19. Fix passes the fast loop if tree IoU rises by >= 0.05 at >= 3 of 4 with none lower.
+- Both = cause and a free fix. Soften only = cause is real but must be fixed in training (blur augmentation,
+  next step, needs a training run). Neither = hypothesis dropped, and the place effect stays unnamed.
