@@ -67,3 +67,33 @@ Expectation written before running: cover and roof stay under 1 in; every elevat
 ## What is not tested here
 Diffusion sampling itself, transformers, novel-view models and from-scratch pretraining at scale are reviewed from
 sources in the write-up, not run: each needs GPU days and is parked until flood passes (Kyle, 3 and 8 Dec).
+
+## Amendment A1 (10 Dec 2026, 4:05 PM ET): build the two top ideas as fast-loop tests
+
+Kyle (10 Dec, 3:49 PM ET): "Yeah let's work on those two ideas please". Seen so far: everything in FINDINGS-45G.md.
+Both tests are fast loop (project rule 10): already-spent places and synthetic lots, CPU, rules in one line each.
+
+### S4: noise-trained rollouts with a real network on FloodSim's own output
+S1 used weak ridge emulators on 1-D toy physics. S4 repeats it with small convolutional networks (PyTorch, from
+scratch) stepping the depth field of FloodSim's CPU solver (main 6a0a3ba, not edited) on random 48 m lots: random
+slope, bumps, one or two houses, paved and yard patches, a 1-hour design storm of random return period, 30 minutes of
+drain-down, a frame every 30 s (180 steps). 36 lots train, 4 DEV, 8 TEST. Arms, same network size and steps:
+`TF` (true inputs), `NOISE` (depth input carries noise of a random level per sample; target the true next frame),
+`PUSH` (trained through 4 of its own steps), `FLUX` (predicts flow across cell faces, conserving), `FLUX+NOISE`.
+Noise level and nothing else is chosen on DEV. 3 seeds.
+- Rule: an arm "helps" if it cuts the TEST depth RMSE over wet cells at 90 minutes by >= 20 % vs TF in all 3 seeds.
+- Also reported: error of the peak-depth map (the report's reading), volume error, growth law from ROLLOUT_TERMS.
+- Expectation: NOISE and FLUX+NOISE help; PUSH helps too now that gradients flow through the rollout.
+
+### S5: modality forcing on the nature map
+One network, round-7 recipe (UNet2 c=16 with context, CHI branch claude/project-thread-rmkq41 `tools/nature`), with two
+extra input channels: lidar height above ground and a flag for how much of it is there. In training the height layer
+is clean for a third of samples, hidden for a third, and degraded for a third (blurred to 3-10 m, and random patches
+swapped between "crown" and "no crown" to stand in for lidar older than the photo). Baseline `PHOTO`: the same recipe,
+places and steps with no height input. Train on 10 already-used wide places; score on 6 already-spent hard places
+(Yuma, Lake Havasu, Champaign, Sioux Falls, Coeur d'Alene, Kalispell). South Lake Tahoe and Los Alamos stay unopened.
+Labels are the lidar-plus-greenness reference, so the "clean lidar" score is a consistency check, not evidence.
+- Rule 1 (no lidar): MF with the height layer hidden is within 0.02 mean tree IoU of PHOTO.
+- Rule 2 (stale lidar): on degraded lidar, MF beats both PHOTO and the round-9 hard rule (heights straight from the
+  degraded lidar) on tree IoU at >= 5 of 6 places.
+- Expectation: rule 1 holds; rule 2 holds, because the photo shows where a crown is even when old lidar does not.
