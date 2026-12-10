@@ -315,5 +315,21 @@
   "bar": 0.05,
   "p_pass": 0.5147759771210677,
   "inside": null
+ },
+ {
+  "id": "wind shear-aware SGS, pedestrian plane",
+  "model": "Wind",
+  "unit": "ln",
+  "kind": "forward",
+  "made": "2026-12-10",
+  "what": "wind: eddy viscosity that switches off in pure shear (roof layer)",
+  "term": "canyon points only (30 of 107)",
+  "before": 0.18048615422593883,
+  "measured": null,
+  "forecast": 0.02,
+  "lo": -0.03097924407108263,
+  "hi": 0.057908982451669505,
+  "note": "profile contrast is the right target (0.56, range 0.46..0.67 on this grid); pedestrian median barely moves",
+  "inside": null
  }
 ]

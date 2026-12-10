@@ -300,6 +300,22 @@ WIND_WALL = [
 ]
 
 
+# Roof shear layer over a cross-flow canyon (Protocol 38C loop, 10 Dec 2026; physics/sweep38/wind_roof.py). ctx: x_le = distance
+# downstream of the lee face of the block upwind, in H (0..W/H inside the canyon); z_rel = (z - H)/H; eta = z_rel / max(x_le, 0.05)
+# is the shear-layer coordinate (a layer that starts at the roof edge and thickens downstream is a band of |eta|).
+WIND_ROOF = [
+    Term("shear_band", "wind", "b · e^(−(eta/0.2)²)", "the point sits inside the shear layer shed from the upwind roof edge: an eddy "
+         "viscosity that stays on in pure shear (Smagorinsky) thickens it, so roof level runs too slow and the canyon below too fast",
+         ("eta",), lambda c: np.exp(-(np.asarray(c["eta"], np.float64) / 0.2) ** 2)),
+    Term("below_roof", "wind", "b · max(0, −z_rel) · 4 x_le (1 − x_le)", "inside the canyon, strongest mid-canyon: momentum mixed down "
+         "through the roof layer spins the canyon vortex core too fast", ("z_rel", "x_le"),
+         lambda c: np.maximum(0, -np.asarray(c["z_rel"], np.float64)) * 4 * np.clip(c["x_le"], 0, 1) * (1 - np.clip(c["x_le"], 0, 1))),
+    Term("canyon_mid", "wind", "b · 4 x_le (1 − x_le)", "pedestrian plane inside a cross-flow canyon: too fast mid-canyon, too slow "
+         "beside the two walls (vortex too close to solid-body rotation)", ("x_le",),
+         lambda c: 4 * np.clip(c["x_le"], 0, 1) * (1 - np.clip(c["x_le"], 0, 1))),
+]
+
+
 # PROTOCOL-21 (1 Dec 2026): heat x wind. Street-to-street air temperature departures (observed minus model, each
 # from the network's hourly median) against one 10 m wind per city-hour. Wind can only act through wind x site terms.
 # ctx: md (model departure, K), md_calm (md / U10), md_lnU (md ln U10), ex_calm (model urban excess departure / U10),
@@ -378,7 +394,7 @@ HEAT_V2 = [
 ]
 
 WIND_FULL = WIND + CONVECTIVE + TROPICAL
-DOMAINS.update({"wind_full": WIND_FULL, "heat_full": HEAT + HEAT_V2})
+DOMAINS.update({"wind_roof": WIND_ROOF, "wind_full": WIND_FULL, "heat_full": HEAT + HEAT_V2})
 
 # ============================================================================================================ nwp
 # Errors of a learned (or any gridded) weather model, r = (forecast − analysis) / spread for one variable at one point

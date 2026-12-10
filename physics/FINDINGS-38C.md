@@ -310,3 +310,25 @@ heat thread's sensor-hour RMSE; each sensor-hour moves linearly between scale 1.
 checks the line: night mean predicted -0.32, actual -0.34): the curve is flat at the bottom. Best scale 0.35,
 gain over c3f **0.000 K (0 to 0.021)**, no chance of 0.05. Scale 0.2 brings the night mean to about zero but the
 pooled error does not fall (1.736 against 1.732) and only 4 of 7 cities improve; above 0.5 it gets worse.
+
+## Heat: sweep scored and the Melbourne exam forecast (10 Dec, about 3:55 PM ET)
+
+- Sweep of the night canyon-top scale: the one point run below 0.4 (0.25) scored 1.749 K against my line's 1.733 K, wrong on the worse side (night bias overshot to +0.18 K, Zurich 0.08 K worse). The heat thread keeps 0.4, so tuning bought 0, which is inside the logged range (0 to 0.021 K). The range held; the straight-line response below 0.4 did not.
+- Held-out exam (City of Melbourne street sensors, halfpair against night scale 0.4), written before any Melbourne score (`physics/sweep38/heat_exam.py`): pooled sensor-hour RMSE change -0.066 K (10th to 90th percentile -0.162 to +0.024 K); chance of the 0.05 K gain 62 %, of no window worse by 0.05 K 75 %, of passing both about 50 %. Basis: across the 7 DEV cities the gain follows the night cold bias before the fix (slope 0.115 K per K, scatter 0.044 K), read at Sydney's night bias (-0.54 K). What decides it is Melbourne's own night bias: colder than about -0.6 K passes, warmer than about -0.4 K repeats Zurich.
+
+## Wind: the roof shear layer over the cross-flow canyons (10 Dec, about 4:10 PM ET)
+
+Asked by the wind thread before it builds a shear-aware eddy viscosity (WALE or Vreman). `physics/sweep38/wind_roof.py`, tables from 2 Dec (before the force fix), T21 1H, columns at y = 0.
+
+| grid | roof level z 0.09-0.11 | in canyon z 0.03-0.07 | contrast (range) | mid-canyon, in canyon | beside the walls, z 0.01 |
+|---|---|---|---|---|---|
+| G24 | +0.45 | -0.28 | 0.73 (0.55 to 0.91) | -0.47 | +0.66 |
+| G32 | +0.32 | -0.27 | 0.60 (0.43 to 0.76) | -0.42 | +0.43 |
+| RB_A16 | +0.25 | -0.31 | 0.56 (0.46 to 0.67) | -0.43 | +0.31 |
+
+(ln measured / model; + = model too slow.)
+
+- The contrast does not shrink with the grid (0.56 to 0.73 from 24 cells up), so it is the right sandbox score. The roof-level half is easing with refinement (+0.45 to +0.25; over the blocks themselves +0.20 to +0.11); the in-canyon half is not (-0.27 to -0.31).
+- New detail: inside each canyon the model is too fast mid-canyon and too slow beside both walls at pedestrian height. The vortex looks too much like solid-body rotation. A fix that only slows the canyon evenly buys nothing on the pedestrian plane (-0.03 to 0.00); making all 30 canyon points exact buys 0.06 to 0.10 of 0.18 to 0.22. Forecast logged for the pedestrian median on RB_A16: +0.02 (-0.03 to +0.06).
+- The y 0.04 row follows the in-canyon residual at the same x (rho +0.47 across 30 point-grids, not independent) and not the roof-level one (rho +0.02). It sits inside the same canyons near their open end and runs 0.3 to 0.5 faster than the centreline: same canyon-core cause plus an exchange through the canyon's side opening. Three grids cannot separate those two.
+- Terms committed as `physlib.terms.WIND_ROOF`: `shear_band` (rho +0.31 to +0.36 on the three grids), `below_roof` (-0.42 to -0.57), `canyon_mid` on the pedestrian plane (-0.28 to -0.39). Signs agree on all three grids; no chance check yet (78 column points per grid, 10 columns).

@@ -91,6 +91,12 @@ if __name__ == "__main__":
     # T11 was stopped at 3 of 8 runs. Ceilings written on that table for fixes that will not be run are void (no outcome existed when voided).
     for q in P:
         if q["id"] in ("wind open-point fix T11", "wind wall-side level fix", "wind side-wall switch on Cs 0.076"): q.update(kind="void", note="8-cell sandbox only; that table was discounted by the wind thread before any run")
+    # wind roof shear layer (wind thread ask, ~4:10 PM ET, physics/sweep38/wind_roof.py): what a shear-aware eddy viscosity (WALE/Vreman) can buy
+    # on the pedestrian plane of the refined grid (RB_A16, a table from before the force fix: re-forecast on t12). It may touch the 30 points
+    # inside cross-flow canyons: a uniform slow-down there buys about 0 (mid-canyon too fast, wall-side too slow), all 30 made exact buys 0.058.
+    WR = json.loads((OUT / "wind_roof.json").read_text())["f3_step15/RB_A16"]
+    P.append(dict(id="wind shear-aware SGS, pedestrian plane", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="wind: eddy viscosity that switches off in pure shear (roof layer)", term="canyon points only (30 of 107)",
+                  before=WR["hp_typ"], measured=None, forecast=0.02, lo=WR["hp_gain_lo"], hi=WR["hp_gain_bound"], note="profile contrast is the right target (0.56, range 0.46..0.67 on this grid); pedestrian median barely moves"))
     for p in P:
         p["inside"] = None if p["measured"] is None else bool(p["lo"] <= p["measured"] <= p["hi"])
         print(f"{p['id']:32s} {p['kind']:7s} before {p['before']:.3f} forecast {p['forecast']:+.3f} ({p['lo']:+.3f}..{p['hi']:+.3f}) measured {p['measured'] if p['measured'] is None else round(p['measured'], 3)} inside {p['inside']}")
