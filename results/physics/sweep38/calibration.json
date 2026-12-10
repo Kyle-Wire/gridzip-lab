@@ -332,5 +332,38 @@
   "hi": 0.057908982451669505,
   "note": "profile contrast is the right target (0.56, range 0.46..0.67 on this grid); pedestrian median barely moves",
   "inside": null
+ },
+ {
+  "id": "heat distance-weighted anchor, Melbourne all hours",
+  "model": "Heat",
+  "unit": "K",
+  "kind": "forward",
+  "made": "2026-12-10",
+  "what": "heat: anchor weighted by distance to the station (Melbourne, all hours)",
+  "term": "weighted median, exp(-d / 5 km)",
+  "before": 1.4,
+  "measured": null,
+  "forecast": 0.13,
+  "lo": 0.03,
+  "hi": 0.25,
+  "bar": 0.05,
+  "note": "before = my guess of Melbourne's pooled RMSE; DEV side forecast: pooled change 0.00 (-0.03..+0.03), about 45 % chance some city gets worse by more than 0.02 K",
+  "inside": null
+ },
+ {
+  "id": "heat daytime contrast spread scaled down",
+  "model": "Heat",
+  "unit": "K",
+  "kind": "forward",
+  "made": "2026-12-10",
+  "what": "heat: model's afternoon street-to-street spread scaled toward 0",
+  "term": "contrast_model minus its network-hour mean",
+  "before": 1.732072260601396,
+  "measured": null,
+  "forecast": 0.03,
+  "lo": 0.01,
+  "hi": 0.06,
+  "bar": 0.05,
+  "inside": null
  }
 ]

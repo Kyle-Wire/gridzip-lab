@@ -99,6 +99,14 @@ if __name__ == "__main__":
     WR = json.loads((OUT / "wind_roof.json").read_text())["f3_step15/RB_A16"]
     P.append(dict(id="wind shear-aware SGS, pedestrian plane", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="wind: eddy viscosity that switches off in pure shear (roof layer)", term="canyon points only (30 of 107)",
                   before=WR["hp_typ"], measured=None, forecast=0.02, lo=WR["hp_gain_lo"], hi=WR["hp_gain_bound"], note="profile contrast is the right target (0.56, range 0.46..0.67 on this grid); pedestrian median barely moves"))
+    # heat afternoons, forecasts written ~5:05 PM ET before the heat thread's rescoring (rule A13; physics/sweep38/heat_anchor.py, heat_contrast.py).
+    # Anchor: Melbourne afternoons alone go 1.742 -> 1.243 K (a fit). All-hours pooled gain if the other windows do not move: about 0.13 K.
+    P.append(dict(id="heat distance-weighted anchor, Melbourne all hours", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: anchor weighted by distance to the station (Melbourne, all hours)", term="weighted median, exp(-d / 5 km)",
+                  before=1.40, measured=None, forecast=0.13, lo=0.03, hi=0.25, bar=0.05, note="before = my guess of Melbourne's pooled RMSE; DEV side forecast: pooled change 0.00 (-0.03..+0.03), about 45 % chance some city gets worse by more than 0.02 K"))
+    # Contrast: removing the model's within-network afternoon spread (k = 0, fitted in the other city) buys 0.098 K (Basel) and 0.116 K (Zurich) on afternoon RMSE;
+    # as a pooled all-hours gain on the 7 DEV cities, afternoons only: about 0.03 K.
+    P.append(dict(id="heat daytime contrast spread scaled down", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: model's afternoon street-to-street spread scaled toward 0", term="contrast_model minus its network-hour mean",
+                  before=GT["rmse_c3f"], measured=None, forecast=0.03, lo=0.01, hi=0.06, bar=0.05))
     for p in P:
         p["inside"] = None if p["measured"] is None else bool(p["lo"] <= p["measured"] <= p["hi"])
         print(f"{p['id']:32s} {p['kind']:7s} before {p['before']:.3f} forecast {p['forecast']:+.3f} ({p['lo']:+.3f}..{p['hi']:+.3f}) measured {p['measured'] if p['measured'] is None else round(p['measured'], 3)} inside {p['inside']}")
