@@ -178,3 +178,14 @@ missed.** Cause: neighboring tiles are still alike, and shuffling tiles freely i
 allowed: the tiles of a group are numbered in raster order and the null **rotates** them (the Protocol 37
 rotation null, `order=`, `shift=True`), which keeps side-by-side and up-down neighbors together except at the
 seam. `blocked` now also returns that order. Rerun on base 70000, same rule. A second miss drops V8.
+
+## Amendment A9 (10 Dec, after the V8 rerun)
+
+Rerun on base 70000 (`planted_V82.json`): false finds now 6 % (screen) and 5 % (shape), but power fell to
+62.5 % (bar 70 %). **V8 at 16 tiles per group missed twice and is dropped as written.**
+
+Descriptive, from the same seeds: with 36 tiles per group and rotation, false 6 % / 5 % and power 95 %. That
+setting was only "reported" in A7 and was picked after seeing those seeds, so it counts only as a new candidate
+on unseen seeds: **V8b = `blocked(per_group=36)` + rotation**, base 80000, same three-part rule, one run, no
+further fix. If it misses, tables with spatial neighbors get no within-group verdict at all (their leads are
+labelled "not checkable") until a better null exists.
