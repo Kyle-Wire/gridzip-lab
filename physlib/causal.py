@@ -288,7 +288,7 @@ def delta_screen(before, after, X, n_perm=9999, seed=0):
     is ranked against it. Exact permutation up to 8 sites, else `n_perm` draws; fam_p is the largest-|rho| test."""
     b = np.asarray(before, float); a = np.asarray(after, float); d = np.abs(b) - np.abs(a); n = len(d); rng = np.random.default_rng(seed)
     names = [k for k in X if np.std(np.asarray(X[k], float)) > EPS]
-    if n < 4 or not names: return dict(n=n, mean_gain=float(d.mean()) if n else 0.0, helped=int((d > 0).sum()), inputs={}, fam_p=1.0)
+    if n < 4 or not names: return dict(n=n, mean_gain=float(d.mean()) if n else 0.0, median_gain=float(_typ(b) - _typ(a)) if n else 0.0, helped=int((d > 0).sum()), inputs={}, fam_p=1.0)
     Z = scan._z(np.column_stack([rankdata(np.asarray(X[k], float)) for k in names])); zd = scan._z(rankdata(d)[:, None])[:, 0]
     obs = Z.T @ zd
     perms = np.array(list(itertools.permutations(range(n)))) if n <= 8 else np.array([rng.permutation(n) for _ in range(n_perm)])
