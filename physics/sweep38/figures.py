@@ -177,6 +177,7 @@ def upgrades(path):
             ("V3  Cause graph: keeps the cause, drops its copy", v3["Z_direct"], 0.80, v3["false_direct"], None, v3["keep_graph"], f"noisy copy wrongly kept {100 * v3['X_direct']:.1f} %"),
             ("V3  Leak guard: inputs built from the measurement", min(v3["leak_obs"], v3["leak_err"]), 0.95, v3["clean_flagged"], None, v3["keep_leak"], f"but flags a copy of the model output {100 * v3['model_out_flagged']:.0f} % of the time"),
             ("V4  Which input, what shape (tree importance)", v4["top_right"], 0.90, v4["false"], None, v4["keep"], "first try 90 % false; chance guard cut power to 55 %: dropped"),
+            ("V4b Which input carries a bent effect (binned read)", min(P("V4b")["step"], P("V4b")["u"]), 0.80, P("V4b")["false"], None, P("V4b")["keep"], f"replaces V4; weak for causes that differ only between groups ({100 * P('V4b')['group_step']:.0f} % at 20 groups)"),
             ("V5  Too flat / too stretched, measurement scatter allowed", v5["power"], 0.80, v5["false"], v5["old_bland_altman_false"], v5["keep"], "first try 14 % false; widened range, new seeds"),
             ("V6  Smallest link a table can find", 1.0 if P("V6")["keep"] else 0.0, 1.0, None, None, P("V6")["keep"], "formula within 0.02 of simulation"),
             ("V7  Reading finished experiments (before/after)", v7["power"], 0.60, v7["false"], None, v7["keep"], "")][::-1]
@@ -194,8 +195,39 @@ def upgrades(path):
     fig.text(0.02, 0.94, "Round two of compressor upgrades, each tested on planted data before use", fontsize=15, weight="bold"); fig.savefig(path, dpi=130); plt.close(fig)
 
 
+BENT = [("wind_street", "cells_to_wall", "Wind: grid cells to the nearest wall", 1, "cells", "the miss sits in the first ~3 cells, flat beyond:\na step, not a slope"),
+        ("wind_street", "side_wall", "Wind: how much a wall runs beside the flow", 1, "0 = none, 1 = full", "too slow at both ends, too fast between"),
+        ("flood_river", "bed_deficit", "River: model bed above the lowest measured stage", 3.281, "ft", "only the two ends are off; middle gauges flat.\nBuilt from the measurement: a marker, not proof"),
+        ("flood_river", "flow_vs_q2", "River: flow as a share of the 2-year flood", 1, "x 2-year flood", "a hump the straight-line check missed;\na fix would not lower the typical miss"),
+        ("fire_spread", "wind_10m", "Fire: wind at 33 ft", 2.237, "mph", "over-burns in strong wind, under-burns in light.\nOnly 4 fires (old A32 tables)"),
+        ("fire_spread", "path_upslope", "Fire: slope along the path from the start", 100, "% grade", "bent; straight-line check missed it.\nOnly 4 fires (old A32 tables)"),
+        ("hurricane_cross", "northwest_drift", "Hurricane: left/right miss vs northwest drift", 1, "share of motion toward NW", "U shape, about 15 to 20 mi each way; small"),
+        ("heat_air", "mixing_depth_m", "Heat: depth of the mixed air layer", 3.281, "ft", "warm when shallow, cool when deep;\na fix buys nothing city-wide")]
+
+
+def bent(path):
+    """A6: the inputs whose effect is bent, drawn as the mean signed error in equal-count bins."""
+    fig, axs = plt.subplots(2, 4, figsize=(16, 8.6), gridspec_kw=dict(left=0.055, right=0.985, top=0.8, bottom=0.12, wspace=0.34, hspace=0.95))
+    for ax, (key, a, title, fx, xu, note) in zip(axs.ravel(), BENT):
+        r = load(key); v = r["shape"]["inputs"][a]; f, u = U(r); f = 1.0 if r["unit"] == "reach" else f; u = "share of points" if r["unit"] == "reach" else u
+        ys = [f * c["y"] for c in v["curve"]]; xs = range(len(ys)); lin = r.get("screen", {}).get(a, {}).get("q", 1) <= 0.05
+        ax.bar(xs, ys, color=[BLUE if y >= 0 else ORANGE for y in ys], width=0.72); ax.axhline(0, color=INK, lw=0.8)
+        for x, y, c in zip(xs, ys, v["curve"]): ax.text(x, y + (0.04 if y >= 0 else -0.04) * (max(map(abs, ys)) or 1), fmt(y), ha="center", va="bottom" if y >= 0 else "top", fontsize=8.5)
+        ax.set_xticks(list(xs)); ax.set_xticklabels([fmt(fx * c["x"]) for c in v["curve"]], fontsize=8.5); ax.set_xlabel(f"{xu}  (each bar = an equal share of the readings)", fontsize=8.2)
+        ax.set_ylabel(f"mean error, {u}", fontsize=8.5); ax.grid(axis="y", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.margins(y=0.22)
+        gb = r.get("gain_bins", {}).get(a); gl = r.get("gain", {}).get(a)
+        buy = "" if not gb else f"bent fix buys {max(0, 100 * gb['share']):.0f} % of the typical miss" + (f" (straight line: {max(0, 100 * gl['share']):.0f} %)" if gl else "")
+        ax.set_title(wrap(title, 38), fontsize=10.5, pad=32)
+        ax.text(0, 1.02, ("straight-line check also saw it" if lin else "straight-line check MISSED it") + (f"\n{buy}" if buy else ""), transform=ax.transAxes, fontsize=8.3, color=INK2, va="bottom")
+        ax.text(0, -0.36, note, transform=ax.transAxes, fontsize=8.3, color=INK2, va="top")
+    fig.text(0.02, 0.955, "Where the errors bend: what the new curved-effect read found", fontsize=15, weight="bold")
+    fig.text(0.02, 0.915, "Blue = model too high, orange = too low, by level of one input. Chance-checked with whole groups kept together (all shown pass at 5 % across every input). "
+             "Fire and heat rows are neighbors in space or time, so their checks are optimistic.", fontsize=9.2, color=INK2)
+    fig.savefig(path, dpi=130); plt.close(fig)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); R = [load(k) for k in ORDER if (RES / f"{k}.json").exists()]
     for r in R: page(r, OUT / f"p38_{r['key']}.png")
-    dashboard(R, OUT / "p38_dashboard.png"); track(OUT / "p38_track_record.png"); experiments(OUT / "p38_experiments.png"); upgrades(OUT / "p38_upgrades.png")
-    print("wrote", len(R) + 4, "charts to", OUT)
+    dashboard(R, OUT / "p38_dashboard.png"); track(OUT / "p38_track_record.png"); experiments(OUT / "p38_experiments.png"); upgrades(OUT / "p38_upgrades.png"); bent(OUT / "p38_bent_effects.png")
+    print("wrote", len(R) + 5, "charts to", OUT)

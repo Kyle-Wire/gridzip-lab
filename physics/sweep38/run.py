@@ -49,10 +49,30 @@ def one(key):
         sd = None
         if key in OBS_SD: sd = X[OBS_SD[key][0]] * OBS_SD[key][1]
         out["contrast"] = C.contrast(y, np.asarray(t["pred"], float), sd, g, seed=38)
+    shape(key, out)
     out["seconds"] = round(time.time() - t0, 1); OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"{key}.json").write_text(json.dumps(out, indent=1, default=float))
     L = out.get("lead"); print(f"{key}: {out['seconds']}s lead={L and (L['input'], L['grade'], L['score'])} direct={out.get('graph', {}).get('direct')} "
                                f"pip>=.8={[k for k, v in out.get('bma', {}).get('pip', {}).items() if v >= MIN_PIP]}", flush=True)
+
+
+def shape(key, out=None):
+    """A6 (V4b): the any-shape read per input, and what a bent (binned) fix would buy for the inputs it finds."""
+    t = next(f for f in T.BUILDERS if f.__name__ == key)(); y, X, g = np.asarray(t["y"], float), {k: np.asarray(v, float) for k, v in t["X"].items()}, t["group"]
+    n = len(y); serial = key in SERIAL; order = None if not serial else (np.asarray(t["time"]) if t["time"] is not None else np.arange(n))
+    save = out is None
+    if save: out = json.loads((OUT / f"{key}.json").read_text())
+    if X:
+        sh = C.shape_screen(y, X, g, seed=38, order=order, shift=serial); out["shape"] = sh
+        found = [k for k, v in sh["inputs"].items() if v["fam_p"] <= 0.05][:4]
+        out["gain_bins"] = {k: C.gain_forecast(y, X[k], g, n_boot=300, seed=38, bins=5) for k in found}
+        for k in found:
+            if k not in out.get("gain", {}): out.setdefault("gain", {})[k] = C.gain_forecast(y, X[k], g, n_boot=300, seed=38)
+        lin = out.get("screen", {})
+        print(key, "bent:", [(k, round(sh["inputs"][k]["fam_p"], 3), sh["inputs"][k]["level"], "lin q %.2f" % lin.get(k, {}).get("q", 9),
+                              "bins %.0f%% line %.0f%%" % (100 * out["gain_bins"][k]["share"], 100 * out["gain"][k]["share"])) for k in found], flush=True)
+    if save: (OUT / f"{key}.json").write_text(json.dumps(out, indent=1, default=float))
+    return out
 
 
 def _git(ref, path): return subprocess.run(["git", "-C", "/home/user/FloodSim", "show", f"{ref}:{path}"], capture_output=True, text=True, check=True).stdout
@@ -101,5 +121,8 @@ def experiments():
 if __name__ == "__main__":
     keys = sys.argv[1:] or [f.__name__ for f in T.BUILDERS]
     if "experiments" in keys: experiments(); keys.remove("experiments")
-    if keys:
+    if "shape" in keys:
+        keys.remove("shape"); keys = keys or [f.__name__ for f in T.BUILDERS]
+        with mp.Pool(4) as P: P.map(shape, keys)
+    elif keys:
         with mp.Pool(4) as P: P.map(one, keys)

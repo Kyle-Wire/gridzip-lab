@@ -110,3 +110,41 @@ python -m physlib.test_causal V1 V2 V3 V4 V5 V6 V7      # planted tests (set OMP
 python -m physics.sweep38.run [table ...] | experiments
 python -m physics.sweep38.figures
 ```
+
+## Loop cycle 1 (10 Dec afternoon): the curved-effect read (V4b, Amendment A6)
+
+Rule written and pushed before scoring (commit 1771132). `causal.shape_screen` bins each input into equal-count
+bins and asks how much of the error's spread sits between bins, between groups and within groups, with the
+same group-keeping shuffles as `scan.screen`. No model is fitted.
+
+| planted case (20 groups x 15 rows) | result | bar |
+|---|---|---|
+| step on a row-level input, ranked first, family p <= 0.05 | 100 % of 40 | 90 % |
+| U shape on a row-level input (rank correlation sees it 15 %) | 100 % of 40 | 80 % |
+| false finds on clustered noise | 6 % of 100 | <= 10 % |
+| not in the rule: step / U on a group-level input | 12.5 % / 7.5 % | |
+
+**Kept.** Limit: with ~20 groups it cannot find a bent effect that differs only between groups (5 bins of 4
+groups). `gain_forecast(..., bins=5)` gives the held-out gain of a bent (binned) fix.
+
+What it found on the 13 tables (`results/physics/sweep38/<table>.json` keys `shape`, `gain_bins`;
+chart `physics/figures/p38_bent_effects.png`):
+
+| table | input | shape | straight-line check | bent fix buys (line) |
+|---|---|---|---|---|
+| wind street | cells to wall | step: -51 % within ~2.4 cells, +7 to +12 % beyond | saw it | 15 % (5 %) |
+| wind street | side wall | too slow at both ends (-17 %, -15 %), too fast between (+9 to +13 %) | saw it, q 0.01 | 11 % (0 %) |
+| river (before fix) | bed deficit | only the end bins are off (-3.2 ft, +3.7 ft), middle flat | saw it | 0 % (13 %) |
+| river (before fix) | flow / 2-year flood | hump (+0.6 ft at 0.7x, -0.6 ft at 3x) | **missed** (q 0.47) | 0 % |
+| fire spread | wind at 33 ft | under-burns below 10 mph, over-burns at 21 mph | saw it | 17 % (12 %) |
+| fire spread | path slope | U | **missed** (q 0.51) | 7 % (2 %) |
+| hurricane left/right | northwest drift | U, 10 to 18 mi each way | **missed** (q 0.13) | 4 % |
+| heat air | mixing depth | warm when shallow, cool when deep | saw it | 0 % |
+
+Reading: (1) wind's near-wall miss is a step at the first ~3 cells, and the side-wall term is bent, which is why
+its straight-line gain was nil; together these are the first "bent" leads worth a switch. (2) The river bed
+deficit matters only at the extremes, which fits the forecast that a partial carve (K ~ 0.4) beats a full one.
+(3) Heat: every bent read still buys nothing city-wide, so the earlier "nothing to buy" verdict holds for curved
+fixes too. (4) Fire and heat rows are neighbors in space/time, so their within-group checks are optimistic
+(fire has only 4 groups); treat those as shapes to look at, not graded leads. Empty: river after G3, tidal,
+sea level, ground, walls.
