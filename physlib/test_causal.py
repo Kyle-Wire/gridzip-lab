@@ -48,7 +48,7 @@ def v3(s, kind):
 
 
 def v4(s, kind):
-    rng = np.random.default_rng(4100 + s); y, X, c = table(rng, G=20, m=15, kg=3, kr=5)
+    rng = np.random.default_rng(14100 + s); y, X, c = table(rng, G=20, m=15, kg=3, kr=5)
     if kind == "step": y = y + 1.2 * (X["x2"] > 0.5); return C.importance(y, X, c, seed=s)["top"] == "x2"
     return max(C.importance(y, X, c, seed=s)["importance"].values()) > 0.02
 

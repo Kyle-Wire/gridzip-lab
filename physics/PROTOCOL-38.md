@@ -99,3 +99,14 @@ picked after seeing those seeds, it counts only if it holds on new ones: seeds m
 same designs, rule **false <= 10 % of 200 and power >= 70 % of 40 at PIP >= 0.8**
 (`results/physics/sweep38/planted_V2_confirm.json`). If it holds, "PIP >= 0.8" replaces "PIP >= 0.5" in grade
 check (1) and PIPs between 0.5 and 0.8 are labelled "possible". If not, PIPs are shown for information only.
+
+## Amendment A4 (10 Dec, after the V2 confirmation and the first V4 score)
+
+- V2 at PIP >= 0.8 on new seeds: false 5 %, power 72.5 %. Holds. Grade check (1) uses 0.8.
+- **V4 missed**: the planted step was ranked first in 97.5 %, but on pure noise the top importance exceeded
+  0.02 in 90 % of seeds. A fixed cut-off was the wrong guard: trees fitted to noise still move when an input is
+  scrambled. Change before rerunning on fresh seeds (base +10000), rule unchanged: importances count only when
+  the model's left-group-out R2 beats all 19 group-keeping surrogate copies of the error (p <= 0.05); otherwise
+  they are reported as zero ("not above chance"). If it misses again, importances and curves are left off the charts.
+- `bma` returns nothing below 12 independent units (groups, or rows when ungrouped): the smallest planted design
+  was 12 groups, and on the 10-gauge river table it "found" three inputs from ten numbers.

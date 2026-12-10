@@ -1,0 +1,259 @@
+{
+ "key": "flood_tidal",
+ "model": "Flood",
+ "title": "Tidal (sunny-day) street sensors",
+ "unit": "in",
+ "n": 23,
+ "n_groups": 0,
+ "group_name": "",
+ "n_inputs": 11,
+ "typical": 1.7629999999999997,
+ "mde": {
+  "between": null,
+  "within": 0.5682763368731805
+ },
+ "uses_obs": {
+  "onset_level_m": "the flood onset level is read from the sensor record",
+  "onset_skill": "scored against the sensor record"
+ },
+ "leak": {
+  "onset_level_m": {
+   "leak": false,
+   "score": 0.7102547782687404
+  },
+  "depth_per_m_of_tide": {
+   "leak": false,
+   "score": 0.33102766798418976
+  },
+  "floods_per_year": {
+   "leak": false,
+   "score": 0.4337944664031621
+  },
+  "wet_tides": {
+   "leak": false,
+   "score": 0.2809101275241367
+  },
+  "tides_seen": {
+   "leak": false,
+   "score": 0.23875435442905465
+  },
+  "onset_skill": {
+   "leak": false,
+   "score": 0.6286138071816587
+  },
+  "lat": {
+   "leak": false,
+   "score": 0.09883864892793377
+  },
+  "lon": {
+   "leak": false,
+   "score": 0.39930814166885237
+  },
+  "gauge: battery": {
+   "leak": false,
+   "score": 0.1751622624363427
+  },
+  "gauge: kingspt": {
+   "leak": false,
+   "score": 0.2849014411490949
+  },
+  "gauge: sandyhook": {
+   "leak": false,
+   "score": 0.38344226687726024
+  }
+ },
+ "bma": {
+  "pip": {
+   "onset_level_m": 0.17345141478805343,
+   "depth_per_m_of_tide": 0.030257410767313305,
+   "floods_per_year": 0.15735433341129457,
+   "wet_tides": 0.056537911971264336,
+   "tides_seen": 0.0683922978798827,
+   "onset_skill": 0.765657383416541,
+   "lat": 0.027939796903702505,
+   "lon": 0.043858083914319855,
+   "gauge: battery": 0.033262451283754844,
+   "gauge: kingspt": 0.08141803177493596,
+   "gauge: sandyhook": 0.031417048579828785
+  },
+  "effect": {
+   "onset_level_m": [
+    -1.4317123268870577,
+    -2.8008058310294093,
+    -0.0626188227447062
+   ],
+   "depth_per_m_of_tide": [
+    -0.26328946878037335,
+    -1.1090177028424668,
+    0.58243876528172
+   ],
+   "floods_per_year": [
+    0.6987199936690982,
+    0.11115310839727977,
+    1.2862868789409165
+   ],
+   "wet_tides": [
+    0.4945504348406085,
+    -0.1939037876239484,
+    1.1830046573051654
+   ],
+   "tides_seen": [
+    -0.4983238412535932,
+    -1.0428671419290882,
+    0.046219459421901754
+   ],
+   "onset_skill": [
+    1.2510901614154468,
+    0.6785854781822076,
+    1.823594844648686
+   ],
+   "lat": [
+    0.25904775258485746,
+    -0.3016687859340832,
+    0.8197642911037981
+   ],
+   "lon": [
+    0.48672316315322905,
+    -0.32810554457494634,
+    1.3015518708814044
+   ],
+   "gauge: battery": [
+    -0.3859852330890474,
+    -1.120990651038332,
+    0.3490201848602372
+   ],
+   "gauge: kingspt": [
+    1.0665953747730204,
+    -0.25101857444184117,
+    2.384209323987882
+   ],
+   "gauge: sandyhook": [
+    0.09808137903583664,
+    -1.0692086674224444,
+    1.2653714254941175
+   ]
+  },
+  "icc": 0.0,
+  "n_eff": 23.0,
+  "models": 232,
+  "best": [
+   "onset_skill"
+  ]
+ },
+ "graph": {
+  "inputs": {
+   "onset_level_m": {
+    "p": 0.001,
+    "rho": -0.7102547782686959,
+    "direct": true,
+    "screened_by": null
+   },
+   "depth_per_m_of_tide": {
+    "p": 0.643,
+    "rho": 0.331027667984169,
+    "direct": false,
+    "screened_by": null
+   },
+   "floods_per_year": {
+    "p": 0.297,
+    "rho": 0.4337944664031349,
+    "direct": false,
+    "screened_by": null
+   },
+   "wet_tides": {
+    "p": 0.805,
+    "rho": 0.28091012752411915,
+    "direct": false,
+    "screened_by": null
+   },
+   "tides_seen": {
+    "p": 0.904,
+    "rho": -0.2387543544290396,
+    "direct": false,
+    "screened_by": null
+   },
+   "onset_skill": {
+    "p": 0.018,
+    "rho": 0.6286138071816194,
+    "direct": false,
+    "screened_by": [
+     "onset_level_m"
+    ],
+    "p_given": 0.315
+   },
+   "lat": {
+    "p": 1.0,
+    "rho": 0.09883864892792754,
+    "direct": false,
+    "screened_by": null
+   },
+   "lon": {
+    "p": 0.415,
+    "rho": 0.39930814166882744,
+    "direct": false,
+    "screened_by": null
+   },
+   "gauge: battery": {
+    "p": 0.991,
+    "rho": -0.1751622624363278,
+    "direct": false,
+    "screened_by": null
+   },
+   "gauge: kingspt": {
+    "p": 0.794,
+    "rho": -0.2849014411490748,
+    "direct": false,
+    "screened_by": null
+   },
+   "gauge: sandyhook": {
+    "p": 0.478,
+    "rho": 0.38344226687723415,
+    "direct": false,
+    "screened_by": null
+   }
+  },
+  "direct": [
+   "onset_level_m"
+  ],
+  "tested": 11,
+  "rows": 23
+ },
+ "gain": {
+  "onset_level_m": {
+   "gain": 0.17824643825339925,
+   "lo": -0.48060532813939383,
+   "hi": 0.6072486583284693,
+   "typical": 1.7629999999999997,
+   "share": 0.10110404892416232,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "onset_skill": {
+   "gain": 0.3180876953610696,
+   "lo": -0.5009382519425738,
+   "hi": 0.6595898274962309,
+   "typical": 1.7629999999999997,
+   "share": 0.1804241040050421,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "onset_level_m",
+  "rho": -0.7102547782686959,
+  "q": 0.0055,
+  "pip": 0.17345141478805343,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": true,
+   "not built from the measurement": false,
+   "a fix would buy at least 10 % of the typical miss": false,
+   "at least 6 groups": false
+  },
+  "score": 2,
+  "grade": "C"
+ },
+ "seconds": 0.2
+}

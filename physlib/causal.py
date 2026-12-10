@@ -106,7 +106,8 @@ def bma(y, X, groups=None, max_size=3, top=12, prior=None, order=None):
     names = list(X); y = np.asarray(y, float); n = len(y); c, G = scan._codes(groups, n)
     M = np.column_stack([np.asarray(X[k], float) for k in names]); sd = M.std(axis=0); keep = sd > EPS
     names = [k for k, ok in zip(names, keep) if ok]; M = (M[:, keep] - M[:, keep].mean(axis=0)) / sd[keep]; p = len(names)
-    if p == 0: return dict(pip={}, effect={}, icc=0.0, n_eff=n, models=0, best=[], r2_best=0.0)
+    if p == 0 or (G if c is not None else n) < 12:      # smallest design tested on planted data: 12 groups
+        return dict(pip={}, effect={}, icc=0.0, n_eff=n, models=0, best=[], skipped="fewer than 12 independent units")
     ones = np.ones((n, 1)); ng = None if c is None else np.bincount(c, minlength=G).astype(float)
     gy = None if c is None else scan._gmean(y[:, None], c, G)[:, 0]; gM = None if c is None else scan._gmean(M, c, G)
     r0 = y - y.mean(); icc = 0.0; shrink = 1.0
@@ -215,10 +216,11 @@ def leak_check(X, y, pred=None, obs=None, thr=0.97):
 
 
 # -------------------------------------------------------------------------------- V4 importance and shape
-def importance(y, X, groups=None, k=5, max_rows=20000, repeats=2, curve_top=3, seed=0):
+def importance(y, X, groups=None, k=5, max_rows=20000, repeats=2, curve_top=3, seed=0, n_null=19):
     """Left-group-out permutation importance on boosted trees: the share of error variance lost when one input is
     scrambled in the held-out groups. Also a binned effect curve for the top inputs (model prediction as that input
-    moves through its deciles, others as observed)."""
+    moves through its deciles, others as observed). Importances count only when the left-group-out R2 beats every one
+    of `n_null` group-keeping surrogate copies of y (p <= 0.05 at 19); otherwise `above_chance` is False and top is None."""
     from sklearn.ensemble import HistGradientBoostingRegressor
     names = list(X); y = np.asarray(y, float); n = len(y); rng = np.random.default_rng(seed)
     M = np.column_stack([np.asarray(X[q], float) for q in names]); g = None if groups is None else np.asarray(groups).astype(str)
@@ -236,18 +238,27 @@ def importance(y, X, groups=None, k=5, max_rows=20000, repeats=2, curve_top=3, s
             for _ in range(repeats):
                 Mp = M[te].copy(); Mp[:, j] = rng.permutation(Mp[:, j]); d += ((y[te] - m.predict(Mp)) ** 2).sum() - sse
             imp[j] += d / repeats
-    tot = ((y - y.mean()) ** 2).sum() + EPS; imp = imp / tot; order = np.argsort(-imp); curves = {}
-    for j in order[:curve_top]:
+    tot = ((y - y.mean()) ** 2).sum() + EPS; imp = imp / tot; order = np.argsort(-imp); curves = {}; r2 = float(1 - ((y - oof) ** 2).sum() / tot)
+    cg, Gg = scan._codes(g, n); nulls = []
+    for _ in range(n_null):
+        ys = scan.surrogate(rng, y, cg, Gg); o2 = np.full(n, ys.mean())
+        for te in folds:
+            tr = np.setdiff1d(np.arange(n), te)
+            if len(tr) < 20 or len(te) < 2: continue
+            o2[te] = HistGradientBoostingRegressor(max_iter=150, max_depth=3, learning_rate=0.08, min_samples_leaf=max(5, len(tr) // 100), random_state=0).fit(M[tr], ys[tr]).predict(M[te])
+        nulls.append(1 - ((ys - o2) ** 2).sum() / (((ys - ys.mean()) ** 2).sum() + EPS))
+    p_r2 = float((1 + sum(v >= r2 for v in nulls)) / (n_null + 1)) if n_null else 0.0; ok = p_r2 <= 0.05
+    for j in (order[:curve_top] if ok else []):
         if imp[j] <= 0: continue
-        qs = np.unique(np.quantile(M[:, j], np.linspace(0.05, 0.95, 10))); ys = []
+        qs = np.unique(np.quantile(M[:, j], np.linspace(0.05, 0.95, 10))); ys_ = []
         for v in qs:
             acc = 0.0; cnt = 0
             for m, te in models:
                 Mp = M[te].copy(); Mp[:, j] = v; acc += m.predict(Mp).sum(); cnt += len(te)
-            ys.append(acc / max(cnt, 1))
-        curves[names[j]] = dict(x=[float(v) for v in qs], y=[float(v) for v in ys])
-    return dict(importance={names[j]: float(imp[j]) for j in range(len(names))}, r2=float(1 - ((y - oof) ** 2).sum() / tot), curves=curves,
-                top=names[int(order[0])] if len(names) else None)
+            ys_.append(acc / max(cnt, 1))
+        curves[names[j]] = dict(x=[float(v) for v in qs], y=[float(v) for v in ys_])
+    return dict(importance={names[j]: float(imp[j]) if ok else 0.0 for j in range(len(names))}, raw_importance={names[j]: float(imp[j]) for j in range(len(names))},
+                r2=r2, p_r2=p_r2, above_chance=bool(ok), curves=curves, top=names[int(order[0])] if len(names) and ok else None)
 
 
 # ------------------------------------------------------------------------------------------ V5 contrast
