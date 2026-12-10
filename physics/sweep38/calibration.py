@@ -103,6 +103,11 @@ if __name__ == "__main__":
     # Anchor: Melbourne afternoons alone go 1.742 -> 1.243 K (a fit). All-hours pooled gain if the other windows do not move: about 0.13 K.
     P.append(dict(id="heat distance-weighted anchor, Melbourne all hours", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: anchor weighted by distance to the station (Melbourne, all hours)", term="weighted median, exp(-d / 5 km)",
                   before=1.40, measured=None, forecast=0.13, lo=0.03, hi=0.25, bar=0.05, note="before = my guess of Melbourne's pooled RMSE; DEV side forecast: pooled change 0.00 (-0.03..+0.03), about 45 % chance some city gets worse by more than 0.02 K"))
+    # A13 scored by the heat thread (its Protocol 45), 10 Dec ~5:30 PM ET: Melbourne 1.296 -> 1.238 (0.058, inside, low end); DEV pooled 1.732 -> 1.687
+    # (0.046 better; my DEV forecast in the note above was 0.00 +- 0.03: outside, better). The rule itself FAILS: Ghent 0.175 worse.
+    P[-1].update(before=1.296, measured=0.058, scored="2026-12-10")
+    P.append(dict(id="heat distance-weighted anchor, 7 DEV cities", model="Heat", unit="K", kind="forward", made="2026-12-10", scored="2026-12-10", what="heat: anchor weighted by distance to the station (7 DEV cities pooled)", term="weighted median, exp(-d / 5 km)",
+                  before=1.732, measured=0.046, forecast=0.0, lo=-0.03, hi=0.03, note="better than the range, but one city (Basel) carries it and Ghent got 0.175 worse: rule failed"))
     # Contrast: removing the model's within-network afternoon spread (k = 0, fitted in the other city) buys 0.098 K (Basel) and 0.116 K (Zurich) on afternoon RMSE;
     # as a pooled all-hours gain on the 7 DEV cities, afternoons only: about 0.03 K.
     P.append(dict(id="heat daytime contrast spread scaled down", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: model's afternoon street-to-street spread scaled toward 0", term="contrast_model minus its network-hour mean",
