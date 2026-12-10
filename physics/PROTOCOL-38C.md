@@ -189,3 +189,17 @@ setting was only "reported" in A7 and was picked after seeing those seeds, so it
 on unseen seeds: **V8b = `blocked(per_group=36)` + rotation**, base 80000, same three-part rule, one run, no
 further fix. If it misses, tables with spatial neighbors get no within-group verdict at all (their leads are
 labelled "not checkable") until a better null exists.
+
+## Amendment A10 (10 Dec, loop cycle 4; written and pushed before any score)
+
+Open since Protocol 37: U1c, the clustered null inside the formula search (`analyse(null_clusters=)`), held its
+false rate (1 %) but found a planted group-level term only 52.5 % of the time (bar 70 %), so it stayed off by
+default and 13 engine formulas carry only a side note. Suspected cause: with 39 null copies, p < 0.05 means
+beating every one of them (smallest possible p is 0.025), which a real but modest term often fails by one draw.
+
+**U1d**: same search, same clustered surrogates, **99 null copies** (p < 0.05 = top 4 of 100). Same planted
+design as U1c (12 groups x 20 rows, six group-level terms, b = 1.0 for power), seeds moved from 900+s to
+2900+s (unseen). Rule unchanged: clustered false <= 10 % of 100 where the row shuffle exceeds 30 %, and
+clustered power >= 70 % of 40. One run. If it passes, `null_clusters` with `null_N=99` becomes the default call
+for grouped tables in the model threads' `analyse` runs; if it misses, the engine's p stays descriptive and
+`scan.screen` remains the only chance check for grouped tables.
