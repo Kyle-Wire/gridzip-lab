@@ -66,8 +66,8 @@ if __name__ == "__main__":
     # street ponding probe CB (RS baseline rebuilt with New York's real catch basins; rule FloodSim benchmarks/pluvial/FASTLOOP.md A6.1), forecast
     # written 10 Dec 6:50 PM ET before any CB run. Hand-built from the thread's per-sensor heights (FINDINGS-38C "Loop cycle 7"): sensor depth =
     # pool level - sensor ground above the low point; a lower basin lowers the pool by up to the height change only where the grate, not the pipe,
-    # is the limit. Sites: Linden, W 125th, Wallabout, Bell, Utica. `before` assumes the two missing RS baselines read 0 at the sensor cell.
-    P.append(dict(id="street ponding real catch basins (CB)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: real catch basin map (5 sensors)", term="grate height above the dip's low point",
+    # is the limit. Sites: Linden, W 125th, Wallabout, Bell, Utica. Cut to Linden, Utica, Bell by the thread at 6:43 PM ET (before any run); median over those 3 is the same 6.2 -> 5.5.
+    P.append(dict(id="street ponding real catch basins (CB)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: real catch basin map (3 sensors)", term="grate height above the dip's low point",
                   before=6.18, measured=None, forecast=0.7, lo=0.0, hi=2.2, bar=1.0, p_pass=0.35,
                   note="per site, sensor depth RS -> CB: Linden 11.5 -> 5 (0..9), Utica 11.2 -> 10.5 (9..11.5), Bell 6.9 -> 5.4 (2.9..6.9, worse), Wallabout and W 125th stay 0; mean |miss| improves about 1 in"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).

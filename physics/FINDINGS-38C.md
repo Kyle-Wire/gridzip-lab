@@ -413,3 +413,5 @@ Forecast, sensor depth before to after (measured):
 - **Median |miss| over the 5: 6.2 to 5.5 in, gain 0.7 (range 0 to 2.2). Chance the keep rule passes: 35 %.** Mean |miss| improves about 1 in, carried by Linden.
 
 Inputs-first flag from the same numbers: the model's lidar dip is far deeper than the city's 2017 lidar at W 125th (15.0 vs 0.7 in), 51st Ave (44.8 vs 3.6), Ocean Pkwy (13.6 vs 4.0), Linden (20.5 vs 11.9) and Bell (17.6 vs 11.8). Ground shape is a larger input error than basin position at those sites and is not changed by this probe.
+
+Note, 6:45 PM ET, still before any run: the thread cut the probe to Linden, Utica and Bell (3 runs). The median forecast over those three is unchanged: 6.2 to 5.5 in.
