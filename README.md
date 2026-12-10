@@ -413,3 +413,6 @@ The specialist docs set comes from a private project and is not included.
 ## physics/: finding what a model is missing, by code length (22 Nov 2026)
 `codelen.lawsearch` ranks short correction formulas for a model's errors by total code length (MDL), checks them on
 held-out data and against a neighbour-context coder. First case: WindSim on AIJ Case C. See `physics/FINDINGS.md`.
+
+BO step (10 Dec 2026): `physlib/bo_loop.py` tunes a model's knobs by Bayesian optimization, then runs the compressor on
+the residual at the best setting; a named term becomes the next switch. See `physics/BO-LOOP.md`.
