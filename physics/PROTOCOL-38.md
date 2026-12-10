@@ -39,3 +39,10 @@ DEV set (fast loop, rule 10): Bern 2019, Biel 2023, Amsterdam 2018, Ghent 2019, 
 One-line pass rule: keep a setting only if pooled RMSE falls by >= 0.05 K AND no window (night, morning, afternoon,
 evening) gets worse by > 0.05 K AND it helps at least 5 of 7 cities. Budget 8 BO runs per knob set. Then the
 compressor (HEAT_C1 + HEAT_C2, clustered null) on BO's best residual: a named, transferring term = next switch.
+
+## Amendment A1 (10 December 2026, about 05:05 UTC, after the soil BO finished, before any grass-skin run was read)
+
+`HEATSIM_GRASS_SKIN` turned out to be a conductance (W m-2 K-1, 0 = off, which falls back to bare soil at about 34),
+not a temperature in K as written above. The BO range is therefore 3-34 W m-2 K-1 on a log scale (low = a hotter
+daytime skin on the station node), soil knobs at 0.7.0 defaults, budget 6 (not 8) to finish by morning. The off
+reference is soil BO run 00 (0.7.0 settings, same DEV set). Pass rule unchanged.
