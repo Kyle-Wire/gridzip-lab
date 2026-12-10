@@ -86,19 +86,36 @@
   "inside": null
  },
  {
-  "id": "wind lee fix T9",
+  "id": "wind lee fix T9, Cs 0.076",
   "model": "Wind",
   "unit": "ln",
   "kind": "forward",
   "made": "2026-12-10",
-  "what": "lee-side fix T9 (best case)",
+  "what": "lee-side fix T9, Cs 0.076 (lee points improved)",
   "term": "lee_wall (bent)",
   "before": 0.2757139840225173,
-  "measured": null,
+  "measured": 0.0014576953211908883,
   "forecast": 0.0545219166160506,
   "lo": -0.004044729312700345,
   "hi": 0.09779395314827782,
-  "inside": null
+  "scored": "2026-12-10",
+  "inside": true
+ },
+ {
+  "id": "wind lee fix T9, Cs 0.05",
+  "model": "Wind",
+  "unit": "ln",
+  "kind": "forward",
+  "made": "2026-12-10",
+  "what": "lee-side fix T9, Cs 0.05 (tuner's pick, on its bound)",
+  "term": "lee_wall (bent)",
+  "before": 0.2757139840225173,
+  "measured": -0.05175531029104008,
+  "forecast": 0.0545219166160506,
+  "lo": -0.004044729312700345,
+  "hi": 0.09779395314827782,
+  "scored": "2026-12-10",
+  "inside": false
  },
  {
   "id": "wind side-wall switch",
@@ -113,6 +130,21 @@
   "forecast": 0.06349305360411303,
   "lo": -0.067053083659685,
   "hi": 0.09525383152292854,
+  "inside": null
+ },
+ {
+  "id": "wind side-wall switch on Cs 0.076",
+  "model": "Wind",
+  "unit": "ln",
+  "kind": "forward",
+  "made": "2026-12-10",
+  "what": "side-wall switch on the Cs 0.076 run (best case)",
+  "term": "side_wall (bent)",
+  "before": 0.3078329649554335,
+  "measured": null,
+  "forecast": 0.09992226937993498,
+  "lo": 0.030247148334829974,
+  "hi": 0.14722171686526622,
   "inside": null
  }
 ]

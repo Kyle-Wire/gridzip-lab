@@ -256,15 +256,15 @@ def calibration(path):
         ax.plot([lo, min(hi, 110)], [i, i], color=BLUE_L if done else GREY, lw=9, solid_capstyle="round", zorder=2); ax.plot(min(f, 110), i, "o", color=BLUE if done else INK2, ms=9, zorder=3, mfc=BLUE if done else "white", mew=2)
         if done:
             m = 100 * q["measured"] / b; ax.plot(m, i, marker="D", color=ORANGE, ms=10, zorder=4, mec="white", mew=1.5)
-            ax.text(118, i, ("inside the range" if q["inside"] else "MISSED: outside the range") + f"   forecast {f:.0f} %, got {m:.0f} %", va="center", fontsize=9.5, color=INK if q["inside"] else ORANGE, weight="normal" if q["inside"] else "bold")
+            ax.text(118, i, ("inside the range" if q["inside"] else ("worse than the range" if m < lo else "MISSED: outside the range")) + f"   forecast {f:.0f} %, got {m:.0f} %", va="center", fontsize=9.5, color=INK if q["inside"] else ORANGE, weight="normal" if q["inside"] else "bold")
         else: ax.text(118, i, f"waiting for the run   forecast {f:.0f} % ({lo:.0f} to {hi:.0f} %)", va="center", fontsize=9.5, color=INK2)
     ax.set_yticks(range(len(P))); ax.set_yticklabels([f"{q['model']}: {q['what']}" + ("" if q["kind"] == "retro" else "  [written before the run]") for q in P], fontsize=9.5)
     ax.axvline(0, color=INK, lw=0.8); ax.set_xlim(-60, 250); ax.set_xticks(range(-50, 101, 25)); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True); ax.set_ylim(-0.7, len(P) - 0.3)
     ax.set_xlabel("drop in the typical miss, as a share of the miss before the fix (%)                                                                                    ", fontsize=9.5)
     n = sum(q["measured"] is not None for q in P); k = sum(bool(q["inside"]) for q in P)
     fig.text(0.02, 0.95, f"Do the compressor's forecasts match what fixes bought?  {k} of {n} scored so far landed inside the range", fontsize=15, weight="bold")
-    fig.text(0.02, 0.905, "Bar = forecast range (10th to 90th percentile), circle = forecast, orange diamond = what the fix really bought. The four scored pairs were computed after the fact from the table as it stood "
-             "before each fix; the open ones were written down before their runs. The miss used an input built from the measurement itself.", fontsize=9.2, color=INK2, wrap=True)
+    fig.text(0.02, 0.905, "Bar = forecast range (10th to 90th percentile), circle = forecast, orange diamond = what the fix really bought. Rows without the [written before the run] tag were computed after the fact from the table as it stood "
+             "before each fix. The miss used an input built from the measurement itself.", fontsize=9.2, color=INK2, wrap=True)
     fig.subplots_adjust(left=0.33, right=0.985, top=0.83, bottom=0.12); fig.savefig(path, dpi=130); plt.close(fig)
 
 

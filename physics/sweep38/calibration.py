@@ -35,6 +35,13 @@ if __name__ == "__main__":
                   **pick(C.gain_forecast(y8, X["lee_wall"], None, n_boot=1000, seed=38, bins=5))))
     P.append(dict(id="wind side-wall switch", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="side-wall switch, not built yet (best case)", term="side_wall (bent)", before=C._typ(y8), measured=None,
                   **pick(C.gain_forecast(y8, X["side_wall"], None, n_boot=1000, seed=38, bins=5))))
+    # scored 10 Dec 12:44 PM ET from the wind thread's T9 tables (seed 0; before = t8 seed 0, 0.309): the forecast was written at 12:25 PM ET
+    t9 = next(q for q in P if q["id"] == "wind lee fix T9"); s0 = C._typ(wget("t8/blocks_s1.303_seed0/score.json")["residual"])
+    t9.update(id="wind lee fix T9, Cs 0.076", what="lee-side fix T9, Cs 0.076 (lee points improved)", measured=s0 - C._typ(wget("t9/cs0.076/score.json")["residual"]), scored="2026-12-10")
+    P.insert(P.index(t9) + 1, dict(t9, id="wind lee fix T9, Cs 0.05", what="lee-side fix T9, Cs 0.05 (tuner's pick, on its bound)", measured=s0 - C._typ(wget("t9/cs0.05/score.json")["residual"])))
+    y9 = np.asarray(wget("t9/cs0.076/score.json")["residual"], float)
+    P.append(dict(id="wind side-wall switch on Cs 0.076", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="side-wall switch on the Cs 0.076 run (best case)", term="side_wall (bent)", before=C._typ(y9), measured=None,
+                  **pick(C.gain_forecast(y9, X["side_wall"], None, n_boot=1000, seed=38, bins=5))))
     for p in P:
         p["inside"] = None if p["measured"] is None else bool(p["lo"] <= p["measured"] <= p["hi"])
         print(f"{p['id']:32s} {p['kind']:7s} before {p['before']:.3f} forecast {p['forecast']:+.3f} ({p['lo']:+.3f}..{p['hi']:+.3f}) measured {p['measured'] if p['measured'] is None else round(p['measured'], 3)} inside {p['inside']}")

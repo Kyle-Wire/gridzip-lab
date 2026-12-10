@@ -234,3 +234,13 @@ check: **distance from the start** (rho -0.42, family p 0.011; same sign as A32;
 at Tubbs) and **developed land along the path** (rho -0.38, p 0.033; was 0.30 at A32), both direct in the cause
 graph. Buildings within 100 m sits at the edge (p 0.058) and is explained by developed path share. No bent
 shape survives; wind, fuel, canopy and moisture inputs all fail. Shapes on 4 fires, not graded leads.
+
+### First forward forecast scored (10 Dec 12:44 PM ET): wind T9 lee fix
+
+Forecast written at 12:25 PM ET: a perfect lee-side fix buys at most 0.055 ln all-point (-0.004 to 0.098).
+The wind thread's T9 (Smagorinsky Cs tuned for lee points): Cs 0.076 improved the lee points (|median| 0.217 to
+0.140) and bought 0.001 all-point (inside the range); the tuner's own pick, Cs 0.05 on its bound, lost 0.052
+(below the range: a fix can also break other points, which a ceiling does not cover). T9 failed its own rule.
+Record: 4 of 6 scored inside. Bent read on the Cs 0.076 table (`wind_t9.json`): side wall is still a step
+(no wall alongside +0.62 / +0.32, wall alongside -0.27 to -0.34; p 0.001); forecast on record for a side-wall
+switch on that table: at most 0.100 ln (0.030 to 0.147) of a 0.308 typical miss; lee wall still bent (0.071).
