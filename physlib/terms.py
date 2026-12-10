@@ -1118,3 +1118,27 @@ HEAT_C2 = [
         lambda c: (1 - c["night"]) * 1000.0 / c["hbl"], ("night", "hbl")),
 ]
 DOMAINS["heat_c2"] = HEAT_C2
+
+# ------------------------------------------------------------------------- fire houses: town density (FL6, 10 Dec 2026)
+# Protocol 37's lead (COMPRESSOR-SWEEP.md): the house model is too flat across blocks, and dense blocks lose more than
+# modelled. Rows are 250 m cells the modelled or real fire reached (>= 5 scored houses). Residual r = real share of
+# houses destroyed − modelled share (mean p). Inputs, all from footprints and the model's own lit shares (no outcome):
+# pmod (mean p), ln_n100 (mean ln of buildings within 100 m), ln_ncell (ln scored houses in the cell), ln_nn (ln median
+# nearest-neighbour distance, m), nbr_lit (mean lit share of the other houses within 100 m). Source: the spacing result
+# (Knapp et al. 2021: 5.8 % of houses within 18 m of a neighbour survived vs 35.4 % farther) as quoted in the project's
+# urban fire research notes (wildfire/urban_research). Each is a plain slope; a win says where spread between houses
+# is missing from the house model.
+def _fh(name, formula, meaning, key):
+    return Term(name, "fire", formula, meaning, (key,), lambda c, k=key: _c(c[k]))
+
+
+FIRE_HOUSE_DENS = [
+    _fh("contrast", "b · (p_model − p̄)", "the house model is too flat (b > 0) or too steep across cells", "pmod"),
+    _fh("dens100", "b · ln n₁₀₀", "denser blocks lose more (or less) than modelled: buildings within 100 m", "ln_n100"),
+    _fh("cell_n", "b · ln n_cell", "cells with more houses lose more than modelled", "ln_ncell"),
+    _fh("spacing", "b · ln d_nn", "closer houses burn each other (Knapp 2021 spacing)", "ln_nn"),
+    _fh("exposure", "b · mean lit share of neighbours within 100 m", "house-to-house ignition from lit neighbours", "nbr_lit"),
+    Term("dens_x_model", "fire", "b · p_model · ln n₁₀₀", "density matters only where the fire reached (a gate)",
+         ("pmod", "ln_n100"), lambda c: _c(c["pmod"] * c["ln_n100"])),
+]
+DOMAINS["fire_house_dens"] = FIRE_HOUSE_DENS
