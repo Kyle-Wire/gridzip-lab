@@ -229,3 +229,22 @@ Seen: the heat thread's station table (each station as lone anchor, 22 rows). Tw
 Rule, fixed now: in a city with 3 or more stations, for each station take its increment minus the median increment of the other stations, averaged over the run within each of the four windows; drop the station if any window's mean departure exceeds 1.5 K in size; then the plain hourly median of what is left. Cities with 1 or 2 stations are untouched. The 1.5 K is set with these 5 cities in view, so this is a fit.
 
 Expected drops from the table: LAEGEREN and 94864 only. Pass rule (heat thread's line): no DEV city worse by more than 0.02 K. Forecasts: Melbourne pooled gain 0.04 K (0.01 to 0.08; spent set, reported only); 7 DEV cities pooled 0.00 K (-0.01 to +0.02); about 80 % chance the rule passes. The real referee is the station-only cross-check on cities not used here.
+
+### A15 (10 Dec, about 5:55 PM ET): station-only cross-check of anchor rules, written before any data is pulled
+
+Why: anchor rules have been tried on 5 cities, of which 2 carry the result. This check asks a narrower question on many places at no sensor cost: given the other stations of a city, which rule best predicts a station that was left out?
+
+Data: NOAA ISD hourly (open, `noaa-global-hourly-pds`), year 2024, local summer (June to August north of the equator; January, February, December south). Clusters: stations with a 2024 file, at least 4 within 20 km of a seed station, clusters not sharing stations, at most 10 per country, up to 60 clusters taken in order of station count. The 5 cities already seen (Bern, Ghent, Zurich, Basel, Melbourne) are left out of the score and shown apart. Temperature: quality flags 1 or 5, the report nearest each hour within 30 minutes; a station needs 60 % of hours.
+
+Each station in turn is the target; its hourly temperature is predicted from the others by:
+- R0 plain median (today's rule);
+- R1 median after correcting each station to the target's height at 0.0065 K/m;
+- R2 weighted median, weight exp(-d / 5 km), stations within 1 km merged (A13);
+- R3 obs-only QC (drop a station whose mean departure from the others' median exceeds 1.5 K in any of the four windows), then median;
+- R4 nearest station alone.
+
+Score: RMSE of prediction minus reading, per cluster, then the mean over clusters. A rule passes if its mean change against R0 is an improvement, at least 65 % of clusters improve, and the 10th to 90th percentile of the cluster-resampled mean change excludes zero.
+
+Forecasts: R1 passes with a small gain (0.02 to 0.10 K); R2 fails the 65 % clause; R3 changes little (within 0.03 K); R4 is worse than R0 in most clusters.
+
+Limits known now: a station is not a street; this cannot test model-relative QC (the version that passed in the heat thread), because there is no model station here.
