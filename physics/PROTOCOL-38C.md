@@ -213,3 +213,11 @@ search's own p stays descriptive on grouped tables and `scan.screen` / `shape_sc
 ### A12 (10 Dec, 4:27 PM ET, before opening the heat afternoon table)
 
 Heat afternoons, Zurich and Basel (c3f model, `p43_c3f_afternoon_zurich_basel.parquet`). A weather input (level, U, wdir, S, cloud, contrast_model) is named only if its day-clustered family p is at most 0.05 in both cities with the same sign, and `gain_forecast` gives at least 0.05 K in each. A site input (built, tree, water_dist) is read on per-sensor afternoon means with sensors as rows, same p rule. Anything else is reported as not found. The Melbourne table, when it arrives, gets the sea-breeze test: afternoon error on onshore-wind days (wind from 135 to 270 degrees) minus offshore days, day-clustered, named if p at most 0.05 and the difference is at least 0.3 K.
+
+### A13 (10 Dec, about 5:00 PM ET): distance-weighted anchor, rule before scoring
+
+Seen so far (diagnostic only, Melbourne afternoons, spent set): per-station increments on onshore afternoons are Olympic Park -1.65 K (3 km from the sensors), Essendon +0.25 and -1.08 K (two ids at one airport, 11 km), Viewbank +0.13 K (14 km). The plain median sits with the inland stations.
+
+Anchor rule to test, fixed now: (1) stations within 1 km of each other are averaged into one first; (2) the hourly increment at a target point is the weighted median of station increments with weight exp(-d / 5 km), d = distance from station to the target point (for a network score, to each sensor). No water or wind term. L = 5 km is chosen with Melbourne in view, so Melbourne is a fit, not a test.
+
+Pass rule (the heat thread's line): Melbourne pooled sensor-hour RMSE at least 0.05 K better than night04; on the 7 DEV cities rescored with the same rule, no city worse by more than 0.02 K. My Melbourne number below covers afternoons only (the rows I hold); the heat thread scores all hours and DEV. A real test still needs a coastal city not yet used for this (Sydney, spent, as DEV).
