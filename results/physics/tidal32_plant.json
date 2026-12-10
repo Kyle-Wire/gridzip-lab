@@ -1,0 +1,279 @@
+{
+ "onset_offset": {
+  "winners": [
+   [
+    "onset_offset"
+   ],
+   [
+    "onset_offset"
+   ],
+   [
+    "onset_offset"
+   ],
+   [
+    "onset_offset"
+   ],
+   [
+    "onset_offset"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "bay_amplification": {
+  "winners": [
+   [
+    "bay_amplification"
+   ],
+   [
+    "bay_amplification"
+   ],
+   [
+    "bay_amplification"
+   ],
+   [
+    "bay_amplification"
+   ],
+   [
+    "bay_amplification"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "surge_share": {
+  "winners": [
+   [
+    "surge_share"
+   ],
+   [
+    "surge_share"
+   ],
+   [
+    "surge_share"
+   ],
+   [
+    "surge_share"
+   ],
+   [
+    "surge_share"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "short_high_water": {
+  "winners": [
+   [
+    "short_high_water"
+   ],
+   [
+    "short_high_water"
+   ],
+   [
+    "short_high_water"
+   ],
+   [
+    "short_high_water"
+   ],
+   [
+    "short_high_water"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "wind_setup": {
+  "winners": [
+   [
+    "wind_setup"
+   ],
+   [
+    "wind_setup"
+   ],
+   [
+    "wind_setup"
+   ],
+   [
+    "wind_setup"
+   ],
+   [
+    "wind_setup"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "carry_over": {
+  "winners": [
+   [
+    "carry_over"
+   ],
+   [
+    "carry_over"
+   ],
+   [
+    "carry_over"
+   ],
+   [
+    "carry_over"
+   ],
+   [
+    "carry_over"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "poor_low_water": {
+  "winners": [
+   [
+    "poor_low_water"
+   ],
+   [
+    "poor_low_water"
+   ],
+   [
+    "poor_low_water"
+   ],
+   [
+    "poor_low_water"
+   ],
+   [
+    "poor_low_water"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "spring_tide": {
+  "winners": [
+   [
+    "spring_tide"
+   ],
+   [
+    "spring_tide"
+   ],
+   [
+    "spring_tide"
+   ],
+   [
+    "spring_tide"
+   ],
+   [
+    "spring_tide"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "seasonal_level": {
+  "winners": [
+   [
+    "seasonal_level"
+   ],
+   [
+    "seasonal_level"
+   ],
+   [
+    "seasonal_level"
+   ],
+   [
+    "seasonal_level"
+   ],
+   [
+    "seasonal_level"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "drift": {
+  "winners": [
+   [
+    "drift"
+   ],
+   [
+    "drift"
+   ],
+   [
+    "drift"
+   ],
+   [
+    "drift"
+   ],
+   [
+    "drift"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "rain_before": {
+  "winners": [
+   [
+    "rain_before"
+   ],
+   [
+    "rain_before"
+   ],
+   [
+    "rain_before"
+   ],
+   [
+    "rain_before"
+   ],
+   [
+    "rain_before"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "phase_lag": {
+  "winners": [
+   [
+    "phase_lag"
+   ],
+   [
+    "phase_lag"
+   ],
+   [
+    "phase_lag"
+   ],
+   [
+    "phase_lag"
+   ],
+   [
+    "phase_lag"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "none": {
+  "winners": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "PASS": true
+}
