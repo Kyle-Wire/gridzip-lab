@@ -372,3 +372,20 @@ What it shows: which station anchors a city moves that city by up to 0.17 K eith
 Rule A14, scored by the heat thread under its Protocol 46: PASS. 7 DEV cities pooled 1.732 to 1.700 K (0.032 better; Zurich 0.063 better with LAEGEREN dropped, nothing else touched). Melbourne all hours 1.296 to 1.146 K (0.150 better with id 94864 dropped), afternoons 1.735 to 1.383 K. Both results are outside my ranges on the good side (forecasts 0.00 and 0.04): I under-priced how far one bad station pulls a median of four or five. Record: 8 of 15 inside. My ranges for anchor changes have been too narrow three times in a row and are to be widened.
 
 The heat thread's extra check matters: the same rule on station readings alone (no model) also drops Olympic Park and makes Melbourne worse, because the bay signal is real. QC has to use departures relative to the model's station values. It cannot go into the shipped model as is (anchoring happens online); that is a design question the heat thread has written down.
+
+## Loop cycle 5: station-only cross-check of anchor rules (10 Dec, about 6:10 PM ET; rule A15)
+
+`physics/sweep38/anchor_xcheck.py`, chart `p38_station_check.png` (drawn from `anchor_xcheck.json`). 37 station clusters scored (the rule allowed up to 60; the per-country cap and the 60 % coverage clause left 37), 4 to 10 stations each, summer 2024, each station predicted from the others. Plain median misses by 2.45 K on average (1.52 K in the 21 flat clusters, 3.68 K in the 16 with 150 m or more of relief).
+
+| rule | mean change vs plain median | clusters better | verdict |
+|---|---|---|---|
+| R1 height-corrected median | +0.691 K (0.437 to 0.950) | 68 % | PASS |
+| R2 distance-weighted (5 km) | -0.222 K | 43 % | fail |
+| R3 obs-only QC | -0.014 K | 41 % | fail |
+| R4 nearest station | -0.386 K | 22 % | fail |
+
+- Distance is the wrong selector everywhere, not just in Ghent: weighting by distance loses in flat and hilly clusters alike, and the nearest station alone is better in only 10 % of flat clusters. Retire distance-based anchor rules.
+- Height correction is all relief: +1.59 K in hilly clusters (81 % better), +0.009 K in flat ones. The median cluster gains 0.03 K. This does not contradict the heat thread's failed Protocol 44: there the increments were already taken against the model's value at each station.
+- QC on readings alone does nothing (-0.014 K), matching the heat thread's finding that the QC which passed has to be judged against the model.
+- Forecasts: R2 and R4 came out as written; R3 inside (within 0.03 K); R1 outside on the good side on the mean (0.69 against 0.02 to 0.10) because mountain clusters are 43 % of the sample, which I did not anticipate. Record: 9 of 17 inside.
+- Limits: a station is not a street; the sample leans on Swiss, US, Canadian and Australian places; one summer.

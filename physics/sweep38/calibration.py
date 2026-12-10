@@ -115,6 +115,11 @@ if __name__ == "__main__":
     for q in P:
         if q["id"] == "heat station QC, Melbourne": q.update(measured=0.150, scored="2026-12-10")
         if q["id"] == "heat station QC, 7 DEV cities": q.update(measured=0.032, scored="2026-12-10", note="Zurich 0.063 better: dropping one of five stations moved the median more than I allowed")
+    # A15 station-only cross-check, forecasts in the protocol before any data; scored ~6:10 PM ET (physics/sweep38/anchor_xcheck.py, 37 clusters).
+    # R2 (distance) "fails the 65 % clause" and R4 (nearest) "worse in most clusters" both came true (43 % and 22 % of clusters better); two numeric ones below.
+    P.append(dict(id="station check: height-corrected median", model="Heat", unit="K", kind="forward", made="2026-12-10", scored="2026-12-10", what="station check: height-corrected median vs plain median (37 station clusters)", term="0.0065 K/m to the target's height",
+                  before=2.453, measured=0.691, forecast=0.06, lo=0.02, hi=0.10, note="median cluster gain 0.029 is inside; the mean is carried by mountain clusters I did not expect to dominate the sample"))
+    P.append(dict(id="station check: obs-only QC", model="Heat", unit="K", kind="forward", made="2026-12-10", scored="2026-12-10", what="station check: obs-only station QC vs plain median (37 station clusters)", term="window departure > 1.5 K", before=2.453, measured=-0.014, forecast=0.0, lo=-0.03, hi=0.03))
     # Contrast: removing the model's within-network afternoon spread (k = 0, fitted in the other city) buys 0.098 K (Basel) and 0.116 K (Zurich) on afternoon RMSE;
     # as a pooled all-hours gain on the 7 DEV cities, afternoons only: about 0.03 K.
     P.append(dict(id="heat daytime contrast spread scaled down", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat: model's afternoon street-to-street spread scaled toward 0", term="contrast_model minus its network-hour mean",
