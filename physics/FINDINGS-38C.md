@@ -195,3 +195,12 @@ slip walls (nearest bin +0.73 to +0.20 ln; bent p 0.001 to 0.17; 86 of 105 point
 near walls, rho +0.44). Left over and untouched by both fixes: lee wall (+0.64 at strong lee; bent fix 20 %) and
 side wall as a step (no wall alongside: model too slow by 0.4 to 0.55; wall alongside: too fast by 0.25 to 0.35;
 bent fix 23 %, straight line none). One case, so p values are optimistic.
+
+### Track-record note from the fire thread (10 Dec, their FINDINGS-FIRE "A58b")
+
+The older fire lead rule ("lowers held-out bits on >= 5 of 7 fires and keeps its sign on >= 5 of 7") named 3 of
+12 terms as leads on pure-noise tables: with no effect, a sign held on 5 or more of 7 happens about 45 % of the
+time. Leads counted under that rule alone (canopy ring A46, g_none A48, curing line A48, cc15 A50) were weaker
+than recorded; canopy ring and curing are already scored as misses in `sweep38/leads.json`. Fire leads now must
+be named by the pooled winner and pass the tiled check (`causal.blocked`). A second, independent case of the
+same fault as Protocol 37: a vote count across few groups is not a chance check.
