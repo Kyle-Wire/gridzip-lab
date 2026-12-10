@@ -1,0 +1,1082 @@
+[
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 0.0,
+  "area_ratio": 0.9022056869519001,
+  "iou": 0.9022056869519001
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 7.5,
+  "area_ratio": 0.9022056869519001,
+  "iou": 0.9022056869519001
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 15.0,
+  "area_ratio": 0.9025254762959681,
+  "iou": 0.9025254762959681
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 22.5,
+  "area_ratio": 0.9022056869519001,
+  "iou": 0.9022056869519001
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 30.0,
+  "area_ratio": 0.9022056869519001,
+  "iou": 0.9022056869519001
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 37.5,
+  "area_ratio": 0.9025254762959681,
+  "iou": 0.9025254762959681
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 45.0,
+  "area_ratio": 0.9022056869519001,
+  "iou": 0.9022056869519001
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 52.5,
+  "area_ratio": 0.9025254762959681,
+  "iou": 0.9025254762959681
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 1.0,
+  "heading": 60.0,
+  "area_ratio": 0.9022056869519001,
+  "iou": 0.9022056869519001
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 0.0,
+  "area_ratio": 0.47258225324027914,
+  "iou": 0.4711155378486056
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 7.5,
+  "area_ratio": 0.4385614385614386,
+  "iou": 0.4385614385614386
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 15.0,
+  "area_ratio": 0.38622754491017963,
+  "iou": 0.38622754491017963
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 22.5,
+  "area_ratio": 0.36609829488465395,
+  "iou": 0.36609829488465395
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 30.0,
+  "area_ratio": 0.38622754491017963,
+  "iou": 0.38622754491017963
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 37.5,
+  "area_ratio": 0.4385614385614386,
+  "iou": 0.4385614385614386
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 45.0,
+  "area_ratio": 0.47305389221556887,
+  "iou": 0.47305389221556887
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 52.5,
+  "area_ratio": 0.4385614385614386,
+  "iou": 0.4385614385614386
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 3.0,
+  "heading": 60.0,
+  "area_ratio": 0.38622754491017963,
+  "iou": 0.38622754491017963
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 0.0,
+  "area_ratio": 0.25473684210526315,
+  "iou": 0.25473684210526315
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 7.5,
+  "area_ratio": 0.17598343685300208,
+  "iou": 0.17598343685300208
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 15.0,
+  "area_ratio": 0.1069182389937107,
+  "iou": 0.1069182389937107
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 22.5,
+  "area_ratio": 0.08823529411764706,
+  "iou": 0.08823529411764706
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 30.0,
+  "area_ratio": 0.10548523206751055,
+  "iou": 0.10548523206751055
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 37.5,
+  "area_ratio": 0.17083333333333334,
+  "iou": 0.17083333333333334
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 45.0,
+  "area_ratio": 0.2578616352201258,
+  "iou": 0.2578616352201258
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 52.5,
+  "area_ratio": 0.17083333333333334,
+  "iou": 0.17083333333333334
+ },
+ {
+  "method": "square CA, 8 directions",
+  "dirs": 8,
+  "lb": 6.0,
+  "heading": 60.0,
+  "area_ratio": 0.10548523206751055,
+  "iou": 0.10548523206751055
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 0.0,
+  "area_ratio": 0.9737797856320312,
+  "iou": 0.9737797856320312
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 7.5,
+  "area_ratio": 0.9737797856320312,
+  "iou": 0.9737797856320312
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 15.0,
+  "area_ratio": 0.9741249446167479,
+  "iou": 0.9741249446167479
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 22.5,
+  "area_ratio": 0.9737797856320312,
+  "iou": 0.9737797856320312
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 30.0,
+  "area_ratio": 0.9737797856320312,
+  "iou": 0.9737797856320312
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 37.5,
+  "area_ratio": 0.9741249446167479,
+  "iou": 0.9741249446167479
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 45.0,
+  "area_ratio": 0.9737797856320312,
+  "iou": 0.9737797856320312
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 52.5,
+  "area_ratio": 0.9741249446167479,
+  "iou": 0.9741249446167479
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 1.0,
+  "heading": 60.0,
+  "area_ratio": 0.9737797856320312,
+  "iou": 0.9737797856320312
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 0.0,
+  "area_ratio": 0.6939182452642074,
+  "iou": 0.6922310756972112
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 7.5,
+  "area_ratio": 0.6823176823176823,
+  "iou": 0.6823176823176823
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 15.0,
+  "area_ratio": 0.6816367265469062,
+  "iou": 0.6816367265469062
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 22.5,
+  "area_ratio": 0.7271815446339017,
+  "iou": 0.7271815446339017
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 30.0,
+  "area_ratio": 0.7674650698602794,
+  "iou": 0.7674650698602794
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 37.5,
+  "area_ratio": 0.7932067932067932,
+  "iou": 0.7932067932067932
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 45.0,
+  "area_ratio": 0.8023952095808383,
+  "iou": 0.8023952095808383
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 52.5,
+  "area_ratio": 0.7932067932067932,
+  "iou": 0.7932067932067932
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 3.0,
+  "heading": 60.0,
+  "area_ratio": 0.7674650698602794,
+  "iou": 0.7674650698602794
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 0.0,
+  "area_ratio": 0.42736842105263156,
+  "iou": 0.42736842105263156
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 7.5,
+  "area_ratio": 0.3188405797101449,
+  "iou": 0.3188405797101449
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 15.0,
+  "area_ratio": 0.29559748427672955,
+  "iou": 0.29559748427672955
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 22.5,
+  "area_ratio": 0.41386554621848737,
+  "iou": 0.41386554621848737
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 30.0,
+  "area_ratio": 0.4957805907172996,
+  "iou": 0.4957805907172996
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 37.5,
+  "area_ratio": 0.475,
+  "iou": 0.475
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 45.0,
+  "area_ratio": 0.5555555555555556,
+  "iou": 0.5555555555555556
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 52.5,
+  "area_ratio": 0.475,
+  "iou": 0.475
+ },
+ {
+  "method": "square CA, 16 directions",
+  "dirs": 16,
+  "lb": 6.0,
+  "heading": 60.0,
+  "area_ratio": 0.4957805907172996,
+  "iou": 0.4957805907172996
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 0.0,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 7.5,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 15.0,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 22.5,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 30.0,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 37.5,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 45.0,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 52.5,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 1.0,
+  "heading": 60.0,
+  "area_ratio": 0.8161264682504636,
+  "iou": 0.8161264682504636
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 0.0,
+  "area_ratio": 0.353938185443669,
+  "iou": 0.353938185443669
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 7.5,
+  "area_ratio": 0.3256281407035176,
+  "iou": 0.3256281407035176
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 15.0,
+  "area_ratio": 0.2700803212851406,
+  "iou": 0.2700803212851406
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 22.5,
+  "area_ratio": 0.22777222777222778,
+  "iou": 0.22777222777222778
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 30.0,
+  "area_ratio": 0.2172172172172172,
+  "iou": 0.2172172172172172
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 37.5,
+  "area_ratio": 0.22777222777222778,
+  "iou": 0.22777222777222778
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 45.0,
+  "area_ratio": 0.2700803212851406,
+  "iou": 0.2700803212851406
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 52.5,
+  "area_ratio": 0.3256281407035176,
+  "iou": 0.3256281407035176
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 3.0,
+  "heading": 60.0,
+  "area_ratio": 0.353938185443669,
+  "iou": 0.353938185443669
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 0.0,
+  "area_ratio": 0.1991701244813278,
+  "iou": 0.1991701244813278
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 7.5,
+  "area_ratio": 0.12815126050420167,
+  "iou": 0.12815126050420167
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 15.0,
+  "area_ratio": 0.06875,
+  "iou": 0.06875
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 22.5,
+  "area_ratio": 0.04602510460251046,
+  "iou": 0.04602510460251046
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 30.0,
+  "area_ratio": 0.04365904365904366,
+  "iou": 0.04365904365904366
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 37.5,
+  "area_ratio": 0.04602510460251046,
+  "iou": 0.04602510460251046
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 45.0,
+  "area_ratio": 0.06875,
+  "iou": 0.06875
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 52.5,
+  "area_ratio": 0.12815126050420167,
+  "iou": 0.12815126050420167
+ },
+ {
+  "method": "hex CA, 6 directions",
+  "dirs": 6,
+  "lb": 6.0,
+  "heading": 60.0,
+  "area_ratio": 0.1991701244813278,
+  "iou": 0.1991701244813278
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 0.0,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 7.5,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 15.0,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 22.5,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 30.0,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 37.5,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 45.0,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 52.5,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 1.0,
+  "heading": 60.0,
+  "area_ratio": 0.9533692484323942,
+  "iou": 0.9533692484323942
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 0.0,
+  "area_ratio": 0.6410767696909272,
+  "iou": 0.6410767696909272
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 7.5,
+  "area_ratio": 0.6231155778894473,
+  "iou": 0.6231155778894473
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 15.0,
+  "area_ratio": 0.6054216867469879,
+  "iou": 0.6054216867469879
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 22.5,
+  "area_ratio": 0.6173826173826173,
+  "iou": 0.6173826173826173
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 30.0,
+  "area_ratio": 0.6436436436436437,
+  "iou": 0.6436436436436437
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 37.5,
+  "area_ratio": 0.6173826173826173,
+  "iou": 0.6173826173826173
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 45.0,
+  "area_ratio": 0.6054216867469879,
+  "iou": 0.6054216867469879
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 52.5,
+  "area_ratio": 0.6231155778894473,
+  "iou": 0.6231155778894473
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 3.0,
+  "heading": 60.0,
+  "area_ratio": 0.6410767696909272,
+  "iou": 0.6410767696909272
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 0.0,
+  "area_ratio": 0.37344398340248963,
+  "iou": 0.37344398340248963
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 7.5,
+  "area_ratio": 0.2815126050420168,
+  "iou": 0.2815126050420168
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 15.0,
+  "area_ratio": 0.22291666666666668,
+  "iou": 0.22291666666666668
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 22.5,
+  "area_ratio": 0.27615062761506276,
+  "iou": 0.27615062761506276
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 30.0,
+  "area_ratio": 0.3804573804573805,
+  "iou": 0.3804573804573805
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 37.5,
+  "area_ratio": 0.27615062761506276,
+  "iou": 0.27615062761506276
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 45.0,
+  "area_ratio": 0.22291666666666668,
+  "iou": 0.22291666666666668
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 52.5,
+  "area_ratio": 0.2815126050420168,
+  "iou": 0.2815126050420168
+ },
+ {
+  "method": "hex CA, 12 directions",
+  "dirs": 12,
+  "lb": 6.0,
+  "heading": 60.0,
+  "area_ratio": 0.37344398340248963,
+  "iou": 0.37344398340248963
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 0.0,
+  "area_ratio": 1.0127557799627955,
+  "iou": 0.9874048806087641
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 7.5,
+  "area_ratio": 1.0127557799627955,
+  "iou": 0.9874048806087641
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 15.0,
+  "area_ratio": 1.0131147540983607,
+  "iou": 0.9870550161812298
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 22.5,
+  "area_ratio": 1.0127557799627955,
+  "iou": 0.9874048806087641
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 30.0,
+  "area_ratio": 1.0127557799627955,
+  "iou": 0.9874048806087641
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 37.5,
+  "area_ratio": 1.0131147540983607,
+  "iou": 0.9870550161812298
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 45.0,
+  "area_ratio": 1.0127557799627955,
+  "iou": 0.9874048806087641
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 52.5,
+  "area_ratio": 1.0131147540983607,
+  "iou": 0.9870550161812298
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 1.0,
+  "heading": 60.0,
+  "area_ratio": 1.0127557799627955,
+  "iou": 0.9874048806087641
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 0.0,
+  "area_ratio": 1.0667996011964107,
+  "iou": 0.9373831775700935
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 7.5,
+  "area_ratio": 1.095904095904096,
+  "iou": 0.9107468123861566
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 15.0,
+  "area_ratio": 1.094810379241517,
+  "iou": 0.9064486830154405
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 22.5,
+  "area_ratio": 1.0952858575727182,
+  "iou": 0.9025500910746812
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 30.0,
+  "area_ratio": 1.0878243512974053,
+  "iou": 0.9035486806187443
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 37.5,
+  "area_ratio": 1.074925074925075,
+  "iou": 0.9072543617998163
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 45.0,
+  "area_ratio": 1.0788423153692615,
+  "iou": 0.9040219378427788
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 52.5,
+  "area_ratio": 1.074925074925075,
+  "iou": 0.9072543617998163
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 3.0,
+  "heading": 60.0,
+  "area_ratio": 1.0878243512974053,
+  "iou": 0.9035486806187443
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 0.0,
+  "area_ratio": 1.1831578947368422,
+  "iou": 0.8321554770318021
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 7.5,
+  "area_ratio": 1.2877846790890268,
+  "iou": 0.768
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 15.0,
+  "area_ratio": 1.3354297693920336,
+  "iou": 0.735202492211838
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 22.5,
+  "area_ratio": 1.2983193277310925,
+  "iou": 0.7504
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 30.0,
+  "area_ratio": 1.2552742616033756,
+  "iou": 0.764026402640264
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 37.5,
+  "area_ratio": 1.2104166666666667,
+  "iou": 0.7683333333333333
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 45.0,
+  "area_ratio": 1.209643605870021,
+  "iou": 0.7804054054054054
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 52.5,
+  "area_ratio": 1.2104166666666667,
+  "iou": 0.7683333333333333
+ },
+ {
+  "method": "FireSim level set (square)",
+  "dirs": 0,
+  "lb": 6.0,
+  "heading": 60.0,
+  "area_ratio": 1.2552742616033756,
+  "iou": 0.764026402640264
+ }
+]

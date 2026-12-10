@@ -1,0 +1,11 @@
+{
+ "U4": {
+  "power_spatial": 1.0,
+  "power_lag": 1.0,
+  "false_neighbour": 0.05,
+  "false_lag": 0.05,
+  "false_group": 0.055,
+  "keep": true,
+  "seconds": 8.6
+ }
+}

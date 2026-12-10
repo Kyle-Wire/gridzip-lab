@@ -1,0 +1,10 @@
+2026-12-02 12:24:09,796 INFO Using geo_timeseries_HRRR_demErr.h5 (named in run_products.json as timeseries_geo)
+Protocol BR3, run BR3-A: not one of the protocols fixed in configs/experiments/README.md: an ad hoc protocol, so these are not experiment results
+  rate_rmse_dd               pass
+  opera_va1                  pass
+  rate_bias_loo              pass
+  uncertainty_calibration    fail
+  noise_benchmark            pass
+  bridge                     pass
+Route: fail - any graded row FAILS, chi_a12_pair included
+Written to /home/kylew/insar_projects/exp_br3_sanfrancisco_asc35/validation/posthoc_components_BR3-A: validation.json, validation.md, validation_epochs.csv, rates_scatter.png, dd_rates_scatter.png, series_stations.png

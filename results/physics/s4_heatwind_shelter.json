@@ -1,0 +1,92 @@
+{
+ "all": {
+  "n_sensors": 423,
+  "static": {
+   "sd_K": 0.48115122078524625,
+   "cv_r2": 0.3596526490509847,
+   "coef_per_sd": {
+    "svf_10": 0.163,
+    "svf_100": 0.021,
+    "bld_height_30m": 0.058,
+    "building_30m": 0.294,
+    "building_100m": 0.129,
+    "tree_30m": 0.38,
+    "impervious_30m": 0.421
+   }
+  },
+  "calm_gap": {
+   "sd_K": 0.33544254619290864,
+   "cv_r2": 0.13325943698578313,
+   "coef_per_sd": {
+    "svf_10": -0.034,
+    "svf_100": -0.004,
+    "bld_height_30m": 0.087,
+    "building_30m": 0.153,
+    "building_100m": 0.053,
+    "tree_30m": 0.275,
+    "impervious_30m": 0.26
+   }
+  },
+  "calm_gap_sd_if_wind_did_nothing_K": 0.10839180718001007
+ },
+ "night": {
+  "n_sensors": 421,
+  "static": {
+   "sd_K": 0.444744120664976,
+   "cv_r2": 0.3244089253327531,
+   "coef_per_sd": {
+    "svf_10": -0.064,
+    "svf_100": -0.004,
+    "bld_height_30m": 0.127,
+    "building_30m": 0.12,
+    "building_100m": 0.172,
+    "tree_30m": 0.264,
+    "impervious_30m": 0.295
+   }
+  },
+  "calm_gap": {
+   "sd_K": 0.31639812980586035,
+   "cv_r2": 0.26510686573066355,
+   "coef_per_sd": {
+    "svf_10": -0.051,
+    "svf_100": -0.037,
+    "bld_height_30m": 0.041,
+    "building_30m": 0.152,
+    "building_100m": 0.09,
+    "tree_30m": 0.214,
+    "impervious_30m": 0.257
+   }
+  },
+  "calm_gap_sd_if_wind_did_nothing_K": 0.09391869204942058
+ },
+ "day": {
+  "n_sensors": 423,
+  "static": {
+   "sd_K": 0.7884026078412066,
+   "cv_r2": 0.2682621399190265,
+   "coef_per_sd": {
+    "svf_10": 0.328,
+    "svf_100": 0.053,
+    "bld_height_30m": 0.04,
+    "building_30m": 0.373,
+    "building_100m": 0.104,
+    "tree_30m": 0.442,
+    "impervious_30m": 0.484
+   }
+  },
+  "calm_gap": {
+   "sd_K": 0.44148688684351184,
+   "cv_r2": 0.07267898536982309,
+   "coef_per_sd": {
+    "svf_10": 0.077,
+    "svf_100": 0.037,
+    "bld_height_30m": 0.093,
+    "building_30m": 0.234,
+    "building_100m": 0.014,
+    "tree_30m": 0.356,
+    "impervious_30m": 0.328
+   }
+  },
+  "calm_gap_sd_if_wind_did_nothing_K": 0.13611654208967072
+ }
+}
