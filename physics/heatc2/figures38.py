@@ -1,4 +1,4 @@
-"""Protocol 38 charts (deg F). python physics/heatc2/figures38.py <p38 out> <chart dir> [bo work dir]"""
+"""Protocol 38 charts (deg F). python physics/heatc2/figures38.py <p38 out> <chart dir> [soil BO dir] [grass-skin BO dir]"""
 import json, sys
 from pathlib import Path
 import numpy as np, pandas as pd, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
@@ -35,17 +35,24 @@ ax.set_xlabel("sun 2 hours ago vs sun now, in each sensor's error (median ratio)
 ax.set_title("The sensors react to sun at once, with no stored-heat lag", loc="left", fontsize=10.5)
 fig.text(0.01, 0.01, "Negative: the sensor jumps with the sun and the model catches up later. A sunlit street that stores heat would lag (positive).", fontsize=7.2, color=C["ink2"])
 fig.tight_layout(rect=(0, 0.04, 1, 1)); fig.savefig(dst / "05-no-storage-lag.png", dpi=200); plt.close(fig)
-# 06: BO steps
+# 06: BO steps, soil knobs (argv[3]) and, if given, the grass-skin knob (argv[4]); step 0 of the soil BO = 0.7.0
+def _load(W):
+    return [json.loads(p.read_text()) for p in sorted((Path(W) / "runs").glob("*/score.json"))]
 if len(sys.argv) > 3:
-    W = Path(sys.argv[3]); runs = sorted((W / "runs").glob("*/score.json"))
-    S = [json.loads(p.read_text()) for p in runs]
-    if S:
-        base = S[0]; fig, ax = plt.subplots(figsize=(7.2, 3.8))
+    sets = [("Soil water (field capacity, wilting point)", _load(sys.argv[3]), lambda x: f"{x[0]:.2f}\n{x[1]:.2f}")]
+    if len(sys.argv) > 4: sets.append(("Sun on the station node (grass skin, W/m²K)", _load(sys.argv[4]), lambda x: f"{x[0]:.0f}"))
+    base = sets[0][1][0]["rmse"] * F
+    fig, axs = plt.subplots(1, len(sets), figsize=(4.0 * len(sets), 3.9), sharey=True, squeeze=False)
+    for ax, (name, S, lab) in zip(axs[0], sets):
         for i, s in enumerate(S):
-            ax.scatter(i, s["rmse"] * F, s=50, color=C["grey"] if i == 0 else C["blue"], zorder=3)
-            ax.text(i, s["rmse"] * F + 0.004, f"fc {s['x'][0]:.2f}\nwilt {s['x'][1]:.2f}", ha="center", fontsize=7, color=C["ink2"])
-        ax.axhline(base["rmse"] * F, color=C["grey"], lw=1); ax.axhline((base["rmse"] - 0.05) * F, color=C["orange"], lw=1, ls="--")
-        ax.text(len(S) - 0.5, (base["rmse"] - 0.05) * F, "pass line (-0.05 K)", fontsize=8, color=C["orange"], va="bottom", ha="right")
-        ax.set_xlabel("BO step (0 = HeatSim 0.7.0 as shipped)"); ax.set_ylabel("street-air RMSE, 7 cities (°F)")
-        ax.set_title("BO on the soil-water knobs: hourly street-air error per try", loc="left", fontsize=10.5)
-        fig.tight_layout(); fig.savefig(dst / "06-bo-soil.png", dpi=200); plt.close(fig)
+            off = name.startswith("Soil") and i == 0
+            ax.scatter(i, s["rmse"] * F, s=46, color=C["grey"] if off else C["blue"], zorder=3)
+            ax.text(i, s["rmse"] * F + 0.014, lab(s["x"]), ha="center", fontsize=6.5, color=C["ink2"])
+        ax.axhline(base, color=C["grey"], lw=1); ax.axhline(base - 0.05 * F, color=C["orange"], lw=1, ls="--")
+        ax.text(-0.5, base - 0.006, "0.7.0 as shipped", fontsize=7.5, color=C["ink2"], ha="left", va="top")
+        ax.text(len(S) - 0.6, base - 0.05 * F + 0.004, "pass line (0.09 °F better)", fontsize=7.5, color=C["orange"], ha="right", va="bottom")
+        ax.set_title(name, loc="left", fontsize=9); ax.set_xlabel("BO try")
+        ax.set_xlim(-0.6, max(len(S), 6) - 0.4)
+    axs[0][0].set_ylabel("street-air error, 7 cities (°F RMS)")
+    fig.suptitle("Two HeatSim switches tuned by BO: hourly street-air error per try (spent data)", x=0.01, ha="left", fontsize=10.5)
+    fig.tight_layout(); fig.savefig(dst / "06-bo-switches.png", dpi=200); plt.close(fig)

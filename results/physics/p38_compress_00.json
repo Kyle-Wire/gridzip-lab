@@ -1,0 +1,243 @@
+{
+ "run": "<local>",
+ "n": 7695,
+ "sd_K": 0.9605660179742038,
+ "sd_after_K": 0.75,
+ "winner": [
+  "operator",
+  "sensor_rad",
+  "calm",
+  "clear_night",
+  "qf_shape"
+ ],
+ "transfer_folds": 5,
+ "n_folds": 7,
+ "clustered_p": 0.05,
+ "ranked": [
+  {
+   "terms": [
+    "operator",
+    "sensor_rad",
+    "calm",
+    "clear_night",
+    "qf_shape"
+   ],
+   "structure_bits": 59.08241808752197,
+   "param_bits": 56.0,
+   "residual_bits": 47416.73313466055,
+   "total_bits": 47531.81555274807,
+   "bits_per_reading": 6.176974080928924,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.4491729568493387e-16,
+    "operator": -0.26564328892392763,
+    "sensor_rad": -0.002004942802724637,
+    "calm": 0.26201790460777546,
+    "clear_night": -0.4544915775929128,
+    "qf_shape": 1.1406965915196294
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "sensor_rad",
+    "calm",
+    "clear_night",
+    "diurnal_shape"
+   ],
+   "structure_bits": 59.08241808752197,
+   "param_bits": 68.0,
+   "residual_bits": 47417.69251562468,
+   "total_bits": 47544.7749337122,
+   "bits_per_reading": 6.178658211008733,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.520940420915042e-16,
+    "operator": -0.26597034387091273,
+    "sensor_rad": -0.0019996329703685554,
+    "calm": 0.26126880378208484,
+    "clear_night": -0.45594503796770136,
+    "diurnal_shape": [
+     -0.28291547098288583,
+     -0.2800215415078445
+    ]
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "sun_lag",
+    "sensor_rad",
+    "clear_night",
+    "ld_gap_night"
+   ],
+   "structure_bits": 59.08241808752197,
+   "param_bits": 86.0,
+   "residual_bits": 47428.1271481144,
+   "total_bits": 47573.20956620192,
+   "bits_per_reading": 6.1823534199092816,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.476341037956776e-17,
+    "operator": -0.225669235194535,
+    "sun_lag": -0.001585585247883956,
+    "sensor_rad": -0.0013715131273026018,
+    "clear_night": -0.676282468509821,
+    "ld_gap_night": 0.005451641050030415
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "sun_lag",
+    "sensor_rad",
+    "clear_night",
+    "qf_shape"
+   ],
+   "structure_bits": 59.08241808752197,
+   "param_bits": 68.0,
+   "residual_bits": 47447.85643480539,
+   "total_bits": 47574.93885289291,
+   "bits_per_reading": 6.182578148524095,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 9.643468294559912e-17,
+    "operator": -0.26810077374769786,
+    "sun_lag": -0.0008901759828146713,
+    "sensor_rad": -0.001589479213520025,
+    "clear_night": -0.48690647117346103,
+    "qf_shape": 0.690454745556965
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "sensor_rad",
+    "clear_night",
+    "diurnal_shape",
+    "ld_gap_night"
+   ],
+   "structure_bits": 59.08241808752197,
+   "param_bits": 80.0,
+   "residual_bits": 47436.49101012477,
+   "total_bits": 47575.573428212294,
+   "bits_per_reading": 6.18266061445254,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 3.5157721920538415e-16,
+    "operator": -0.24458948517753562,
+    "sensor_rad": -0.0015117459408530763,
+    "clear_night": -0.6104722852628125,
+    "diurnal_shape": [
+     -0.21881740855714896,
+     -0.0534584897669178
+    ],
+    "ld_gap_night": 0.004209211733216022
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "sensor_rad",
+    "timing",
+    "clear_night",
+    "ld_gap_night"
+   ],
+   "structure_bits": 59.08241808752197,
+   "param_bits": 80.0,
+   "residual_bits": 47438.36510486013,
+   "total_bits": 47577.44752294765,
+   "bits_per_reading": 6.18290416152666,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": -7.503126167626594e-17,
+    "operator": -0.22968085534963106,
+    "sensor_rad": -0.0011764069152089033,
+    "timing": -0.13291662591121833,
+    "clear_night": -0.7557493186996472,
+    "ld_gap_night": 0.006368839436973975
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "sensor_rad",
+    "clear_night",
+    "qf_shape",
+    "after_rain"
+   ],
+   "structure_bits": 59.08241808752197,
+   "param_bits": 70.0,
+   "residual_bits": 47450.03859555175,
+   "total_bits": 47579.12101363927,
+   "bits_per_reading": 6.183121639199385,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.2334648160309896e-16,
+    "operator": -0.24868565348153077,
+    "sensor_rad": -0.0016253958558170606,
+    "clear_night": -0.39548554788318474,
+    "qf_shape": 0.8543214515732386,
+    "after_rain": 0.2215663244401658
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "sensor_rad",
+    "clear_night",
+    "diurnal_shape",
+    "after_rain"
+   ],
+   "structure_bits": 59.08241808752197,
+   "param_bits": 70.0,
+   "residual_bits": 47452.30622246246,
+   "total_bits": 47581.38864054998,
+   "bits_per_reading": 6.183416327556852,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.4111364201399066e-16,
+    "operator": -0.2626646004187532,
+    "sensor_rad": -0.0014521457387308412,
+    "clear_night": -0.44950285536717083,
+    "diurnal_shape": [
+     -0.2404625835316857,
+     -0.13178012335467382
+    ],
+    "after_rain": 0.2278416267953835
+   },
+   "alpha": {}
+  }
+ ]
+}
