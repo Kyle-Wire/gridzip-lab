@@ -37,11 +37,81 @@ def _boot_groups(rng, c, G, n):
     return np.concatenate([order[b[g]:b[g + 1]] for g in pick])
 
 
+# ------------------------------------------------------------------------------------------- V4b curved-effect read
+def _edges(x, k):
+    """Inner bin edges for up to k equal-count bins (the distinct values themselves when there are k or fewer)."""
+    u = np.unique(x)
+    if len(u) <= k: return (u[:-1] + u[1:]) / 2
+    return np.unique(np.quantile(x, np.arange(1, k) / k))
+
+
+def _eta(B, cnt, V):
+    """Share of the spread of each row of V (already centred) that sits between bins. B: one-hot rows x bins."""
+    m = (V @ B) / np.maximum(cnt, 1); return (m * m * cnt).sum(-1) / ((V * V).sum(-1) + EPS)
+
+
+def shape_screen(y, X, groups=None, k=5, n_perm=199, seed=0, max_rows=20000, min_groups=8, order=None, shift=False):
+    """Which input carries an effect of ANY shape (step, U, threshold), with a group-aware chance check (A6).
+
+    Per input, the error's spread between equal-count bins of the input (eta squared), at two levels: between
+    groups (group means, bins = min(k, G // 4)) and within groups (the error's deviation from its group mean, binned
+    on the raw input; null = shuffle within group, or rotate with order/shift for serial data). Every statistic is
+    standardized against its own shuffles; the family p uses the max over all inputs and levels, with the same
+    shuffle of the error for every input. No model is fitted."""
+    y = np.asarray(y, float); n = len(y); rng = np.random.default_rng(seed); c, G = scan._codes(groups, n)
+    X = {a: np.asarray(v, float) for a, v in X.items()}
+    if n > max_rows:
+        i = np.sort(rng.choice(n, max_rows, replace=False)); y = y[i]; X = {a: v[i] for a, v in X.items()}
+        order = None if order is None else np.asarray(order)[i]
+        if c is not None: c, G = scan._codes(c[i], len(i))
+        n = len(y)
+    tests = []                                                              # (name, level, B, cnt)
+    def onehot(v, kk):
+        ed = _edges(v, kk); b = np.searchsorted(ed, v, side="right"); B = np.eye(len(ed) + 1)[b]; return B, B.sum(0)
+    if c is None:
+        V0 = y - y.mean(); perm = lambda: rng.permutation(n)
+        for a, v in X.items():
+            if np.ptp(v) > EPS: tests.append((a, "rows", *onehot(v, k)))
+        obs = {(a, lv): float(_eta(B, cnt, V0[None])[0]) for a, lv, B, cnt in tests}
+        null = np.array([[ _eta(B, cnt, V0[i][None])[0] for a, lv, B, cnt in tests] for i in (perm() for _ in range(n_perm))])
+    else:
+        gy = scan._gmean(y[:, None], c, G)[:, 0]; ge = gy - gy.mean(); de = y - gy[c]
+        tb, tw = [], []
+        for a, v in X.items():
+            gv = scan._gmean(v[:, None], c, G)[:, 0]
+            if G >= min_groups and np.ptp(gv) > EPS and min(k, G // 4) >= 2: tb.append((a, "between", *onehot(gv, min(k, G // 4))))
+            if n - G >= 8 and (v - gv[c]).std() > EPS: tw.append((a, "within", *onehot(v, k)))
+        tests = tb + tw
+        obs = {(a, lv): float(_eta(B, cnt, (ge if lv == "between" else de)[None])[0]) for a, lv, B, cnt in tests}
+        null = np.empty((n_perm, len(tests)))
+        for i in range(n_perm):
+            pg = ge[rng.permutation(G)]; pw = de[scan._within_perm(rng, c, G, order, shift)]
+            null[i] = [_eta(B, cnt, (pg if lv == "between" else pw)[None])[0] for a, lv, B, cnt in tests]
+    out = {}
+    if not tests: return dict(inputs={}, n_tests=0)
+    o = np.array([obs[(a, lv)] for a, lv, *_ in tests]); mu = null.mean(0); sd = null.std(0) + EPS
+    z = (o - mu) / sd; zn = (null - mu) / sd; zmax = zn.max(1)
+    p = (1 + (null >= o - 1e-12).sum(0)) / (n_perm + 1)
+    for a in X:
+        idx = [j for j, t in enumerate(tests) if t[0] == a]
+        if not idx: continue
+        j = min(idx, key=lambda q: p[q]); v = X[a]
+        if c is not None and tests[j][1] == "between": xv = scan._gmean(v[:, None], c, G)[:, 0]; yv = gy
+        else: xv, yv = v, y
+        ed = _edges(xv, tests[j][2].shape[1]); b = np.searchsorted(ed, xv, side="right"); kk = len(ed) + 1; cnt = np.bincount(b, minlength=kk)
+        curve = [dict(x=float(xv[b == q].mean()), y=float(yv[b == q].mean() - yv.mean()), n=int(cnt[q])) for q in range(kk) if cnt[q]]
+        out[a] = dict(eta=float(o[j]), z=float(z[j]), p=float(min(1.0, len(idx) * p[j])), level=tests[j][1],
+                      fam_p=float((1 + (zmax >= max(z[q] for q in idx) - 1e-12).sum()) / (n_perm + 1)), curve=curve)
+    return dict(inputs=dict(sorted(out.items(), key=lambda t: (t[1]["fam_p"], -t[1]["z"]))), n_tests=len(tests), n=int(n), groups=int(G or 0))
+
+
 # ------------------------------------------------------------------------------------------- V1 expected gain
-def gain_forecast(y, x, groups=None, cap=None, bar=None, subset=None, n_boot=400, seed=0):
+def gain_forecast(y, x, groups=None, cap=None, bar=None, subset=None, n_boot=400, seed=0, bins=None):
     """Forecast of the drop in typical miss (median |y|) if the term in x were fixed.
 
     cap=None: the fix removes the fitted straight-line part b (x - mean x), with b fitted on the other groups.
+    bins=k:   the fix removes the binned mean of y over k equal-count bins of x (any shape, A6), fitted on the
+              other groups.
     cap=c:    the fix can only remove c * max(x, 0) (a physical limit, e.g. a carve can lower the water by at most
               the depth it adds); nothing is fitted.
     subset: boolean rows the forecast is for (e.g. the probe sites). Interval: 10th to 90th percentile over
@@ -52,6 +122,10 @@ def gain_forecast(y, x, groups=None, cap=None, bar=None, subset=None, n_boot=400
 
     def removed(tr, te):
         if cap is not None: return cap * np.clip(x[te], 0, None)
+        if bins:
+            ed = _edges(x[tr], bins); bt = np.searchsorted(ed, x[tr], side="right"); k = len(ed) + 1; ym = y[tr].mean()
+            cnt = np.bincount(bt, minlength=k); mu = np.bincount(bt, weights=y[tr] - ym, minlength=k) / np.maximum(cnt, 1)
+            return mu[np.searchsorted(ed, x[te], side="right")]
         xm = x[tr].mean(); b = ((x[tr] - xm) * (y[tr] - y[tr].mean())).sum() / (((x[tr] - xm) ** 2).sum() + EPS)
         return b * (x[te] - xm)
 
@@ -71,7 +145,7 @@ def gain_forecast(y, x, groups=None, cap=None, bar=None, subset=None, n_boot=400
     lo, hi = np.quantile(boots, [0.10, 0.90])
     return dict(gain=float(gain), lo=float(min(lo, gain)), hi=float(max(hi, gain)), typical=_typ(y[sub]),
                 share=float(gain / (_typ(y[sub]) + EPS)), p_bar=None if bar is None else float((boots >= bar).mean()),
-                mode="cap" if cap is not None else "fitted", n_boot=int(len(boots)))
+                mode="cap" if cap is not None else "bins" if bins else "fitted", n_boot=int(len(boots)))
 
 
 # ------------------------------------------------------------------------------------- V2 Bayesian inclusion

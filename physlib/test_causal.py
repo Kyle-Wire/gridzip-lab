@@ -76,6 +76,17 @@ def v6(G):
     return dict(G=G, formula=target, simulated=sim_s, ok=bool(abs(target - sim_s) <= 0.05))
 
 
+def v4b(s, kind, base=40000):
+    """A6: 20 groups x 15 rows, 3 group-level + 5 row-level inputs. kinds: step/u/noise on a row input, g* on a group input."""
+    rng = np.random.default_rng(base + s + {"step": 0, "u": 1000, "noise": 2000, "gstep": 3000, "gu": 4000}[kind]); y, X, c = table(rng, G=20, m=15, kg=3, kr=5)
+    a = "g1" if kind[0] == "g" else "x2"; x = X[a]
+    if kind.endswith("step"): y = y + 1.2 * (x > 0.5)
+    elif kind.endswith("u"): y = y + 0.8 * (x ** 2 - 1)
+    r = C.shape_screen(y, X, c, seed=s)["inputs"]; top = next(iter(r)); hit = top == a and r[a]["fam_p"] <= 0.05
+    lin = scan.screen(y, X, c, n_perm=199, seed=s)["signals"]; lt = min(lin, key=lambda q: lin[q]["fam_p"])
+    return [hit, min(v["fam_p"] for v in r.values()) <= 0.05, lt == a and lin[a]["fam_p"] <= 0.05]
+
+
 def v7(s, b):
     rng = np.random.default_rng(4400 + s); n = 10; X = {f"x{j}": rng.normal(size=n) for j in range(5)}
     before = 1.0 + 0.2 * rng.normal(size=n); after = before - (b * X["x0"] + 0.1 * rng.normal(size=n))
@@ -99,6 +110,11 @@ def run(name):
             o["keep_leak"] = min(o["leak_obs"], o["leak_err"]) >= 0.95 and o["clean_flagged"] <= 0.05
         elif name == "V4":
             o = dict(top_right=M(v4, [(s, "step") for s in range(40)]).mean(), false=M(v4, [(s, "noise") for s in range(100)]).mean()); o["keep"] = o["top_right"] >= 0.9 and o["false"] <= 0.10
+        elif name.startswith("V4b"):
+            base = 50000 if name.endswith("2") else 40000; R = lambda kd, k: M(v4b, [(s, kd, base) for s in range(k)]).mean(0)
+            st, u, nz, gs, gu = R("step", 40), R("u", 40), R("noise", 100), R("gstep", 40), R("gu", 40)
+            o = dict(step=st[0], u=u[0], false=nz[1], group_step=gs[0], group_u=gu[0], linear_screen_on_u=u[2], linear_screen_on_step=st[2])
+            o["keep"] = o["step"] >= 0.9 and o["u"] >= 0.8 and o["false"] <= 0.10
         elif name == "V5":
             a = M(v5, [(s, 1.0) for s in range(200)]).mean(0); b = M(v5, [(s, 0.7) for s in range(40)]).mean(0)
             o = dict(false=a[0], old_bland_altman_false=a[2], power=b[1]); o["keep"] = o["false"] <= 0.10 and o["power"] >= 0.80
