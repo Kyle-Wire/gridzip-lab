@@ -1738,3 +1738,7 @@ Readings (not rules):
   is 1239 at S1 against 1196 recorded, 798 at F4b. The pooled s is set by the other four DEV fires.
 - Seed count (4 against 8: 0.6309 against 0.6018) moves house bits more than any fix; ablations are paired 4 against 4.
 - Almeda's house AUC is below 0.5 in every variant (0.41-0.45). No cycle-2 fix touches the inverted ranking there.
+
+## A58b: the A45 lead rule passes pure noise (10 Dec 2026)
+
+Dry run of physics/fire_ag1.py (the A45 search with AG1_CELL) on made-up over-side tables: 7 fires, 1,500 rows each, y drawn at 0.3 independent of every reading. Planted check and noise twin both passed, and the pooled winner was empty. Yet the A45 lead rule (a term alone lowers held-out bits on >= 5 of 7 fires and keeps its sign on >= 5 of 7) marked 3 of 12 terms as leads: curing, ag_green and path_ag. Under no effect, each fire's sign is a coin flip, so same sign on 5 or more of 7 happens about 45 % of the time. A held-out "lower" can be a sliver. From A58 on, a fire lead also needs the term to be named (pooled winner, bootstrap >= 0.5, bits above the null maximum), plus the tiled check (Protocol 38). Leads from A45, A46, A48 and A50 that were counted under the old rule should be re-read for "named" before they steer a build: canopy_ring (A46), g_none (A48 miss side) and the curing line (A48 over side). cc15 (A50) was also named, and its recheck is the same.
