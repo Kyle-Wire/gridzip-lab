@@ -1,0 +1,63 @@
+# Protocol 38: the compressor's track record, and upgrades that close the gaps it shows
+
+10 Dec 2026. Written and pushed before any upgrade below is scored. Follows Protocol 37. CPU only, spent DEV data only.
+Kyle (10 Dec, 9:22 AM ET): review the results our recommendations have been getting, think through what that
+means for how the compressor is set up, and improve it: machine learning, other statistics, Bayesian inference,
+a directed acyclic graph if it helps.
+
+## Part A: track record (read before building)
+
+`physics/sweep38/leads.json` lists every compressor lead since 22 Nov that a model thread turned into a fix and
+scored, with the outcome as that thread recorded it. Compiled from the threads' own notes before any Part B code
+ran. Count as compiled: 5 hits, 7 misses, 3 nulls that later work agreed with, 4 pending.
+
+What the misses share (the reason for each upgrade):
+
+1. **Rank is not size.** Bed deficit ranked with river error at rho 0.74 and the fix removed what it named, yet
+   the gain was 0.06 m against a 0.10 m bar. The compressor never said how much error a perfect fix would remove. -> V1.
+2. **A marker is not a cause.** "Missed town cells", "canopy ring", "block density" marked where the fire model
+   fails; changing them did not fix it. The screen cannot tell a cause from something that travels with one. -> V3.
+3. **Inputs built from the measurement.** Bed deficit used the measured stage, the same number the error is made
+   from. Protocol 37 removed six such inputs by eye. -> V3 leak guard and input tags.
+4. **A p value is not a probability the lead is real.** p 0.03 was read as "found". -> V2.
+5. **Straight lines only.** River inputs explain 27 % as lines and 72 % in any shape; nothing says which input
+   or what shape. -> V4.
+6. **"Too flat" may be measurement scatter.** Every contrast line carried that caveat. -> V5.
+7. **Small tables cannot name anything**, and the output did not say so in numbers. -> V6.
+8. **Fix results were never fed back.** Each probe is an experiment (same sites, switch on and off), stronger
+   evidence than any residual pattern, and the compressor ignored it. -> V7.
+
+## Part B: upgrades and pass rules
+
+Planted tests in `physlib/test_causal.py`, 199 permutations where a null is used. Seeds fixed in the file.
+A line that misses is reported as missed; no rule changes after scoring except by dated amendment.
+
+| | Upgrade | Pass rule (planted data unless stated) |
+|---|---|---|
+| V1 | **Expected gain**: forecast the drop in typical miss if the named term were fixed, groups left out, 80 % interval by resampling groups; optional physical cap (the fix can remove at most c times the input) | Interval covers the realized gain in >= 70 % of 60 seeds. Retro (spent, labelled): from the pre-fix river table alone, the interval for the four G1 probe gauges must contain the measured 0.061 m. |
+| V2 | **Bayesian inclusion**: random-intercept model averaging over input subsets (size <= 3); posterior inclusion probability (PIP) and effect with 90 % interval | Clustered noise: any PIP >= 0.5 in <= 10 % of 200 seeds. Between-group law (the U1c design, b 1.0): PIP >= 0.5 in >= 70 % of 40 seeds. Twin inputs (r 0.95): summed PIP >= 0.8 in >= 80 % of 40 seeds. |
+| V3 | **Cause graph**: PC-style skeleton over inputs and error with group-aware conditional tests (conditioning sets up to 2); an input is "direct" if no set screens it off. Leak guard flags inputs that are functions of the measurement. Inputs carry tags (`uses_obs`, `context`) | Confounder (Z drives X and error): Z direct >= 80 %, X direct <= 20 % of 40 seeds. Noise: any direct edge in <= 10 % of 200 seeds. Leak: planted leak flagged >= 95 %, clean input flagged <= 5 % of 100 seeds. |
+| V4 | **Which input, what shape**: left-group-out permutation importance on the boosted-tree ceiling, with a binned effect curve | Planted step in one of 8 inputs ranked first in >= 90 % of 40 seeds. Noise: top importance > 0.02 in <= 10 % of 100 seeds. |
+| V5 | **Contrast bracket**: "too flat / too stretched" is called only when error-vs-model and error-vs-measurement agree in sign after allowing for stated measurement scatter | No true contrast plus measurement noise: called in <= 10 % of 200 seeds (old Bland-Altman rate recorded beside). True slope 0.7: called in >= 80 % of 40 seeds. |
+| V6 | **Detectable effect**: smallest rank correlation each table could find 80 % of the time, between groups and inside groups | Formula within 0.05 of simulated 80 % power for G = 8, 23, 80. |
+| V7 | **Experiment read**: paired before/after errors at the same sites; which inputs say where a fix helps (exact or 9,999-draw permutation) | Planted "helps where x is high", 10 sites: found in >= 60 % of 40 seeds. No pattern: found in <= 10 % of 200 seeds. |
+
+## Part C: lead grade (fixed here, applied after)
+
+Each table's top lead gets a grade from five yes/no checks:
+(1) survives a group-aware test (q <= 0.05 in Protocol 37 or PIP >= 0.5);
+(2) direct in the cause graph;
+(3) not tagged `uses_obs` and not flagged by the leak guard;
+(4) expected gain >= 10 % of the typical miss, with the 80 % interval above zero;
+(5) at least 6 groups.
+A = 5 of 5, B = 3 or 4, C = 2 or fewer. The grade is a way to rank leads, not a result. The same checks are
+applied to the pre-fix river lead as a retro; other past leads cannot be regraded without their old tables
+and are not.
+
+Only upgrades that pass their planted lines feed the grade; a check whose upgrade missed is marked "n/a" and
+the grade is out of the remaining checks.
+
+## Part D: rerun
+
+All 13 Protocol 37 tables through the passing upgrades (`python -m physics.sweep38.run`), one added chart
+page per table and a new dashboard. No new data is read; TEST and SEALED stay untouched.
