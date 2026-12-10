@@ -42,6 +42,28 @@ if __name__ == "__main__":
     y9 = np.asarray(wget("t9/cs0.076/score.json")["residual"], float)
     P.append(dict(id="wind side-wall switch on Cs 0.076", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="side-wall switch on the Cs 0.076 run (best case)", term="side_wall (bent)", before=C._typ(y9), measured=None,
                   **pick(C.gain_forecast(y9, X["side_wall"], None, n_boot=1000, seed=38, bins=5))))
+    # street ponding probe RS (roofs drain to the sewer), forecast written 10 Dec ~1:10 PM ET before the 7 runs. Physical-limit forecast,
+    # nothing fitted: taking the roof share of the rain off the street lowers the model's ponded depth by at most that share
+    # (depth ~ volume^1) and by about half of it if pools widen as they fill (depth ~ volume^0.5). Judged on the 7 rows with never_wet = 0.
+    import csv, io
+    rows = [r for r in csv.DictReader(io.StringIO(subprocess.run(["git", "-C", str(OUT.parents[2]), "show", "origin/claude/project-thread-0nuguk:physics/pluvial_round2/rows.csv"], capture_output=True, text=True, check=True).stdout)) if r["never_wet"] == "0"]
+    m, o, rs = (np.array([float(r[k]) for r in rows]) for k in ("model_in", "sensor_in", "roof_share_pct")); med = lambda v: float(np.median(np.abs(v))); rng = np.random.default_rng(38)
+    def rsf(expo):
+        new = m * (1 - rs / 100) ** expo - o; g = med(m - o) - med(new); bs = []
+        for _ in range(4000):
+            i = rng.integers(0, len(m), len(m)); bs.append(med((m - o)[i]) - med(new[i]))
+        return dict(forecast=g, lo=float(np.quantile(bs, 0.1)), hi=float(np.quantile(bs, 0.9)), p_bar=float((np.array(bs) >= 1.0).mean()), mean_abs_gain=float(np.mean(np.abs(m - o)) - np.mean(np.abs(new))))
+    a, b = rsf(1.0), rsf(0.5); print("pluvial RS: full", a, "half", b)
+    P.append(dict(id="street ponding roofs to sewer (RS)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: roofs drain to the sewer (7 sensors)", term="roof_share_pct (physical limit)", before=med(m - o), measured=None,
+                  forecast=a["forecast"], lo=min(a["lo"], b["lo"]), hi=max(a["hi"], b["hi"]), p_bar=a["p_bar"], half_power=b, full=a, bar=1.0))
+    # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:20 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
+    # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
+    # (the median share of their ceiling that the four scored clean fixes delivered).
+    H = json.loads((OUT / "heat_p43.json").read_text()); w = H["what_if"]; hb = H["pooled_rmse_all_hours"]
+    for nm, what in (("heat c3a blending height", "heat nights: background at blending height (c3a)"), ("heat c3c station node", "heat nights: station node, stability-aware (c3c)")):
+        P.append(dict(id=nm, model="Heat", unit="K", kind="forward", made="2026-12-10", what=what, term="night mean (ceiling)", before=hb, measured=None, forecast=0.55 * w["remove whole night mean"]["pooled_gain"], lo=0.0, hi=w["remove whole night mean"]["pooled_gain"], bar=0.05))
+    P.append(dict(id="heat stable-night slab knob", model="Heat", unit="K", kind="forward", made="2026-12-10", what="heat nights: weaker slab pull on calm, clear, shallow nights (not built)", term="stable-shallow-clear class", before=hb, measured=None,
+                  forecast=w["50 % of that"]["pooled_gain"], lo=w["25 % of that"]["pooled_gain"], hi=w["zero the stable-shallow-clear class"]["pooled_gain"], bar=0.05))
     for p in P:
         p["inside"] = None if p["measured"] is None else bool(p["lo"] <= p["measured"] <= p["hi"])
         print(f"{p['id']:32s} {p['kind']:7s} before {p['before']:.3f} forecast {p['forecast']:+.3f} ({p['lo']:+.3f}..{p['hi']:+.3f}) measured {p['measured'] if p['measured'] is None else round(p['measured'], 3)} inside {p['inside']}")

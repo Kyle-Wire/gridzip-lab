@@ -244,3 +244,18 @@ The wind thread's T9 (Smagorinsky Cs tuned for lee points): Cs 0.076 improved th
 Record: 4 of 6 scored inside. Bent read on the Cs 0.076 table (`wind_t9.json`): side wall is still a step
 (no wall alongside +0.62 / +0.32, wall alongside -0.27 to -0.34; p 0.001); forecast on record for a side-wall
 switch on that table: at most 0.100 ln (0.030 to 0.147) of a 0.308 typical miss; lee wall still bent (0.071).
+
+## Loop cycle 4 (10 Dec, ~1 PM ET)
+
+- **U1d missed** (A10/A11): the formula search's clustered null with 99 copies: false 2 %, power 62.5 % (bar
+  70 %). It stays off; `scan.screen` and `shape_screen` remain the chance checks for grouped tables.
+- **Street ponding** (new table from that thread, 10 sensors, one storm): nothing statistical is possible. A
+  physical-limit forecast is on record for its roofs-to-sewer probe: the median miss does not drop (3.90 in to
+  4.0 to 4.7 in; range -1.8 to +1.6 in), the mean miss improves 0.4 to 0.8 in, because two under-predicted
+  sensors get worse.
+- **Heat cold nights** (heat thread's Protocol 43 table; `physics/sweep38/heat_p43.py`): night city-hours run
+  -0.82 K; RMSE 1.24 K, 0.93 K once the mean is removed. The bias is the lever: any condition-shaped fix (mixing
+  depth, wind, cloud, bent or straight) buys at most 0.02 K at night. Calm, clear, shallow nights (25 % of night
+  hours) run -1.31 K against -0.66 K on other nights, in 5 of 7 cities (not Bern or Zurich). Against the heat
+  thread's 0.05 K pooled bar: removing the whole night mean buys at most 0.077 K; a knob acting only on the
+  calm-clear-shallow class at most 0.047 K (0.035 K if it does half). Forecasts logged for c3a, c3c and that knob.

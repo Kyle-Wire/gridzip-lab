@@ -203,3 +203,9 @@ design as U1c (12 groups x 20 rows, six group-level terms, b = 1.0 for power), s
 clustered power >= 70 % of 40. One run. If it passes, `null_clusters` with `null_N=99` becomes the default call
 for grouped tables in the model threads' `analyse` runs; if it misses, the engine's p stays descriptive and
 `scan.screen` remains the only chance check for grouped tables.
+
+## Amendment A11 (10 Dec, after the U1d score)
+
+U1d (`planted_U1d.json`): clustered false 2 % (row shuffle 68 %), power **62.5 % (bar 70 %): missed.** More
+null copies moved power from 52.5 % to 62.5 %, not enough. One run was the rule, so it stops here: the formula
+search's own p stays descriptive on grouped tables and `scan.screen` / `shape_screen` remain the chance checks.
