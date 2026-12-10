@@ -139,9 +139,9 @@
   "date": "2026-12-09",
   "model": "heat",
   "lead": "per-sensor sun response",
-  "fix": "not built (heat frozen)",
-  "outcome": "pending",
-  "note": ""
+  "fix": "none built: checked by the heat thread",
+  "outcome": "miss",
+  "note": "sun part explains ~6 % not 44 %; rest is fixed sensor offsets; shade test failed"
  },
  {
   "date": "2026-11-22",

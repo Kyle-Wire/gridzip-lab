@@ -1,5 +1,7 @@
 # Protocol 38: the compressor's track record, and upgrades that close the gaps it shows
 
+_File named 38C (compressor) because the heat thread's Protocol 38 took the plain number on its own branch the same day._
+
 10 Dec 2026. Written and pushed before any upgrade below is scored. Follows Protocol 37. CPU only, spent DEV data only.
 Kyle (10 Dec, 9:22 AM ET): review the results our recommendations have been getting, think through what that
 means for how the compressor is set up, and improve it: machine learning, other statistics, Bayesian inference,

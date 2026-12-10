@@ -1,13 +1,15 @@
 # Findings 38: what the compressor's track record says, and seven upgrades that close the gaps
 
-10 Dec 2026. Protocol: `PROTOCOL-38.md` (pushed before scoring; amendments A1 to A5 dated there).
+_File named 38C (compressor) because the heat thread's Protocol 38 took the plain number on its own branch the same day._
+
+10 Dec 2026. Protocol: `PROTOCOL-38C.md` (pushed before scoring; amendments A1 to A5 dated there).
 Code: `physlib/causal.py`, `physics/sweep38/`. Results: `results/physics/sweep38/`. Charts: `physics/figures/p38_*.png`.
 CPU only, spent DEV data only. Follows Findings 37.
 
 ## One-line answer
 
 The compressor has been good at saying "nothing here" (3 of 3 held up) and at finding bugs with one clear
-mechanism (5 fixes worked), and poor at turning a ranked signal into a fix that pays (7 did not). The reason is
+mechanism (5 fixes worked), and poor at turning a ranked signal into a fix that pays (8 did not). The reason is
 the same every time: it reported how well an input *ranks* with the error, never how much error a fix would
 *remove*, nor whether the input is a cause or only travels with one. It now reports both, plus a probability,
 and grades each lead. On today's 13 tables only one lead gets an A (wind, near walls), and that is the one lead
@@ -15,8 +17,8 @@ family with a fix that worked.
 
 ## Part A: track record (`sweep38/leads.json`, chart `p38_track_record.png`)
 
-19 leads since 22 Nov that a model thread acted on: **5 fixes worked, 7 did not, 3 "nothing here" calls held up,
-4 not scored yet.**
+19 leads since 22 Nov that a model thread acted on: **5 fixes worked, 8 did not, 3 "nothing here" calls held up,
+3 not scored yet.** (Updated 10 Dec 10:20 AM ET: the heat thread's Protocols 38 to 40 showed the per-sensor sun response is about 6 %, not 44 %, of sensor spread and does not follow shade; counted as a miss.)
 
 - Worked: heat timing (1 h late), flood grate on grade, ground reference, wind near-wall refinement, hurricane
   start offset. Each had one mechanism and a large effect, or was a plain bug.
