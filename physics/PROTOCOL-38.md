@@ -61,3 +61,13 @@ the grade is out of the remaining checks.
 
 All 13 Protocol 37 tables through the passing upgrades (`python -m physics.sweep38.run`), one added chart
 page per table and a new dashboard. No new data is read; TEST and SEALED stay untouched.
+
+## Amendment A1 (10 Dec, before any planted test ran)
+
+- V2 gains a serial option (`order=`): the lag-1 correlation of the null residual shrinks the effective sample.
+  Extra line: AR(1) noise (0.7) in y and six inputs, any PIP >= 0.5 in <= 10 % of 100 seeds. Reported as
+  `keep_serial`; if it misses, PIPs on hourly tables are shown with a warning.
+- V3's marginal stage reuses the Protocol 37 screen (family-wide p <= 0.05) so both protocols mean the same by
+  "strong"; conditional tests use the two-level permutation on rank residuals.
+- V7 "found" means the family-wide p over all inputs is <= 0.05.
+- Planted designs and seeds are in `physlib/test_causal.py` as committed with this amendment.
