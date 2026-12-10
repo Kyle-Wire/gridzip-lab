@@ -80,6 +80,13 @@ if __name__ == "__main__":
     GT = json.loads((OUT / "heat_gtop.json").read_text()); gf = GT["forecast"]      # written ~3:20 PM ET before the sweep; basis = heat thread's sensor-hour RMSE
     P.append(dict(id="heat GTOP_SCALE_NIGHT sweep", model="Heat", unit="K", kind="forward", made="2026-12-10", what="tuning the night canyon-top scale 0.2 to 0.7 (over c3f)", term="linear response between scale 1.0 and 0.4",
                   before=GT["rmse_c3f"], measured=None, forecast=gf["gain_vs_c3f"], lo=min(0.0, gf["lo"]), hi=gf["hi"], bar=0.05))
+    # sweep scored 10 Dec 3:50 PM ET: the only point run below 0.4 (scale 0.25) came in at 1.749 (my response line said 1.733: wrong on the worse
+    # side, night bias overshot to +0.18 K); the heat thread keeps 0.4, so the gain of tuning over c3f is 0. The gain range held; the line below 0.4 did not.
+    P[-1].update(measured=0.0, scored="2026-12-10", note="range held (0.4 kept), but the predicted curve was wrong at 0.25: 1.733 forecast vs 1.749 measured")
+    # heat cycle 3 held-out exam (Melbourne street sensors, halfpair vs night04), written ~3:55 PM ET before any Melbourne score: physics/sweep38/heat_exam.py
+    HX = json.loads((OUT / "heat_exam.json").read_text())
+    P.append(dict(id="heat cycle 3 exam, Melbourne", model="Heat", unit="K", kind="forward", made="2026-12-10", what="held-out exam: night canyon-top fix on Melbourne street sensors", term="DEV line: gain vs night bias, read at Sydney's night bias",
+                  before=2.01 / 1.8, note="share-of-miss uses the Sydney exam level (2.01 F) until the Melbourne halfpair RMSE is known", measured=None, forecast=-HX["point"], lo=-HX["hi"], hi=-HX["lo"], bar=0.05, p_pass=HX["p_pass"]))
     # 10 Dec 3 PM ET: the wind thread showed the 8 cells/H sandbox table is dominated by a grid effect (canyon rows) and discounted it;
     # T11 was stopped at 3 of 8 runs. Ceilings written on that table for fixes that will not be run are void (no outcome existed when voided).
     for q in P:
