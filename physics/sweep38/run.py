@@ -32,7 +32,7 @@ def one(key):
         out["leak"] = C.leak_check(X, y, t["pred"])
         out["bma"] = C.bma(y, X, g, order=order)
         out["graph"] = C.graph(y, X, g, order=order, shift=serial, seed=38)
-        if n >= 60 and len(X) >= 2: out["importance"] = C.importance(y, X, g, seed=38)
+        out["screen"] = {k: dict(rho=v["rho"], level=v["level"], q=v["q"], p=v["p"]) for k, v in sig.items()}     # Protocol 37 values, for the "can this table see it" panel
         rank = sorted(sig, key=lambda k: (sig[k]["q"] > 0.05, sig[k]["p"] > 0.05, -abs(sig[k]["rho"])))
         cand = list(dict.fromkeys(rank[:1] + out["graph"]["direct"] + [k for k, v in out["bma"]["pip"].items() if v >= 0.5]))[:6]
         out["gain"] = {k: C.gain_forecast(y, X[k], g, n_boot=300, seed=38) for k in cand}

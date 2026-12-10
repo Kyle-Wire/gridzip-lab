@@ -1,0 +1,372 @@
+{
+ "key": "hurricane_cross",
+ "model": "Hurricane",
+ "title": "Hurricane track: left or right of path",
+ "unit": "km",
+ "n": 1876,
+ "n_groups": 80,
+ "group_name": "storm",
+ "n_inputs": 13,
+ "typical": 53.86699569638692,
+ "mde": {
+  "between": 0.346736911580854,
+  "within": 0.07482164998891645
+ },
+ "uses_obs": {},
+ "leak": {
+  "lead_h": {
+   "leak": false,
+   "score": 0.0557278447246539
+  },
+  "start_wind_kt": {
+   "leak": false,
+   "score": 0.021922884111644742
+  },
+  "start_lat": {
+   "leak": false,
+   "score": 0.005293850428682157
+  },
+  "start_lon": {
+   "leak": false,
+   "score": 0.07765062509953079
+  },
+  "storm_speed": {
+   "leak": false,
+   "score": 0.02824258390647044
+  },
+  "storm_size_r34": {
+   "leak": false,
+   "score": 0.046157981952998056
+  },
+  "model_turn_deg": {
+   "leak": false,
+   "score": 0.04134508899937214
+  },
+  "spin": {
+   "leak": false,
+   "score": 0.03007139142554978
+  },
+  "jet_wind_200": {
+   "leak": false,
+   "score": 0.05970104485353702
+  },
+  "shear": {
+   "leak": false,
+   "score": 0.06381332811081648
+  },
+  "last_run_error": {
+   "leak": false,
+   "score": 0.012789336136825947
+  },
+  "start_motion": {
+   "leak": false,
+   "score": 0.13939973804771713
+  },
+  "northwest_drift": {
+   "leak": false,
+   "score": 0.048546721469483224
+  }
+ },
+ "bma": {
+  "pip": {
+   "lead_h": 0.00025297481699778414,
+   "start_wind_kt": 0.0010172018650715076,
+   "start_lat": 0.002780679992208823,
+   "start_lon": 0.0,
+   "storm_speed": 0.00016819707109647243,
+   "storm_size_r34": 0.0003983316368406145,
+   "model_turn_deg": 0.00024263021201333676,
+   "spin": 0.0021525221457677685,
+   "jet_wind_200": 0.999386925197057,
+   "shear": 0.0006263868926483163,
+   "last_run_error": 0.9989452469631188,
+   "start_motion": 0.01042723789236011,
+   "northwest_drift": 0.9497644423273044
+  },
+  "effect": {
+   "lead_h": [
+    -3.0789358601199828,
+    -8.49355860793786,
+    2.335686887697894
+   ],
+   "start_wind_kt": [
+    8.039546529146708,
+    0.9065683096987005,
+    15.172524748594716
+   ],
+   "start_lat": [
+    -13.562898196463617,
+    -23.054718855557965,
+    -4.07107753736927
+   ],
+   "storm_speed": [
+    0.6894353102256526,
+    -5.63286864230278,
+    7.0117392627540855
+   ],
+   "storm_size_r34": [
+    -6.230456700958026,
+    -13.867876592339147,
+    1.4069631904230953
+   ],
+   "model_turn_deg": [
+    -2.907300843670621,
+    -8.534480743851192,
+    2.7198790565099507
+   ],
+   "spin": [
+    -8.06805678058102,
+    -13.897424038162285,
+    -2.2386895229997554
+   ],
+   "jet_wind_200": [
+    29.382741093892477,
+    20.823996575989575,
+    37.94148561179538
+   ],
+   "shear": [
+    11.306228118618389,
+    -0.8374181161517011,
+    23.44987435338848
+   ],
+   "last_run_error": [
+    -17.019824503070776,
+    -22.427560754534728,
+    -11.612088251606824
+   ],
+   "start_motion": [
+    10.054359618824659,
+    4.410843986739889,
+    15.69787525090943
+   ],
+   "northwest_drift": [
+    18.77496229402745,
+    11.400153753732924,
+    26.149770834321977
+   ]
+  },
+  "icc": 0.1283952222899635,
+  "n_eff": 282.5365596039279,
+  "models": 299,
+  "best": [
+   "jet_wind_200",
+   "northwest_drift",
+   "last_run_error"
+  ]
+ },
+ "graph": {
+  "inputs": {
+   "lead_h": {
+    "p": 1.0,
+    "rho": -0.05252409261275929,
+    "direct": false,
+    "screened_by": null
+   },
+   "start_wind_kt": {
+    "p": 1.0,
+    "rho": 0.057610506627217034,
+    "direct": false,
+    "screened_by": null
+   },
+   "start_lat": {
+    "p": 0.188,
+    "rho": -0.2962025316455668,
+    "direct": false,
+    "screened_by": null
+   },
+   "start_lon": {
+    "p": 1.0,
+    "rho": -0.09953117674636566,
+    "direct": false,
+    "screened_by": null
+   },
+   "storm_speed": {
+    "p": 1.0,
+    "rho": 0.03612283169245159,
+    "direct": false,
+    "screened_by": null
+   },
+   "storm_size_r34": {
+    "p": 1.0,
+    "rho": -0.14440976453538415,
+    "direct": false,
+    "screened_by": null
+   },
+   "model_turn_deg": {
+    "p": 1.0,
+    "rho": -0.054433257201421,
+    "direct": false,
+    "screened_by": null
+   },
+   "spin": {
+    "p": 1.0,
+    "rho": -0.07311298640412492,
+    "direct": false,
+    "screened_by": null
+   },
+   "jet_wind_200": {
+    "p": 0.008,
+    "rho": 0.19154775977120228,
+    "direct": true,
+    "screened_by": null
+   },
+   "shear": {
+    "p": 0.056,
+    "rho": 0.1529970307806797,
+    "direct": false,
+    "screened_by": null
+   },
+   "last_run_error": {
+    "p": 1.0,
+    "rho": -0.05239995487261484,
+    "direct": false,
+    "screened_by": null
+   },
+   "start_motion": {
+    "p": 0.324,
+    "rho": 0.08383421971142596,
+    "direct": false,
+    "screened_by": null
+   },
+   "northwest_drift": {
+    "p": 0.602,
+    "rho": 0.2434364744491303,
+    "direct": false,
+    "screened_by": null
+   }
+  },
+  "direct": [
+   "jet_wind_200"
+  ],
+  "tested": 13,
+  "rows": 1876
+ },
+ "screen": {
+  "lead_h": {
+   "rho": -0.05252409261275929,
+   "level": "within",
+   "q": 0.13433333333333333,
+   "p": 0.062
+  },
+  "start_wind_kt": {
+   "rho": 0.057610506627217034,
+   "level": "within",
+   "q": 0.884,
+   "p": 0.704
+  },
+  "start_lat": {
+   "rho": -0.2962025316455668,
+   "level": "between",
+   "q": 0.078,
+   "p": 0.018
+  },
+  "start_lon": {
+   "rho": -0.09953117674636566,
+   "level": "between",
+   "q": 0.884,
+   "p": 0.748
+  },
+  "storm_speed": {
+   "rho": 0.036122831692451556,
+   "level": "between",
+   "q": 1.0,
+   "p": 1.0
+  },
+  "storm_size_r34": {
+   "rho": -0.14440976453538412,
+   "level": "between",
+   "q": 0.5257777777777778,
+   "p": 0.352
+  },
+  "model_turn_deg": {
+   "rho": -0.054433257201421,
+   "level": "within",
+   "q": 0.5257777777777778,
+   "p": 0.364
+  },
+  "spin": {
+   "rho": -0.07311298640412495,
+   "level": "between",
+   "q": 1.0,
+   "p": 0.99
+  },
+  "jet_wind_200": {
+   "rho": 0.19154775977120228,
+   "level": "within",
+   "q": 0.013000000000000001,
+   "p": 0.002
+  },
+  "shear": {
+   "rho": 0.1529970307806797,
+   "level": "within",
+   "q": 0.013000000000000001,
+   "p": 0.002
+  },
+  "last_run_error": {
+   "rho": -0.05239995487261484,
+   "level": "within",
+   "q": 0.3565714285714286,
+   "p": 0.192
+  },
+  "start_motion": {
+   "rho": 0.27433192686356983,
+   "level": "between",
+   "q": 0.0975,
+   "p": 0.03
+  },
+  "northwest_drift": {
+   "rho": 0.2434364744491303,
+   "level": "between",
+   "q": 0.13433333333333333,
+   "p": 0.062
+  }
+ },
+ "gain": {
+  "jet_wind_200": {
+   "gain": -0.1404390278942742,
+   "lo": -1.8628327273434906,
+   "hi": 0.5470656587730827,
+   "typical": 53.86699569638692,
+   "share": -0.0026071442462808707,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "last_run_error": {
+   "gain": -0.05620976053252491,
+   "lo": -2.092093860151077,
+   "hi": 0.17935748328790996,
+   "typical": 53.86699569638692,
+   "share": -0.0010434916558061187,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "northwest_drift": {
+   "gain": -0.6109337265770307,
+   "lo": -1.11177623546294,
+   "hi": 1.1324109569815668,
+   "typical": 53.86699569638692,
+   "share": -0.01134152218216241,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "jet_wind_200",
+  "rho": 0.19154775977120228,
+  "q": 0.013000000000000001,
+  "pip": 0.999386925197057,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": true,
+   "not built from the measurement": true,
+   "a fix would buy at least 10 % of the typical miss": false,
+   "at least 6 groups": true
+  },
+  "score": 4,
+  "grade": "B"
+ },
+ "seconds": 0.9
+}

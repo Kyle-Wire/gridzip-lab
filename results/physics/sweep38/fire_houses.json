@@ -1,0 +1,459 @@
+{
+ "key": "fire_houses",
+ "model": "Fire",
+ "title": "Houses lost per block (4 calibration fires)",
+ "unit": "share",
+ "n": 2912,
+ "n_groups": 162,
+ "group_name": "3 km block",
+ "n_inputs": 16,
+ "typical": 0.21037057731504216,
+ "mde": {
+  "between": 0.24654218058152802,
+  "within": 0.06048810712043856
+ },
+ "uses_obs": {},
+ "leak": {
+  "houses_in_block": {
+   "leak": false,
+   "score": 0.2505531761633095
+  },
+  "wind_10m": {
+   "leak": false,
+   "score": 0.20974053706553697
+  },
+  "night_hours": {
+   "leak": false,
+   "score": 0.08707495782938518
+  },
+  "fuel_moisture": {
+   "leak": false,
+   "score": 0.35998287186135136
+  },
+  "humidity": {
+   "leak": false,
+   "score": 0.29742806763307394
+  },
+  "distance_from_start_m": {
+   "leak": false,
+   "score": 0.11031181803871011
+  },
+  "path_grass": {
+   "leak": false,
+   "score": 0.33650565255986853
+  },
+  "path_timber": {
+   "leak": false,
+   "score": 0.3333235489295809
+  },
+  "path_developed": {
+   "leak": false,
+   "score": 0.19838575993368007
+  },
+  "path_canopy": {
+   "leak": false,
+   "score": 0.2299925240595948
+  },
+  "road_distance_m": {
+   "leak": false,
+   "score": 0.13163423469349475
+  },
+  "elevation_m": {
+   "leak": false,
+   "score": 0.10570010317367921
+  },
+  "buildings_100m": {
+   "leak": false,
+   "score": 0.23672707155911582
+  },
+  "gap_under_10m": {
+   "leak": false,
+   "score": 0.05140326791458488
+  },
+  "embers_300m": {
+   "leak": false,
+   "score": 0.397810822057468
+  },
+  "embers_3km": {
+   "leak": false,
+   "score": 0.43667967854230805
+  }
+ },
+ "bma": {
+  "pip": {
+   "houses_in_block": 0.0015530692462942181,
+   "wind_10m": 0.799293708187244,
+   "night_hours": 9.226435013608828e-05,
+   "fuel_moisture": 0.03216203515189972,
+   "humidity": 0.010948518400080121,
+   "distance_from_start_m": 0.1521674348217181,
+   "path_grass": 0.019195291309416745,
+   "path_timber": 0.0035667056280822584,
+   "path_developed": 0.0,
+   "path_canopy": 0.0,
+   "road_distance_m": 9.251323645069197e-05,
+   "elevation_m": 0.95862957683408,
+   "buildings_100m": 0.9985522321103919,
+   "gap_under_10m": 0.0,
+   "embers_300m": 8.459110417909745e-05,
+   "embers_3km": 0.0
+  },
+  "effect": {
+   "houses_in_block": [
+    -0.02459112370420112,
+    -0.04721771469340458,
+    -0.0019645327149976667
+   ],
+   "wind_10m": [
+    0.08711609709095365,
+    0.054143777612602674,
+    0.12008841656930463
+   ],
+   "night_hours": [
+    -0.0075587371598638785,
+    -0.07591903474882865,
+    0.060801560429100884
+   ],
+   "fuel_moisture": [
+    -0.13128066403714614,
+    -0.35250795167479776,
+    0.08994662360050551
+   ],
+   "humidity": [
+    0.0007600872219486175,
+    -0.42275768261745533,
+    0.4242778570613525
+   ],
+   "distance_from_start_m": [
+    -0.07291963964906686,
+    -0.10490110786421088,
+    -0.04093817143392285
+   ],
+   "path_grass": [
+    0.05864665150343462,
+    0.0315812788904679,
+    0.08571202411640134
+   ],
+   "path_timber": [
+    -0.05185896332552154,
+    -0.08001162807698453,
+    -0.023706298574058548
+   ],
+   "road_distance_m": [
+    -0.00021050843345139927,
+    -0.014099050500559571,
+    0.013678033633656772
+   ],
+   "elevation_m": [
+    -0.12116716048628683,
+    -0.15695212734418046,
+    -0.08538219362839321
+   ],
+   "buildings_100m": [
+    -0.03896796672947301,
+    -0.04986818144512775,
+    -0.028067752013818267
+   ],
+   "embers_300m": [
+    -0.0018258371255137605,
+    -0.015629425626980293,
+    0.01197775137595277
+   ]
+  },
+  "icc": 0.5386159149809394,
+  "n_eff": 287.0896967261716,
+  "models": 299,
+  "best": [
+   "elevation_m",
+   "buildings_100m",
+   "wind_10m"
+  ]
+ },
+ "graph": {
+  "inputs": {
+   "houses_in_block": {
+    "p": 0.002,
+    "rho": -0.35000915421566603,
+    "direct": false,
+    "screened_by": [
+     "buildings_100m",
+     "path_grass"
+    ],
+    "p_given": 0.17
+   },
+   "wind_10m": {
+    "p": 0.028,
+    "rho": 0.06972031452980064,
+    "direct": true,
+    "screened_by": null
+   },
+   "night_hours": {
+    "p": 0.62,
+    "rho": -0.1645950732020677,
+    "direct": false,
+    "screened_by": null
+   },
+   "fuel_moisture": {
+    "p": 0.426,
+    "rho": -0.17801411107093248,
+    "direct": false,
+    "screened_by": null
+   },
+   "humidity": {
+    "p": 0.726,
+    "rho": -0.15862148660233463,
+    "direct": false,
+    "screened_by": null
+   },
+   "distance_from_start_m": {
+    "p": 0.966,
+    "rho": -0.14601787458607757,
+    "direct": false,
+    "screened_by": null
+   },
+   "path_grass": {
+    "p": 0.006,
+    "rho": 0.08732058128527688,
+    "direct": true,
+    "screened_by": null
+   },
+   "path_timber": {
+    "p": 0.12,
+    "rho": -0.05774222806057572,
+    "direct": false,
+    "screened_by": null
+   },
+   "path_developed": {
+    "p": 1.0,
+    "rho": 0.10866021169237569,
+    "direct": false,
+    "screened_by": null
+   },
+   "path_canopy": {
+    "p": 0.514,
+    "rho": -0.0455953649975695,
+    "direct": false,
+    "screened_by": null
+   },
+   "road_distance_m": {
+    "p": 1.0,
+    "rho": 0.020402792856347964,
+    "direct": false,
+    "screened_by": null
+   },
+   "elevation_m": {
+    "p": 0.094,
+    "rho": -0.2270337589685683,
+    "direct": false,
+    "screened_by": null
+   },
+   "buildings_100m": {
+    "p": 0.002,
+    "rho": -0.2819818936260374,
+    "direct": true,
+    "screened_by": null
+   },
+   "gap_under_10m": {
+    "p": 1.0,
+    "rho": -0.08730977415115115,
+    "direct": false,
+    "screened_by": null
+   },
+   "embers_300m": {
+    "p": 1.0,
+    "rho": -0.11697309484798883,
+    "direct": false,
+    "screened_by": null
+   },
+   "embers_3km": {
+    "p": 1.0,
+    "rho": -0.013822315196977008,
+    "direct": false,
+    "screened_by": null
+   }
+  },
+  "direct": [
+   "wind_10m",
+   "path_grass",
+   "buildings_100m"
+  ],
+  "tested": 16,
+  "rows": 2912
+ },
+ "screen": {
+  "houses_in_block": {
+   "rho": -0.3500091542156661,
+   "level": "between",
+   "q": 0.010666666666666666,
+   "p": 0.002
+  },
+  "wind_10m": {
+   "rho": 0.06972031452980064,
+   "level": "within",
+   "q": 0.0128,
+   "p": 0.004
+  },
+  "night_hours": {
+   "rho": -0.16459507320206765,
+   "level": "between",
+   "q": 0.15644444444444444,
+   "p": 0.088
+  },
+  "fuel_moisture": {
+   "rho": -0.17801411107093254,
+   "level": "between",
+   "q": 0.112,
+   "p": 0.056
+  },
+  "humidity": {
+   "rho": -0.15862148660233463,
+   "level": "between",
+   "q": 0.1824,
+   "p": 0.114
+  },
+  "distance_from_start_m": {
+   "rho": -0.1460178745860776,
+   "level": "between",
+   "q": 0.20654545454545453,
+   "p": 0.142
+  },
+  "path_grass": {
+   "rho": 0.08732058128527688,
+   "level": "within",
+   "q": 0.010666666666666666,
+   "p": 0.002
+  },
+  "path_timber": {
+   "rho": -0.05774222806057572,
+   "level": "within",
+   "q": 0.0128,
+   "p": 0.004
+  },
+  "path_developed": {
+   "rho": 0.10866021169237575,
+   "level": "between",
+   "q": 0.4036923076923077,
+   "p": 0.328
+  },
+  "path_canopy": {
+   "rho": -0.0455953649975695,
+   "level": "within",
+   "q": 0.064,
+   "p": 0.028
+  },
+  "road_distance_m": {
+   "rho": 0.020402792856347964,
+   "level": "within",
+   "q": 0.5824,
+   "p": 0.546
+  },
+  "elevation_m": {
+   "rho": -0.22703375896856837,
+   "level": "between",
+   "q": 0.016,
+   "p": 0.006
+  },
+  "buildings_100m": {
+   "rho": -0.2819818936260374,
+   "level": "between",
+   "q": 0.010666666666666666,
+   "p": 0.002
+  },
+  "gap_under_10m": {
+   "rho": -0.08730977415115113,
+   "level": "between",
+   "q": 0.5824,
+   "p": 0.516
+  },
+  "embers_300m": {
+   "rho": -0.11697309484798878,
+   "level": "between",
+   "q": 0.34933333333333333,
+   "p": 0.262
+  },
+  "embers_3km": {
+   "rho": -0.013822315196977008,
+   "level": "within",
+   "q": 1.0,
+   "p": 1.0
+  }
+ },
+ "gain": {
+  "houses_in_block": {
+   "gain": -0.02327076252169538,
+   "lo": -0.027008492345423286,
+   "hi": -0.015566214211424087,
+   "typical": 0.21037057731504216,
+   "share": -0.1106179524655458,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "wind_10m": {
+   "gain": -0.004684993543556781,
+   "lo": -0.011594576493827771,
+   "hi": -0.0007767342984937213,
+   "typical": 0.21037057731504216,
+   "share": -0.022270193880384998,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "path_grass": {
+   "gain": -0.008470948776270582,
+   "lo": -0.01222244049803298,
+   "hi": -0.00218370231564525,
+   "typical": 0.21037057731504216,
+   "share": -0.04026679436043271,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "buildings_100m": {
+   "gain": -0.024545619020006626,
+   "lo": -0.029175113790005428,
+   "hi": -0.01637940938421989,
+   "typical": 0.21037057731504216,
+   "share": -0.11667800380245882,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "elevation_m": {
+   "gain": -0.020769700888578435,
+   "lo": -0.028856047519691293,
+   "hi": -0.008621301451891569,
+   "typical": 0.21037057731504216,
+   "share": -0.09872911484848887,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "houses_in_block",
+  "rho": -0.3500091542156661,
+  "q": 0.010666666666666666,
+  "pip": 0.0015530692462942181,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": false,
+   "not built from the measurement": true,
+   "a fix would buy at least 10 % of the typical miss": false,
+   "at least 6 groups": true
+  },
+  "score": 3,
+  "grade": "B"
+ },
+ "contrast": {
+  "call": "none",
+  "slope_minus_1": NaN,
+  "lo": 0.31285717840752264,
+  "hi": 0.577911322874767,
+  "on_pred": 0.4396017437478614,
+  "on_obs": -0.44159893935853783,
+  "bland_altman": -0.09367715847948022,
+  "corrected": false
+ },
+ "seconds": 2.3
+}

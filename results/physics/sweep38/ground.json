@@ -1,0 +1,261 @@
+{
+ "key": "ground",
+ "model": "Ground",
+ "title": "Ground movement vs GPS stations (5 spent sites)",
+ "unit": "mm/yr",
+ "n": 34,
+ "n_groups": 5,
+ "group_name": "site",
+ "n_inputs": 12,
+ "typical": 0.901382462956148,
+ "mde": {
+  "between": 1.0,
+  "within": 0.5528700595023451
+ },
+ "uses_obs": {
+  "ring_signed": "difference of InSAR readings around the station",
+  "ring_sd": "spread of InSAR readings around the station"
+ },
+ "leak": {
+  "gnss_noise": {
+   "leak": false,
+   "score": 0.07578883053672049
+  },
+  "radar_noise": {
+   "leak": false,
+   "score": 0.08770723533886604
+  },
+  "ring_sd": {
+   "leak": false,
+   "score": 0.35632974357183905
+  },
+  "ring_signed": {
+   "leak": false,
+   "score": 0.5641378273015565
+  },
+  "low_coh": {
+   "leak": false,
+   "score": 0.26587210712478554
+  },
+  "resid_annual": {
+   "leak": false,
+   "score": 0.007792803139864404
+  },
+  "ref_km": {
+   "leak": false,
+   "score": 0.08266483330718907
+  },
+  "mount": {
+   "leak": false,
+   "score": 0.12742153249653404
+  },
+  "saw": {
+   "leak": false,
+   "score": 0.13415845405492052
+  },
+  "n200": {
+   "leak": false,
+   "score": 0.14501489553298855
+  },
+  "stat_gap": {
+   "leak": false,
+   "score": 0.12120297451776281
+  },
+  "gnss_gap": {
+   "leak": false,
+   "score": 0.01234588901411923
+  }
+ },
+ "bma": {
+  "pip": {},
+  "effect": {},
+  "icc": 0.0,
+  "n_eff": 34,
+  "models": 0,
+  "best": [],
+  "skipped": "fewer than 12 independent units"
+ },
+ "graph": {
+  "inputs": {
+   "gnss_noise": {
+    "p": 1.0,
+    "rho": 0.10501273343534447,
+    "direct": false,
+    "screened_by": null
+   },
+   "radar_noise": {
+    "p": 0.987,
+    "rho": 0.19145429030083688,
+    "direct": false,
+    "screened_by": null
+   },
+   "ring_sd": {
+    "p": 0.07,
+    "rho": -0.4798272115849116,
+    "direct": false,
+    "screened_by": null
+   },
+   "ring_signed": {
+    "p": 0.004,
+    "rho": 0.5940235213784038,
+    "direct": true,
+    "screened_by": null
+   },
+   "low_coh": {
+    "p": 0.452,
+    "rho": -0.34794181644545724,
+    "direct": false,
+    "screened_by": null
+   },
+   "resid_annual": {
+    "p": 1.0,
+    "rho": -0.10280998220600612,
+    "direct": false,
+    "screened_by": null
+   },
+   "ref_km": {
+    "p": 0.999,
+    "rho": 0.15242590424738028,
+    "direct": false,
+    "screened_by": null
+   },
+   "mount": {
+    "p": 1.0,
+    "rho": -0.10269553200867926,
+    "direct": false,
+    "screened_by": null
+   },
+   "saw": {
+    "p": 0.999,
+    "rho": 0.14845818422474302,
+    "direct": false,
+    "screened_by": null
+   },
+   "n200": {
+    "p": 0.935,
+    "rho": 0.22514982997848235,
+    "direct": false,
+    "screened_by": null
+   },
+   "stat_gap": {
+    "p": 0.994,
+    "rho": -0.17707544387736124,
+    "direct": false,
+    "screened_by": null
+   },
+   "gnss_gap": {
+    "p": 1.0,
+    "rho": 0.03235957686245429,
+    "direct": false,
+    "screened_by": null
+   }
+  },
+  "direct": [
+   "ring_signed"
+  ],
+  "tested": 12,
+  "rows": 34
+ },
+ "screen": {
+  "gnss_noise": {
+   "rho": 0.10501273343534447,
+   "level": "within",
+   "q": 0.6392727272727273,
+   "p": 0.568
+  },
+  "radar_noise": {
+   "rho": 0.19145429030083688,
+   "level": "within",
+   "q": 0.6392727272727273,
+   "p": 0.359
+  },
+  "ring_sd": {
+   "rho": -0.4798272115849116,
+   "level": "within",
+   "q": 0.06,
+   "p": 0.01
+  },
+  "ring_signed": {
+   "rho": 0.5940235213784038,
+   "level": "within",
+   "q": 0.012,
+   "p": 0.001
+  },
+  "low_coh": {
+   "rho": -0.34794181644545724,
+   "level": "within",
+   "q": 0.296,
+   "p": 0.074
+  },
+  "resid_annual": {
+   "rho": -0.10280998220600612,
+   "level": "within",
+   "q": 0.6392727272727273,
+   "p": 0.586
+  },
+  "ref_km": {
+   "rho": 0.15242590424738028,
+   "level": "within",
+   "q": 0.6392727272727273,
+   "p": 0.458
+  },
+  "mount": {
+   "rho": -0.10269553200867926,
+   "level": "within",
+   "q": 0.6392727272727273,
+   "p": 0.576
+  },
+  "saw": {
+   "rho": 0.14845818422474302,
+   "level": "within",
+   "q": 0.6392727272727273,
+   "p": 0.419
+  },
+  "n200": {
+   "rho": 0.22514982997848235,
+   "level": "within",
+   "q": 0.6000000000000001,
+   "p": 0.2
+  },
+  "stat_gap": {
+   "rho": -0.17707544387736124,
+   "level": "within",
+   "q": 0.6392727272727273,
+   "p": 0.35
+  },
+  "gnss_gap": {
+   "rho": 0.03235957686245429,
+   "level": "within",
+   "q": 0.858,
+   "p": 0.858
+  }
+ },
+ "gain": {
+  "ring_signed": {
+   "gain": 0.060633332481725644,
+   "lo": -0.16235106788494094,
+   "hi": 0.2802232949137352,
+   "typical": 0.901382462956148,
+   "share": 0.06726704254130599,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "ring_signed",
+  "rho": 0.5940235213784038,
+  "q": 0.012,
+  "pip": 0.0,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": true,
+   "not built from the measurement": false,
+   "a fix would buy at least 10 % of the typical miss": false,
+   "at least 6 groups": false
+  },
+  "score": 2,
+  "grade": "C"
+ },
+ "seconds": 0.2
+}

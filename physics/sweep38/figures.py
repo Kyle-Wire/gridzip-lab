@@ -48,19 +48,19 @@ def page(r, path):
         it = sorted(pip.items(), key=lambda kv: -kv[1])[:10][::-1]
         ax.barh(range(len(it)), [v for _, v in it], color=[BLUE if v >= 0.8 else BLUE_L if v >= 0.5 else GREY for _, v in it], height=0.62)
         ax.set_yticks(range(len(it))); ax.set_yticklabels([nice(k)[:26] for k, _ in it], fontsize=8.8); ax.set_xlim(0, 1.0); ax.axvline(0.8, color=INK, lw=1, ls=(0, (3, 3)))
-        ax.text(0.8, len(it) - 0.35, " 0.8 = likely real", fontsize=8, color=INK2, va="bottom"); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
+        ax.text(0.79, -0.45, "0.8 = likely real ", fontsize=8, color=INK2, va="bottom", ha="right"); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
         ax.set_xlabel("probability the input belongs in the error model"); ax.set_title("How sure: Bayesian inclusion probability")
     else:
         ax.axis("off"); ax.text(0.5, 0.5, wrap("Too few independent readings for a probability (" + B.get("skipped", "no inputs") + ").", 40), ha="center", va="center", color=INK2)
     # C: cause or marker
-    ax = fig.add_subplot(gs[0, 2]); ax.axis("off"); ax.text(-0.25, 1.08, "Cause or marker? What survives when the other inputs are held fixed", fontsize=11, weight="bold", transform=ax.transAxes)
-    rows = sorted(G.items(), key=lambda kv: kv[1]["p"])[:9]; yy = 0.93
+    ax = fig.add_subplot(gs[0, 2]); ax.axis("off"); ax.text(-0.25, 1.08, "Cause or marker?", fontsize=11, weight="bold", transform=ax.transAxes); ax.text(-0.25, 1.01, "what survives when the other inputs are held fixed", fontsize=8.8, color=INK2, transform=ax.transAxes)
+    rows = sorted(G.items(), key=lambda kv: kv[1]["p"])[:8]; yy = 0.9
     for k, v in rows:
         if v["direct"]: tag, col = "stays", BLUE
         elif v.get("screened_by"): tag, col = "explained by " + ", ".join(nice(s) for s in v["screened_by"]), ORANGE
         else: tag, col = "no link found", INK2
-        ax.text(-0.25, yy, nice(k)[:28], fontsize=9.3, va="top", transform=ax.transAxes); ax.text(0.42, yy, wrap(tag, 38), fontsize=9.3, va="top", color=col, weight="bold" if v["direct"] else "normal", transform=ax.transAxes)
-        yy -= 0.105 * (1 + wrap(tag, 38).count("\n") * 0.7)
+        ax.text(-0.25, yy, nice(k)[:28], fontsize=9.3, va="top", transform=ax.transAxes); ax.text(0.42, yy, wrap(tag, 30), fontsize=9.3, va="top", color=col, weight="bold" if v["direct"] else "normal", transform=ax.transAxes)
+        yy -= 0.105 * (1 + wrap(tag, 30).count("\n") * 0.7)
     if not rows: ax.text(0.3, 0.5, "No inputs.", color=INK2)
     ax.text(-0.25, -0.05, wrap("'Stays' means no other listed input explains it away. It can still be a marker for something not in the table.", 75), fontsize=8, color=INK2, va="top", transform=ax.transAxes)
     # D: what a fix would buy
@@ -73,16 +73,15 @@ def page(r, path):
         ax.set_yticks(range(len(it))); ax.set_yticklabels([nice(k)[:26] for k, _ in it], fontsize=8.8); ax.set_ylim(-0.6, len(it) - 0.2); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
         ax.set_xlabel(f"drop in typical miss ({u}) if this term were fixed; bar = 80 % range"); ax.set_title("What a perfect fix would buy")
     else: ax.axis("off")
-    # E: which input, what shape
-    ax = fig.add_subplot(gs[1, 1]); I = r.get("importance")
-    if I and I["curves"]:
-        k = next(iter(I["curves"])); cv = I["curves"][k]; ax.plot(cv["x"], np.array(cv["y"]) * f, color=BLUE, lw=2, marker="o", ms=4); ax.axhline(0, color=AXIS, lw=1)
-        ax.set_xlabel(nice(k)); ax.set_ylabel(f"modelled error ({u})"); ax.grid(color=GRID, lw=0.6); ax.set_axisbelow(True)
-        ax.set_title(f"Shape of the strongest any-shape effect: {nice(k)[:24]}")
-        top3 = sorted(I["importance"].items(), key=lambda kv: -kv[1])[:3]
-        ax.text(0.0, -0.3, wrap("Share of error variance each input carries on left-out groups: " + ", ".join(f"{nice(a)} {100 * max(b, 0):.0f} %" for a, b in top3), 70), fontsize=8.3, color=INK2, va="top", transform=ax.transAxes)
-    else:
-        ax.axis("off"); ax.text(0.5, 0.5, "No any-shape effect holds up\non left-out groups.", ha="center", va="center", color=INK2)
+    # E: what this table can and cannot see
+    ax = fig.add_subplot(gs[1, 1]); sc = r.get("screen", {})
+    if sc:
+        it = sorted(sc.items(), key=lambda kv: -abs(kv[1]["rho"]))[:10][::-1]; lim = [(mb if v["level"] == "between" and mb else mw or mb or 1.0) for _, v in it]
+        ax.barh(range(len(it)), [abs(v["rho"]) for _, v in it], color=[BLUE if abs(v["rho"]) >= l else GREY for (_, v), l in zip(it, lim)], height=0.62)
+        for i, l in enumerate(lim): ax.plot([l, l], [i - 0.42, i + 0.42], color=INK, lw=1.6)
+        ax.set_yticks(range(len(it))); ax.set_yticklabels([nice(k)[:26] for k, _ in it], fontsize=8.8); ax.set_xlim(0, 1); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
+        ax.set_xlabel("strength of the link (rank correlation, sign dropped)"); ax.set_title("Can this table see it?  (tick = weakest findable link)")
+    else: ax.axis("off")
     # F: words
     ax = fig.add_subplot(gs[1, 2]); ax.axis("off"); ax.text(-0.25, 1.08, "In plain words", fontsize=11, weight="bold", transform=ax.transAxes); yy = 0.95
     for line in words(r):
@@ -94,8 +93,9 @@ def words(r):
     f, u = U(r); out = []; L = r.get("lead"); B = r.get("bma", {}); G = r.get("graph", {})
     if not L: return ["Nothing to grade without inputs."]
     k = L["input"]; g = r["gain"][k]
-    out.append(f"Top lead {nice(k)} gets grade {L['grade']}. A perfect fix is forecast to cut the typical miss by {fmt(g['gain'] * f)} {u} "
-               f"({100 * g['share']:.0f} %; 80 % range {fmt(g['lo'] * f)} to {fmt(g['hi'] * f)}).")
+    if g["gain"] > 0: out.append(f"Top lead {nice(k)} gets grade {L['grade']}. A perfect fix is forecast to cut the typical miss by {fmt(g['gain'] * f)} {u} "
+                                 f"({100 * g['share']:.0f} %; 80 % range {fmt(g['lo'] * f)} to {fmt(g['hi'] * f)}).")
+    else: out.append(f"Top lead {nice(k)} gets grade {L['grade']}. The link is real in rank but a straight-line fix is forecast to buy nothing on left-out groups.")
     sure = [nice(a) for a, b in B.get("pip", {}).items() if b >= 0.8]; poss = [nice(a) for a, b in B.get("pip", {}).items() if 0.5 <= b < 0.8]
     if B.get("pip"): out.append("Likely real (probability 0.8 or more): " + (", ".join(sure) if sure else "none") + ("; possible: " + ", ".join(poss) if poss else "") + ".")
     sc = [(nice(a), [nice(s) for s in b["screened_by"]]) for a, b in G.get("inputs", {}).items() if b.get("screened_by")]
@@ -110,17 +110,19 @@ def words(r):
 
 def dashboard(R, path):
     n = len(R); fig, ax = plt.subplots(figsize=(16, 1.9 + 0.6 * n)); ax.axis("off"); ax.set_xlim(0, 1); ax.set_ylim(-n - 0.6, 1.5)
-    cols = [("Model and test", 0.0), ("Top lead", 0.215), ("Grade", 0.36), ("Real?  Direct?  Clean?  Worth it?  Enough groups?", 0.415), ("A perfect fix would cut\nthe typical miss by", 0.685), ("Smallest link the\ntable can find", 0.86)]
+    cols = [("Model and test", 0.0), ("Top lead", 0.215), ("Grade", 0.35), ("A perfect fix would cut\nthe typical miss by", 0.685), ("Weakest link the table can\nfind (rank correlation)", 0.86)]
     for t, x in cols: ax.text(x, 0.55, t, fontsize=9.6, weight="bold", va="bottom")
+    for j, t in enumerate(("Real?", "Direct?", "Clean?", "Worth\nit?", "6+\ngroups?")): ax.text(0.425 + j * 0.05, 0.55, t, fontsize=9.2, weight="bold", va="bottom")
     ax.plot([0, 1], [0.4, 0.4], color=AXIS, lw=1)
     for i, r in enumerate(R):
         y = -i - 0.1; f, u = U(r); L = r.get("lead"); ax.plot([0, 1], [y - 0.5, y - 0.5], color=GRID, lw=0.7)
         ax.text(0, y, NAMES[r["key"]], fontsize=9.6, weight="bold", va="center")
-        m = r["mde"]; mm = m.get("between") or m.get("within"); ax.text(0.86, y, f"rho {mm:.2f}" + ("  (too few)" if mm > 0.7 else ""), fontsize=9.4, va="center", color=INK if mm <= 0.7 else ORANGE)
+        m = r["mde"]; b_, w_ = m.get("between"), m.get("within"); mm = min(v for v in (b_, w_) if v)
+        ax.text(0.86, y, (f"between {b_:.2f}, inside {w_:.2f}" if b_ and w_ else f"{mm:.2f}") + ("  (too few)" if mm > 0.7 else ""), fontsize=9.2, va="center", color=INK if mm <= 0.7 else ORANGE)
         if not L: ax.text(0.215, y, "no inputs stored", fontsize=9.4, color=INK2, va="center"); continue
         ax.text(0.215, y, nice(L["input"])[:22], fontsize=9.4, va="center"); ax.text(0.365, y, L["grade"], fontsize=15, weight="bold", va="center", color=INK if L["grade"] != "C" else INK2)
         for j, (nm, ok) in enumerate(L["checks"].items()):
-            ax.text(0.425 + j * 0.052, y, "yes" if ok else "no", fontsize=9.2, va="center", color=BLUE if ok else ORANGE, weight="bold")
+            ax.text(0.425 + j * 0.05, y, "yes" if ok else "no", fontsize=9.2, va="center", color=BLUE if ok else ORANGE, weight="bold")
         g = r["gain"][L["input"]]; ax.text(0.685, y, f"{fmt(g['gain'] * f)} {u}  ({100 * g['share']:.0f} %;  {fmt(g['lo'] * f)} to {fmt(g['hi'] * f)})", fontsize=9.4, va="center", color=INK if g["lo"] > 0 else INK2)
     fig.text(0.03, 0.965, "Every model's top lead, graded: is it real, is it a cause, and what would fixing it buy?", fontsize=15, weight="bold", va="top")
     fig.text(0.03, 0.02, "The five checks, left to right: survives a group-aware test · stays when other inputs are held fixed · not built from the measurement · a fix buys 10 % or more · 6 or more groups.\n"
@@ -137,7 +139,7 @@ def track(path):
     ax.plot([0, 1], [0.2, 0.2], color=AXIS, lw=1)
     for i, l in enumerate(Ls):
         y = -i - 0.3; ax.plot(0.008, y, "s", color=col[l["outcome"]], ms=9); ax.text(0.022, y, lab[l["outcome"]], fontsize=9, va="center", color=INK)
-        ax.text(0.15, y, l["model"], fontsize=9, va="center"); ax.text(0.225, y, l["lead"][:50], fontsize=9, va="center"); ax.text(0.5, y, l["fix"][:32], fontsize=9, va="center"); ax.text(0.68, y, l["note"][:62], fontsize=8.6, va="center", color=INK2)
+        ax.text(0.15, y, l["model"], fontsize=9, va="center"); ax.text(0.225, y, l["lead"][:58], fontsize=9, va="center"); ax.text(0.5, y, l["fix"][:38], fontsize=9, va="center"); ax.text(0.68, y, l["note"][:75], fontsize=8, va="center", color=INK2)
     c = {k: sum(l["outcome"] == k for l in Ls) for k in order}
     fig.text(0.03, 0.97, f"The compressor's track record: {c['hit']} fixes worked, {c['miss']} did not, {c['null agreed']} 'nothing here' calls held up, {c['pending']} not scored yet", fontsize=14.5, weight="bold", va="top")
     fig.text(0.03, 0.02, "Compiled 10 Dec from each model thread's own records. The fixes that worked had one clear mechanism and a large effect. The ones that did not were markers, small effects, or inputs built from the measurement.", fontsize=8.8, color=INK2)
@@ -145,11 +147,11 @@ def track(path):
 
 
 def experiments(path):
-    E = json.loads((RES / "experiments.json").read_text()); f = 3.281; fig, axs = plt.subplots(1, 3, figsize=(16, 5.4), gridspec_kw=dict(left=0.06, right=0.98, top=0.78, bottom=0.2, wspace=0.3))
+    E = json.loads((RES / "experiments.json").read_text()); f = 3.281; fig, axs = plt.subplots(1, 3, figsize=(16, 5.4), gridspec_kw=dict(left=0.09, right=0.98, top=0.78, bottom=0.2, wspace=0.36))
     ax = axs[0]; R = E["retro_G1"]
     for i, (k, lab) in enumerate((("capped", "with the physical limit\n(a carve lowers water by at\nmost the depth it adds)"), ("fitted", "straight-line fit only"))):
-        v = R[k]; ax.plot([v["lo"] * f, v["hi"] * f], [i, i], color=BLUE, lw=4, solid_capstyle="round"); ax.plot(v["gain"] * f, i, "o", color=INK, ms=7); ax.text(v["hi"] * f + 0.05, i, f"chance of reaching the bar: {100 * v['p_bar']:.0f} %", fontsize=8.6, va="center", color=INK2)
-    ax.axvline(R["measured_gain"] * f, color=ORANGE, lw=2); ax.text(R["measured_gain"] * f, 1.42, " measured: 0.20 ft", color=INK, fontsize=9, va="bottom")
+        v = R[k]; ax.plot([v["lo"] * f, v["hi"] * f], [i, i], color=BLUE, lw=4, solid_capstyle="round"); ax.plot(v["gain"] * f, i, "o", color=INK, ms=7); ax.text(v["lo"] * f, i - 0.2, f"chance of reaching the bar: {100 * v['p_bar']:.0f} %", fontsize=8.6, va="top", color=INK2)
+    ax.axvline(R["measured_gain"] * f, color=ORANGE, lw=2); ax.text(R["measured_gain"] * f - 0.05, 1.45, "measured: 0.20 ft ", color=INK, fontsize=9, va="bottom", ha="right")
     ax.axvline(R["bar"] * f, color=INK, lw=1, ls=(0, (3, 3))); ax.text(R["bar"] * f, -0.62, " pass bar 0.33 ft", fontsize=8.6, color=INK2)
     ax.set_yticks([0, 1]); ax.set_yticklabels(["with physical\nlimit", "line fit\nonly"]); ax.set_ylim(-0.75, 1.7); ax.set_xlim(-3.0, 2.6); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
     ax.set_xlabel("drop in typical miss at the 4 probe gauges (ft)"); ax.set_title("Looking back: the bed-carve fix (G1)\nforecast from the pre-fix table vs what was measured")
@@ -162,7 +164,7 @@ def experiments(path):
     S = json.loads((RES / "experiments_sites.json").read_text()) if (RES / "experiments_sites.json").exists() else None
     x = np.array(S["A_to_G3_surveyed"]) * f if S else np.arange(len(d)); ax.scatter(x, d, s=46, color=BLUE, zorder=3, edgecolor="white", linewidth=1.5); ax.axhline(0, color=AXIS, lw=1)
     v = A["inputs"]["surveyed_bed_deficit"]; ax.set_xlabel("surveyed bed deficit at the gauge (ft)"); ax.set_ylabel("how much the kept fix G3 helped (ft)"); ax.grid(color=GRID, lw=0.6); ax.set_axisbelow(True)
-    ax.set_title(f"Reading a finished experiment: the roughness fix\nhelped most where the bed is most wrong (rho {v['rho']:+.2f}, p {v['p']:.3f})")
+    ax.set_title("Reading a finished experiment: the roughness\nfix helped most where the bed is most wrong"); ax.text(0.03, 0.93, f"rank correlation {v['rho']:+.2f}, p {v['p']:.3f}, 10 gauges", transform=ax.transAxes, fontsize=9, color=INK2)
     fig.text(0.03, 0.965, "Feeding fast-loop results back in: forecasts checked against a finished probe, and one on record for a running probe", fontsize=14.5, weight="bold", va="top")
     fig.text(0.03, 0.03, "River gauges, FloodSim cycle 2, spent DEV sites. 10 gauges at most: a pattern needs rho of about 0.75 to count, so read the right panel as a lead. It hints the roughness fix is partly standing in for missing riverbed.", fontsize=8.8, color=INK2)
     fig.savefig(path, dpi=130); plt.close(fig)
@@ -174,7 +176,7 @@ def upgrades(path):
             ("V2  Bayesian probability an input is real (at 0.8)", v2c["power"], 0.70, v2c["false"], None, v2c["keep"], "missed twice at 0.5 (false 14.5 %); 0.8 confirmed on new seeds"),
             ("V3  Cause graph: keeps the cause, drops its copy", v3["Z_direct"], 0.80, v3["false_direct"], None, v3["keep_graph"], f"noisy copy wrongly kept {100 * v3['X_direct']:.1f} %"),
             ("V3  Leak guard: inputs built from the measurement", min(v3["leak_obs"], v3["leak_err"]), 0.95, v3["clean_flagged"], None, v3["keep_leak"], f"but flags a copy of the model output {100 * v3['model_out_flagged']:.0f} % of the time"),
-            ("V4  Which input, what shape (tree importance)", v4["top_right"], 0.90, v4["false"], None, v4["keep"], ""),
+            ("V4  Which input, what shape (tree importance)", v4["top_right"], 0.90, v4["false"], None, v4["keep"], "first try 90 % false; chance guard cut power to 55 %: dropped"),
             ("V5  Too flat / too stretched, measurement scatter allowed", v5["power"], 0.80, v5["false"], v5["old_bland_altman_false"], v5["keep"], "first try 14 % false; widened range, new seeds"),
             ("V6  Smallest link a table can find", 1.0 if P("V6")["keep"] else 0.0, 1.0, None, None, P("V6")["keep"], "formula within 0.02 of simulation"),
             ("V7  Reading finished experiments (before/after)", v7["power"], 0.60, v7["false"], None, v7["keep"], "")][::-1]

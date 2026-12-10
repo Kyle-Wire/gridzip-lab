@@ -1,21 +1,154 @@
 [
- {"date":"2026-11-22","model":"heat","lead":"daily cycle runs about 1 h late","fix":"hour-ending sun stamp","outcome":"hit","note":"timing term gone after fix; a bug with one mechanism"},
- {"date":"2026-11-22","model":"flood","lead":"grate-on-grade miss tracks street grade","fix":"grade in inlet capture","outcome":"hit","note":"grade term gone after fix"},
- {"date":"2026-11-22","model":"ground","lead":"jumpy reference doubles the offset","fix":"CHI A11 reference rule","outcome":"hit","note":"offset 13.1 to 7.1 (planted 7)"},
- {"date":"2026-11-24","model":"wind","lead":"error concentrated near walls / lateral position","fix":"grid refinement near walls (step 15)","outcome":"hit","note":"beta near 0.44 to 0.09; needed several rounds to find the mechanism"},
- {"date":"2026-12-06","model":"hurricane","lead":"start-offset shift","fix":"F2 offset with decay","outcome":"hit","note":"24 h error -2.6 % DEV, -7.1 % rehearsal; small but real"},
- {"date":"2026-12-08","model":"flood","lead":"bed deficit (rho 0.74, p 0.02)","fix":"G1 flight-day bed carve","outcome":"miss","note":"gain 0.061 m vs 0.10 bar; fix removed about the deficit, 1.1 m remained; input used the measured stage"},
- {"date":"2026-12-09","model":"flood","lead":"bridge (weak signal)","fix":"G32 bridge scour, G34 open decks","outcome":"miss","note":"scour raised the gauge 1-3 cm; decks no change"},
- {"date":"2026-12-09","model":"flood","lead":"bed deficit after G3 (rho 0.84)","fix":"G13 carve on top of G3","outcome":"miss","note":"median 0.51 to 0.54; helped NY/NH, hurt PA/AL/CA"},
- {"date":"2026-12-04","model":"fire","lead":"missed town cells on 6 of 7 fires","fix":"U1b burnable town fuel","outcome":"miss","note":"Jaccard 0.407 to 0.411; Almeda 15.9x area; a marker of reach, not a cause"},
- {"date":"2026-12-05","model":"fire","lead":"canopy ring (held out 7/7)","fix":"CR1 canopy embers, CC15/CC30","outcome":"miss","note":"CR1 +8 % then retired; CC duplicated a path the model already had"},
- {"date":"2026-12-06","model":"fire","lead":"over-burn follows curing line","fix":"F2 curing","outcome":"miss","note":"caused all of the spread loss in rehearsal"},
- {"date":"2026-12-10","model":"fire","lead":"house loss follows block density (Protocol 37)","fix":"FL6 density terms","outcome":"miss","note":"no transfer on 7 fires; gain 0.0017 bits"},
- {"date":"2026-11-24","model":"wind","lead":"storm physics terms for thunderstorm gusts: nothing pays","fix":"none built","outcome":"null agreed","note":"v2 rerun agreed"},
- {"date":"2026-12-06","model":"hurricane","lead":"16 track terms save 0 bits","fix":"none built","outcome":"null agreed","note":"tracker floor found instead"},
- {"date":"2026-12-09","model":"heat","lead":"12 literature terms add ~0 city-wide","fix":"none built","outcome":"null agreed","note":"Protocol 37 found the same inputs strong only at sensor level"},
- {"date":"2026-12-10","model":"wind","lead":"lee wall after slip walls","fix":"wake mixing switch","outcome":"pending","note":""},
- {"date":"2026-12-10","model":"flood","lead":"surveyed bed deficit (rho 0.84)","fix":"G36 bed survey","outcome":"pending","note":"GPU probe running"},
- {"date":"2026-12-09","model":"heat","lead":"per-sensor sun response","fix":"not built (heat frozen)","outcome":"pending","note":""},
- {"date":"2026-11-22","model":"wind","lead":"per-station gust offsets","fix":"station correction","outcome":"pending","note":""}
+ {
+  "date": "2026-11-22",
+  "model": "heat",
+  "lead": "daily cycle runs about 1 h late",
+  "fix": "hour-ending sun stamp",
+  "outcome": "hit",
+  "note": "timing term gone after fix; a bug with one mechanism"
+ },
+ {
+  "date": "2026-11-22",
+  "model": "flood",
+  "lead": "grate-on-grade miss tracks street grade",
+  "fix": "grade in inlet capture",
+  "outcome": "hit",
+  "note": "grade term gone after fix"
+ },
+ {
+  "date": "2026-11-22",
+  "model": "ground",
+  "lead": "jumpy reference doubles the offset",
+  "fix": "CHI A11 reference rule",
+  "outcome": "hit",
+  "note": "offset 13.1 to 7.1 (planted 7)"
+ },
+ {
+  "date": "2026-11-24",
+  "model": "wind",
+  "lead": "error concentrated near walls / lateral position",
+  "fix": "grid refinement near walls",
+  "outcome": "hit",
+  "note": "beta near 0.44 to 0.09; took several rounds to find the mechanism"
+ },
+ {
+  "date": "2026-12-06",
+  "model": "hurricane",
+  "lead": "start-offset shift",
+  "fix": "F2 offset with decay",
+  "outcome": "hit",
+  "note": "24 h error -2.6 % DEV, -7.1 % rehearsal; small but real"
+ },
+ {
+  "date": "2026-12-08",
+  "model": "flood",
+  "lead": "bed deficit (rho 0.74, p 0.02)",
+  "fix": "G1 flight-day bed carve",
+  "outcome": "miss",
+  "note": "gain 0.061 m vs 0.10 bar; input used the measured stage"
+ },
+ {
+  "date": "2026-12-09",
+  "model": "flood",
+  "lead": "bridge (weak signal)",
+  "fix": "G32 bridge scour, G34 open decks",
+  "outcome": "miss",
+  "note": "scour raised the gauge 1-3 cm; decks no change"
+ },
+ {
+  "date": "2026-12-09",
+  "model": "flood",
+  "lead": "bed deficit after G3 (rho 0.84)",
+  "fix": "G13 carve on top of G3",
+  "outcome": "miss",
+  "note": "median 0.51 to 0.54; helped NY/NH, hurt PA/AL/CA"
+ },
+ {
+  "date": "2026-12-04",
+  "model": "fire",
+  "lead": "missed town cells on 6 of 7 fires",
+  "fix": "U1b burnable town fuel",
+  "outcome": "miss",
+  "note": "Jaccard 0.407 to 0.411; Almeda 15.9x area; a marker of reach"
+ },
+ {
+  "date": "2026-12-05",
+  "model": "fire",
+  "lead": "canopy ring (held out 7/7)",
+  "fix": "CR1 canopy embers, CC15/CC30",
+  "outcome": "miss",
+  "note": "CR1 +8 % then retired; CC copied a path the model already had"
+ },
+ {
+  "date": "2026-12-06",
+  "model": "fire",
+  "lead": "over-burn follows curing line",
+  "fix": "F2 curing",
+  "outcome": "miss",
+  "note": "caused all of the spread loss in rehearsal"
+ },
+ {
+  "date": "2026-12-10",
+  "model": "fire",
+  "lead": "house loss follows block density (Protocol 37)",
+  "fix": "FL6 density terms",
+  "outcome": "miss",
+  "note": "no transfer on 7 fires; gain 0.0017 bits"
+ },
+ {
+  "date": "2026-11-24",
+  "model": "wind",
+  "lead": "storm physics terms for thunder gusts: nothing pays",
+  "fix": "none built",
+  "outcome": "null agreed",
+  "note": "v2 rerun agreed"
+ },
+ {
+  "date": "2026-12-06",
+  "model": "hurricane",
+  "lead": "16 track terms save 0 bits",
+  "fix": "none built",
+  "outcome": "null agreed",
+  "note": "tracker floor found instead"
+ },
+ {
+  "date": "2026-12-09",
+  "model": "heat",
+  "lead": "12 literature terms add ~0 city-wide",
+  "fix": "none built",
+  "outcome": "null agreed",
+  "note": "Protocol 37 found the same inputs strong only at sensor level"
+ },
+ {
+  "date": "2026-12-10",
+  "model": "wind",
+  "lead": "lee wall after slip walls",
+  "fix": "wake mixing switch",
+  "outcome": "pending",
+  "note": ""
+ },
+ {
+  "date": "2026-12-10",
+  "model": "flood",
+  "lead": "surveyed bed deficit (rho 0.84)",
+  "fix": "G36 bed survey",
+  "outcome": "pending",
+  "note": "GPU probe running"
+ },
+ {
+  "date": "2026-12-09",
+  "model": "heat",
+  "lead": "per-sensor sun response",
+  "fix": "not built (heat frozen)",
+  "outcome": "pending",
+  "note": ""
+ },
+ {
+  "date": "2026-11-22",
+  "model": "wind",
+  "lead": "per-station gust offsets",
+  "fix": "station correction",
+  "outcome": "pending",
+  "note": ""
+ }
 ]

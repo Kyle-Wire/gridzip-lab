@@ -1,0 +1,375 @@
+{
+ "key": "heat_air",
+ "model": "Heat",
+ "title": "Street air temperature (13 sensor networks)",
+ "unit": "K",
+ "n": 215520,
+ "n_groups": 1347,
+ "group_name": "sensor",
+ "n_inputs": 13,
+ "typical": 0.8610161840020076,
+ "mde": {
+  "between": 0.08636680591459295,
+  "within": 0.006858729958298214
+ },
+ "uses_obs": {},
+ "leak": {
+  "sun_w_m2": {
+   "leak": false,
+   "score": 0.49031863848475177
+  },
+  "wind_m_s": {
+   "leak": false,
+   "score": 0.04438566251293867
+  },
+  "air_temp_c": {
+   "leak": false,
+   "score": 0.9472775652355944
+  },
+  "cloud": {
+   "leak": false,
+   "score": 0.11234399025484959
+  },
+  "soil_moisture": {
+   "leak": false,
+   "score": 0.08267514597239213
+  },
+  "mixing_depth_m": {
+   "leak": false,
+   "score": 0.4072840298687095
+  },
+  "rain": {
+   "leak": false,
+   "score": 0.10520422594248918
+  },
+  "humidity_q": {
+   "leak": false,
+   "score": 0.4916127597353714
+  },
+  "diffuse_share": {
+   "leak": false,
+   "score": 0.0879634700688202
+  },
+  "local_hour_sin": {
+   "leak": false,
+   "score": 0.33332016177222396
+  },
+  "local_hour_cos": {
+   "leak": false,
+   "score": 0.39021609957579123
+  },
+  "night": {
+   "leak": false,
+   "score": 0.3432990349179177
+  },
+  "sun_over_wind": {
+   "leak": false,
+   "score": 0.4702409719937268
+  }
+ },
+ "bma": {
+  "pip": {
+   "sun_w_m2": 1.0,
+   "wind_m_s": 2.9522450289800996e-138,
+   "air_temp_c": 1.875375184449223e-95,
+   "cloud": 8.206247764664045e-125,
+   "soil_moisture": 1.0,
+   "mixing_depth_m": 1.0,
+   "rain": 0.0,
+   "humidity_q": 2.161624364356051e-95,
+   "diffuse_share": 3.536093853028938e-132,
+   "local_hour_sin": 1.3396359441321391e-28,
+   "local_hour_cos": 1.802786128639151e-125,
+   "night": 3.4016339109318203e-105,
+   "sun_over_wind": 4.241998349238666e-130
+  },
+  "effect": {
+   "sun_w_m2": [
+    -0.6545643568768407,
+    -0.6641137613000088,
+    -0.6450149524536726
+   ],
+   "soil_moisture": [
+    0.1186350619939175,
+    0.11091480261755428,
+    0.12635532137028074
+   ],
+   "mixing_depth_m": [
+    0.18086406152639842,
+    0.17133224211626358,
+    0.19039588093653326
+   ]
+  },
+  "icc": 0.1719539393486209,
+  "n_eff": 5344.378626873259,
+  "models": 299,
+  "best": [
+   "sun_w_m2",
+   "mixing_depth_m",
+   "soil_moisture"
+  ]
+ },
+ "graph": {
+  "inputs": {
+   "sun_w_m2": {
+    "p": 0.002,
+    "rho": -0.4267140825035517,
+    "direct": true,
+    "screened_by": null
+   },
+   "wind_m_s": {
+    "p": 0.006,
+    "rho": -0.047727096205935834,
+    "direct": false,
+    "screened_by": null
+   },
+   "air_temp_c": {
+    "p": 0.002,
+    "rho": -0.19512140582567583,
+    "direct": false,
+    "screened_by": [
+     "sun_w_m2",
+     "soil_moisture"
+    ],
+    "p_given": 0.06
+   },
+   "cloud": {
+    "p": 0.002,
+    "rho": 0.06017924158539554,
+    "direct": false,
+    "screened_by": [
+     "sun_w_m2",
+     "night"
+    ],
+    "p_given": 0.06
+   },
+   "soil_moisture": {
+    "p": 0.002,
+    "rho": 0.10841986969635528,
+    "direct": true,
+    "screened_by": null
+   },
+   "mixing_depth_m": {
+    "p": 0.002,
+    "rho": -0.22117039501566352,
+    "direct": false,
+    "screened_by": [
+     "night",
+     "sun_over_wind"
+    ],
+    "p_given": 0.14
+   },
+   "rain": {
+    "p": 0.006,
+    "rho": 0.04921350493480077,
+    "direct": false,
+    "screened_by": null
+   },
+   "humidity_q": {
+    "p": 0.382,
+    "rho": 0.26068278805120626,
+    "direct": false,
+    "screened_by": null
+   },
+   "diffuse_share": {
+    "p": 0.004,
+    "rho": -0.05747071903891777,
+    "direct": false,
+    "screened_by": null
+   },
+   "local_hour_sin": {
+    "p": 0.006,
+    "rho": -0.04543093517778132,
+    "direct": false,
+    "screened_by": null
+   },
+   "local_hour_cos": {
+    "p": 0.002,
+    "rho": 0.289478735883311,
+    "direct": false,
+    "screened_by": [
+     "sun_w_m2"
+    ],
+    "p_given": 0.06
+   },
+   "night": {
+    "p": 0.002,
+    "rho": 0.3839901219807754,
+    "direct": true,
+    "screened_by": null
+   },
+   "sun_over_wind": {
+    "p": 0.002,
+    "rho": -0.39126600284494606,
+    "direct": true,
+    "screened_by": null
+   }
+  },
+  "direct": [
+   "sun_w_m2",
+   "soil_moisture",
+   "night",
+   "sun_over_wind"
+  ],
+  "tested": 13,
+  "rows": 12000
+ },
+ "screen": {
+  "sun_w_m2": {
+   "rho": -0.3434650662474046,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "wind_m_s": {
+   "rho": 0.29142748287454545,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "air_temp_c": {
+   "rho": 0.27062719710652794,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "cloud": {
+   "rho": 0.28171911526022214,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "soil_moisture": {
+   "rho": 0.10163741231403037,
+   "level": "within",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "mixing_depth_m": {
+   "rho": 0.18146028551606283,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "rain": {
+   "rho": 0.009535546383061241,
+   "level": "within",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "humidity_q": {
+   "rho": 0.28704914620117367,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "diffuse_share": {
+   "rho": -0.10760272373230974,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "local_hour_sin": {
+   "rho": -0.023911880984978914,
+   "level": "within",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "local_hour_cos": {
+   "rho": 0.10497170733811176,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "night": {
+   "rho": 0.27916313643094093,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  },
+  "sun_over_wind": {
+   "rho": -0.3974884667051457,
+   "level": "between",
+   "q": 0.006666666666666667,
+   "p": 0.006666666666666667
+  }
+ },
+ "gain": {
+  "sun_over_wind": {
+   "gain": -0.004383770781198781,
+   "lo": -0.008446661589898851,
+   "hi": -0.0009244766470223752,
+   "typical": 0.8610161840020076,
+   "share": -0.005091391849126344,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "sun_w_m2": {
+   "gain": -0.013809000666937576,
+   "lo": -0.01988480773971617,
+   "hi": -0.007969765656212801,
+   "typical": 0.8610161840020076,
+   "share": -0.016038026837936117,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "soil_moisture": {
+   "gain": -0.00043363772214788376,
+   "lo": -0.0013067396068105251,
+   "hi": 0.0014673428467748334,
+   "typical": 0.8610161840020076,
+   "share": -0.0005036348098961739,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "night": {
+   "gain": -0.010109302388021213,
+   "lo": -0.013975039957516155,
+   "hi": -0.005789266000076363,
+   "typical": 0.8610161840020076,
+   "share": -0.011741129349069124,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "mixing_depth_m": {
+   "gain": -0.0038726610230511715,
+   "lo": -0.007303541557764981,
+   "hi": -0.00027263539240382967,
+   "typical": 0.8610161840020076,
+   "share": -0.00449777959462565,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "sun_over_wind",
+  "rho": -0.3974884667051457,
+  "q": 0.006666666666666667,
+  "pip": 4.241998349238666e-130,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": true,
+   "not built from the measurement": true,
+   "a fix would buy at least 10 % of the typical miss": false,
+   "at least 6 groups": true
+  },
+  "score": 4,
+  "grade": "B"
+ },
+ "contrast": {
+  "call": "flat",
+  "slope_minus_1": -0.012186967160603778,
+  "lo": -0.018365400037683187,
+  "hi": -0.006323273539828157,
+  "on_pred": -0.012186967160603778,
+  "on_obs": -0.10149909253649507,
+  "bland_altman": -0.17510828042954546,
+  "corrected": false
+ },
+ "seconds": 68.6
+}

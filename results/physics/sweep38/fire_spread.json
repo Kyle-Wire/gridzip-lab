@@ -1,0 +1,432 @@
+{
+ "key": "fire_spread",
+ "model": "Fire",
+ "title": "Fire spread: where the fire reached (4 calibration fires)",
+ "unit": "reach",
+ "n": 15035,
+ "n_groups": 4,
+ "group_name": "fire",
+ "n_inputs": 19,
+ "typical": 1.0,
+ "mde": {
+  "between": 1.0,
+  "within": 0.025887028323071187
+ },
+ "uses_obs": {},
+ "leak": {
+  "wind_10m": {
+   "leak": false,
+   "score": 0.4305111829207792
+  },
+  "calm_hours": {
+   "leak": false,
+   "score": 0.3244044124274835
+  },
+  "night_hours": {
+   "leak": false,
+   "score": 0.5235710907498656
+  },
+  "fuel_moisture": {
+   "leak": false,
+   "score": 0.5253052211881756
+  },
+  "humidity": {
+   "leak": false,
+   "score": 0.5249561869048052
+  },
+  "wind_run": {
+   "leak": false,
+   "score": 0.22916449109308284
+  },
+  "distance_from_start_m": {
+   "leak": false,
+   "score": 0.11384625622512956
+  },
+  "path_grass": {
+   "leak": false,
+   "score": 0.3316879456545156
+  },
+  "path_shrub": {
+   "leak": false,
+   "score": 0.20678648333692753
+  },
+  "path_timber": {
+   "leak": false,
+   "score": 0.32423188169452477
+  },
+  "path_nonburnable": {
+   "leak": false,
+   "score": 0.27847960431546254
+  },
+  "path_developed": {
+   "leak": false,
+   "score": 0.3561646818381064
+  },
+  "path_canopy": {
+   "leak": false,
+   "score": 0.11762112728842208
+  },
+  "path_upslope": {
+   "leak": false,
+   "score": 0.09566298561571711
+  },
+  "road_distance_m": {
+   "leak": false,
+   "score": 0.21298297824232448
+  },
+  "elevation_m": {
+   "leak": false,
+   "score": 0.4378586696705575
+  },
+  "buildings_100m": {
+   "leak": false,
+   "score": 0.006984738629612911
+  },
+  "canopy_base_height": {
+   "leak": false,
+   "score": 0.02002754622289812
+  },
+  "canopy_density": {
+   "leak": false,
+   "score": 0.00013885336493300944
+  }
+ },
+ "bma": {
+  "pip": {},
+  "effect": {},
+  "icc": 0.0,
+  "n_eff": 15035,
+  "models": 0,
+  "best": [],
+  "skipped": "fewer than 12 independent units"
+ },
+ "graph": {
+  "inputs": {
+   "wind_10m": {
+    "p": 0.001,
+    "rho": 0.3280534320169545,
+    "direct": false,
+    "screened_by": [
+     "calm_hours",
+     "wind_run"
+    ],
+    "p_given": 0.205
+   },
+   "calm_hours": {
+    "p": 0.001,
+    "rho": -0.33960440939310155,
+    "direct": true,
+    "screened_by": null
+   },
+   "night_hours": {
+    "p": 1.0,
+    "rho": 0.0,
+    "direct": false,
+    "screened_by": null
+   },
+   "fuel_moisture": {
+    "p": 1.0,
+    "rho": 0.0,
+    "direct": false,
+    "screened_by": null
+   },
+   "humidity": {
+    "p": 1.0,
+    "rho": 0.0,
+    "direct": false,
+    "screened_by": null
+   },
+   "wind_run": {
+    "p": 0.001,
+    "rho": 0.40333374042685766,
+    "direct": true,
+    "screened_by": null
+   },
+   "distance_from_start_m": {
+    "p": 0.001,
+    "rho": -0.4729526436643484,
+    "direct": true,
+    "screened_by": null
+   },
+   "path_grass": {
+    "p": 0.001,
+    "rho": -0.22195849971164483,
+    "direct": true,
+    "screened_by": null
+   },
+   "path_shrub": {
+    "p": 0.001,
+    "rho": -0.4785240678731893,
+    "direct": true,
+    "screened_by": null
+   },
+   "path_timber": {
+    "p": 0.001,
+    "rho": 0.40081211712421966,
+    "direct": true,
+    "screened_by": null
+   },
+   "path_nonburnable": {
+    "p": 0.001,
+    "rho": -0.09601684601735025,
+    "direct": false,
+    "screened_by": [
+     "wind_10m"
+    ],
+    "p_given": 0.52
+   },
+   "path_developed": {
+    "p": 0.001,
+    "rho": -0.18277982302693788,
+    "direct": false,
+    "screened_by": null
+   },
+   "path_canopy": {
+    "p": 0.001,
+    "rho": 0.3995013904260343,
+    "direct": false,
+    "screened_by": null
+   },
+   "path_upslope": {
+    "p": 0.001,
+    "rho": 0.13036520191283557,
+    "direct": false,
+    "screened_by": null
+   },
+   "road_distance_m": {
+    "p": 0.001,
+    "rho": 0.1631940319919104,
+    "direct": false,
+    "screened_by": null
+   },
+   "elevation_m": {
+    "p": 0.001,
+    "rho": 0.39265196694263543,
+    "direct": false,
+    "screened_by": null
+   },
+   "buildings_100m": {
+    "p": 0.001,
+    "rho": -0.15369544036524832,
+    "direct": false,
+    "screened_by": null
+   },
+   "canopy_base_height": {
+    "p": 0.001,
+    "rho": 0.16902579849405608,
+    "direct": false,
+    "screened_by": null
+   },
+   "canopy_density": {
+    "p": 0.001,
+    "rho": 0.32418345608747706,
+    "direct": false,
+    "screened_by": null
+   }
+  },
+  "direct": [
+   "calm_hours",
+   "wind_run",
+   "distance_from_start_m",
+   "path_grass",
+   "path_shrub",
+   "path_timber"
+  ],
+  "tested": 19,
+  "rows": 7473
+ },
+ "screen": {
+  "wind_10m": {
+   "rho": 0.3162201112025819,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "calm_hours": {
+   "rho": -0.15340160785651688,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "night_hours": {
+   "rho": 0.0,
+   "level": "within",
+   "q": 1.0,
+   "p": 1.0
+  },
+  "fuel_moisture": {
+   "rho": 0.0,
+   "level": "within",
+   "q": 1.0,
+   "p": 1.0
+  },
+  "humidity": {
+   "rho": 0.0,
+   "level": "within",
+   "q": 1.0,
+   "p": 1.0
+  },
+  "wind_run": {
+   "rho": 0.20110670109482198,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "distance_from_start_m": {
+   "rho": -0.4375555441826335,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "path_grass": {
+   "rho": -0.06828296660049127,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "path_shrub": {
+   "rho": -0.05430564216042635,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "path_timber": {
+   "rho": 0.051163433526851446,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "path_nonburnable": {
+   "rho": -0.15318009926834966,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "path_developed": {
+   "rho": -0.15011441501970785,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "path_canopy": {
+   "rho": 0.07195058517821067,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "path_upslope": {
+   "rho": -0.006085957335665136,
+   "level": "within",
+   "q": 0.513,
+   "p": 0.432
+  },
+  "road_distance_m": {
+   "rho": 0.1003246796834604,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "elevation_m": {
+   "rho": 0.10358316237039504,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "buildings_100m": {
+   "rho": -0.09568170632833907,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "canopy_base_height": {
+   "rho": 0.05331397787969964,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  },
+  "canopy_density": {
+   "rho": 0.11633808217254188,
+   "level": "within",
+   "q": 0.0012666666666666666,
+   "p": 0.001
+  }
+ },
+ "gain": {
+  "distance_from_start_m": {
+   "gain": 0.15117564786710258,
+   "lo": -0.42673105552210705,
+   "hi": 0.15117564786710258,
+   "typical": 1.0,
+   "share": 0.1511756478669514,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "calm_hours": {
+   "gain": 0.12424461609352067,
+   "lo": -0.240721239102453,
+   "hi": 0.27191546375914233,
+   "typical": 1.0,
+   "share": 0.1242446160933964,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 299
+  },
+  "wind_run": {
+   "gain": 0.07701099610226003,
+   "lo": -0.3088762712726102,
+   "hi": 0.23795944092519283,
+   "typical": 1.0,
+   "share": 0.07701099610218301,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "path_grass": {
+   "gain": -0.05060155956496071,
+   "lo": -0.28656916492135426,
+   "hi": 0.1486743606063946,
+   "typical": 1.0,
+   "share": -0.0506015595649101,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "path_shrub": {
+   "gain": -0.09878497376850293,
+   "lo": -0.4160203347412027,
+   "hi": 0.1547987335821589,
+   "typical": 1.0,
+   "share": -0.09878497376840413,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "path_timber": {
+   "gain": -0.16810091785384285,
+   "lo": -0.3621820971579615,
+   "hi": 0.2380336293724048,
+   "typical": 1.0,
+   "share": -0.16810091785367473,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "distance_from_start_m",
+  "rho": -0.4375555441826335,
+  "q": 0.0012666666666666666,
+  "pip": 0.0,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": true,
+   "not built from the measurement": true,
+   "a fix would buy at least 10 % of the typical miss": false,
+   "at least 6 groups": false
+  },
+  "score": 3,
+  "grade": "B"
+ },
+ "seconds": 5.9
+}

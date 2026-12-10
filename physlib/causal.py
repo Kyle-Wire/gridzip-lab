@@ -25,7 +25,9 @@ from . import scan
 EPS = 1e-12
 
 
-def _typ(v): return float(np.median(np.abs(v)))
+def _typ(v):
+    """Typical miss: median |v|, or the mean |v| when more than half the readings are exact (median 0)."""
+    a = np.abs(np.asarray(v, float)); m = float(np.median(a)); return m if m > 0 else float(a.mean())
 
 
 def _boot_groups(rng, c, G, n):
@@ -45,6 +47,7 @@ def gain_forecast(y, x, groups=None, cap=None, bar=None, subset=None, n_boot=400
     subset: boolean rows the forecast is for (e.g. the probe sites). Interval: 10th to 90th percentile over
     resampled groups. p_bar: share of resamples whose gain reaches `bar`."""
     y = np.asarray(y, float); x = np.asarray(x, float); n = len(y); c, G = scan._codes(groups, n)
+    _typ = (lambda v: float(np.median(np.abs(v)))) if np.median(np.abs(y)) > 0 else (lambda v: float(np.mean(np.abs(v))))      # one yardstick before and after
     sub = np.ones(n, bool) if subset is None else np.asarray(subset, bool); rng = np.random.default_rng(seed)
 
     def removed(tr, te):

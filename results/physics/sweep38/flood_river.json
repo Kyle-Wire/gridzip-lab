@@ -1,0 +1,338 @@
+{
+ "key": "flood_river",
+ "model": "Flood",
+ "title": "River gauges (cycle 2, no carve)",
+ "unit": "m",
+ "n": 158,
+ "n_groups": 23,
+ "group_name": "gauge",
+ "n_inputs": 11,
+ "typical": 0.5105,
+ "mde": {
+  "between": 0.6105297110332388,
+  "within": 0.2694547706377628
+ },
+ "uses_obs": {
+  "bed_deficit": "model bed minus the lowest MEASURED stage",
+  "hidden_bed": "built from the measured stage"
+ },
+ "leak": {
+  "flow_vs_q2": {
+   "leak": false,
+   "score": 0.0339246949509673
+  },
+  "bed_deficit": {
+   "leak": false,
+   "score": 0.7874268878931343
+  },
+  "hidden_bed": {
+   "leak": false,
+   "score": 0.5688581890538243
+  },
+  "slope": {
+   "leak": false,
+   "score": 0.4497342502502236
+  },
+  "drainage_km2": {
+   "leak": false,
+   "score": 0.5645572339474115
+  },
+  "bridge": {
+   "leak": false,
+   "score": 0.668201200470209
+  },
+  "width_m": {
+   "leak": false,
+   "score": 0.7010565689318223
+  },
+  "bankfull_depth": {
+   "leak": false,
+   "score": 0.5453814831237884
+  },
+  "flight_day_depth": {
+   "leak": false,
+   "score": 0.6439110263251535
+  },
+  "gauge_cell_x": {
+   "leak": false,
+   "score": 0.6445089909161895
+  },
+  "elevation_m": {
+   "leak": false,
+   "score": 0.4868869099493292
+  }
+ },
+ "bma": {
+  "pip": {
+   "flow_vs_q2": 0.7186557779924277,
+   "bed_deficit": 0.4607430273254678,
+   "hidden_bed": 0.5864810065160353,
+   "slope": 0.06015648768592542,
+   "drainage_km2": 0.021040590415717778,
+   "bridge": 0.01710675842835106,
+   "width_m": 0.04453682365138203,
+   "bankfull_depth": 0.019988491140007808,
+   "flight_day_depth": 0.02164011233278787,
+   "gauge_cell_x": 0.017105386102105293,
+   "elevation_m": 0.028535768013524112
+  },
+  "effect": {
+   "flow_vs_q2": [
+    -0.04887072164038541,
+    -0.07416507154153681,
+    -0.02357637173923401
+   ],
+   "bed_deficit": [
+    0.7070086612457402,
+    0.4248894649044692,
+    0.9891278575870113
+   ],
+   "hidden_bed": [
+    0.6407434187440377,
+    0.4006228385599593,
+    0.8808639989281162
+   ],
+   "slope": [
+    0.15424624348457106,
+    -0.24717796675086823,
+    0.5556704537200103
+   ],
+   "drainage_km2": [
+    -0.06578608022393537,
+    -0.2757362628700206,
+    0.14416410242214986
+   ],
+   "bridge": [
+    0.03026983223400965,
+    -5.37384784729659,
+    5.4343875117646085
+   ],
+   "width_m": [
+    0.1433107086325839,
+    -0.024139214465055014,
+    0.31076063173022284
+   ],
+   "bankfull_depth": [
+    0.030537767687907693,
+    -0.2080499968986982,
+    0.2691255322745136
+   ],
+   "flight_day_depth": [
+    0.06549973505745307,
+    -0.15908417416946613,
+    0.2900836442843723
+   ],
+   "gauge_cell_x": [
+    0.03633908376324954,
+    -5.3705743831605535,
+    5.443252550687053
+   ],
+   "elevation_m": [
+    -0.12516250459366754,
+    -0.41881853845999717,
+    0.16849352927266206
+   ]
+  },
+  "icc": 0.960605173647771,
+  "n_eff": 23.80114995491603,
+  "models": 232,
+  "best": [
+   "hidden_bed",
+   "flow_vs_q2"
+  ]
+ },
+ "graph": {
+  "inputs": {
+   "flow_vs_q2": {
+    "p": 1.0,
+    "rho": -0.2648221343873352,
+    "direct": false,
+    "screened_by": null
+   },
+   "bed_deficit": {
+    "p": 0.004,
+    "rho": 0.7727272727272242,
+    "direct": true,
+    "screened_by": null
+   },
+   "hidden_bed": {
+    "p": 0.01,
+    "rho": 0.712979808958775,
+    "direct": false,
+    "screened_by": [
+     "bed_deficit"
+    ],
+    "p_given": 0.72
+   },
+   "slope": {
+    "p": 1.0,
+    "rho": -0.16304347826085935,
+    "direct": false,
+    "screened_by": null
+   },
+   "drainage_km2": {
+    "p": 1.0,
+    "rho": 0.2821843426892332,
+    "direct": false,
+    "screened_by": null
+   },
+   "bridge": {
+    "p": 0.116,
+    "rho": 0.5372153093502168,
+    "direct": false,
+    "screened_by": null
+   },
+   "width_m": {
+    "p": 1.0,
+    "rho": 0.315295290080089,
+    "direct": false,
+    "screened_by": null
+   },
+   "bankfull_depth": {
+    "p": 1.0,
+    "rho": 0.33992094861657957,
+    "direct": false,
+    "screened_by": null
+   },
+   "flight_day_depth": {
+    "p": 0.354,
+    "rho": 0.4624505928853465,
+    "direct": false,
+    "screened_by": null
+   },
+   "gauge_cell_x": {
+    "p": 0.224,
+    "rho": -0.5016730750329764,
+    "direct": false,
+    "screened_by": null
+   },
+   "elevation_m": {
+    "p": 0.142,
+    "rho": -0.5247035573122202,
+    "direct": false,
+    "screened_by": null
+   }
+  },
+  "direct": [
+   "bed_deficit"
+  ],
+  "tested": 11,
+  "rows": 158
+ },
+ "screen": {
+  "flow_vs_q2": {
+   "rho": -0.26482213438733515,
+   "level": "between",
+   "q": 0.4664,
+   "p": 0.424
+  },
+  "bed_deficit": {
+   "rho": 0.7727272727272243,
+   "level": "between",
+   "q": 0.022,
+   "p": 0.002
+  },
+  "hidden_bed": {
+   "rho": 0.7129798089587751,
+   "level": "between",
+   "q": 0.022,
+   "p": 0.004
+  },
+  "slope": {
+   "rho": -0.16304347826085935,
+   "level": "between",
+   "q": 0.9740000000000001,
+   "p": 0.974
+  },
+  "drainage_km2": {
+   "rho": 0.28218434268923315,
+   "level": "between",
+   "q": 0.4664,
+   "p": 0.4
+  },
+  "bridge": {
+   "rho": 0.5372153093502168,
+   "level": "between",
+   "q": 0.049499999999999995,
+   "p": 0.018
+  },
+  "width_m": {
+   "rho": 0.31529529008008905,
+   "level": "between",
+   "q": 0.4235,
+   "p": 0.308
+  },
+  "bankfull_depth": {
+   "rho": 0.33992094861657957,
+   "level": "between",
+   "q": 0.41800000000000004,
+   "p": 0.266
+  },
+  "flight_day_depth": {
+   "rho": 0.4624505928853464,
+   "level": "between",
+   "q": 0.10999999999999999,
+   "p": 0.06
+  },
+  "gauge_cell_x": {
+   "rho": -0.5016730750329763,
+   "level": "between",
+   "q": 0.0528,
+   "p": 0.024
+  },
+  "elevation_m": {
+   "rho": -0.5247035573122201,
+   "level": "between",
+   "q": 0.049499999999999995,
+   "p": 0.014
+  }
+ },
+ "gain": {
+  "bed_deficit": {
+   "gain": 0.06698193198405855,
+   "lo": -0.13009284645145175,
+   "hi": 0.18261019274927534,
+   "typical": 0.5105,
+   "share": 0.1312084857667529,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "flow_vs_q2": {
+   "gain": 0.0033607465723778374,
+   "lo": -0.02730931400212388,
+   "hi": 0.01297013350688207,
+   "typical": 0.5105,
+   "share": 0.006583244999747806,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "hidden_bed": {
+   "gain": 0.007404370022856432,
+   "lo": -0.12382965368795111,
+   "hi": 0.2110563079109247,
+   "typical": 0.5105,
+   "share": 0.01450415283612523,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "bed_deficit",
+  "rho": 0.7727272727272243,
+  "q": 0.022,
+  "pip": 0.4607430273254678,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": true,
+   "not built from the measurement": false,
+   "a fix would buy at least 10 % of the typical miss": false,
+   "at least 6 groups": true
+  },
+  "score": 3,
+  "grade": "B"
+ },
+ "seconds": 0.3
+}

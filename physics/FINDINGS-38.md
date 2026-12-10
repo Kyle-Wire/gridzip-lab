@@ -1,0 +1,110 @@
+# Findings 38: what the compressor's track record says, and seven upgrades that close the gaps
+
+10 Dec 2026. Protocol: `PROTOCOL-38.md` (pushed before scoring; amendments A1 to A5 dated there).
+Code: `physlib/causal.py`, `physics/sweep38/`. Results: `results/physics/sweep38/`. Charts: `physics/figures/p38_*.png`.
+CPU only, spent DEV data only. Follows Findings 37.
+
+## One-line answer
+
+The compressor has been good at saying "nothing here" (3 of 3 held up) and at finding bugs with one clear
+mechanism (5 fixes worked), and poor at turning a ranked signal into a fix that pays (7 did not). The reason is
+the same every time: it reported how well an input *ranks* with the error, never how much error a fix would
+*remove*, nor whether the input is a cause or only travels with one. It now reports both, plus a probability,
+and grades each lead. On today's 13 tables only one lead gets an A (wind, near walls), and that is the one lead
+family with a fix that worked.
+
+## Part A: track record (`sweep38/leads.json`, chart `p38_track_record.png`)
+
+19 leads since 22 Nov that a model thread acted on: **5 fixes worked, 7 did not, 3 "nothing here" calls held up,
+4 not scored yet.**
+
+- Worked: heat timing (1 h late), flood grate on grade, ground reference, wind near-wall refinement, hurricane
+  start offset. Each had one mechanism and a large effect, or was a plain bug.
+- Did not: river bed carve G1 (0.061 m against a 0.10 m bar), carve on top of G3, bridge scour, fire town fuel,
+  fire canopy ring, fire curing, fire block density (the Protocol 37 lead, scored this morning: no transfer).
+- What the misses share: rank is not size; a marker is not a cause; inputs built from the measurement; p read
+  as probability; fix results never fed back in.
+
+## Part B: upgrades, each tested on planted data (chart `p38_upgrades.png`)
+
+| | Upgrade | Finds planted | False on noise | Verdict |
+|---|---|---|---|---|
+| V1 | Expected gain: drop in typical miss if the term were fixed, groups left out, 80 % range, optional physical cap | range covers the true gain 100 % (bar 70 %) | n/a | KEPT (ranges are wide) |
+| V2 | Bayesian inclusion probability (random-intercept model averaging) | 72.5 % at 0.8 (bar 70 %) | 5 % | KEPT at 0.8. Missed twice at 0.5 (first: power 28 %; after refitting group variance per model: false 14.5 %). The 0.8 line was picked on one set of seeds and confirmed on another. |
+| V3 | Cause graph: which inputs stay when others are held fixed | true cause kept 100 %, its noisy copy kept 2.5 % | 5.5 % | KEPT |
+| V3 | Leak guard: inputs built from the measurement | 100 % | 0 % | KEPT as a prompt; wrongly flags a copy of the model output 23 % |
+| V4 | Tree importance and effect curves | 55 % (bar 90 %) | 3 % | DROPPED. First try 90 % false; with a chance guard, power fell. Left off charts. |
+| V5 | Too flat / too stretched with measurement scatter allowed for | 100 % | 6.5 % (old check 18 to 22 %) | KEPT (first try 14 % false; range widened, new seeds) |
+| V6 | Weakest link a table can find | formula within 0.02 of simulation | n/a | KEPT |
+| V7 | Experiment read: paired before/after at the same sites | 98 % | 5 % | KEPT |
+
+## Part C: checking the new tools against what already happened
+
+- **The bed carve G1, looking back.** From the pre-fix table alone, with the physical limit that a carve can
+  lower the water by at most the depth it adds, V1 forecasts a gain of 0.071 m (80 % range 0.00 to 0.27) at the
+  four probe gauges and a 47 % chance of reaching the 0.10 m bar. Measured: 0.061 m. The straight-line forecast
+  without the limit is useless there (-0.33, range -0.86 to 0.21) but still contains it. One case, spent data.
+- **The grade, looking back.** Three leads can be regraded from their tables: river bed deficit B (fails "built
+  from the measurement" and "worth it") and its fix missed; fire block density B (explained away by buildings
+  within 100 m and grass on the path; forecast gain negative) and its fix missed; wind near wall A and its fix
+  worked. Three cases is an anecdote, not a validation.
+- **The kept river fix G3, read as an experiment.** G3 (channel roughness) helped most where the bed is most
+  wrong: rank correlation +0.76 with the surveyed bed deficit, p 0.014, 10 gauges (family-wide p 0.08). The
+  dropped carve-on-top G13 shows the same pattern (+0.86, p 0.011, 8 gauges). Reading: G3 is partly standing in
+  for missing riverbed, so its roughness value and any bed fix should be tuned together, not one after the other.
+- **On record before the result: the bed-survey probe G36** (MN, NH, NY plus PA control, running today).
+  Forecast gain in typical miss, from G3 errors and the surveyed deficit: full carve (K = 1.0) 0.08 m, 25 %
+  chance of reaching 0.10 m; best near K = 0.4 at 0.52 m (80 % range 0.14 to 1.06). A full carve overshoots at
+  New York. This will be scored against the probe.
+
+## Part D: all 13 tables regraded (chart `p38_dashboard.png`, one page each `p38_<table>.png`)
+
+| Table | Top lead | Grade | Fails | A perfect straight-line fix buys | Note |
+|---|---|---|---|---|---|
+| Flood river, before fix | bed deficit | B | built from measurement; worth it | 13 % (range crosses zero) | hidden bed is the same thing (explained away) |
+| Flood river, after G3 | bed deficit | C | too few gauges to test | 43 % (0.05 to 1.1 ft) | 10 gauges can only see rho 0.86 or more |
+| Flood walls | none | | no inputs stored | | gap |
+| Flood tidal | onset level | C | built from measurement; worth it; groups | 10 %, range crosses zero | |
+| Flood surge (gauge baseline) | open ocean | B | not direct; worth it | nothing | mark uncertainty and tidal river are "likely real" (0.99, 0.98); baseline is too flat even after allowing for mark scatter |
+| Flood sea level | sea level wobble | B | not direct; worth it | 2 % | |
+| Wind street | near wall | **A** | none | 13 % (1.2 to 5 points of 26) | cells-to-wall and side wall are explained by near wall and lee wall; lee wall stays as a second cause |
+| Heat air | sun over wind | B | worth it | nothing as a straight line | sun, soil moisture, mixing depth likely real (1.0); model too flat |
+| Fire spread | distance from start | B | worth it; 4 fires | range crosses zero | wind at 10 m is explained by calm hours and wind run |
+| Fire houses | houses in block | B | not direct; worth it | negative | explained by buildings within 100 m and path grass |
+| Ground | signed ring | C | built from InSAR itself; worth it; groups | 7 %, range crosses zero | |
+| Hurricane, ahead/behind | model turn | B | not direct; worth it | 0 % | |
+| Hurricane, left/right | jet wind at 200 hPa | B | worth it | 0 % | jet wind, last-run error, northwest drift likely real (1.0, 1.0, 0.95) but together move the miss by under 1 mi |
+
+The pattern across models: links are real, sizes are small. Outside wind and the river bed, no single
+straight-line term is worth 10 % of the typical miss. That matches the track record better than the old p
+values did, and it says where not to spend GPU.
+
+## What changes in how the compressor is used
+
+1. A lead goes to a model thread with its grade, its forecast gain against that thread's pass bar, and whether
+   it is direct. "Named, p 0.03" alone is no longer a reason to build.
+2. Inputs built from the measurement are tagged in the table builder and can never carry an A.
+3. After every probe, run `causal.delta_screen` on the before/after errors. Experiments outrank patterns.
+4. Before a probe, write the `gain_forecast` down. The G1 retro and the G36 forecast are the first two entries
+   of that calibration record; it needs about ten before the forecast ranges can be trusted or tightened.
+5. Tables that cannot see rho 0.7 (river after G3, sea level, ground, fire spread between fires) need more
+   sites, not more terms.
+
+## Still open
+
+- V2 has no power between 0.5 and 0.8 worth naming, and splits probability between twin inputs by design.
+- V4 failed: there is still no trustworthy read of *which* input carries a curved effect (river: 27 % as lines,
+  72 % in any shape).
+- The Protocol 37 engine null (U1c) still has only 52 % power. V2 is the better "is it real" read where there
+  are 12 or more groups.
+- The gain forecast assumes a fix removes a straight-line term. Real fixes change the model and can move other
+  errors (curing did). Only the cap mode encodes physics, and only one retro case supports it.
+- Grades were designed after reading the misses, so the three-case retro is not independent evidence.
+
+## How to run
+
+```
+python -m physlib.test_causal V1 V2 V3 V4 V5 V6 V7      # planted tests (set OMP_NUM_THREADS=1)
+python -m physics.sweep38.run [table ...] | experiments
+python -m physics.sweep38.figures
+```

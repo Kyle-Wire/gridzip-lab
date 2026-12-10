@@ -110,3 +110,10 @@ check (1) and PIPs between 0.5 and 0.8 are labelled "possible". If not, PIPs are
   they are reported as zero ("not above chance"). If it misses again, importances and curves are left off the charts.
 - `bma` returns nothing below 12 independent units (groups, or rows when ungrouped): the smallest planted design
   was 12 groups, and on the 10-gauge river table it "found" three inputs from ten numbers.
+
+## Amendment A5 (10 Dec, after the V4 rerun)
+
+V4 rerun on fresh seeds: false 3 %, but the planted step ranked first (and above chance) in only 55 % (bar 90 %).
+**V4 missed twice and is dropped**: importances and effect curves are left off the charts and out of the run. The
+Protocol 37 any-shape ceiling stays as the only "curved effect" read. The chart slot shows instead what each
+table can and cannot see (V6). Final tally: V1, V2 (at 0.8), V3 graph, V3 leak guard, V5, V6, V7 kept; V4 dropped.

@@ -1,0 +1,174 @@
+{
+ "key": "wind_street",
+ "model": "Wind",
+ "title": "Street wind speed (LBM, wind-tunnel cases)",
+ "unit": "ln ratio",
+ "n": 545,
+ "n_groups": 6,
+ "group_name": "tunnel case",
+ "n_inputs": 5,
+ "typical": 0.2604155615447234,
+ "mde": {
+  "between": 0.9500804332890896,
+  "within": 0.1362505067429004
+ },
+ "uses_obs": {},
+ "leak": {
+  "side_wall": {
+   "leak": false,
+   "score": 0.23468101274091255
+  },
+  "lee_wall": {
+   "leak": false,
+   "score": 0.21493930738087907
+  },
+  "front_wall": {
+   "leak": false,
+   "score": 0.08435257238310623
+  },
+  "cells_to_wall": {
+   "leak": false,
+   "score": 0.3346016339462752
+  },
+  "near_wall": {
+   "leak": false,
+   "score": 0.40717588490183315
+  }
+ },
+ "bma": {
+  "pip": {},
+  "effect": {},
+  "icc": 0.0,
+  "n_eff": 545,
+  "models": 0,
+  "best": [],
+  "skipped": "fewer than 12 independent units"
+ },
+ "graph": {
+  "inputs": {
+   "side_wall": {
+    "p": 0.02,
+    "rho": 0.12718775409192115,
+    "direct": false,
+    "screened_by": [
+     "lee_wall"
+    ],
+    "p_given": 0.06
+   },
+   "lee_wall": {
+    "p": 0.002,
+    "rho": -0.1830660226242972,
+    "direct": true,
+    "screened_by": null
+   },
+   "front_wall": {
+    "p": 1.0,
+    "rho": -0.03422317258923588,
+    "direct": false,
+    "screened_by": null
+   },
+   "cells_to_wall": {
+    "p": 0.002,
+    "rho": 0.323930087069854,
+    "direct": false,
+    "screened_by": [
+     "lee_wall",
+     "near_wall"
+    ],
+    "p_given": 0.08
+   },
+   "near_wall": {
+    "p": 0.002,
+    "rho": -0.3806221461798926,
+    "direct": true,
+    "screened_by": null
+   }
+  },
+  "direct": [
+   "lee_wall",
+   "near_wall"
+  ],
+  "tested": 5,
+  "rows": 545
+ },
+ "screen": {
+  "side_wall": {
+   "rho": 0.12718775409192115,
+   "level": "within",
+   "q": 0.01,
+   "p": 0.008
+  },
+  "lee_wall": {
+   "rho": -0.1830660226242972,
+   "level": "within",
+   "q": 0.0033333333333333335,
+   "p": 0.002
+  },
+  "front_wall": {
+   "rho": -0.03422317258923588,
+   "level": "within",
+   "q": 0.8379999999999999,
+   "p": 0.838
+  },
+  "cells_to_wall": {
+   "rho": 0.323930087069854,
+   "level": "within",
+   "q": 0.0033333333333333335,
+   "p": 0.002
+  },
+  "near_wall": {
+   "rho": -0.3806221461798926,
+   "level": "within",
+   "q": 0.0033333333333333335,
+   "p": 0.002
+  }
+ },
+ "gain": {
+  "near_wall": {
+   "gain": 0.03318262093859925,
+   "lo": 0.012422403228561345,
+   "hi": 0.05016093590328724,
+   "typical": 0.2604155615447234,
+   "share": 0.12742180513960222,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  },
+  "lee_wall": {
+   "gain": 0.020500284172246697,
+   "lo": 0.008999527061599483,
+   "hi": 0.02571334636216474,
+   "typical": 0.2604155615447234,
+   "share": 0.07872142528873909,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "near_wall",
+  "rho": -0.3806221461798926,
+  "q": 0.0033333333333333335,
+  "pip": 0.0,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": true,
+   "not built from the measurement": true,
+   "a fix would buy at least 10 % of the typical miss": true,
+   "at least 6 groups": true
+  },
+  "score": 5,
+  "grade": "A"
+ },
+ "contrast": {
+  "call": "none",
+  "slope_minus_1": NaN,
+  "lo": 0.37476295654125297,
+  "hi": 0.48901055986195335,
+  "on_pred": 0.42053706226673304,
+  "on_obs": -0.0050749853060967475,
+  "bland_altman": 0.2617515848964851,
+  "corrected": false
+ },
+ "seconds": 0.4
+}

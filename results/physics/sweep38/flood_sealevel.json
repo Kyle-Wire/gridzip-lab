@@ -1,0 +1,160 @@
+{
+ "key": "flood_sealevel",
+ "model": "Flood",
+ "title": "Sea-level rise: tide-gauge hindcast",
+ "unit": "m",
+ "n": 729,
+ "n_groups": 10,
+ "group_name": "tide gauge",
+ "n_inputs": 6,
+ "typical": 0.009747368421052616,
+ "mde": {
+  "between": 0.8335699518444202,
+  "within": 0.11807090611896727
+ },
+ "uses_obs": {},
+ "leak": {
+  "sea_level_rise_m": {
+   "leak": false,
+   "score": 0.06758619225324769
+  },
+  "sea_level_wobble_m": {
+   "leak": false,
+   "score": 0.09594243239715344
+  },
+  "seasonal_swing": {
+   "leak": false,
+   "score": 0.02972293131584046
+  },
+  "tide_range_m": {
+   "leak": false,
+   "score": 0.23328086151766547
+  },
+  "estuary": {
+   "leak": false,
+   "score": 0.14097694380189385
+  },
+  "year": {
+   "leak": false,
+   "score": 0.09589681015171195
+  }
+ },
+ "bma": {
+  "pip": {},
+  "effect": {},
+  "icc": 0.0,
+  "n_eff": 729,
+  "models": 0,
+  "best": [],
+  "skipped": "fewer than 12 independent units"
+ },
+ "graph": {
+  "inputs": {
+   "sea_level_rise_m": {
+    "p": 1.0,
+    "rho": -0.05329045824189479,
+    "direct": false,
+    "screened_by": null
+   },
+   "sea_level_wobble_m": {
+    "p": 0.842,
+    "rho": -0.09579105157236935,
+    "direct": false,
+    "screened_by": null
+   },
+   "seasonal_swing": {
+    "p": 1.0,
+    "rho": 0.3939393939393072,
+    "direct": false,
+    "screened_by": null
+   },
+   "tide_range_m": {
+    "p": 1.0,
+    "rho": 0.1636363636363276,
+    "direct": false,
+    "screened_by": null
+   },
+   "estuary": {
+    "p": 1.0,
+    "rho": 0.4061811972298313,
+    "direct": false,
+    "screened_by": null
+   },
+   "year": {
+    "p": 1.0,
+    "rho": -0.16363636363632758,
+    "direct": false,
+    "screened_by": null
+   }
+  },
+  "direct": [],
+  "tested": 6,
+  "rows": 729
+ },
+ "screen": {
+  "sea_level_rise_m": {
+   "rho": -0.05329045824189479,
+   "level": "within",
+   "q": 1.0,
+   "p": 1.0
+  },
+  "sea_level_wobble_m": {
+   "rho": -0.09579105157236935,
+   "level": "within",
+   "q": 0.012,
+   "p": 0.002
+  },
+  "seasonal_swing": {
+   "rho": 0.3939393939393072,
+   "level": "between",
+   "q": 1.0,
+   "p": 0.544
+  },
+  "tide_range_m": {
+   "rho": 0.1636363636363276,
+   "level": "between",
+   "q": 1.0,
+   "p": 1.0
+  },
+  "estuary": {
+   "rho": 0.4061811972298313,
+   "level": "between",
+   "q": 1.0,
+   "p": 0.786
+  },
+  "year": {
+   "rho": -0.16363636363632758,
+   "level": "between",
+   "q": 1.0,
+   "p": 1.0
+  }
+ },
+ "gain": {
+  "sea_level_wobble_m": {
+   "gain": 0.00024215434858145327,
+   "lo": -0.00025647468191090597,
+   "hi": 0.00047309573333126657,
+   "typical": 0.009747368421052616,
+   "share": 0.024843048718010807,
+   "p_bar": null,
+   "mode": "fitted",
+   "n_boot": 300
+  }
+ },
+ "lead": {
+  "input": "sea_level_wobble_m",
+  "rho": -0.09579105157236935,
+  "q": 0.012,
+  "pip": 0.0,
+  "checks": {
+   "survives a group-aware test": true,
+   "direct in the cause graph": false,
+   "not built from the measurement": true,
+   "a fix would buy at least 10 % of the typical miss": false,
+   "at least 6 groups": true
+  },
+  "score": 3,
+  "grade": "B"
+ },
+ "seconds": 0.3
+}
