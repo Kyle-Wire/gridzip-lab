@@ -148,3 +148,18 @@ deficit matters only at the extremes, which fits the forecast that a partial car
 fixes too. (4) Fire and heat rows are neighbors in space/time, so their within-group checks are optimistic
 (fire has only 4 groups); treat those as shapes to look at, not graded leads. Empty: river after G3, tidal,
 sea level, ground, walls.
+
+### Hurricane intensity (the missing table, supplied by the hurricane thread 10 Dec)
+
+Tables I1 (Atlantic 2018-21, 1,433 rows, 73 storms) and I2 (2023-25, 939 rows, 43 storms), DEV only;
+`physics/sweep38/hurricane_intensity.py`, `results/physics/sweep38/hurricane_intensity.json`. Bar set by that
+thread: gain >= 0.5 kt with the 10th percentile above 0.
+
+- **No non-marker input clears the bar at 24, 48 or 72 h, straight or bent.** Only the NHC-minus-model marker
+  does (24 h: 1.5 kt, 1.0 to 2.0).
+- Bent shapes that pass the chance check but not the held-out gain: room to grow at 48 h (p 0.004; gain 0.45 kt,
+  low end -0.24), start pressure, inner-core cold cloud, IR asymmetry at 72 h (step near 0.5 to 0.6; gain 1.8 kt,
+  low end -0.6), model change at 72 h (gain 1.3 kt, low end -0.2). The RI index and minimum IR temperature show
+  nothing bent.
+- Fast strengtheners (72 h, +45 kt): inner-core cold cloud separates them between storms (rho +0.54, q 0.01).
+Grade: C (too few storms for the 72 h shapes). Lesson repeated: a real shape is not a gain.
