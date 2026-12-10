@@ -1965,3 +1965,4 @@ Before anything is built, the question is whether the corridor carries house los
 - Prediction (written now): road_near or valley_x_stream is named pooled but does not transfer. Almeda dominates, and
   Camp and Tubbs runs carry no corridor (Camp burned across a ridge town, Tubbs ran over US-101 into Coffey Park).
 - Script: FireSim scripts/fl7_corridor.py. Output: results/fl7_corridor/score.json. Run on THE-COW CPU, minutes.
+- A57a (10 Dec, 9:45 AM ET, before any real read): on made-up cells (residual sd 0.12) a fixed +0.15 x stream_near was too weak to be named (its sd is about 0.03). The planted check now scales stream_near to half the residual sd of the real cell table. Self-test (FireSim scripts/fl7_corridor.py --selftest) passes 4/4: planted named, noise twin silent, no lead on null cells, and a lead found when planted in every fire. Nothing else is changed.
