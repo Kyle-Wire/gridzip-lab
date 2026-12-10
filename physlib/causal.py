@@ -72,54 +72,70 @@ def gain_forecast(y, x, groups=None, cap=None, bar=None, subset=None, n_boot=400
 
 
 # ------------------------------------------------------------------------------------- V2 Bayesian inclusion
-def _quasi(y, X, c, G):
-    """Random-intercept GLS as OLS: subtract theta_g times the group mean (theta from one-way variance parts)."""
-    n = len(y); ones = np.ones(n)
-    if c is None: return y, X, ones, 0.0
-    ng = np.bincount(c, minlength=G).astype(float); gm = scan._gmean(y[:, None], c, G)[:, 0]
-    sw = ((y - gm[c]) ** 2).sum() / max(n - G, 1); n0 = (n - (ng ** 2).sum() / n) / max(G - 1, 1)
-    sb = max((((gm - y.mean()) ** 2 * ng).sum() / max(G - 1, 1) - sw) / max(n0, EPS), 0.0)
-    th = 1 - np.sqrt(sw / (sw + ng * sb + EPS)); t = th[c]
-    return y - t * gm[c], X - t[:, None] * scan._gmean(X, c, G)[c], ones - t, float(sb / (sb + sw + EPS))
+def _vc(r, c, G, ng):
+    """Variance parts (within, between) of a residual by one-way moments."""
+    n = len(r); gm = np.bincount(c, weights=r, minlength=G) / ng
+    sw = ((r - gm[c]) ** 2).sum() / max(n - G, 1); n0 = (n - (ng ** 2).sum() / n) / max(G - 1, 1)
+    return max(sw, EPS), max((((gm - r.mean()) ** 2 * ng).sum() / max(G - 1, 1) - sw) / max(n0, EPS), 0.0)
+
+
+def _fit_ri(y, A, c, G, ng, gy, gA):
+    """Random-intercept fit of y on A (intercept included) with the variance parts re-estimated for THIS model
+    (two passes), so a real between-group input is not charged for the group variance it explains. Returns
+    coefficients, their variances, and minus twice the marginal log-likelihood."""
+    n = len(y)
+    if c is None:
+        beta, *_ = np.linalg.lstsq(A, y, rcond=None); rss = float(((y - A @ beta) ** 2).sum()); s2 = rss / n
+        return beta, np.diag(np.linalg.pinv(A.T @ A)) * rss / max(n - A.shape[1], 1), n * math.log(max(s2, EPS)) + n
+    beta, *_ = np.linalg.lstsq(A, y, rcond=None)
+    for _ in range(2):
+        sw, sb = _vc(y - A @ beta, c, G, ng); th = (1 - np.sqrt(sw / (sw + ng * sb)))[c]
+        yt = y - th * gy[c]; At = A - th[:, None] * gA[c]; beta, *_ = np.linalg.lstsq(At, yt, rcond=None)
+    rss = float(((yt - At @ beta) ** 2).sum())
+    m2ll = np.log(sw + ng * sb).sum() + (n - G) * math.log(sw) + rss / sw
+    return beta, np.diag(np.linalg.pinv(At.T @ At)) * sw, float(m2ll)
 
 
 def bma(y, X, groups=None, max_size=3, top=12, prior=None, order=None):
     """Posterior inclusion probability (PIP) of each input in a random-intercept linear model of the error, by
-    averaging every subset of up to `max_size` of the `top` inputs with BIC weights. prior: chance an input belongs
-    (default 1/number of inputs, capped at 0.25). order: row order for serially correlated tables; the lag-1
-    correlation of the null residual then shrinks the effective sample. Effects are in y units per one SD of input."""
+    averaging every subset of up to `max_size` of the `top` inputs with BIC weights on the marginal likelihood
+    (variance parts refitted per subset). prior: chance an input belongs (default 1/number of inputs, capped at
+    0.25). order: row order for serially correlated tables; the lag-1 correlation of the null residual then shrinks
+    the evidence. The BIC sample size is the effective one, n / (1 + (rows per group - 1) ICC). Effects are in y
+    units per one SD of input."""
     names = list(X); y = np.asarray(y, float); n = len(y); c, G = scan._codes(groups, n)
     M = np.column_stack([np.asarray(X[k], float) for k in names]); sd = M.std(axis=0); keep = sd > EPS
     names = [k for k, ok in zip(names, keep) if ok]; M = (M[:, keep] - M[:, keep].mean(axis=0)) / sd[keep]; p = len(names)
-    if p == 0: return dict(pip={}, effect={}, icc=0.0, n_eff=n, models=0)
-    yt, Mt, it, icc = _quasi(y, M, c, G)
-    r0 = yt - it * (it @ yt) / (it @ it); n_eff = float(n)
+    if p == 0: return dict(pip={}, effect={}, icc=0.0, n_eff=n, models=0, best=[], r2_best=0.0)
+    ones = np.ones((n, 1)); ng = None if c is None else np.bincount(c, minlength=G).astype(float)
+    gy = None if c is None else scan._gmean(y[:, None], c, G)[:, 0]; gM = None if c is None else scan._gmean(M, c, G)
+    r0 = y - y.mean(); icc = 0.0; shrink = 1.0
+    if c is not None: sw, sb = _vc(r0, c, G, ng); icc = sb / (sb + sw)
     if order is not None:
         o = np.argsort(order, kind="stable"); o = o[np.argsort(c[o], kind="stable")] if c is not None else o
-        a, b = r0[o][:-1], r0[o][1:]; same = np.ones(n - 1, bool) if c is None else c[o][:-1] == c[o][1:]
-        r1 = float(np.clip((a[same] * b[same]).sum() / ((r0 ** 2).sum() + EPS), 0, 0.99)); n_eff = n * (1 - r1) / (1 + r1)
-    corr = np.abs(scan._z(Mt - it[:, None] * (it @ Mt) / (it @ it)).T @ scan._z(r0[:, None])[:, 0])
-    cand = list(np.argsort(-corr)[:top]); pi = prior if prior is not None else min(0.25, 1.0 / p)
-    rss0 = float((r0 ** 2).sum()); rows = []
+        d = r0 - (gy[c] - y.mean() if c is not None else 0); a, b = d[o][:-1], d[o][1:]; same = np.ones(n - 1, bool) if c is None else c[o][:-1] == c[o][1:]
+        r1 = float(np.clip((a[same] * b[same]).sum() / ((d ** 2).sum() + EPS), 0, 0.99)); shrink = (1 - r1) / (1 + r1)
+    n_eff = n * shrink / (1 + (n / max(G, 1) - 1) * icc) if c is not None else n * shrink
+    corr = np.abs(scan._z(M).T @ scan._z(r0[:, None])[:, 0])
+    if c is not None: corr = np.maximum(corr, np.abs(scan._z(gM).T @ scan._z((gy - gy.mean())[:, None])[:, 0]) * (gM.std(0) > EPS))
+    cand = list(np.argsort(-corr)[:top]); pi = prior if prior is not None else min(0.25, 1.0 / p); rows = []
+    gA_all = None if c is None else np.column_stack([np.ones(G), gM])
     for k in range(0, max_size + 1):
         for S in itertools.combinations(cand, k):
-            A = np.column_stack([it] + [Mt[:, j] for j in S]); beta, *_ = np.linalg.lstsq(A, yt, rcond=None)
-            res = yt - A @ beta; rss = float((res ** 2).sum())
-            bic = n_eff * math.log(max(rss, EPS) / n) + k * math.log(max(n_eff, 2.0))
-            s2 = rss / max(n - k - 1, 1) * (n / n_eff); cov = s2 * np.linalg.pinv(A.T @ A)
-            rows.append((S, -0.5 * bic + k * math.log(pi) + (p - k) * math.log(1 - pi), beta[1:], np.diag(cov)[1:]))
+            A = np.column_stack([ones] + [M[:, j] for j in S]); gA = None if c is None else gA_all[:, [0] + [j + 1 for j in S]]
+            beta, var, m2ll = _fit_ri(y, A, c, G, ng, gy, gA)
+            bic = shrink * m2ll + k * math.log(max(n_eff, 2.0))
+            rows.append((S, -0.5 * bic + k * math.log(pi) + (p - k) * math.log(1 - pi), beta[1:], var[1:] / shrink, m2ll))
     lw = np.array([r[1] for r in rows]); w = np.exp(lw - lw.max()); w /= w.sum()
     pip = np.zeros(p); m1 = np.zeros(p); m2 = np.zeros(p)
-    for (S, _, b, v), wi in zip(rows, w):
+    for (S, _, b, v, _m), wi in zip(rows, w):
         for j, bj, vj in zip(S, b, v): pip[j] += wi; m1[j] += wi * bj; m2[j] += wi * (vj + bj ** 2)
     eff = {}
     for j in range(p):
         if pip[j] > 1e-6:
             mu = m1[j] / pip[j]; s = math.sqrt(max(m2[j] / pip[j] - mu ** 2, 0)); eff[names[j]] = (float(mu), float(mu - 1.645 * s), float(mu + 1.645 * s))
-    best = rows[int(np.argmax(lw))][0]; A = np.column_stack([it] + [Mt[:, j] for j in best])
-    rss_b = float(((yt - A @ np.linalg.lstsq(A, yt, rcond=None)[0]) ** 2).sum())
-    return dict(pip={names[j]: float(pip[j]) for j in range(p)}, effect=eff, icc=icc, n_eff=n_eff, models=len(rows),
-                best=[names[j] for j in best], r2_best=float(1 - rss_b / (rss0 + EPS)))
+    best = rows[int(np.argmax(lw))][0]
+    return dict(pip={names[j]: float(pip[j]) for j in range(p)}, effect=eff, icc=float(icc), n_eff=float(n_eff), models=len(rows), best=[names[j] for j in best])
 
 
 # ------------------------------------------------------------------------------------------- V3 cause graph
@@ -239,7 +255,7 @@ def contrast(y, pred, obs_sd=None, groups=None, n_boot=400, seed=0):
     """Is the model too flat or too stretched? y = pred - obs. With stated measurement scatter obs_sd (scalar or per
     row) the slope of model on truth is estimated free of that scatter: s - 1 = (cov(y, obs) + sd^2) / (var(obs) - sd^2).
     Without it, only the bracket is used: flat needs cov(y, pred) < 0 (measurement scatter cannot fake that),
-    stretched needs cov(y, obs) > 0 (model scatter cannot fake that). Interval 5-95 % over resampled groups."""
+    stretched needs cov(y, obs) > 0 (model scatter cannot fake that). Interval 2.5-97.5 % over resampled groups."""
     y = np.asarray(y, float); pred = np.asarray(pred, float); obs = pred - y; n = len(y); c, G = scan._codes(groups, n)
     rng = np.random.default_rng(seed); v = 0.0 if obs_sd is None else float(np.mean(np.asarray(obs_sd, float) ** 2))
 
@@ -247,7 +263,7 @@ def contrast(y, pred, obs_sd=None, groups=None, n_boot=400, seed=0):
         yy, oo, pp = y[i], obs[i], pred[i]; co = np.cov(yy, oo)[0, 1]; cp = np.cov(yy, pp)[0, 1]
         return (co + v) / max(oo.var(ddof=1) - v, EPS), cp / (pp.var(ddof=1) + EPS), co / (oo.var(ddof=1) + EPS)
     s, sp, so = stats(np.arange(n)); B = np.array([stats(_boot_groups(rng, c, G, n)) for _ in range(n_boot)])
-    q = lambda j: [float(a) for a in np.quantile(B[:, j], [0.05, 0.95])]
+    q = lambda j: [float(a) for a in np.quantile(B[:, j], [0.025, 0.975])]
     if obs_sd is not None:
         lo, hi = q(0); call = "flat" if hi < 0 else "stretched" if lo > 0 else "none"; val = s
     else:

@@ -21,7 +21,7 @@ def v1(s):
 
 
 def v2(s, kind):
-    rng = np.random.default_rng(3900 + s)
+    rng = np.random.default_rng(13900 + s)
     if kind == "noise_a": y, X, c = table(rng, kg=6, kr=0); return max(C.bma(y, X, c)["pip"].values()) >= 0.5
     if kind == "noise_b": y, X, c = table(rng); return max(C.bma(y, X, c)["pip"].values()) >= 0.5
     if kind == "power": y, X, c = table(rng, kg=6, kr=0); y = y + 1.0 * X["g0"]; return C.bma(y, X, c)["pip"]["g0"] >= 0.5
@@ -54,7 +54,7 @@ def v4(s, kind):
 
 
 def v5(s, slope):
-    rng = np.random.default_rng(4200 + s); c, n, g, r = grouped(rng, 20, 15); t = g() + r(); obs = t + 0.5 * r(); pred = slope * t + 0.3 * g() + 0.4 * r()
+    rng = np.random.default_rng(14200 + s); c, n, g, r = grouped(rng, 20, 15); t = g() + r(); obs = t + 0.5 * r(); pred = slope * t + 0.3 * g() + 0.4 * r()
     y = pred - obs; k = C.contrast(y, pred, 0.5, c, n_boot=300, seed=s)
     ba = spearmanr(y, (pred + obs) / 2).pvalue < 0.05; return [k["call"] != "none", k["call"] == "flat", ba]
 

@@ -71,3 +71,17 @@ page per table and a new dashboard. No new data is read; TEST and SEALED stay un
   "strong"; conditional tests use the two-level permutation on rank residuals.
 - V7 "found" means the family-wide p over all inputs is <= 0.05.
 - Planted designs and seeds are in `physlib/test_causal.py` as committed with this amendment.
+
+## Amendment A2 (10 Dec, after the first V1, V2, V5, V6, V7 scores; V3 and V4 not yet run)
+
+First scores, reported as they came: V1 coverage 100 % (pass, intervals wide); V6 pass; V7 power 98 %, false 5 %
+(pass). **V2 missed**: false 0.5 %, twins 100 %, serial false 0 %, but between-group power 28 % (bar 70 %).
+**V5 missed**: false calls 14 % (bar 10 %; the old Bland-Altman check 22 %), power 100 %.
+
+Causes and changes, made before rerunning on fresh seeds (seed bases moved by +10000 so the changes are not
+tuned to the seeds that showed the miss); pass rules unchanged:
+- V2 estimated the group variance once, with no inputs, so a real between-group input was charged for the very
+  variance it explains. Now the variance parts are refitted for every subset and the weight uses the marginal
+  likelihood, with the effective sample n / (1 + (rows per group - 1) ICC) in the penalty.
+- V5 used a 5-95 % interval, nominally 10 % false and worse with 20 groups. Now 2.5-97.5 %.
+If either misses again it is reported as missed and not used in the grade.
