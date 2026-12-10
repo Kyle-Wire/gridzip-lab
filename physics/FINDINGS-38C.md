@@ -400,3 +400,16 @@ Scored by the street ponding thread on 7 New York sensors, storm of 30 Oct 2025 
 - **Left over:** five sites too deep (Linden +11.5, Utica +6.2, Gun Hill +5.1, 51st +2.9, E 108th +2.5 in; three of them sensors that read 0) and two too shallow (Bell -4.1, Ocean -3.4). Seven rows from one storm cannot name a cause.
 - **Asked for in the second storm's rows** (inputs first, per the residual gate): the dip's depth in a second independent ground source, model depth at the sensor's own cell and its distance to the pool maximum, first-wet time for model and sensor, and every probe-3 column with the event id.
 - **Declared before the second storm (20 Aug 2026, runs overnight):** at the 7 common sensors the residual keeps its sign at 5 or more (chance alone 23 %), so the error is mostly site-fixed. Under 5, rain input or sewer state leads instead.
+
+## Loop cycle 7: forecast for the real catch basin probe (10 Dec, 6:50 PM ET, written before any run)
+
+The street ponding thread will rebuild five New York sensor sites with the city's real catch basin map (probe CB, rule in FloodSim `benchmarks/pluvial/FASTLOOP.md` A6.1: keep if median |miss| over the 5 falls 1 in or more against the roofs-to-sewer baseline). Their per-sensor numbers (assumed grate and real basin height above the dip's low point, sensor ground height, pool maximum) give a simple reading: **sensor depth = pool level minus the sensor's ground height above the low point**, which reproduces Bell (21.8 - 14.9 = 6.9), Linden (22.3 - 10.9 = 11.4) and Utica (13.5 - 2.3 = 11.2). Every pool stands 9 to 14 in above its grate, so the pools are held up by grate or pipe capacity, not by grate height alone.
+
+Forecast, sensor depth before to after (measured):
+- Linden 11.5 to 5 in (range 0 to 9; sensor 0). Grate-limited with pipe room, basin 4.2 in lower, more basins. The largest mover.
+- Utica 11.2 to 10.5 (9 to 11.5; sensor 5.0). Pipe-limited, basin only 1.6 in lower.
+- Bell 6.9 to 5.4 (2.9 to 6.9; sensor 11.1). Gets worse.
+- Wallabout and W 125th: sensor cell stays at 0 (sensors 18.1 and 0). No change in miss.
+- **Median |miss| over the 5: 6.2 to 5.5 in, gain 0.7 (range 0 to 2.2). Chance the keep rule passes: 35 %.** Mean |miss| improves about 1 in, carried by Linden.
+
+Inputs-first flag from the same numbers: the model's lidar dip is far deeper than the city's 2017 lidar at W 125th (15.0 vs 0.7 in), 51st Ave (44.8 vs 3.6), Ocean Pkwy (13.6 vs 4.0), Linden (20.5 vs 11.9) and Bell (17.6 vs 11.8). Ground shape is a larger input error than basin position at those sites and is not changed by this probe.

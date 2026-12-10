@@ -214,6 +214,24 @@
   "inside": true
  },
  {
+  "id": "street ponding real catch basins (CB)",
+  "model": "Flood",
+  "unit": "in",
+  "kind": "forward",
+  "made": "2026-12-10",
+  "what": "street ponding: real catch basin map (5 sensors)",
+  "term": "grate height above the dip's low point",
+  "before": 6.18,
+  "measured": null,
+  "forecast": 0.7,
+  "lo": 0.0,
+  "hi": 2.2,
+  "bar": 1.0,
+  "p_pass": 0.35,
+  "note": "per site, sensor depth RS -> CB: Linden 11.5 -> 5 (0..9), Utica 11.2 -> 10.5 (9..11.5), Bell 6.9 -> 5.4 (2.9..6.9, worse), Wallabout and W 125th stay 0; mean |miss| improves about 1 in",
+  "inside": null
+ },
+ {
   "id": "heat c3a blending height",
   "model": "Heat",
   "unit": "K",

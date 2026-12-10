@@ -63,6 +63,13 @@ if __name__ == "__main__":
                   forecast=a["forecast"], lo=min(a["lo"], b["lo"]), hi=max(a["hi"], b["hi"]), p_bar=a["p_bar"], half_power=b, full=a, bar=1.0))
     # RS scored 10 Dec 6:23 PM ET by the street ponding thread (probe3-rows.csv, b831b24): median |miss| 3.90 -> 4.13 in (no drop, as forecast),
     # mean 5.49 -> 5.10, bias +4.57 -> +2.95; surcharge fell everywhere, backflow 0. Dropped as a fix, kept as the New York setup.
+    # street ponding probe CB (RS baseline rebuilt with New York's real catch basins; rule FloodSim benchmarks/pluvial/FASTLOOP.md A6.1), forecast
+    # written 10 Dec 6:50 PM ET before any CB run. Hand-built from the thread's per-sensor heights (FINDINGS-38C "Loop cycle 7"): sensor depth =
+    # pool level - sensor ground above the low point; a lower basin lowers the pool by up to the height change only where the grate, not the pipe,
+    # is the limit. Sites: Linden, W 125th, Wallabout, Bell, Utica. `before` assumes the two missing RS baselines read 0 at the sensor cell.
+    P.append(dict(id="street ponding real catch basins (CB)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: real catch basin map (5 sensors)", term="grate height above the dip's low point",
+                  before=6.18, measured=None, forecast=0.7, lo=0.0, hi=2.2, bar=1.0, p_pass=0.35,
+                  note="per site, sensor depth RS -> CB: Linden 11.5 -> 5 (0..9), Utica 11.2 -> 10.5 (9..11.5), Bell 6.9 -> 5.4 (2.9..6.9, worse), Wallabout and W 125th stay 0; mean |miss| improves about 1 in"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
