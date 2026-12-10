@@ -178,6 +178,7 @@ def upgrades(path):
             ("V3  Leak guard: inputs built from the measurement", min(v3["leak_obs"], v3["leak_err"]), 0.95, v3["clean_flagged"], None, v3["keep_leak"], f"but flags a copy of the model output {100 * v3['model_out_flagged']:.0f} % of the time"),
             ("V4  Which input, what shape (tree importance)", v4["top_right"], 0.90, v4["false"], None, v4["keep"], "first try 90 % false; chance guard cut power to 55 %: dropped"),
             ("V4b Which input carries a bent effect (binned read)", min(P("V4b")["step"], P("V4b")["u"]), 0.80, P("V4b")["false"], None, P("V4b")["keep"], f"replaces V4; weak for causes that differ only between groups ({100 * P('V4b')['group_step']:.0f} % at 20 groups)"),
+            ("V8b Chance check for neighbors in space (36 rotated tiles)", P("V8b")["power_tiles"], 0.70, P("V8b")["false_tiles"], P("V8b")["false_rows"], P("V8b")["keep"], "at 16 tiles it missed twice (false 14 %, then power 62 %); 36 tiles confirmed on new seeds"),
             ("V5  Too flat / too stretched, measurement scatter allowed", v5["power"], 0.80, v5["false"], v5["old_bland_altman_false"], v5["keep"], "first try 14 % false; widened range, new seeds"),
             ("V6  Smallest link a table can find", 1.0 if P("V6")["keep"] else 0.0, 1.0, None, None, P("V6")["keep"], "formula within 0.02 of simulation"),
             ("V7  Reading finished experiments (before/after)", v7["power"], 0.60, v7["false"], None, v7["keep"], "")][::-1]
@@ -186,7 +187,7 @@ def upgrades(path):
         axs[0].barh(i, pw, color=BLUE if keep else GREY, height=0.6); axs[0].plot([bar, bar], [i - 0.4, i + 0.4], color=INK, lw=1.5); axs[0].text(pw + 0.015, i, f"{100 * pw:.0f} %", va="center", fontsize=9)
         if fa is not None: axs[1].barh(i, fa, color=BLUE if fa <= 0.10 else GREY, height=0.6); axs[1].text(max(fa, 0.10) + 0.008, i + 0.18, f"{100 * fa:.1f} %", va="center", fontsize=9)
         else: axs[1].text(0.11, i + 0.18, "n/a", va="center", fontsize=9, color=INK2)
-        if old: axs[1].plot(old, i + 0.18, marker="x", color=ORANGE, ms=8, mew=2.5); axs[1].text(old + 0.012, i + 0.18, f"old check: {100 * old:.0f} %", va="center", fontsize=8.5, color=INK2)
+        if old: old = min(old, 0.5); axs[1].plot(old, i + 0.18, marker="x", color=ORANGE, ms=8, mew=2.5); axs[1].text(old + 0.012, i + 0.18, f"old check: {100 * (P('V8b')['false_rows'] if name.startswith('V8b') else old):.0f} %", va="center", fontsize=8.5, color=INK2)
         if note: axs[1].text(0.11, i - 0.2, note, va="center", fontsize=8.2, color=INK2)
     axs[0].set_yticks(range(len(rows))); axs[0].set_yticklabels([r[0] + ("   KEPT" if r[5] else "   missed") for r in rows], fontsize=9.5); axs[0].set_xlim(0, 1.15); axs[1].set_xlim(0, 0.62)
     axs[1].axvline(0.10, color=INK, lw=1.5); axs[1].text(0.102, len(rows) - 0.45, "limit 10 %", fontsize=8.5, color=INK2)
@@ -199,8 +200,8 @@ BENT = [("wind_street", "cells_to_wall", "Wind: grid cells to the nearest wall",
         ("wind_street", "side_wall", "Wind: how much a wall runs beside the flow", 1, "0 = none, 1 = full", "too slow at both ends, too fast between"),
         ("flood_river", "bed_deficit", "River: model bed above the lowest measured stage", 3.281, "ft", "only the two ends are off; middle gauges flat.\nBuilt from the measurement: a marker, not proof"),
         ("flood_river", "flow_vs_q2", "River: flow as a share of the 2-year flood", 1, "x 2-year flood", "a hump the straight-line check missed;\na fix would not lower the typical miss"),
-        ("fire_spread", "wind_10m", "Fire: wind at 33 ft", 2.237, "mph", "over-burns in strong wind, under-burns in light.\nOnly 4 fires (old A32 tables)"),
-        ("fire_spread", "path_upslope", "Fire: slope along the path from the start", 100, "% grade", "bent; straight-line check missed it.\nOnly 4 fires (old A32 tables)"),
+        ("fire_spread", "wind_10m", "Fire: wind at 33 ft", 2.237, "mph", "FAILS the neighbor-aware check (cycle 2, p 0.15):\ntreat as not shown. 4 fires, old A32 tables"),
+        ("fire_spread", "path_upslope", "Fire: slope along the path from the start", 100, "% grade", "FAILS the neighbor-aware check (cycle 2, p 1.0):\ntreat as not shown. 4 fires, old A32 tables"),
         ("hurricane_cross", "northwest_drift", "Hurricane: left/right miss vs northwest drift", 1, "share of motion toward NW", "U shape, about 15 to 20 mi each way; small"),
         ("heat_air", "mixing_depth_m", "Heat: depth of the mixed air layer", 3.281, "ft", "warm when shallow, cool when deep;\na fix buys nothing city-wide")]
 
@@ -222,12 +223,33 @@ def bent(path):
         ax.text(0, -0.36, note, transform=ax.transAxes, fontsize=8.3, color=INK2, va="top")
     fig.text(0.02, 0.955, "Where the errors bend: what the new curved-effect read found", fontsize=15, weight="bold")
     fig.text(0.02, 0.915, "Blue = model too high, orange = too low, by level of one input. Chance-checked with whole groups kept together (all shown pass at 5 % across every input). "
-             "Fire and heat rows are neighbors in space or time, so their checks are optimistic.", fontsize=9.2, color=INK2)
+             "The two fire panels did not survive the stricter neighbor-aware check added in cycle 2; the wind panels did.", fontsize=9.2, color=INK2)
+    fig.savefig(path, dpi=130); plt.close(fig)
+
+
+def tiled(path):
+    """A9: which inputs survive when neighboring rows are kept together (36 rotated tiles per group)."""
+    T = json.loads((RES / "tiled.json").read_text()); keys = [k for k in ("fire_spread", "wind_street") if "inputs" in T.get(k, {})]
+    fig, axs = plt.subplots(1, 2, figsize=(16, 7.2), gridspec_kw=dict(left=0.13, right=0.985, top=0.78, bottom=0.12, wspace=0.42, width_ratios=[1.25, 1]))
+    for ax, k in zip(axs, keys):
+        I = T[k]["inputs"]; names = sorted(I, key=lambda a: abs(I[a]["rho"])); old = sum(1 for a in names if (I[a]["row_q"] is not None and I[a]["row_q"] <= 0.05) or (I[a]["row_bent_fam_p"] or 1) <= 0.05)
+        ok = lambda v: v["fam_p"] <= 0.05 or (v["bent_fam_p"] or 1) <= 0.05; new = sum(ok(I[a]) for a in names)
+        for i, a in enumerate(names):
+            v = I[a]; ax.barh(i, abs(v["rho"]), color=BLUE if ok(v) else GREY, height=0.62)
+            was = (v["row_q"] is not None and v["row_q"] <= 0.05) or (v["row_bent_fam_p"] or 1) <= 0.05
+            ax.text(abs(v["rho"]) + 0.008, i, ("survives" + (" (bent only)" if v["fam_p"] > 0.05 else "") if ok(v) else "passed the old check, fails the new one" if was else "passed neither"), va="center", fontsize=8.6, color=INK if ok(v) else INK2)
+        ax.set_yticks(range(len(names))); ax.set_yticklabels([nice(a) for a in names], fontsize=9.2); ax.set_xlim(0, 0.75); ax.grid(axis="x", color=GRID, lw=0.6); ax.set_axisbelow(True)
+        ax.set_xlabel("strength of the link between the input and the error (rank correlation, tile level)", fontsize=8.8)
+        ax.set_title(f"{NAMES[k]}\n{old} of {len(names)} inputs passed the old check; {new} survive", fontsize=11)
+        ax.text(0, -0.105, f"{T[k]['tiles']} tiles in {T[k]['groups']} {'fires' if k == 'fire_spread' else 'tunnel cases'}, about {T[k]['rows_per_tile']:.0f} points per tile" + ("; tables are from the old A32 run" if k == "fire_spread" else ""), transform=ax.transAxes, fontsize=8.5, color=INK2)
+    fig.text(0.02, 0.945, "Keeping neighbors together: which leads survive a stricter chance check", fontsize=15, weight="bold")
+    fig.text(0.02, 0.9, "Points next to each other on a map look alike, so the old check counted the same evidence many times (on smooth pure noise it cried wolf 100 % of the time). "
+             "The new check averages points into map tiles and rotates the tiles. Blue = survives. Storm-surge marks: too few per storm to tile, not checked.", fontsize=9.2, color=INK2, wrap=True)
     fig.savefig(path, dpi=130); plt.close(fig)
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True); R = [load(k) for k in ORDER if (RES / f"{k}.json").exists()]
     for r in R: page(r, OUT / f"p38_{r['key']}.png")
-    dashboard(R, OUT / "p38_dashboard.png"); track(OUT / "p38_track_record.png"); experiments(OUT / "p38_experiments.png"); upgrades(OUT / "p38_upgrades.png"); bent(OUT / "p38_bent_effects.png")
-    print("wrote", len(R) + 5, "charts to", OUT)
+    dashboard(R, OUT / "p38_dashboard.png"); track(OUT / "p38_track_record.png"); experiments(OUT / "p38_experiments.png"); upgrades(OUT / "p38_upgrades.png"); bent(OUT / "p38_bent_effects.png"); tiled(OUT / "p38_neighbors.png")
+    print("wrote", len(R) + 6, "charts to", OUT)

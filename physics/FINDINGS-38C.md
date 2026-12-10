@@ -163,3 +163,35 @@ thread: gain >= 0.5 kt with the 10th percentile above 0.
   nothing bent.
 - Fast strengtheners (72 h, +45 kt): inner-core cold cloud separates them between storms (rho +0.54, q 0.01).
 Grade: C (too few storms for the 72 h shapes). Lesson repeated: a real shape is not a gain.
+
+## Loop cycle 2 (10 Dec afternoon): keeping neighbors together (V8 / V8b, Amendments A7 to A9)
+
+Fault: on tables whose rows are neighbors on a map, the within-group shuffle counts the same evidence many
+times. On planted smooth noise (4 groups of 40 x 40 points) the row-level `scan.screen` cried wolf on **100 %**
+of seeds. Fix: `causal.blocked` averages rows into map tiles; the tiles are rotated in raster order.
+
+| version | false (screen / bent) | power | verdict |
+|---|---|---|---|
+| 16 tiles per group, tiles shuffled (A7) | 14 % / 7 % | 82.5 % | missed (false) |
+| 16 tiles, rotated (A8, new seeds) | 6 % / 5 % | 62.5 % | missed (power): dropped |
+| 36 tiles, rotated (A9 = V8b, unseen seeds, one run) | 5 % / 9 % | 95 % | **kept** |
+
+The 36-tile setting was chosen after seeing the second run, which is why it had to pass on unseen seeds. A
+planted step is found by the tiled bent read only 65 % of the time: tiling costs power for bent effects.
+
+Rerun (`physics/sweep38/tiled.py`, `results/physics/sweep38/tiled.json`, chart `p38_neighbors.png`):
+- **Fire spread (A32 tables): 16 of 19 inputs passed the old check, 2 survive**: distance from start
+  (rho -0.36, family p 0.017) and buildings within 100 m (rho -0.35, p 0.024), both direct. The cycle 1 fire
+  shapes (wind speed, path slope) do **not** survive and are withdrawn. Protocol 37's fire-spread signal list
+  should be read as these two only.
+- **Wind street (6 cases): near wall, cells to wall, lee wall survive; side wall survives as a bent effect only;
+  front wall fails.** The grade A lead stands.
+- Storm-surge marks: 43 per storm, too few to tile; within-storm results there stay "optimistic".
+
+### Wind thread's new tables (T21, 8 cells/H; `physics/sweep38/wind_t8.py`)
+
+Bounce-back walls vs slip walls + inflow fix, same 105 points, seeds averaged. The near-wall step is gone with
+slip walls (nearest bin +0.73 to +0.20 ln; bent p 0.001 to 0.17; 86 of 105 points improved, gain concentrated
+near walls, rho +0.44). Left over and untouched by both fixes: lee wall (+0.64 at strong lee; bent fix 20 %) and
+side wall as a step (no wall alongside: model too slow by 0.4 to 0.55; wall alongside: too fast by 0.25 to 0.35;
+bent fix 23 %, straight line none). One case, so p values are optimistic.
