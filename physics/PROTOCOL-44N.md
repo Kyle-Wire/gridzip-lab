@@ -76,3 +76,22 @@ Sandbox (round-7 vote unchanged, inference only, one 2,048-cell window per place
   to texture 16 and 19. Fix passes the fast loop if tree IoU rises by >= 0.05 at >= 3 of 4 with none lower.
 - Both = cause and a free fix. Soften only = cause is real but must be fixed in training (blur augmentation,
   next step, needs a training run). Neither = hypothesis dropped, and the place effect stays unnamed.
+
+## Amendment A2 (10 Dec 2026, 1:40 PM ET): sandbox 1 so far, and the rule for sandbox 2, written before it trains
+
+Sandbox 1 (5 of 7 places in): softening to texture 11 cut tree recall by 0.73 at Spokane and 0.24 at Flagstaff
+(Dallas still running); sharpening lowered tree IoU at Champaign and Kalispell. So the network leans on fine
+detail and breaks when it changes in either direction, and no inference-time filter fixes it. A content-free
+sharpness ratio (detail finer than 1 cell over detail finer than 4) does NOT separate the failing places
+(Champaign 0.10, Kalispell 0.08, but passing Madison 0.08, Bozeman 0.10), so "those photos are blurrier" is not
+shown; what is shown is fragility to fine-detail statistics.
+
+Sandbox 2 (training, spent places only): the round-7 recipe at 3,000 steps, seed 0, 44 training places, twice:
+as is (`p44_base`) and with sharpness variation per training sample (`p44_mtf`: Gaussian blur up to 2 cells or
+unsharp mask up to 1.5, on 70 % of samples; `cls_fast.py --mtf`, off = unchanged). Both scored single-model
+with flips on the same 2,048-cell window of each of the 14 spent places.
+
+Pass (fast loop): mean tree IoU over the 14 places up by >= 0.03, with at most 3 places lower by more than 0.02,
+AND the recall lost when Spokane and Flagstaff are softened to texture 11 is at most half of the base model's
+loss. A pass earns a full three-seed 6,000-step retrain and then the two unopened conifer places as its exam;
+it is not itself evidence on fresh places.
