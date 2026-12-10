@@ -152,6 +152,10 @@ def null_search(built, y, g, L, N=19, blocks=None, prev=None, robust=False, seed
     """clusters (Protocol 37, U1): group labels; the null copy then keeps the clustering (group means dealt to other
     groups, deviations shuffled inside groups) instead of a row shuffle, which over-finds group-level terms."""
     rng = np.random.default_rng(seed); out = []
+    if clusters is None and blocks is None:
+        import warnings
+        warnings.warn("null_search without clusters= is the old row shuffle: it over-finds on grouped data (Protocol 37) and is kept "
+                      "for historical comparison only. Pass clusters=groups, or use physlib.residuals.gate.", DeprecationWarning, stacklevel=2)
     if clusters is not None:
         from physlib import scan as _S
         cc, GG = _S._codes(clusters, len(y))
