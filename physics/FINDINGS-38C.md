@@ -225,3 +225,12 @@ made before fix A is void after fix A lands (re-forecast from the new table).
 Forward forecasts now on record, written before their runs: G36 full survey carve 0.08 m (-0.32 to 0.39) and
 K 0.4 0.52 m (0.14 to 1.06); wind T9 lee fix at most 0.055 ln (-0.004 to 0.098); a wind side-wall switch at
 most 0.063 ln (-0.067 to 0.095). The wind numbers are ceilings for a perfect fix on one case.
+
+### Fresh fire tables at M5 (10 Dec, `physics/sweep38/fire_m5.py`, `results/physics/sweep38/fire_m5.json`)
+
+FireSim branch duioh2 `results/error_tables/*_M5.npz`: 16,224 points on 4 usable fires (Camp, East Troublesome,
+Marshall, Tubbs), 144 rotated tiles. The model misses 38 % of points and over-burns 21 %. Surviving the tiled
+check: **distance from the start** (rho -0.42, family p 0.011; same sign as A32; negative in 3 of 4 fires, flat
+at Tubbs) and **developed land along the path** (rho -0.38, p 0.033; was 0.30 at A32), both direct in the cause
+graph. Buildings within 100 m sits at the edge (p 0.058) and is explained by developed path share. No bent
+shape survives; wind, fuel, canopy and moisture inputs all fail. Shapes on 4 fires, not graded leads.
