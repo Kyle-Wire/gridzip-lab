@@ -1,4 +1,4 @@
-"""Compound flooding terms (Protocol 38, 10 Dec 2026): domain terms for FloodSim's misses where rain, tide or surge and
+"""Compound flooding terms (Protocol 39, 10 Dec 2026): domain terms for FloodSim's misses where rain, tide or surge and
 a river act together. Written from the one-system sandbox (FloodSim benchmarks/compound/, FINDINGS F30-F33) and the
 first tidal and street-ponding probes of 10 Dec 2026.
 
