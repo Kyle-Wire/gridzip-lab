@@ -1,0 +1,9 @@
+clear {'p': 0.004, 'q': 0.005, 'rho_between': -0.179, 'rho_within': -0.161, 'level': 'within', 'rho': -0.161}
+calm {'p': 0.004, 'q': 0.005, 'rho_between': 0.143, 'rho_within': -0.24, 'level': 'within', 'rho': -0.24}
+clear_calm {'p': 0.004, 'q': 0.005, 'rho_between': -0.25, 'rho_within': -0.217, 'level': 'within', 'rho': -0.217}
+loghbl {'p': 0.004, 'q': 0.005, 'rho_between': -0.179, 'rho_within': 0.404, 'level': 'within', 'rho': 0.404}
+Sprev {'p': 0.004, 'q': 0.005, 'rho_between': -0.214, 'rho_within': -0.173, 'level': 'within', 'rho': -0.173}
+rain {'p': 0.004, 'q': 0.005, 'rho_between': 0.143, 'rho_within': 0.277, 'level': 'within', 'rho': 0.277}
+neg_uhi_model {'p': 1.0, 'q': 1.0, 'rho_between': 0.143, 'rho_within': 0.007, 'level': 'between', 'rho': 0.143}
+level {'p': 0.004, 'q': 0.005, 'rho_between': -0.643, 'rho_within': 0.426, 'level': 'within', 'rho': 0.426}
+['between', 'within']

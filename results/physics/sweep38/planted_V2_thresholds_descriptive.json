@@ -1,0 +1,20 @@
+{
+ "thr_0.5": {
+  "false": 0.145,
+  "power": 0.875
+ },
+ "thr_0.7": {
+  "false": 0.065,
+  "power": 0.825
+ },
+ "thr_0.8": {
+  "false": 0.035,
+  "power": 0.8
+ },
+ "thr_0.9": {
+  "false": 0.025,
+  "power": 0.65
+ },
+ "false_group_level_only": 0.18,
+ "false_mixed": 0.11
+}

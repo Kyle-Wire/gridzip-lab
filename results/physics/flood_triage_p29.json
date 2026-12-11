@@ -1,0 +1,374 @@
+{
+ "protocol": "29 (flood cycle 2 triage; DEV only; leads only)",
+ "n": 23,
+ "median_abs": 0.543,
+ "spearman": {
+  "deficit": {
+   "rho": 0.7440711462450592,
+   "p": 4.694181262961509e-05
+  },
+  "d_flight": {
+   "rho": 0.42094861660079047,
+   "p": 0.04547120480280358
+  },
+  "bridge": {
+   "rho": 0.5237849266164972,
+   "p": 0.010311134236547911
+  },
+  "S": {
+   "rho": -0.15612648221343872,
+   "p": 0.4768477376528465
+  },
+  "d_bf": {
+   "rho": 0.30632411067193677,
+   "p": 0.1551434708598757
+  },
+  "area_km2": {
+   "rho": 0.28564369540172857,
+   "p": 0.18642395299456785
+  }
+ },
+ "all_terms": {
+  "n": 23,
+  "winner": [
+   "bed_deficit"
+  ],
+  "coef": {
+   "level": 0.8164782608695652,
+   "bed_deficit": 1.1002829279233017
+  },
+  "bits_saved_per_reading": 0.07427745177363043,
+  "sd_before": 0.75,
+  "sd_after": 0.625,
+  "transfers": false,
+  "holdout": [
+   {
+    "fold": "leave out ['Oklahoma', 'South Dakota', 'Utah', 'Virginia', 'Wyoming']",
+    "formula_bpr": 6.44542444611365,
+    "one_correction_bpr": 7.417000507536597,
+    "transfers": true
+   },
+   {
+    "fold": "leave out ['Colorado', 'Iowa', 'Nebraska', 'New Hampshire', 'Wisconsin']",
+    "formula_bpr": 7.511369024594579,
+    "one_correction_bpr": 7.430741622142692,
+    "transfers": false
+   },
+   {
+    "fold": "leave out ['Alabama', 'Idaho', 'Kentucky', 'Pennsylvania']",
+    "formula_bpr": 6.675597548140321,
+    "one_correction_bpr": 7.314844934413946,
+    "transfers": true
+   },
+   {
+    "fold": "leave out ['Missouri', 'New York', 'Rhode Island', 'Tennessee']",
+    "formula_bpr": 9.18998210668473,
+    "one_correction_bpr": 9.3454369912698,
+    "transfers": true
+   },
+   {
+    "fold": "leave out ['California', 'Minnesota', 'North Dakota', 'West Virginia']",
+    "formula_bpr": 6.8392051142831845,
+    "one_correction_bpr": 7.260408843806104,
+    "transfers": true
+   }
+  ],
+  "verdict": [
+   [
+    "bed_deficit",
+    "named, but can't rule out hidden_bed (+1.6 bits)"
+   ]
+  ],
+  "null_p": 0.02,
+  "inclusion": {
+   "bed_deficit": 0.5685979813290933,
+   "hidden_bed": 0.32092777943525164
+  },
+  "median_abs": 0.543,
+  "median": 0.543,
+  "leads": {
+   "bed_deficit": {
+    "inclusion": 0.5685979813290933,
+    "null_p": 0.02,
+    "sign_folds": "5/5",
+    "lead": false
+   }
+  },
+  "terms_offered": [
+   "bed_deficit",
+   "flight_depth",
+   "flight_share",
+   "hidden_bed",
+   "steep_roughness",
+   "overbank",
+   "bankfull_depth",
+   "bridge_at_gauge",
+   "scour_below_bridge",
+   "bed_law"
+  ]
+ },
+ "no_measured": {
+  "n": 23,
+  "winner": [],
+  "coef": {
+   "level": 0.8164782608695652
+  },
+  "bits_saved_per_reading": 0.0,
+  "sd_before": 0.75,
+  "sd_after": 0.75,
+  "transfers": null,
+  "holdout": [],
+  "verdict": [],
+  "null_p": 1.0,
+  "inclusion": {
+   "flight_depth": 0.012145720978238798,
+   "scour_below_bridge": 0.011959670998141797,
+   "bridge_at_gauge": 0.010495301055912025
+  },
+  "median_abs": 0.543,
+  "median": 0.543,
+  "leads": {},
+  "terms_offered": [
+   "flight_depth",
+   "flight_share",
+   "steep_roughness",
+   "overbank",
+   "bankfull_depth",
+   "bridge_at_gauge",
+   "scour_below_bridge",
+   "bed_law"
+  ]
+ },
+ "rows": [
+  {
+   "id": "010965852",
+   "state": "New Hampshire",
+   "error": 1.228,
+   "deficit": 0.7169999999999987,
+   "D3_10": 0.5839110453397205,
+   "D3bf": 1.2902,
+   "bridge": 1,
+   "slope": 0.002672020730395089
+  },
+  {
+   "id": "01115276",
+   "state": "Rhode Island",
+   "error": 3.721,
+   "deficit": 1.078000000000003,
+   "D3_10": 0.31261557001589824,
+   "D3bf": 0.4376,
+   "bridge": 0,
+   "slope": 0.004023655602817828
+  },
+  {
+   "id": "01452000",
+   "state": "Pennsylvania",
+   "error": 0.182,
+   "deficit": -0.09799999999999898,
+   "D3_10": 0.7934491457940392,
+   "D3bf": 1.642,
+   "bridge": 0,
+   "slope": 0.001594228477138228
+  },
+  {
+   "id": "01672500",
+   "state": "Virginia",
+   "error": 2.134,
+   "deficit": 1.4209999999999994,
+   "D3_10": 1.1021602332246363,
+   "D3bf": 2.4321,
+   "bridge": 1,
+   "slope": 0.0010018670014034226
+  },
+  {
+   "id": "0242354750",
+   "state": "Alabama",
+   "error": 0.514,
+   "deficit": -0.04099999999999682,
+   "D3_10": 0.6767006353258681,
+   "D3bf": 1.6905,
+   "bridge": 0,
+   "slope": 0.0015052630416746062
+  },
+  {
+   "id": "03202750",
+   "state": "West Virginia",
+   "error": 1.218,
+   "deficit": 0.14299999999997226,
+   "D3_10": 0.9156195618478341,
+   "D3bf": 1.9577,
+   "bridge": 1,
+   "slope": 0.003114356204147801
+  },
+  {
+   "id": "03307000",
+   "state": "Kentucky",
+   "error": 2.065,
+   "deficit": 0.7660000000000196,
+   "D3_10": 1.286669688295416,
+   "D3bf": 2.7474,
+   "bridge": 1,
+   "slope": 0.0008723735033981199
+  },
+  {
+   "id": "03431060",
+   "state": "Tennessee",
+   "error": 0.824,
+   "deficit": 0.21699999999998454,
+   "D3_10": 1.216345900044847,
+   "D3bf": 2.5286,
+   "bridge": 1,
+   "slope": 0.0012303624071295237
+  },
+  {
+   "id": "03565500",
+   "state": "Tennessee",
+   "error": 0.532,
+   "deficit": 0.15399999999999636,
+   "D3_10": 0.6555983903321922,
+   "D3bf": 1.5082,
+   "bridge": 0,
+   "slope": 0.0010770289585626974
+  },
+  {
+   "id": "04276842",
+   "state": "New York",
+   "error": 1.572,
+   "deficit": 0.3889999999999958,
+   "D3_10": 0.6293184207651542,
+   "D3bf": 1.305,
+   "bridge": 0,
+   "slope": 0.013468354670551302
+  },
+  {
+   "id": "05063398",
+   "state": "Minnesota",
+   "error": 0.637,
+   "deficit": 0.4549999999999841,
+   "D3_10": 0.8474727076253498,
+   "D3bf": 1.6889,
+   "bridge": 1,
+   "slope": 0.002073762316911699
+  },
+  {
+   "id": "05382325",
+   "state": "Wisconsin",
+   "error": 0.24,
+   "deficit": -0.4550000000000125,
+   "D3_10": 0.6219315478263279,
+   "D3bf": 1.5213,
+   "bridge": 0,
+   "slope": 0.0009075949982304668
+  },
+  {
+   "id": "05454000",
+   "state": "Iowa",
+   "error": 0.042,
+   "deficit": -0.6170000000000186,
+   "D3_10": 0.6436856164507799,
+   "D3bf": 1.7618,
+   "bridge": 0,
+   "slope": 0.0011337549335372911
+  },
+  {
+   "id": "06342260",
+   "state": "North Dakota",
+   "error": 0.54,
+   "deficit": 0.25299999999992906,
+   "D3_10": 0.5545153919244973,
+   "D3bf": 1.101,
+   "bridge": 0,
+   "slope": 0.002300212415576304
+  },
+  {
+   "id": "06402430",
+   "state": "South Dakota",
+   "error": -0.366,
+   "deficit": -0.8530000000000655,
+   "D3_10": 0.3382882240142147,
+   "D3bf": 0.5885,
+   "bridge": 0,
+   "slope": 0.01753904372875644
+  },
+  {
+   "id": "06836500",
+   "state": "Nebraska",
+   "error": 0.31,
+   "deficit": 0.4150000000000773,
+   "D3_10": 0.37768714856180285,
+   "D3bf": 0.7327,
+   "bridge": 1,
+   "slope": 0.0014100715616531167
+  },
+  {
+   "id": "06923250",
+   "state": "Missouri",
+   "error": 1.043,
+   "deficit": -0.19999999999998863,
+   "D3_10": 1.3052487897681546,
+   "D3bf": 3.0039,
+   "bridge": 1,
+   "slope": 0.0007233437087585394
+  },
+  {
+   "id": "07326000",
+   "state": "Oklahoma",
+   "error": 0.851,
+   "deficit": 0.11299999999999955,
+   "D3_10": 0.4719813941648612,
+   "D3bf": 1.1131,
+   "bridge": 0,
+   "slope": 0.0011115466826868792
+  },
+  {
+   "id": "09143000",
+   "state": "Colorado",
+   "error": -0.29,
+   "deficit": -1.6040000000002692,
+   "D3_10": 0.30323610672543017,
+   "D3bf": 0.571,
+   "bridge": 0,
+   "slope": 0.06581851961732306
+  },
+  {
+   "id": "09258050",
+   "state": "Wyoming",
+   "error": 0.543,
+   "deficit": -0.34400000000005093,
+   "D3_10": 0.2640908683925355,
+   "D3bf": 0.4505,
+   "bridge": 0,
+   "slope": 0.0022396858856283883
+  },
+  {
+   "id": "10140700",
+   "state": "Utah",
+   "error": 0.533,
+   "deficit": 0.2439999999999145,
+   "D3_10": 0.4773933676464271,
+   "D3bf": 0.7907,
+   "bridge": 0,
+   "slope": 0.002188822262978487
+  },
+  {
+   "id": "10265150",
+   "state": "California",
+   "error": -0.359,
+   "deficit": -0.5140000000001237,
+   "D3_10": 0.30872821932746547,
+   "D3bf": 0.5432,
+   "bridge": 0,
+   "slope": 0.0062375183932503395
+  },
+  {
+   "id": "13047600",
+   "state": "Idaho",
+   "error": 1.065,
+   "deficit": -0.29899999999997817,
+   "D3_10": 0.6870696144554611,
+   "D3bf": 1.1577,
+   "bridge": 1,
+   "slope": 0.0047536460097673885
+  }
+ ]
+}

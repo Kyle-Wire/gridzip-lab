@@ -1,0 +1,93 @@
+{
+ "W_TF": {
+  "law": "saturate",
+  "alpha": {
+   "saturate": 24.048981344603554
+  },
+  "coef": {
+   "level": -0.1056020320157915,
+   "saturate": 1.5917918320172892
+  },
+  "bits_saved": 1.0004979809889756,
+  "sd_before": 0.05859375,
+  "sd_after": 0.0390625
+ },
+ "W_NOISE": {
+  "law": "saturate",
+  "alpha": {
+   "saturate": 24.033693108228235
+  },
+  "coef": {
+   "level": -0.09885750539193032,
+   "saturate": 1.5292509928576228
+  },
+  "bits_saved": 1.0909392868533594,
+  "sd_before": 0.0625,
+  "sd_after": 0.03515625
+ },
+ "W_PUSH": {
+  "law": "saturate",
+  "alpha": {
+   "saturate": 23.96309108483135
+  },
+  "coef": {
+   "level": -0.11527686326773508,
+   "saturate": 1.5702650798871634
+  },
+  "bits_saved": 0.8699018007762795,
+  "sd_before": 0.09375,
+  "sd_after": 0.0390625
+ },
+ "F_TF": {
+  "law": "feedback",
+  "alpha": {
+   "feedback": 86.53729653878864
+  },
+  "coef": {
+   "level": -0.0033721328022555523,
+   "feedback": 0.010392137337953652
+  },
+  "bits_saved": 0.9351646294664153,
+  "sd_before": 0.0390625,
+  "sd_after": 0.015625
+ },
+ "F_FLUX": {
+  "law": "saturate",
+  "alpha": {
+   "saturate": 210.94606302932368
+  },
+  "coef": {
+   "level": -0.014181515639119105,
+   "saturate": 0.13874755479054254
+  },
+  "bits_saved": 0.4789939267544492,
+  "sd_before": 0.005859375,
+  "sd_after": 0.003662109375
+ },
+ "F_NOISE": {
+  "law": "saturate",
+  "alpha": {
+   "saturate": 81.20537828219089
+  },
+  "coef": {
+   "level": -0.003454037557719884,
+   "saturate": 0.022254451967787213
+  },
+  "bits_saved": 0.2828444114646267,
+  "sd_before": 0.0013427734375,
+  "sd_after": 0.0009765625
+ },
+ "F_PUSH": {
+  "law": "feedback",
+  "alpha": {
+   "feedback": 86.44669520258005
+  },
+  "coef": {
+   "level": 6.057524687093862e-05,
+   "feedback": 0.009016952035298923
+  },
+  "bits_saved": 0.7291035970610791,
+  "sd_before": 0.0390625,
+  "sd_after": 0.01953125
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "fire_spread": {
+  "tiles": 144,
+  "groups": 4,
+  "rows_per_tile": 104.40972222222223,
+  "direct": [
+   "distance_from_start_m",
+   "buildings_100m"
+  ],
+  "inputs": {
+   "wind_10m": {
+    "rho": 0.2535405213172624,
+    "p": 0.032,
+    "fam_p": 0.284,
+    "q": 0.11399999999999999,
+    "bent_fam_p": 0.152,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "calm_hours": {
+    "rho": -0.25108121851792664,
+    "p": 0.036,
+    "fam_p": 0.299,
+    "q": 0.11399999999999999,
+    "bent_fam_p": 0.597,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "night_hours": {
+    "rho": 0.0,
+    "p": 1.0,
+    "fam_p": 1.0,
+    "q": 1.0,
+    "bent_fam_p": null,
+    "row_q": 1.0,
+    "row_bent_fam_p": null,
+    "direct": false
+   },
+   "fuel_moisture": {
+    "rho": 0.0,
+    "p": 1.0,
+    "fam_p": 1.0,
+    "q": 1.0,
+    "bent_fam_p": null,
+    "row_q": 1.0,
+    "row_bent_fam_p": null,
+    "direct": false
+   },
+   "humidity": {
+    "rho": 0.1981567477852528,
+    "p": 0.069,
+    "fam_p": 0.682,
+    "q": 0.16387500000000002,
+    "bent_fam_p": null,
+    "row_q": 1.0,
+    "row_bent_fam_p": 1.0,
+    "direct": false
+   },
+   "wind_run": {
+    "rho": 0.17606792719508296,
+    "p": 0.217,
+    "fam_p": 0.82,
+    "q": 0.37481818181818183,
+    "bent_fam_p": 0.791,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "distance_from_start_m": {
+    "rho": -0.3553434270487258,
+    "p": 0.003,
+    "fam_p": 0.017,
+    "q": 0.0285,
+    "bent_fam_p": 0.348,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": true
+   },
+   "path_grass": {
+    "rho": -0.04653746507697934,
+    "p": 0.692,
+    "fam_p": 1.0,
+    "q": 0.7734117647058824,
+    "bent_fam_p": 0.994,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "path_shrub": {
+    "rho": -0.10847498031397246,
+    "p": 0.323,
+    "fam_p": 0.999,
+    "q": 0.4720769230769231,
+    "bent_fam_p": 0.376,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "path_timber": {
+    "rho": 0.04724012718257329,
+    "p": 0.616,
+    "fam_p": 1.0,
+    "q": 0.7315,
+    "bent_fam_p": 0.96,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "path_nonburnable": {
+    "rho": -0.0877321978402677,
+    "p": 0.434,
+    "fam_p": 0.999,
+    "q": 0.5890000000000001,
+    "bent_fam_p": 0.999,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "path_developed": {
+    "rho": -0.25149072016498775,
+    "p": 0.021,
+    "fam_p": 0.296,
+    "q": 0.11399999999999999,
+    "bent_fam_p": 0.96,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "path_canopy": {
+    "rho": 0.1147877270271027,
+    "p": 0.275,
+    "fam_p": 0.998,
+    "q": 0.43541666666666673,
+    "bent_fam_p": 0.855,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "path_upslope": {
+    "rho": 0.10064118143040446,
+    "p": 0.465,
+    "fam_p": 0.999,
+    "q": 0.5890000000000001,
+    "bent_fam_p": 0.999,
+    "row_q": 0.513,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "road_distance_m": {
+    "rho": 0.25851286899132964,
+    "p": 0.03,
+    "fam_p": 0.257,
+    "q": 0.11399999999999999,
+    "bent_fam_p": 0.999,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "elevation_m": {
+    "rho": 0.2016839040037295,
+    "p": 0.104,
+    "fam_p": 0.659,
+    "q": 0.21955555555555556,
+    "bent_fam_p": 0.999,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "buildings_100m": {
+    "rho": -0.34542352273297255,
+    "p": 0.002,
+    "fam_p": 0.024,
+    "q": 0.0285,
+    "bent_fam_p": 0.123,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": true
+   },
+   "canopy_base_height": {
+    "rho": 0.13992223627143932,
+    "p": 0.216,
+    "fam_p": 0.96,
+    "q": 0.37481818181818183,
+    "bent_fam_p": 1.0,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "canopy_density": {
+    "rho": 0.20776371663352505,
+    "p": 0.069,
+    "fam_p": 0.613,
+    "q": 0.16387500000000002,
+    "bent_fam_p": 0.998,
+    "row_q": 0.0012666666666666666,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   }
+  }
+ },
+ "wind_street": {
+  "tiles": 216,
+  "groups": 6,
+  "rows_per_tile": 2.5231481481481484,
+  "direct": [
+   "lee_wall",
+   "near_wall"
+  ],
+  "inputs": {
+   "side_wall": {
+    "rho": -0.022913087168993485,
+    "p": 1.0,
+    "fam_p": 1.0,
+    "q": 1.0,
+    "bent_fam_p": 0.024,
+    "row_q": 0.01,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "lee_wall": {
+    "rho": -0.28707404547085585,
+    "p": 0.002,
+    "fam_p": 0.008,
+    "q": 0.0033333333333333335,
+    "bent_fam_p": 0.001,
+    "row_q": 0.0033333333333333335,
+    "row_bent_fam_p": 0.005,
+    "direct": true
+   },
+   "front_wall": {
+    "rho": -0.1346047775371697,
+    "p": 0.132,
+    "fam_p": 0.854,
+    "q": 0.165,
+    "bent_fam_p": 0.367,
+    "row_q": 0.8379999999999999,
+    "row_bent_fam_p": 0.035,
+    "direct": false
+   },
+   "cells_to_wall": {
+    "rho": 0.38837120151242843,
+    "p": 0.002,
+    "fam_p": 0.002,
+    "q": 0.0033333333333333335,
+    "bent_fam_p": 0.001,
+    "row_q": 0.0033333333333333335,
+    "row_bent_fam_p": 0.005,
+    "direct": false
+   },
+   "near_wall": {
+    "rho": -0.4658629193429895,
+    "p": 0.002,
+    "fam_p": 0.002,
+    "q": 0.0033333333333333335,
+    "bent_fam_p": 0.001,
+    "row_q": 0.0033333333333333335,
+    "row_bent_fam_p": 0.005,
+    "direct": true
+   }
+  }
+ },
+ "flood_surge": {
+  "skipped": "43 rows per group: too few to tile (needs 72)"
+ }
+}

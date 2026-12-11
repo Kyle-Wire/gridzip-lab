@@ -1,0 +1,36 @@
+{
+ "none": {
+  "named": {
+   "none": 20
+  },
+  "right": 1.0
+ },
+ "drift": {
+  "named": {
+   "drift": 18,
+   "walk": 2
+  },
+  "right": 0.9
+ },
+ "walk": {
+  "named": {
+   "feedback": 1,
+   "saturate": 4,
+   "walk": 15
+  },
+  "right": 0.75
+ },
+ "feedback": {
+  "named": {
+   "accel": 11,
+   "feedback": 9
+  },
+  "right": 0.45
+ },
+ "saturate": {
+  "named": {
+   "saturate": 20
+  },
+  "right": 1.0
+ }
+}

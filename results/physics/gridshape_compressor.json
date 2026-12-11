@@ -1,0 +1,86 @@
+{
+ "G1_fire_levelset": {
+  "n": 36,
+  "winner": [
+   "resolution"
+  ],
+  "coef": {
+   "level": 0.15490811134335575,
+   "resolution": 0.9358247665697339
+  },
+  "sd_before": 0.0859375,
+  "sd_after": 0.04296875,
+  "bits_saved_per_reading": 0.6170643668519427,
+  "null_p": 0.05,
+  "inclusion": {
+   "resolution": 0.9999999980055592,
+   "orient": 0.22683185548292226,
+   "lattice": 0.07198180226130332,
+   "random": 0.011217775658342703
+  }
+ },
+ "G1_square_CA": {
+  "n": 18,
+  "winner": [],
+  "coef": {
+   "level": -3.435509086181426e-17
+  },
+  "sd_before": 0.140625,
+  "sd_after": 0.140625,
+  "bits_saved_per_reading": 0.0,
+  "null_p": 1.0,
+  "inclusion": {
+   "orient": 0.4828161214575227,
+   "lattice": 0.04562166043586236,
+   "staircase": 0.02261975115665284
+  }
+ },
+ "G1_hex_CA": {
+  "n": 18,
+  "winner": [],
+  "coef": {
+   "level": -1.1875958724043018e-17
+  },
+  "sd_before": 0.0625,
+  "sd_after": 0.0625,
+  "bits_saved_per_reading": 0.0,
+  "null_p": 1.0,
+  "inclusion": {
+   "stencil_gap": 0.06418420197459221
+  }
+ },
+ "G2_flood_wall": {
+  "n": 10,
+  "winner": [],
+  "coef": {
+   "level": 0.15230929521818576
+  },
+  "sd_before": 0.21875,
+  "sd_after": 0.21875,
+  "bits_saved_per_reading": 0.0,
+  "null_p": 1.0,
+  "inclusion": {
+   "staircase": 0.9876950828963963,
+   "orient": 0.42604186994458243,
+   "lattice": 0.15129028296911512
+  }
+ },
+ "G2_flood_bank": {
+  "n": 12,
+  "winner": [
+   "staircase"
+  ],
+  "coef": {
+   "level": 0.11182418989235211,
+   "staircase": 1.305274051180319
+  },
+  "sd_before": 0.15625,
+  "sd_after": 0.05078125,
+  "bits_saved_per_reading": 0.016325300490020567,
+  "null_p": 0.05,
+  "inclusion": {
+   "staircase": 0.991147069616313,
+   "lattice": 0.6502880801928556
+  }
+ }
+}

@@ -1,0 +1,260 @@
+{
+ "n": 7695,
+ "sd_K": 1.1260544825575918,
+ "sd_after_K": 0.8125,
+ "winner": [
+  "shallow_bl",
+  "clear_night",
+  "low_sun",
+  "after_rain",
+  "pair_shift"
+ ],
+ "coef": {
+  "level": 1.131168556276488e-17,
+  "shallow_bl": -0.14819483041031656,
+  "clear_night": -0.4367653291944852,
+  "low_sun": 0.0015474545157379506,
+  "after_rain": 0.38670612052814096,
+  "pair_shift": 0.4941144051695575
+ },
+ "transfer_folds": 6,
+ "n_folds": 7,
+ "clustered_p": 0.05,
+ "slope_on_pair_shift_by_city": {
+  "Amsterdam": 1.3993474458610082,
+  "Basel": 1.5183050541577732,
+  "Bern": 0.5347140185682896,
+  "Biel": 0.8140541278405193,
+  "Ghent": 0.6396464654649822,
+  "Rennes": 0.7262195280673638,
+  "Zurich": -0.3244967313151607
+ },
+ "mean_pair_shift_K": {
+  "Amsterdam": 0.5907944867654908,
+  "Basel": 0.707333643311465,
+  "Bern": 0.7409377022615692,
+  "Biel": 0.6626353811067542,
+  "Ghent": 1.2038284403731154,
+  "Rennes": 0.8407092799540609,
+  "Zurich": 0.6229670313785994
+ },
+ "ranked": [
+  {
+   "terms": [
+    "shallow_bl",
+    "clear_night",
+    "low_sun",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 62.0,
+   "residual_bits": 47700.673624966745,
+   "total_bits": 47823.55452910938,
+   "bits_per_reading": 6.214886878376787,
+   "n": 7695,
+   "sd": 0.8125,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.131168556276488e-17,
+    "shallow_bl": -0.14819483041031656,
+    "clear_night": -0.4367653291944852,
+    "low_sun": 0.0015474545157379506,
+    "after_rain": 0.38670612052814096,
+    "pair_shift": 0.4941144051695575
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "clear_night",
+    "ld_gap_night",
+    "after_rain",
+    "deep_bl_day",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 64.0,
+   "residual_bits": 47712.378983900155,
+   "total_bits": 47837.25988804279,
+   "bits_per_reading": 6.2166679516624805,
+   "n": 7695,
+   "sd": 0.8125,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 2.6669563930212986e-17,
+    "clear_night": -0.9007823268923898,
+    "ld_gap_night": 0.008224535998720873,
+    "after_rain": 0.3033128447971981,
+    "deep_bl_day": -0.02079500576384283,
+    "pair_shift": 0.49451027178798607
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "clear_night",
+    "ld_gap_night",
+    "low_sun",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 68.0,
+   "residual_bits": 47720.228300836636,
+   "total_bits": 47849.10920497927,
+   "bits_per_reading": 6.218207823908937,
+   "n": 7695,
+   "sd": 0.8125,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 3.762315033309124e-17,
+    "clear_night": -0.6494943142472308,
+    "ld_gap_night": 0.004809609401998946,
+    "low_sun": 0.0013041435848101508,
+    "after_rain": 0.37805809822163017,
+    "pair_shift": 0.4981507584978161
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "clear_night",
+    "ld_gap",
+    "low_sun",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 70.0,
+   "residual_bits": 47719.182881922134,
+   "total_bits": 47850.06378606477,
+   "bits_per_reading": 6.218331876031809,
+   "n": 7695,
+   "sd": 0.8125,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.131168556276488e-17,
+    "clear_night": -0.6289957898818722,
+    "ld_gap": 0.002016462968823987,
+    "low_sun": 0.0018050697644991344,
+    "after_rain": 0.3834028904017498,
+    "pair_shift": 0.5202780034648093
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "clear_night",
+    "shield_dir",
+    "low_sun",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 74.0,
+   "residual_bits": 47718.044411661016,
+   "total_bits": 47852.92531580365,
+   "bits_per_reading": 6.218703744743815,
+   "n": 7695,
+   "sd": 0.8125,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.0448551125532328e-16,
+    "clear_night": -0.5524127543929531,
+    "shield_dir": -0.00039264653953382015,
+    "low_sun": 0.002012642274001014,
+    "after_rain": 0.3787214927554263,
+    "pair_shift": 0.5458775525606334
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "timing",
+    "clear_night",
+    "low_sun",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 72.0,
+   "residual_bits": 47720.11683014314,
+   "total_bits": 47852.997734285775,
+   "bits_per_reading": 6.218713155852602,
+   "n": 7695,
+   "sd": 0.8125,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.131168556276488e-17,
+    "timing": 0.062090002003391764,
+    "clear_night": -0.5184743494112873,
+    "low_sun": 0.001968923379732124,
+    "after_rain": 0.41886730725093635,
+    "pair_shift": 0.47772875403247483
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "clear_night",
+    "shield_dir",
+    "ld_gap_night",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 74.0,
+   "residual_bits": 47723.71441850103,
+   "total_bits": 47858.59532264367,
+   "bits_per_reading": 6.219440587737969,
+   "n": 7695,
+   "sd": 0.8125,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 6.4179143445126284e-18,
+    "clear_night": -0.7726831168539672,
+    "shield_dir": -0.0003465771038369228,
+    "ld_gap_night": 0.00712829108084969,
+    "after_rain": 0.3064889626896233,
+    "pair_shift": 0.5810028306088755
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "clear_night",
+    "shield_rad",
+    "low_sun",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 74.0,
+   "residual_bits": 47728.186402683394,
+   "total_bits": 47863.06730682603,
+   "bits_per_reading": 6.220021742277587,
+   "n": 7695,
+   "sd": 0.8125,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 1.0496847704865046e-16,
+    "clear_night": -0.5586321012084656,
+    "shield_rad": -0.00023643209149843477,
+    "low_sun": 0.001976929867637854,
+    "after_rain": 0.38874792522152335,
+    "pair_shift": 0.5375816137986649
+   },
+   "alpha": {}
+  }
+ ],
+ "lead": true
+}

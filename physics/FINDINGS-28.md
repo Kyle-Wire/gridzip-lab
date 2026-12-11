@@ -1,42 +1,47 @@
-# FINDINGS-28: ground cycle 2, phase 0 and phase 1 sandboxes (8 Dec 2026)
+# Findings 26: flood cycle 1 triage (post hoc, spent DEV data, leads only)
 
-Plan with answers fixed first: insar_pipeline `docs/CYCLE2_PLAN.md` (8561748). Seattle (BR4-A1) is DEV now; everything
-here on Seattle is post hoc and report only.
+Run 6 Dec 2026 (`physics/flood_triage_p28.py`, B 200, N 19), after PROTOCOL-28 was committed. Results `results/physics/flood_triage_p28.json`; figure `physics/figures/p28_triage.png`. No RT-2 or RT-3
+gauge appears in either data set (checked in the script before loading).
 
-## G4 compressor (`physics/ground_triage27.py`, results/physics/ground_triage27.json)
+## Part A: E7-E9 gauge pairs (1D connected step) — a null
 
-PROTOCOL-26's search with Seattle added (40 usable stations over 6 sites) and two terms fixed first: stated 1-sigma
-(log) and bridged share. Fixed rule: named only with bootstrap share >= 0.6 and beating the null. **Nothing named.**
-Lead: `ring_sd` (spread of point rates within 200 m) wins the magnitude search (sd 1.12 -> 0.88, null p 0.05) but is
-picked in only 50 % of bootstraps. P426's 200 m spread is 42.9 mm/yr, UFDA 12.9, KTBW 8.0; east stations 0.6-2.8.
-Neither new term was picked: the points table's stated sigma is the empirical-by-coherence figure, which lacks the
-bridged split-half term the harness uses (17 mm/yr at P426, UFDA, KTBW).
+| Fit | n | median abs miss | winner | null p |
+|---|---|---|---|---|
+| A9 surveyed upper gauges | 32 | 0.69 m | none | 1.0 |
+| all pairs with datum fields | 40 | 0.76 m | none | 1.0 |
 
-## G2 ring check (`data/insar_br4/g2_ring_check.json`)
+No offered term pays: `steep_roughness`, `jarrett_n`, `narrow_wall`, `bankfull_depth`, `overtopped_share`,
+`critical_share`, `small_river` (and `datum_accuracy`, `map_datum` in the second fit). The 1D step's ~0.7 m scatter on
+good gauges is not carried by slope, Jarrett roughness, bed size, bank walls or overtopping as measured here. This
+agrees with E9's plateau (~0.5 m in every drop and length band): the step's floor is its section geometry, not one of
+these inputs. **Consequence for the cycle:** F2 (Jarrett channel n) and F5 (bank walls) have no DEV compressor support;
+they stay in the candidate only on outside evidence and their sandbox cases, and the rehearsal ablation must show they
+earn their place.
 
-Fixed rule |100 m disc - 300-1000 m ring| > 3 mm/yr = "local". East: none local. Kitsap: P426, WAPO, UFDA, KTBW local,
-ELSR not. Caveat: Kitsap rings themselves carry -27 to -44 mm/yr (WAPO, KTBW, P426), far beyond any plausible ground
-motion there: the bridged Kitsap region holds unwrapping-like patches. ELSR's one in-window GNSS step (2022-05-13 antenna)
-is already removed by the harness (-3.03 mm/yr). With the harness readings ELSR is fine (FINDINGS-27 erratum).
+## Part B: BED-1 channels against the Bieger curve — a lead
 
-## Phase 1 sandboxes
+| y | n | one national scale | winner | sd before → after | sign in folds | holdout transfers |
+|---|---|---|---|---|---|---|
+| ln (measured / curve depth) | 91 | × 2.03 | `bed_runoff` (inclusion 1.00) | 0.56 → 0.44 | 5/5 | 4 of 5 folds (one fold ties, 7.75 vs 7.73 bits) |
+| ln (measured / curve width) | 91 | × 1.90 | `bed_runoff` (1.00) + `bed_area` (0.85) | 0.63 → 0.41 | 5/5 each | 5 of 5 |
 
-| Fix | Result | Numbers |
-|---|---|---|
-| G1 weak-station rule (`rate_station_max_sigma_mm_yr`) | **PASS** | without: a row fails; with 5: the 3 weak stations listed, rows pass; too few testable: not testable |
-| G3 flicker MLE GNSS sigma | **FAIL** (one level) | coverage 0.935 / 0.965 / 0.945 / 0.895 at 0/20/40/60 % gap; median sigma 0.32-0.33 vs empirical SD 0.32-0.36; white-only covers 0.24-0.36 |
+Plain least-squares laws (the sizing PROTOCOL-28 calls for, on these 91 gauges only):
+- depth ratio = exp(0.967 + 0.327 ln(Q2/A))
+- width ratio = exp(0.100 + 0.185 ln A + 0.417 ln(Q2/A))
+with A in km² (5-95 %: 32-800) and Q2/A in m³/s per km² (5-95 %: 0.056-1.15).
 
-G3 misses 0.90 by 0.005 at the 60 % gap level (200 series; binomial SE ~0.02). Rule is the rule: it does not enter the
-candidate as is. It is far better than today's sigma; cycle 3 can retest with the gap handled (or a stated gap limit).
+Reading: channels in wetter basins (more flood flow per km²) are larger than the area-only Bieger curve says; dry
+basins can be smaller than the curve. A single national scale over-deepens dry-basin channels and under-deepens wet
+ones. This is Leopold-Maddock (geometry follows discharge) and Bieger's own note that discharge is the better
+predictor. **Consequence:** F1 sizes the carve with these laws where the river's Q2 is known (every rating test and
+gauged entry), and with the national ×1.90/×2.03 scale where it is not (CANDIDATE.md amendment A1).
 
-## Rehearsal sign (post hoc, Seattle spent; NOT evidence)
+Caveat (as the audit's): BED-1 ratios may be inflated where the measured section included overbank flow; in-bank
+restriction (BED-2) needs USGS channel measurements the cloud cannot reach.
 
-With G1 at 5 mm/yr, Seattle loses P426, UFDA and KTBW; within-piece pairs 16/16 (rmse 1.91), cross-water 12/12, using
-the station-rate approximation (it gives 20/30 on the bridge without G1, the harness 19/28). G1 was built from Seattle,
-so this cannot count as a test; only a fresh site can.
+## Terms for after RT-3 (committed before any RT-3 level is read)
 
-## What this points to
-
-The Seattle miss is bad readings inside a bridged, forested region (internal unwrapping patches), not a wrong bridge and
-not the GPS side. G1 makes the harness refuse to grade readings the product already calls untestable. A real fix for the
-patches is upstream (unwrapping within bridged regions); a sandbox for that is cycle 3 work.
+`physlib/terms.py` `FLOOD_C1`: `bed_law` (the BED-1 runoff law's extra depth over Bieger, b < 0 expected),
+`wall_deficit` (F27's missing bank friction, still in the model since cycle 1's wall term failed its sandbox, b > 0)
+and `cells_across`. Planted check `physics/flood_c1_planted.py`: 38 synthetic RT-like sites, b = −0.4 planted, 0.25 m
+noise: recovered −0.45, null p 0.05, no false companions.

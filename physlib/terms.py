@@ -300,6 +300,22 @@ WIND_WALL = [
 ]
 
 
+# Roof shear layer over a cross-flow canyon (Protocol 38C loop, 10 Dec 2026; physics/sweep38/wind_roof.py). ctx: x_le = distance
+# downstream of the lee face of the block upwind, in H (0..W/H inside the canyon); z_rel = (z - H)/H; eta = z_rel / max(x_le, 0.05)
+# is the shear-layer coordinate (a layer that starts at the roof edge and thickens downstream is a band of |eta|).
+WIND_ROOF = [
+    Term("shear_band", "wind", "b · e^(−(eta/0.2)²)", "the point sits inside the shear layer shed from the upwind roof edge: an eddy "
+         "viscosity that stays on in pure shear (Smagorinsky) thickens it, so roof level runs too slow and the canyon below too fast",
+         ("eta",), lambda c: np.exp(-(np.asarray(c["eta"], np.float64) / 0.2) ** 2)),
+    Term("below_roof", "wind", "b · max(0, −z_rel) · 4 x_le (1 − x_le)", "inside the canyon, strongest mid-canyon: momentum mixed down "
+         "through the roof layer spins the canyon vortex core too fast", ("z_rel", "x_le"),
+         lambda c: np.maximum(0, -np.asarray(c["z_rel"], np.float64)) * 4 * np.clip(c["x_le"], 0, 1) * (1 - np.clip(c["x_le"], 0, 1))),
+    Term("canyon_mid", "wind", "b · 4 x_le (1 − x_le)", "pedestrian plane inside a cross-flow canyon: too fast mid-canyon, too slow "
+         "beside the two walls (vortex too close to solid-body rotation)", ("x_le",),
+         lambda c: 4 * np.clip(c["x_le"], 0, 1) * (1 - np.clip(c["x_le"], 0, 1))),
+]
+
+
 # PROTOCOL-21 (1 Dec 2026): heat x wind. Street-to-street air temperature departures (observed minus model, each
 # from the network's hourly median) against one 10 m wind per city-hour. Wind can only act through wind x site terms.
 # ctx: md (model departure, K), md_calm (md / U10), md_lnU (md ln U10), ex_calm (model urban excess departure / U10),
@@ -378,7 +394,7 @@ HEAT_V2 = [
 ]
 
 WIND_FULL = WIND + CONVECTIVE + TROPICAL
-DOMAINS.update({"wind_full": WIND_FULL, "heat_full": HEAT + HEAT_V2})
+DOMAINS.update({"wind_roof": WIND_ROOF, "wind_full": WIND_FULL, "heat_full": HEAT + HEAT_V2})
 
 # ============================================================================================================ nwp
 # Errors of a learned (or any gridded) weather model, r = (forecast − analysis) / spread for one variable at one point
@@ -544,3 +560,250 @@ FLOOD_RT2 = [
          ("d_bf",), lambda c: np.asarray(c["d_bf"], np.float64)),
 ]
 
+
+
+# ============================================================================================================ PROTOCOL-27
+# HeatSim cycle 1 triage (6 Dec 2026). Readings: network-mean street error per city-hour (R1) and the open-site node's
+# error at official stations (R2). Standard forms; constants free. physics/PROTOCOL-27.md.
+def _h1(n, f, m, fn, keys, group=None, physics=True):
+    return Term(n, "heat_c1", f, m, keys, fn, group=group, physics=physics)
+
+
+HEAT_C1 = [
+    _h1("operator", "b · (T_open − T_ERA5) at stations", "the level carries the station stand-in's own error into the streets",
+        lambda c: c["op"], ("op",)),
+    _h1("sun", "b · S", "daytime heating too weak or strong", lambda c: c["S"], ("S",), group="sun"),
+    _h1("sun_lag", "b · dS/dt", "sunlight arrives late or early (ERA5 hour-ending convention)", lambda c: c["dS"], ("dS",)),
+    _h1("sensor_rad", "b · S / √U", "passive-shield radiation error on the street sensors, or real sunlit-street heat", lambda c: c["S"] / np.sqrt(c["U"]),
+        ("S", "U"), group="sun"),
+    _h1("timing", "b · dT_obs/dt", "the model's cycle runs late (b<0 in model−obs) or early: storage or time labels", lambda c: c["dT"], ("dT",)),
+    _h1("evening_storage", "b · [sun down] · e^(−t/3h)", "canyon heat released too slowly or too strongly after sunset", lambda c: c["eve"], ("eve",)),
+    _h1("shallow_bl", "b · [sun down] / h_BL", "the night layer is too shallow or deep for the heat released", lambda c: c["night"] * 100.0 / c["hbl"],
+        ("night", "hbl")),
+    _h1("calm", "b · 1/U", "ventilation too strong or weak", lambda c: 1.0 / c["U"], ("U",)),
+    _h1("clear_night", "b · [sun down] · (1 − cloud)", "clear nights cool more or less than modelled", lambda c: c["night"] * (1 - c["cloud"]),
+        ("night", "cloud")),
+    _h1("qf_shape", "b · (q_f shape − 1)", "anthropogenic heat timing", lambda c: c["qf"], ("qf",)),
+    _h1("diurnal_shape", "a·sin(2πh/24) + b·cos(2πh/24)", "a daily shape with no physics name (control)", lambda c: _harm(c["hl"], 24.0),
+        ("hl",), physics=False),
+]
+DOMAINS["heat_c1"] = HEAT_C1
+# Protocol 28 (physics/PROTOCOL-28.md, 6 Dec 2026): what sets a gauge's measured channel against the Bieger nationwide
+# curve (FloodSim BED-1, 91 non-RT gauges). y = ln(measured / Bieger) for depth or width. Context: area_km2, q2 (m³/s),
+# division (Bieger physiographic division from the state, crude).
+FLOOD_BED = [
+    Term("bed_area", "flood", "b · ln A", "the curve's exponent on drainage area is off for these gauges (Bieger 2015: "
+         "area is a weaker predictor than bankfull discharge)", ("area_km2",), lambda c: np.log(np.asarray(c["area_km2"], np.float64))),
+    Term("bed_runoff", "flood", "b · ln(Q2 / A)", "wetter catchments cut bigger channels for the same area (bankfull "
+         "geometry follows discharge, Leopold & Maddock)", ("q2", "area_km2"),
+         lambda c: np.log(np.asarray(c["q2"], np.float64) / np.asarray(c["area_km2"], np.float64))),
+    Term("bed_division", "flood", "δ per Bieger division", "the regional curve differs by physiographic division (Bieger "
+         "2015 Supplementary Table 1)", ("division",), lambda c: _onehot(c["division"]), group="offset", physics=False),
+]
+DOMAINS["flood_bed"] = FLOOD_BED
+
+# Flood cycle 1 (6 Dec 2026, FloodSim benchmarks/cycles/c1; written before any RT-3 level was read): terms for the
+# triage after RT-3, from what cycle 1's sandbox found. r = measured − model (m). Context: area_km2, q2 (m³/s), d_bf
+# (bankfull depth the build used, m), w_bf (m), dx (cell size, m).
+def _bieger_d(A): return 0.30 * np.power(np.asarray(A, np.float64), 0.213)
+
+
+FLOOD_C1 = [
+    Term("bed_law", "flood", "b · D_Bieger(A) · (exp(0.967 + 0.327 ln(Q2/A)) − 1)", "the channel the build carved (or left "
+         "hidden) is smaller than the runoff law from BED-1 says (Protocol 28): the model has too little conveyance and "
+         "reads high, so b < 0", ("area_km2", "q2"),
+         lambda c: _bieger_d(c["area_km2"]) * (np.exp(0.967 + 0.327 * np.log(np.clip(np.asarray(c["q2"], np.float64) /
+                                                np.asarray(c["area_km2"], np.float64), 0.03, 1.5))) - 1.0)),
+    Term("wall_deficit", "flood", "b · d_bf · (0.4 ln(1 + 2 d_bf / w_bf))", "a 2D model has no bank friction (F27); cycle 1's "
+         "sloped-bank perimeter term recovered only 40 % of it (S5 failed), so narrow deep channels still read low: b > 0",
+         ("d_bf", "w_bf"), lambda c: np.asarray(c["d_bf"], np.float64) * 0.4 * np.log1p(2 * np.asarray(c["d_bf"], np.float64) /
+                                                                                       np.maximum(np.asarray(c["w_bf"], np.float64), 0.5))),
+    Term("cells_across", "flood", "b · dx / w_bf", "fewer cells across the channel, larger raster width error (F27)",
+         ("dx", "w_bf"), lambda c: np.asarray(c["dx"], np.float64) / np.maximum(np.asarray(c["w_bf"], np.float64), 0.5)),
+]
+DOMAINS["flood_c1"] = FLOOD_C1
+
+# Cycle 2 flood triage, lead B1 (FloodSim benchmarks/cycles/c2/BRIDGE-LEAD.md, 8 Dec 2026): a road bridge at the gauge.
+# B1 step 1 passed its line as written (partial rho 0.43, area-matched gap 0.53 m), but through the bridge's presence,
+# not the modelled water-surface step (rho -0.03 within bridge sites; 0.13 with the reach's normal fall removed), and
+# the lidar shows no fill under the decks (fill_h ~ 0). Open mechanism; these terms let later triage test them.
+FLOOD_C2 = [
+    Term("bridge_at_gauge", "flood", "b · 1[road bridge 0-100 m above the gauge]", "rivers whose gauge sits just below a "
+         "bridge read high (B1: 9 DEV sites, median 1.07 vs 0.52 m); b > 0 if the cause is local to bridges", ("bridge",),
+         lambda c: np.asarray(c["bridge"], np.float64)),
+    Term("bridge_ws_step", "flood", "b · (Δh_bridge − S·L)", "the modelled water-surface drop across the bridge beyond the "
+         "reach's normal fall: backwater the model makes at the deck (H1); B1 found rho 0.13", ("ws_step", "slope", "step_len"),
+         lambda c: np.asarray(c["ws_step"], np.float64) - np.asarray(c["slope"], np.float64) * np.asarray(c["step_len"], np.float64)),
+    Term("bridge_fill", "flood", "b · h_fill", "lidar ground under the deck above the bed beside it (H1, a fill or deck "
+         "left in the DEM); B1 found ~0 at every site", ("fill_h",), lambda c: np.asarray(c["fill_h"], np.float64)),
+    Term("scour_below_bridge", "flood", "b · 1[bridge] · exp(−x_g / W)", "a scour hole or constricted section just "
+         "below a bridge that the lidar cannot see (water returns): the model bed at a gauge a few widths below the deck "
+         "is too high, so it reads high; decays with the gauge's distance x_g in bankfull widths W (untested, H5)",
+         ("bridge", "x_gauge", "w_bf"),
+         lambda c: np.asarray(c["bridge"], np.float64) * np.exp(-np.asarray(c["x_gauge"], np.float64) / np.maximum(np.asarray(c["w_bf"], np.float64), 1.0))),
+]
+DOMAINS["flood_c2"] = FLOOD_C2
+
+# Flood cycle 2 triage (Protocol 29, physics/PROTOCOL-29.md, 8 Dec 2026). r = model − measured at the RT-3 intermediate
+# high row (m), 23 DEV gauges. Context: deficit (model's lowest bed at the gauge − lowest measured stage, m; > 0 = the
+# measured water ran below the model's bed, so the bed is too high), d_flight (BED-3 mean depth at 0.1·Q2, m: the water
+# the lidar was flown over and could not see), d_bf (BED-3 bankfull depth), S, q_top, q2, bridge, x_gauge, w_bf.
+FLOOD_C2B = [
+    Term("bed_deficit", "flood", "b · (z_bed,model − z_obs,min)", "the measured river ran below the model's lowest bed at "
+         "the gauge: the bed is too high there (hidden channel or scour), so the model reads high: b > 0", ("deficit",),
+         lambda c: np.asarray(c["deficit"], np.float64)),
+    Term("flight_depth", "flood", "b · D_BED3(0.1·Q2)", "the hidden part of the channel is the water the lidar was flown "
+         "over (a low flow), not the bankfull section F1b carved; a deeper flight-day river hides more: b > 0", ("d_flight",),
+         lambda c: np.asarray(c["d_flight"], np.float64)),
+    Term("flight_share", "flood", "b · D_BED3(0.1·Q2) / D_BED3(Q2)", "the share of the bankfull section hidden on the flight "
+         "day; a larger share means more conveyance missing at the scored flows: b > 0", ("d_flight", "d_bf"),
+         lambda c: np.asarray(c["d_flight"], np.float64) / np.maximum(np.asarray(c["d_bf"], np.float64), 0.1)),
+]
+DOMAINS["flood_c2b"] = FLOOD_C2B
+
+# Riverbed data brief (7 Dec 2026, project files flood-riverbed/RIVERBED-DATA-OPTIONS.md; written before any case ran).
+# For the cycle 2 triage on the 23 DEV sites of FloodSim PR 44. r = measured − model (m). Context: a_meas (in-bank channel
+# area from USGS channel-measurements at the gauge, m²), a_model (area under the build's lidar water plus carve at the same
+# flow, m²), sand (1 where the gauge's channel_material is sand, else 0), q (scored flow, m³/s), q2 (m³/s),
+# big_flood_since_lidar (1 if a flow above Q10 passed between the lidar flight and the event, else 0).
+FLOOD_RIVERBED = [
+    Term("area_deficit", "flood", "b · ln(A_measured / A_model)", "the build's channel holds less area than USGS measured at "
+         "the gauge, so the model reads high: b < 0", ("a_meas", "a_model"),
+         lambda c: np.log(np.maximum(np.asarray(c["a_meas"], np.float64), 1e-3) /
+                          np.maximum(np.asarray(c["a_model"], np.float64), 1e-3))),
+    Term("sand_bed", "flood", "b · [sand] · ln(Q / Q2)", "on sand beds, ripples and dunes wash out as flow rises, so roughness "
+         "falls with flow (USGS Kootenai: ~1 m of stage from bedform change); a fixed n reads high at big flows: b < 0",
+         ("sand", "q", "q2"),
+         lambda c: np.asarray(c["sand"], np.float64) * np.log(np.maximum(np.asarray(c["q"], np.float64), 1e-6) /
+                                                               np.maximum(np.asarray(c["q2"], np.float64), 1e-6))),
+    Term("lidar_age", "flood", "b · [flood > Q10 between lidar and event]", "the channel was scoured or filled after the "
+         "lidar was flown (USGS rating shifts), so the lidar bed is stale", ("big_flood_since_lidar",),
+         lambda c: np.asarray(c["big_flood_since_lidar"], np.float64), group="offset", physics=False),
+]
+DOMAINS["flood_riverbed"] = FLOOD_RIVERBED
+
+# ---------------------------------------------------------------------------------------- track: cycle 1 live terms
+# Added 6 Dec 2026 for WindSim hurricane cycle 1 triage (pipeline v1.0, phase 0). Same residual convention as TRACK
+# (error at one lead split along / across the real path, scaled by its spread). Every input is known when the forecast
+# is issued, so a winning term is a candidate live fix, not a diagnosis. Inputs: fdisp (our forecast's displacement
+# from the start, projected on the target axis, km), mturn (our forecast's own heading change between its first and
+# last 12 h, deg, right > 0), imot (our first-12 h motion minus the real start motion from the last 6 h best track,
+# projected, km/h), spin (1 - our vortex depth at the lead / our depth at 6 h; > 0 = our vortex spins down), lagd (the
+# 12 h older run's position at the same valid time minus this run's, projected, km), u200m and shrm (our own model's
+# 200 hPa zonal wind and shear at our storm, half way through the lead, m/s).
+TRACK_C1 = [
+    Term("stretch", "track", "b · F · ê", "the forecast moves the storm a fixed share too short (or too far): a multiplicative slow bias",
+         ("fdisp",), lambda c: c["fdisp"] / 100.0, group="speed"),
+    Term("under_turn", "track", "b · Δθ_model", "the model turns the storm the right way but not far enough (damped turns)",
+         ("mturn",), lambda c: c["mturn"] / 90.0, group="turn"),
+    Term("init_motion", "track", "b · (c_model,12h − c₀) · ê", "the forecast starts off at the wrong speed or heading and carries it on",
+         ("imot",), lambda c: c["imot"] / 10.0, group="init"),
+    Term("spin_down_drift", "track", "b · (1 − d_L / d_6)", "our vortex weakens over the lead, so it is steered by too low a layer",
+         ("spin",), lambda c: c["spin"], group="vortex"),
+    Term("lag_disagree", "track", "b · (x_older − x) · ê", "the 12 h older run disagrees, and splitting the difference helps (b ≈ 0.5 = averaging)",
+         ("lagd",), lambda c: c["lagd"] / 100.0, group="lag"),
+    Term("model_westerlies", "track", "b · u₂₀₀(L/2, own)", "our own forecast puts westerlies over the storm mid-lead and handles them badly",
+         ("u200m",), lambda c: c["u200m"] / 10.0, group="steering"),
+    Term("model_shear", "track", "b · |V₂₀₀ − V₈₅₀|(L/2, own)", "our own forecast shears the storm mid-lead", ("shrm",),
+         lambda c: c["shrm"] / 10.0, group="steering"),
+]
+DOMAINS["track_c1"] = TRACK_C1
+
+
+# ============================================================================================================ PROTOCOL-31
+# Research terms for HeatSim street-air error (9 Dec 2026, physics/PROTOCOL-31.md). Same residual as heat_c1
+# (model - observed street air, K). Sources per term in the protocol. Constants free.
+def _h2(n, f, m, fn, keys, group=None, physics=True):
+    return Term(n, "heat_c2", f, m, keys, fn, group=group, physics=physics)
+
+
+HEAT_C2 = [
+    _h2("shield_rad", "b · S / U", "passive radiation shields on street sensors read warm in strong sun and light wind",
+        lambda c: c["S"] / c["U"], ("S", "U"), group="shield"),
+    _h2("shield_dir", "b · S_dir / U", "the same, for sensors standing in the direct beam", lambda c: c["Sdir"] / c["U"], ("Sdir", "U"), group="shield"),
+    _h2("ld_gap", "b · (L↓_ERA5 − L↓_formula)", "HeatSim's clear-sky longwave formula misses the sky's real warmth",
+        lambda c: c["ldgap"], ("ldgap",), group="ld"),
+    _h2("ld_gap_night", "b · [sun down] · (L↓_ERA5 − L↓_formula)", "the longwave miss, at night only", lambda c: c["night"] * c["ldgap"],
+        ("night", "ldgap"), group="ld"),
+    _h2("diffuse", "b · S_dif", "diffuse light reaches shaded canyons; beam light does not", lambda c: c["Sdif"], ("Sdif",)),
+    _h2("low_sun", "b · S · (1 − sin β)", "low sun lights walls rather than roofs and roads (facade timing, SOLWEIG walls)",
+        lambda c: c["S"] * (1 - c["sinb"]), ("S", "sinb")),
+    _h2("heatwave_memory", "b · (T̄_72h − T̄_30d)", "multi-day build-up of stored heat in the city fabric",
+        lambda c: c["hw"], ("hw",)),
+    _h2("dry_soil", "b · S · sm", "evaporation from soil and lawns (wetter soil, cooler open sites)", lambda c: c["S"] * c["sm"], ("S", "sm")),
+    _h2("after_rain", "b · e^(−t_rain / 12 h)", "wet surfaces cool by evaporation after rain", lambda c: c["wet"], ("wet",)),
+    _h2("vpd_day", "b · [sun up] · VPD", "tree and lawn transpiration grows with vapour pressure deficit",
+        lambda c: (1 - c["night"]) * c["vpd"], ("night", "vpd")),
+    _h2("weekend", "b · [Sat, Sun]", "less traffic heat on weekends (LQF cuts traffic 20 %)", lambda c: c["wkend"], ("wkend",)),
+    _h2("deep_bl_day", "b · [sun up] · 1000 / h_BL", "a deep afternoon mixed layer dilutes street heat",
+        lambda c: (1 - c["night"]) * 1000.0 / c["hbl"], ("night", "hbl")),
+]
+DOMAINS["heat_c2"] = HEAT_C2
+
+# Downstream controls on a river gauge (11 Dec 2026, asked by the river thread after the surveyed-bed carve G36 left MN +0.32 m
+# and NH +0.56 m too high; written before any control finding was seen). r = measured − model (m), so a model that reads high
+# has r < 0. Context per gauge and event, all from the build and the run, none from the measured stage:
+# depth_m (model flow depth at the gauge), slope (bed slope of the gauge reach), l_bw = depth_m / slope (backwater length, m);
+# hump_m (highest bed or lidar point above the gauge-reach bed line within l_bw downstream, m), w_gauge and w_min_down (wetted
+# width at the gauge and the narrowest within l_bw downstream, m), n_cross_down (road or rail crossings within l_bw downstream),
+# l_out_m (distance from the gauge to the model's outlet boundary along the channel, m), s_down (bed slope over l_bw downstream).
+_f = lambda c, k: np.asarray(c[k], np.float64)
+_lbw = lambda c: np.maximum(_f(c, "depth_m"), 0.05) / np.maximum(_f(c, "slope"), 1e-5)
+FLOOD_DOWNSTREAM = [
+    Term("sill_head", "flood", "b · hump / depth", "a bed or lidar hump below the gauge (a riffle, a weir, or the lidar's water "
+         "surface read as bed) holds water up like a sill; if the hump is not real the model reads high: b < 0", ("hump_m", "depth_m"),
+         lambda c: _f(c, "hump_m") / np.maximum(_f(c, "depth_m"), 0.05)),
+    Term("constriction", "flood", "b · ln(W_gauge / W_min downstream)", "a narrowing below the gauge (bridge opening, a deck burned "
+         "in as solid, a missing culvert) backs water up; if the model's opening is tighter than the real one it reads high: b < 0",
+         ("w_gauge", "w_min_down"), lambda c: np.log(np.maximum(_f(c, "w_gauge"), 0.1) / np.maximum(_f(c, "w_min_down"), 0.1))),
+    Term("crossings_below", "flood", "b · n crossings within the backwater length", "each crossing below the gauge is a place where "
+         "lidar deck returns or an unmodeled opening can dam the channel", ("n_cross_down",), lambda c: _f(c, "n_cross_down"),
+         physics=False),
+    Term("outlet_near", "flood", "b · exp(−L_outlet / L_backwater)", "the outlet boundary sits inside the gauge's backwater reach, so "
+         "its assumed level or slope sets the gauge's stage", ("l_out_m", "depth_m", "slope"), lambda c: np.exp(-_f(c, "l_out_m") / _lbw(c))),
+    Term("slope_break", "flood", "b · ln(S_reach / S_downstream)", "the channel flattens below the gauge, so the water surface backs "
+         "up into the gauge reach (M1 curve); a fixed roughness or a short domain mis-sizes that", ("slope", "s_down"),
+         lambda c: np.log(np.maximum(_f(c, "slope"), 1e-5) / np.maximum(_f(c, "s_down"), 1e-5))),
+]
+DOMAINS["flood_downstream"] = FLOOD_DOWNSTREAM
+
+# Protocol 40 (heat cycle 2, fix 2): what sits around a street sensor. Rows are sensors, the target a fixed day or night
+# offset (model - observed, centred per network). Fractions from ESA WorldCover 10 m; elevation from Copernicus GLO-30;
+# *_cell from HeatSim's own 300 m layers (so *_sub is what lies inside the cell, which the model cannot see).
+def _hs(n, f, m, fn, keys, group=None):
+    return Term(n, "heat_site", f, m, keys, fn, group=group, physics=True)
+
+
+HEAT_SITE = [
+    _hs("tree50", "b · f_tree(50 m)", "a canopy right over or beside the sensor shades and cools it", lambda c: c["tree50"], ("tree50",), group="tree"),
+    _hs("tree100", "b · f_tree(100 m)", "tree cover within 100 m cools street air (Bosch et al., Zurich)", lambda c: c["tree100"], ("tree100",), group="tree"),
+    _hs("tree250", "b · f_tree(250 m)", "a leafy neighbourhood cools by evapotranspiration and shade", lambda c: c["tree250"], ("tree250",), group="tree"),
+    _hs("built100", "b · f_built(100 m)", "paving and walls close by store heat and block the sky", lambda c: c["built100"], ("built100",), group="built"),
+    _hs("built250", "b · f_built(250 m)", "a dense built neighbourhood", lambda c: c["built250"], ("built250",), group="built"),
+    _hs("low100", "b · f_grass/shrub/crop(100 m)", "open lawns and fields cool fast at night", lambda c: c["low100"], ("low100",)),
+    _hs("water_near", "b · e^(−d_water / 200 m)", "lakes and rivers damp the daily swing", lambda c: np.exp(-np.minimum(c["water_dist"], 1000.0) / 200.0), ("water_dist",)),
+    _hs("elev_rel", "b · (z − z̄_network) / 100 m", "higher sensors are cooler (lapse rate) and catch cold-air drainage less",
+        lambda c: c["elev_rel"] / 100.0, ("elev_rel",)),
+]
+HEAT_SITE_CELL = [
+    _hs("tree_cell", "b · f_tree(300 m cell)", "the tree cover HeatSim already uses", lambda c: c["tree_cell"], ("tree_cell",), group="tree_cell"),
+    _hs("built_cell", "b · f_built(300 m cell)", "the built cover HeatSim already uses", lambda c: c["built_cell"], ("built_cell",), group="built_cell"),
+    _hs("bh_cell", "b · h_building(cell) / 10 m", "building height HeatSim already uses", lambda c: c["bh_cell"] / 10.0, ("bh_cell",)),
+    _hs("tree_sub", "b · (f_tree(100 m) − f_tree(cell))", "trees at the sensor that the 300 m cell averages away", lambda c: c["tree100"] - c["tree_cell"], ("tree100", "tree_cell"), group="tree"),
+    _hs("built_sub", "b · (f_built(100 m) − f_built(cell))", "paving at the sensor that the 300 m cell averages away", lambda c: c["built100"] - c["built_cell"], ("built100", "built_cell"), group="built"),
+]
+DOMAINS["heat_site"] = HEAT_SITE + HEAT_SITE_CELL
+
+
+# Protocol 42H (heat cycle 2, fix 4): is the slab-lag pair's correction the right strength? ctx["pshift"] is, per city-hour,
+# the network-mean street air (with station level) with the pair minus without it.
+def _hp(n, f, m, fn, keys):
+    return Term(n, "heat_pair", f, m, keys, fn, physics=True)
+
+
+HEAT_PAIR = [
+    _hp("pair_shift", "b · ΔT_pair", "the slab-lag pair moves street air by the wrong amount (b > 0: too strong)", lambda c: c["pshift"], ("pshift",)),
+    _hp("pair_shift_day", "b · [sun up] · ΔT_pair", "the pair's daytime correction is the wrong size", lambda c: (1 - c["night"]) * c["pshift"], ("night", "pshift")),
+    _hp("pair_shift_night", "b · [sun down] · ΔT_pair", "the pair's night correction is the wrong size", lambda c: c["night"] * c["pshift"], ("night", "pshift")),
+]
+DOMAINS["heat_pair"] = HEAT_PAIR
