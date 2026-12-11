@@ -119,6 +119,12 @@ if __name__ == "__main__":
     # Chance M < 8.0 in (dry, right) about 15 %. So A5.3 lands at 6 of 10 on wet/dry and fails its 7-of-10 clause; its median miss about 3.2 in.
     P.append(dict(id="street ponding low-point read, Ocean August score fall", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: low-point read at Ocean Pkwy, August storm (fall of the score from October's 7.0 in)", term="ground-set depth, rain 72 % of October",
                   before=7.0, measured=None, forecast=2.5, lo=0.0, hi=5.0, bar=5.0, p_pass=0.15, note="pass = score under 2 in (dry); A5.3 then 7 of 10, else 6 of 10 and not official"))
+    # 11 Dec 10:00 AM ET, before any run: Wallabout St, August storm, grate open area x0.5. Books from the ponding thread: 3 grates took 881 m3, peak
+    # 154 L/s, none full; the same grates ran full at 554 L/s in October (base setup). Half capacity is about 277 L/s, still above the August peak, so
+    # the pool barely grows: A4 depth 1.4 -> 1.8 in (1.4..3.5), sensor 9.6. Matching the sensor needs capacity under the August peak (about x0.25) or a
+    # tailwater in the pipe. Zeros without a logged FloodNet event within 90 days are unconfirmed (their A5.4); Wallabout's readings are wet, so unaffected.
+    P.append(dict(id="street ponding Wallabout grates x0.5, August", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: grate open area halved at Wallabout St, August storm (fall in the miss at the sensor)", term="inlet capacity vs peak supply",
+                  before=8.2, measured=None, forecast=0.4, lo=0.0, hi=2.1, bar=1.0, p_pass=0.15, note="x0.5 leaves capacity above the August peak supply; x0.25 forecast 4 in (1..8)"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).

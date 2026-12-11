@@ -421,6 +421,24 @@
   "inside": null
  },
  {
+  "id": "street ponding Wallabout grates x0.5, August",
+  "model": "Flood",
+  "unit": "in",
+  "kind": "forward",
+  "made": "2026-12-11",
+  "what": "street ponding: grate open area halved at Wallabout St, August storm (fall in the miss at the sensor)",
+  "term": "inlet capacity vs peak supply",
+  "before": 8.2,
+  "measured": null,
+  "forecast": 0.4,
+  "lo": 0.0,
+  "hi": 2.1,
+  "bar": 1.0,
+  "p_pass": 0.15,
+  "note": "x0.5 leaves capacity above the August peak supply; x0.25 forecast 4 in (1..8)",
+  "inside": null
+ },
+ {
   "id": "heat c3a blending height",
   "model": "Heat",
   "unit": "K",
