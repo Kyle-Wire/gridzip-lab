@@ -425,3 +425,13 @@ The river thread's full set (4 gauges, signed error before to after): MN +0.477 
 ## Fire: forecast for the green-farmland switch on Almeda (10 Dec, 8:50 PM ET, before its runs)
 
 From the fire thread's numbers only, no table yet. Green farmland under the 20 % curing cutoff covers 31 km2; the model's escaped seeds burn 566 to 700 km2 where the real fire burned about 13; most of the excess is forest (272 km2) and grass (162 km2) in the hills. Removing the green fields takes out at most 31 km2 directly (5 %), plus whatever sits in their shadow. **Forecast: burned area of the escaped seeds falls 8 % (range 3 to 25 %), still more than 30 times the real fire; under a 5 % chance that it changes Almeda's verdict.** Low confidence: I have not seen where the fields sit relative to the corridor. Asked of the fire thread for the two reads it wants priced: one row per over-burned cell (or 36 map tiles per seed) with arrival hour, fuel class, the green flag, distance along and across the corridor axis, and the head, flank or back label.
+
+## Fire: Almeda reads back, and a forecast for the fire-shape arms (10 Dec, 9:00 PM ET, before any run)
+
+The fire thread's reads on saved runs (FireSim 7448443, `results/fl8_almeda_runaway/BANDS.md`): 628 km2 over-burned, mean of 4 seeds. Both things I declared at 8:50 PM held: 69 % of the over-burn arrives after hour 12 (432 of 628 km2), and before hour 12 the flanks hold far more than the head (153 against 42 km2 in the corridor frame). These were stated as expectations, not ranges, so they are not in the numeric record.
+
+Forecast for the two shape arms (length-to-breadth ratio 4 today): width scales as 1 / LB, so the geometric limit is -50 % of over-burn for arm b (LB 8) and -31 % for arm c (Canadian grass formula, LB about 5.8 at 9 to 12 m/s). Over 72 hours the wind turns flanks into heads and embers restart the fan, so I take about 60 % of the limit.
+- **Arm b: over-burn falls 30 % (range 12 to 48); flank 325 to 210 km2.** Area ratio about 48 to 34 times the real fire. Pass chance against the fast-loop rule 25 % (10 % if the area clause applies to Almeda itself).
+- **Arm c: over-burn falls 16 % (range 5 to 30).** Pass chance 15 %.
+- Risk I cannot price: a narrower start may leave more seeds dead at ignition inside town.
+- With 69 % of the over-burn after hour 12, scoring at the hour the real fire stopped is worth more than either arm.
