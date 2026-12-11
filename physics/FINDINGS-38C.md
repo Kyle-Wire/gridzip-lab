@@ -479,3 +479,38 @@ Forecast for real basin positions at the other sensors, before any run. Rule fro
 - Utica 11.2 to 10.5 (9 to 11.5; 5.0). Pipe backs up, so little change.
 - Bell 6.9 to 6.0 (4 to 7.2; 11.1) and Ocean 1.1 to 0.5 (0 to 1.1; 4.5): both get worse, because they already read too shallow.
 - **All 7 sensors: median miss 4.1 to 3.9 in (gain 0.2, range -0.5 to +1.2), mean miss 5.1 to about 3.7, lean toward too-deep +3.0 to about +1. Chance of a 1 in median gain: 15 %.** Real basins fix the false alarms and expose that the two wet sensors are short of water for another reason.
+
+## Input Monte Carlo on every model (A16, 11 Dec, about 9:30 AM ET)
+
+Asked by Kyle. The tool (`physlib.inputmc.input_budget`) was built with the residual gate on 10 Dec but had not been run on the models. Rule and input spreads were pushed first (A16, b20a06e). Script `physics/sweep38/input_budget.py`, results `results/physics/sweep38/input_budget.json`, chart `physics/figures/p38_input_budget.png`.
+
+What it is: for each model, the engine's own prediction at each site plus the change the engine showed when an input was changed in a paired run (or a stated relation), with every input drawn 2,000 times from its uncertainty. **share** = spread from inputs alone over the squared miss. 50 % or more reads "inputs first". It is a first-order check, not a rerun of the engines.
+
+| Model | Sites | Typical miss (RMS) | Spread from inputs | Share | With measurement error | Verdict | Largest input |
+|---|---|---|---|---|---|---|---|
+| Street ponding | 7 sensors | 5.8 in | 2.4 in | 17 % | 18 % | not the inputs | sensor-cell ground height, then rain |
+| River levels | 23 gauges | 1.23 m | 0.45 m | 13 % | 13 % | not the inputs | channel roughness (assumed 25 %) |
+| Tidal flooding | 23 sensors | 2.7 in | 2.7 in | 97 % | 100 % | **inputs first** | ground height and tidal datum, about equal |
+| Storm surge marks (gauge only) | 855 marks | 0.69 m | 0.10 m | 2 % | 2 % | not the inputs | datum |
+| Flooding at house walls | 16 marks | 1.07 m | 0.24 m | 5 % | 5 % | not the inputs | rain total |
+| Street wind (tunnel, T12) | 104 points | 0.31 ln | 0.09 ln | 9 % | 12 % | not the inputs | probe position across the street |
+| Fire spread (Almeda) | 1 fire | 2.56 ln area | 0.67 ln | 7 % | 7 % | not the inputs | wind speed |
+| Street heat | 7 cities | 1.72 K | 0.26 K | 2 % | 25 % | not the inputs | (measurement: fixed per-sensor offsets) |
+| Hurricane track 24 h | 746 forecasts | 77 km | 14 km | 3 % | 22 % | not the inputs | start position |
+| Hurricane track 72 h | 501 forecasts | 181 km | 5 km | 0 % | 3 % | not the inputs | |
+| Ground movement | 34 GPS stations | 2.4 mm/yr | 7.3 mm/yr | 100 % | 100 % | **inputs first** | radar noise |
+
+Sea-level rise and compound flooding have no run with an input to vary.
+
+Reading it:
+- **Tidal** is at the limit of its inputs. With the onset level taken from the map, the ground height (10 cm) and datum transfer (9 cm) give as much spread as the whole remaining miss. Better ground at each sensor (a surveyed curb height) comes before any new physics there.
+- **Ground** is noise-limited: the InSAR minus GPS scatter (2.4 mm/yr) is inside the stated noise of both. The stated radar noise (7 mm/yr) is three times the actual scatter, so that noise figure is too pessimistic and should be re-derived before it is shown as a range.
+- **Street ponding, rivers, walls, surge, wind, fire, heat and hurricane** miss by far more than their inputs can explain. For these, more careful input data will not close the gap; the model itself has to change. That agrees with where the threads already are (catch basin positions and drains for ponding, the bed and downstream control for rivers, street cross-profile for wind, ember and fuel for fire, afternoons for heat).
+- Street ponding has one caveat: the catch basin position effect is in the budget from one sensor (Linden, 6.3 of 11.5 in). If other sensors respond like Linden, basins move from "physics" to "input" and the share rises; the real-basin runs at the other sensors settle it.
+- River: almost all the input spread is channel roughness, and its 25 % is assumed. Even at 50 % the share stays under one half.
+- Hurricane: the forecast said "inputs first" at 24 h and was wrong on the declared inputs (start position 3 %). The verifying position's own uncertainty adds 19 %. The project's own cycle 1 figure (the reanalysis's storm placement is about 46 % of the 24 h squared miss) is a separate input that was not in the A16 list; with it, 24 h sits near the line. Recorded as a miss of the forecast.
+- Heat: station choice (0.17 K per city) is tiny against 1.7 K; fixed per-sensor offsets (measurement side) are 23 %.
+
+Forecast check (verdicts, not in the numeric record): 6 of 7 as forecast (tidal inputs first; ponding, river, wind, fire, heat structure remains); hurricane 24 h wrong.
+
+Limits: sensitivities are linear and taken from few paired runs; inputs are treated as independent; several spreads are assumed and flagged in the JSON; fire is one fire; the street ponding and wall sets are small.
