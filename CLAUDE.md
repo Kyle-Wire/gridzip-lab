@@ -39,6 +39,15 @@ check, gain forecast, planted test), inputs before physics (`physlib/inputmc.py`
 Write the pass rule in a `physics/PROTOCOL-*.md` (or an amendment) and push it before scoring. Tests:
 `OMP_NUM_THREADS=1 python -m pytest -q physlib`. Never copy engine source in here, or `physlib` source into an engine.
 
+## Grid-Zip under the model development standard (Kyle, 11 Dec 2026; project rule 8)
+
+The SPARC model repos follow the Universal Model Development & Experimentation Standard v1.0 (climate-home-inspection
+`docs/standards/MODEL-DEV-STANDARD.md`). Its Section 6 makes Grid-Zip and the residual tools here an independent
+diagnostic: never change a compressor, scorer or gate here to make a proposed physics fix look better, report the
+champion, the feature alone, champion + feature, a shuffled or group-aware control and held-out cases where they apply,
+and never present a compression gain as proof of physical accuracy. Forecasts written here for an engine experiment
+name that experiment's EXP id (`<Repo>/EXP-YYYY-NNN`).
+
 ## Rules every result follows
 
 - **The map counts.** Every size includes the map, region tree, permutation and side stream unless the experiment says the map is pre-shared.
