@@ -516,3 +516,16 @@ Forecast check (verdicts, not in the numeric record): 6 of 7 as forecast (tidal 
 Limits: sensitivities are linear and taken from few paired runs; inputs are treated as independent; several spreads are assumed and flagged in the JSON; fire is one fire; the street ponding and wall sets are small.
 
 Correction note: the ground row above was wrong for about 25 minutes (units). Checked the other rows for the same mistake (a per-sample scatter used as the spread of a mean or a rate): none found; the wind averaging term was already converted from the split-half figure, and the heat station term is per hour on per-hour rows.
+
+## Street ponding, two storms (11 Dec, about 9:55 AM ET)
+
+Table: project files `flood-pluvial/two-storms-rows.csv` (ponding thread; 10 sensors, storms of 30 Oct and 20 Aug 2026; Ocean Pkwy August model run pending).
+
+Declared tests, scored:
+- Sign repeat (declared 10 Dec): 6 of 6 common sensors in keep the sign of their residual; the 5-of-7 line is met. Site-fixed error holds.
+- Test 1 (dips at their spill level in both storms at 6 or more of 9): 5 of 9 (Linden, Gun Hill, E 108th, Utica, Bell). **Not met.**
+- Test 2 (the storm in which a sensor flooded has the higher peak rain there, 6 of 7 needed): six sensors differ; peak 5-minute rain is higher in the flooded storm at 4 of 6, peak 15-minute at 3 of 6. **Not met.** Linden and Gun Hill flooded in August with the lower peak but the larger hour and total.
+
+Read after the fact (not declared; four rain measures tried, so the family chance is about 0.05): across the 10 sensors the change in measured depth between storms follows the change in rain: rank correlation +0.74 with peak 5-minute rain (p 0.014), +0.72 with the total, +0.65 with the peak hour. The sensors move about 0.19 in per mm/h of peak 5-minute rain. The model's depth at the same sites moves 0.05 in per mm/h, a quarter as much. So the model is not wrong about which storm is worse; it is too stiff: its depth is set by the ground shape and barely answers the rain. Candidate causes to separate with inputs-first reruns: the dip filling to its brim in both storms (five sites), and street inflow reaching the dip regardless of intensity.
+
+Forecast open: Ocean Pkwy August, low-point read (logged before the run).
