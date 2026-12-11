@@ -248,3 +248,26 @@ Score: RMSE of prediction minus reading, per cluster, then the mean over cluster
 Forecasts: R1 passes with a small gain (0.02 to 0.10 K); R2 fails the 65 % clause; R3 changes little (within 0.03 K); R4 is worse than R0 in most clusters.
 
 Limits known now: a station is not a street; this cannot test model-relative QC (the version that passed in the heat thread), because there is no model station here.
+
+### A16 (11 Dec, 9:15 AM ET): input Monte Carlo on every model's current error table, rule before computing
+
+Asked by Kyle (11 Dec, 9:02 AM ET): run the input-uncertainty step (`physlib.inputmc.input_budget`, rule 4 of `RESIDUAL-GATE.md`) on every model and report which misses are input uncertainty and which are missing physics.
+
+What can and cannot be done on CPU today. The engines cannot be rerun thousands of times here, so each model gets a **stand-in**: the engine's own prediction at each site plus the change the engine showed when that input was changed in a paired run already done (a measured sensitivity), or, where no paired run exists, a stated physical relation. Each input line below says which. This is a first-order budget; a full engine Monte Carlo belongs to each engine thread.
+
+Rule, fixed now, the one already in `input_budget`: draw every input from its spread 2,000 times, take the spread of the prediction at each site, and compare with the residual. **share** = mean input variance over mean squared residual. share of 0.5 or more reads "inputs first"; less reads "structure remains". Also reported: the fraction of sites whose residual lies within two input spreads, each input's part, and the same with the measurement's own error added (a second number, never the verdict). Spent (DEV) tables only.
+
+Input spreads and where they come from:
+- Lidar ground height: 10 cm RMSE per point (USGS 3DEP quality level 2, https://www.usgs.gov/3d-elevation-program/topographic-data-quality-levels-qls); 5 cm for a 2 m cell mean.
+- River flow: 5 % (USGS discharge measurements rated good; fair is 8 %, https://help.waterdata.usgs.gov/codes-and-parameters/discharge-measurement-quality-code).
+- Channel roughness: 25 % (assumed; a handbook-scale range, no source opened).
+- Rain total from radar: 22 % (radar-only MRMS against independent 24 h gauges, mean absolute error 9.4 mm, Zhang et al. 2016 as posted at training.weather.gov; scaled to the storm total).
+- Tidal datum transfer: 9.1 cm (NOAA VDatum maximum cumulative uncertainty, New York Harbor region, https://vdatum.noaa.gov/docs/est_uncertainties.html).
+- High-water marks: each mark's own surveyed quality in feet (in the table).
+- Hurricane start position and strength: 34.5 n mi and 11.5 kt for tropical storms seen by satellite only; 22 n mi and 8.2 kt with aircraft (Landsea and Franklin 2013, https://www.aoml.noaa.gov/hrd/Landsea/landsea-franklin-mwr13.pdf).
+- Heat anchor stations: the measured effect of station choice in this project, 0.17 K per city (heat P45), and per-sensor fixed offsets as measured in Protocol 31 and 40.
+- Wind tunnel: probe position 2 mm and incoming turbulence 10 % (assumed); time-averaging spread from the run's own split-half figure.
+- Fire: wind speed 20 % and start point 1.6 km (the Almeda reference check); fuel moisture 2 points (assumed).
+Anything marked assumed is shown as such in the result.
+
+Forecast, before computing: "inputs first" for tidal sensors and hurricane track at 24 h; "structure remains" for street ponding, river gauges, wind, fire and heat; surge and sea level have no model run and read as the baseline's limit.
