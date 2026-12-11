@@ -468,3 +468,14 @@ The thread calls the result unsettled, for the reason flagged before the run: on
 - **Real basins and pipes with the bay level on the outfalls: 7.5 in (5 to 11).** Low confidence: I do not know the dip's height above the bay during the storm.
 
 Restated, 11 Dec 6:50 AM ET, before the run: the second split run changed. The outfall discharges to a pond that peaked at 0.22 m in the run, not to the bay, so the run is the real network with the pond's own level at the outfall. A pond that low barely holds the pipe back. **Forecast: 5.3 in at the sensor (4.5 to 7), against 5.0 in with the free outfall.** The 7.5 in version was for a bay-level run that will not happen. The first split forecast (6.5 in, 4 to 10) stands.
+
+## Street ponding: both Linden split runs inside; forecast for the other sensors (11 Dec, 7:50 AM ET)
+
+Scored by the street ponding thread (FloodSim adfa232, FASTLOOP "A6.5 result"), sensor depth at Linden: roofs-to-sewer baseline 11.5 in; real basins on the baseline's own pipes 5.2 in (forecast 6.5, range 4 to 10: inside); real network with the outfall on the pond 5.0 in (forecast 5.3, range 4.5 to 7: inside). **Basin positions carry 6.3 of the 6.5 in fall; the outfall does nothing.** Eight basins within 60 m share the inflow (combined peak intake 454 L/s against 319 with the three assumed grates). Still a false alarm at 5 in where the sensor stayed dry. Forecast record: 13 of 23 inside.
+
+Forecast for real basin positions at the other sensors, before any run. Rule from Linden: a site moves a lot when its grate is full and its pipe is not backed up, little when the pipe is the limit. Depth at the sensor, baseline to real basins (measured):
+- Gun Hill 5.1 to 3.0 in (1 to 4.8; sensor 0). The most Linden-like site; run it first.
+- E 108th 2.5 to 1.5 (0.3 to 2.5; 0). 51st 4.0 to 3.2 (2 to 4; 1.1).
+- Utica 11.2 to 10.5 (9 to 11.5; 5.0). Pipe backs up, so little change.
+- Bell 6.9 to 6.0 (4 to 7.2; 11.1) and Ocean 1.1 to 0.5 (0 to 1.1; 4.5): both get worse, because they already read too shallow.
+- **All 7 sensors: median miss 4.1 to 3.9 in (gain 0.2, range -0.5 to +1.2), mean miss 5.1 to about 3.7, lean toward too-deep +3.0 to about +1. Chance of a 1 in median gain: 15 %.** Real basins fix the false alarms and expose that the two wet sensors are short of water for another reason.
