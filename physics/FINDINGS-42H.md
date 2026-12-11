@@ -1,6 +1,8 @@
-# Findings 42: heat cycle 2, fix 4: the slab-lag pair at half strength PASSES the fast loop
+# Findings 42H: heat cycle 2, fix 4: the slab-lag pair at half strength PASSES the fast loop
 
-Protocol: `physics/PROTOCOL-42.md` (pushed before running). Spent (DEV) data, CPU. HeatSim 0.7.0 frozen; the new knob
+_Renumbered 42H/43H at merge (11 Dec 2026): the compound-flood and sea-level threads also took 42 and 43. Script and result file names (p42_*, p43_*) are unchanged._
+
+Protocol: `physics/PROTOCOL-42H.md` (pushed before running). Spent (DEV) data, CPU. HeatSim 0.7.0 frozen; the new knob
 `HEATSIM_PAIR_WEIGHT` (HeatSim branch claude/project-thread-wigu4k) is read only when the pair is switched on.
 
 ## Compressor on the full-strength pair (F3a): names the pair's own correction

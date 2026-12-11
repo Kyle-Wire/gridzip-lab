@@ -1,6 +1,8 @@
-# Findings 43: heat cycle 3, cold nights (fast loop, DEV only)
+# Findings 43H: heat cycle 3, cold nights (fast loop, DEV only)
 
-Protocol: PROTOCOL-43.md (pass rule fixed before scoring). Baseline k050 = half-strength slab-lag pair (passed the
+_Renumbered 42H/43H at merge (11 Dec 2026): the compound-flood and sea-level threads also took 42 and 43. Script and result file names (p42_*, p43_*) are unchanged._
+
+Protocol: PROTOCOL-43H.md (pass rule fixed before scoring). Baseline k050 = half-strength slab-lag pair (passed the
 Sydney TEST-H1 exam), 7-city DEV raw street RMSE 1.790 K (3.22 °F). All runs on top of it. HeatSim branch
 claude/project-thread-wigu4k 7eed18e. Chart: project files heat-error-research/charts/12-cycle3-night.png.
 

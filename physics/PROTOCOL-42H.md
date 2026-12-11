@@ -1,4 +1,6 @@
-# Protocol 42: heat cycle 2, fix 4: why the slab-lag pair overshoots in Amsterdam, Basel and Rennes
+# Protocol 42H: heat cycle 2, fix 4: why the slab-lag pair overshoots in Amsterdam, Basel and Rennes
+
+_Renumbered 42H/43H at merge (11 Dec 2026): the compound-flood and sea-level threads also took 42 and 43. Script and result file names (p42_*, p43_*) are unchanged._
 
 Written 10 December 2026 (about 15:40 UTC), before any search below. Spent (DEV) data, CPU, HeatSim 0.7.0 frozen.
 

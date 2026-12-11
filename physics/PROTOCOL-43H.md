@@ -1,4 +1,6 @@
-# Protocol 43: heat cycle 3, cold nights (fast loop on top of the half-strength pair)
+# Protocol 43H: heat cycle 3, cold nights (fast loop on top of the half-strength pair)
+
+_Renumbered 42H/43H at merge (11 Dec 2026): the compound-flood and sea-level threads also took 42 and 43. Script and result file names (p42_*, p43_*) are unchanged._
 
 Written 10 Dec 2026, 1:15 PM ET, after the triage below (spent DEV data only) and BEFORE any candidate is scored.
 Kyle (10 Dec, 12:41 PM ET): "Keep going if you think you can find more. Start cycle 3". Pipeline: research ->

@@ -253,7 +253,7 @@ switch on that table: at most 0.100 ln (0.030 to 0.147) of a 0.308 typical miss;
   physical-limit forecast is on record for its roofs-to-sewer probe: the median miss does not drop (3.90 in to
   4.0 to 4.7 in; range -1.8 to +1.6 in), the mean miss improves 0.4 to 0.8 in, because two under-predicted
   sensors get worse.
-- **Heat cold nights** (heat thread's Protocol 43 table; `physics/sweep38/heat_p43.py`): night city-hours run
+- **Heat cold nights** (heat thread's Protocol 43H table; `physics/sweep38/heat_p43.py`): night city-hours run
   -0.82 K; RMSE 1.24 K, 0.93 K once the mean is removed. The bias is the lever: any condition-shaped fix (mixing
   depth, wind, cloud, bent or straight) buys at most 0.02 K at night. Calm, clear, shallow nights (25 % of night
   hours) run -1.31 K against -0.66 K on other nights, in 5 of 7 cities (not Bern or Zurich). Against the heat
