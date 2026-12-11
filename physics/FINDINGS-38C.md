@@ -535,3 +535,16 @@ Note, 11 Dec 10:02 AM ET (confirmed zeros): FloodNet publishes flood events only
 ## River: can gauge-free inputs predict the hidden bed? (11 Dec, 1:50 PM ET)
 
 Asked by the river thread after P9 (carving to the surveyed bed along the lidar-snapped channel took MN +0.32 to -0.21 m, NH +0.56 to +0.08, PA -0.16 to -0.20; median 0.32 to 0.20). First pass on what is already in `c2-sites.json` (23 DEV gauges; target = `deficit`, the lidar bed minus the lowest observed stage, which is not yet the surveyed-bed deficit): 20 gauge-free inputs screened with the family check. Nothing is named except site altitude (rank correlation -0.57, family p 0.050: lower sites hide more bed), which is borderline and not a mechanism. The regional depth estimates have no skill: BED-3 flight-day depth leave-one-out error 0.66 m against 0.67 m for the plain mean, and used as-is it over-carves by 0.61 m on average. So the present columns cannot stand in for a survey. Needed for a real screen: per gauge the surveyed deficit, lidar flat-water width and length, the lidar flight date with a flow estimate for that day that does not use the gauge, and land cover at the banks.
+
+## River: bed-proxy screen on the river thread's table (11 Dec, 3:10 PM ET)
+
+Table: FloodSim `benchmarks/cycles/c2/bedproxy/rows.csv` (2e35173; 23 DEV gauges, surveyed deficit = lidar low minus surveyed bed, 15 from a measured maximum depth, 8 estimated). Script `physics/sweep38/river_bedproxy.py`, results `results/physics/sweep38/river_bedproxy.json`.
+
+**Declared forecast failed.** The hydraulic-geometry depth at the flight-day flow (17 gauges have a flow; 16 usable) is not the best term and does not beat the plain mean: leave-one-out error 1.05 m against 1.00 m (+5 %). Used as-is it gives 0.91 m error against 1.07 m for no carve at all.
+
+Nothing gauge-free predicts the deficit:
+- All 23: no term passes the family check. Best leave-one-out gains are about 10 % (altitude, reach slope, BED-3 depth), all family p above 0.1.
+- The 16 with a flight-day flow: "bridge within 200 m" (rank correlation +0.75, family p 0.017) and "deficit was estimated" (-0.73, p 0.029) pass. They are the same fact: the estimated rows (stage minus 1.45 x mean depth) run lower than the measured ones and mostly lack a bridge. On the 15 gauges with a measured maximum depth the bridge term vanishes (-0.12) and nothing is named.
+- So the one real signal is a method effect: the 8 estimated deficits are biased low against the 15 measured ones. Check that before using them as truth.
+
+Reading: with 23 gauges and a deficit that varies by about 1 m between sites, no input here can replace a measured bed. Flight-day flow does not help because 19 of 23 rivers are not flattened, so the lidar already sees part of the bed and the hidden depth depends on local pool shape, not on the day's flow. Per the declaration: the bed needs a measured source at each site (a survey, a bridge plan, bathymetric lidar). Without one, the honest product is a range: about 1 m of unknown bed, times about 0.3 m of stage per m of bed (G36), is about plus or minus 0.3 m of stage.
