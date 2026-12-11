@@ -1,0 +1,25 @@
+{
+ "R1_A": {
+  "winner": [
+   "operator",
+   "sun_lag",
+   "shallow_bl",
+   "heatwave_memory",
+   "dry_soil"
+  ],
+  "transfer_folds": 9,
+  "n_folds": 13,
+  "clustered_p": 0.05,
+  "old_p": 0.05
+ },
+ "R3": {
+  "winner": [
+   "sun",
+   "heatwave_memory"
+  ],
+  "transfer_folds": 11,
+  "n_folds": 13,
+  "clustered_p": 0.05,
+  "old_p": 0.05
+ }
+}

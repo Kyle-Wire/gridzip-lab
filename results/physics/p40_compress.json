@@ -1,0 +1,612 @@
+{
+ "all9_a_day": {
+  "tag": "9 networks, a_day",
+  "n": 1220,
+  "n_net": 9,
+  "sd_K": 0.5833915706977777,
+  "winner": [
+   "water_near"
+  ],
+  "coef": {
+   "level": -1.8995858626476023e-18,
+   "water_near": -0.41463715773378734
+  },
+  "transfer": 7,
+  "n_folds": 9,
+  "clustered_p": 0.05,
+  "heldout_cut": {
+   "Amsterdam": 0.2335725897355173,
+   "Basel": 0.021717410029800988,
+   "Bern": 0.03229263436572949,
+   "Biel": 0.052442706230990344,
+   "Ghent": 0.11486665601264079,
+   "NYC2018": 0.011551736034560722,
+   "NYC2019": -0.0036207742991636316,
+   "Rennes": 0.09618093547002171,
+   "Zurich": 0.009976966775997798
+  },
+  "median_cut": 0.03229263436572949,
+  "ranked": [
+   {
+    "terms": [
+     "water_near"
+    ],
+    "structure_bits": 14.965784284662085,
+    "param_bits": 24.0,
+    "residual_bits": 8315.827655168916,
+    "total_bits": 8354.793439453579,
+    "bits_per_reading": 6.848191343814409,
+    "n": 1220,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -1.8995858626476023e-18,
+     "water_near": -0.41463715773378734
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [],
+    "structure_bits": 7.321928094887362,
+    "param_bits": 18.0,
+    "residual_bits": 8330.426744579805,
+    "total_bits": 8355.748672674692,
+    "bits_per_reading": 6.848974321864501,
+    "n": 1220,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -1.8995858626476023e-18
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "tree250",
+     "water_near"
+    ],
+    "structure_bits": 21.609640474436812,
+    "param_bits": 26.0,
+    "residual_bits": 8315.827655168916,
+    "total_bits": 8363.437295643353,
+    "bits_per_reading": 6.855276471838813,
+    "n": 1220,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -1.8995858626476023e-18,
+     "tree250": -0.05683182453472462,
+     "water_near": -0.406773930292016
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "tree100",
+     "water_near"
+    ],
+    "structure_bits": 21.609640474436812,
+    "param_bits": 26.0,
+    "residual_bits": 8315.827655168916,
+    "total_bits": 8363.437295643353,
+    "bits_per_reading": 6.855276471838813,
+    "n": 1220,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -1.8995858626476023e-18,
+     "tree100": -0.03301708776464671,
+     "water_near": -0.4100980584344482
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "low100",
+     "water_near"
+    ],
+    "structure_bits": 21.609640474436812,
+    "param_bits": 26.0,
+    "residual_bits": 8315.827655168916,
+    "total_bits": 8363.437295643353,
+    "bits_per_reading": 6.855276471838813,
+    "n": 1220,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -1.8995858626476023e-18,
+     "low100": -0.17078632063242097,
+     "water_near": -0.41099842609078974
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "tree50",
+     "water_near"
+    ],
+    "structure_bits": 21.609640474436812,
+    "param_bits": 26.0,
+    "residual_bits": 8315.827655168916,
+    "total_bits": 8363.437295643353,
+    "bits_per_reading": 6.855276471838813,
+    "n": 1220,
+    "sd": 0.4375,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -1.8995858626476023e-18,
+     "tree50": -0.02650811283691702,
+     "water_near": -0.4106674693439483
+    },
+    "alpha": {}
+   }
+  ],
+  "passes": false
+ },
+ "eu7_a_day": {
+  "tag": "7 European networks with cell terms, a_day",
+  "n": 510,
+  "n_net": 7,
+  "sd_K": 0.7781001297545269,
+  "winner": [
+   "built_cell"
+  ],
+  "coef": {
+   "level": -1.8234109459516184e-17,
+   "built_cell": 0.7034956859152707
+  },
+  "transfer": 4,
+  "n_folds": 7,
+  "clustered_p": 0.05,
+  "heldout_cut": {
+   "Amsterdam": 0.16654339316283517,
+   "Basel": -0.020799947691774845,
+   "Bern": -0.19438004373481577,
+   "Biel": -0.057281584962067145,
+   "Ghent": -0.9112174813030942,
+   "Rennes": -0.5431942896388517,
+   "Zurich": 0.01368360519218259
+  },
+  "median_cut": -0.057281584962067145,
+  "ranked": [
+   {
+    "terms": [
+     "built_cell"
+    ],
+    "structure_bits": 16.720671786825555,
+    "param_bits": 24.0,
+    "residual_bits": 3716.7061178757494,
+    "total_bits": 3757.426789662575,
+    "bits_per_reading": 7.3675035091423045,
+    "n": 510,
+    "sd": 0.75,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": -1.8234109459516184e-17,
+     "built_cell": 0.7034956859152707
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "water_near",
+     "built_cell"
+    ],
+    "structure_bits": 24.534452978042594,
+    "param_bits": 30.0,
+    "residual_bits": 3704.906181941937,
+    "total_bits": 3759.44063491998,
+    "bits_per_reading": 7.371452225333294,
+    "n": 510,
+    "sd": 0.75,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": -1.8234109459516184e-17,
+     "water_near": -0.4867944053117964,
+     "built_cell": 0.6902751327720058
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "built250"
+    ],
+    "structure_bits": 16.720671786825555,
+    "param_bits": 24.0,
+    "residual_bits": 3723.5291014054005,
+    "total_bits": 3764.2497731922263,
+    "bits_per_reading": 7.380881908220052,
+    "n": 510,
+    "sd": 0.75,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": -1.8234109459516184e-17,
+     "built250": 0.6163398487701826
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "tree250",
+     "built_cell"
+    ],
+    "structure_bits": 24.534452978042594,
+    "param_bits": 28.0,
+    "residual_bits": 3712.142197530027,
+    "total_bits": 3764.6766505080695,
+    "bits_per_reading": 7.3817189225648425,
+    "n": 510,
+    "sd": 0.75,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": -1.8234109459516184e-17,
+     "tree250": 0.39969239195576745,
+     "built_cell": 0.9113133166303772
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "built250",
+     "built_cell"
+    ],
+    "structure_bits": 24.534452978042594,
+    "param_bits": 28.0,
+    "residual_bits": 3713.201899968747,
+    "total_bits": 3765.73635294679,
+    "bits_per_reading": 7.383796770483902,
+    "n": 510,
+    "sd": 0.75,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": -1.8234109459516184e-17,
+     "built250": -0.670289669769413,
+     "built_cell": 1.2894024118821468
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "built250",
+     "water_near"
+    ],
+    "structure_bits": 24.534452978042594,
+    "param_bits": 30.0,
+    "residual_bits": 3711.4431635873525,
+    "total_bits": 3765.9776165653952,
+    "bits_per_reading": 7.384269836402736,
+    "n": 510,
+    "sd": 0.75,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": -1.8234109459516184e-17,
+     "built250": 0.608950564753115,
+     "water_near": -0.49852979343290604
+    },
+    "alpha": {}
+   }
+  ],
+  "passes": false
+ },
+ "all9_a_night": {
+  "tag": "9 networks, a_night",
+  "n": 1220,
+  "n_net": 9,
+  "sd_K": 0.6929394023733001,
+  "winner": [
+   "low100",
+   "water_near"
+  ],
+  "coef": {
+   "level": -7.308246092205158e-18,
+   "low100": 0.48978773257317054,
+   "water_near": -0.695534959790925
+  },
+  "transfer": 7,
+  "n_folds": 9,
+  "clustered_p": 0.05,
+  "heldout_cut": {
+   "Amsterdam": 0.2640041857274559,
+   "Basel": 0.03301610917544384,
+   "Bern": 0.07592692460028305,
+   "Biel": 0.10480111665844305,
+   "Ghent": 0.370618433832563,
+   "NYC2018": 0.025198887429862316,
+   "NYC2019": 0.004271736991835362,
+   "Rennes": 0.1963119662953876,
+   "Zurich": 0.007503570715052255
+  },
+  "median_cut": 0.07592692460028305,
+  "ranked": [
+   {
+    "terms": [
+     "low100",
+     "water_near"
+    ],
+    "structure_bits": 21.609640474436812,
+    "param_bits": 30.0,
+    "residual_bits": 8631.189289669655,
+    "total_bits": 8682.798930144092,
+    "bits_per_reading": 7.117048303396797,
+    "n": 1220,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -7.308246092205158e-18,
+     "low100": 0.48978773257317054,
+     "water_near": -0.695534959790925
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "water_near"
+    ],
+    "structure_bits": 14.965784284662085,
+    "param_bits": 24.0,
+    "residual_bits": 8653.514249240157,
+    "total_bits": 8692.48003352482,
+    "bits_per_reading": 7.124983634036738,
+    "n": 1220,
+    "sd": 0.5625,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -7.308246092205158e-18,
+     "water_near": -0.6850996619622315
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "tree100",
+     "low100",
+     "water_near"
+    ],
+    "structure_bits": 31.253496664211532,
+    "param_bits": 32.0,
+    "residual_bits": 8631.189289669655,
+    "total_bits": 8694.442786333868,
+    "bits_per_reading": 7.126592447814645,
+    "n": 1220,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -7.308246092205158e-18,
+     "tree100": -0.015872139588239215,
+     "low100": 0.49306227546572273,
+     "water_near": -0.6934226678815283
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "tree50",
+     "low100",
+     "water_near"
+    ],
+    "structure_bits": 31.253496664211532,
+    "param_bits": 32.0,
+    "residual_bits": 8631.189289669655,
+    "total_bits": 8694.442786333868,
+    "bits_per_reading": 7.126592447814645,
+    "n": 1220,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -7.308246092205158e-18,
+     "tree50": -0.0377745761478103,
+     "low100": 0.49810482961051045,
+     "water_near": -0.690055278697569
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "built100",
+     "water_near"
+    ],
+    "structure_bits": 21.609640474436812,
+    "param_bits": 36.0,
+    "residual_bits": 8638.773215250236,
+    "total_bits": 8696.382855724672,
+    "bits_per_reading": 7.12818266862678,
+    "n": 1220,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.1",
+    "coef": {
+     "level": -7.308246092205158e-18,
+     "built100": -0.08268031579612894,
+     "water_near": -0.7181607949847524
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "tree100",
+     "water_near"
+    ],
+    "structure_bits": 21.609640474436812,
+    "param_bits": 26.0,
+    "residual_bits": 8653.514249240157,
+    "total_bits": 8701.123889714594,
+    "bits_per_reading": 7.1320687620611425,
+    "n": 1220,
+    "sd": 0.5625,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -7.308246092205158e-18,
+     "tree100": 0.014395065445934914,
+     "water_near": -0.6870786563528138
+    },
+    "alpha": {}
+   }
+  ],
+  "passes": false
+ },
+ "eu7_a_night": {
+  "tag": "7 European networks with cell terms, a_night",
+  "n": 510,
+  "n_net": 7,
+  "sd_K": 0.9311593068548419,
+  "winner": [
+   "water_near"
+  ],
+  "coef": {
+   "level": 6.0941439462465625e-18,
+   "water_near": -0.8101360260252453
+  },
+  "transfer": 6,
+  "n_folds": 7,
+  "clustered_p": 0.05,
+  "heldout_cut": {
+   "Amsterdam": 0.29399762583004363,
+   "Basel": 0.033449112179192664,
+   "Bern": 0.020009327171479074,
+   "Biel": 0.022576959370141814,
+   "Ghent": 0.12018666709661485,
+   "Rennes": 0.1014817924870478,
+   "Zurich": 0.02539579577215445
+  },
+  "median_cut": 0.033449112179192664,
+  "ranked": [
+   {
+    "terms": [
+     "water_near"
+    ],
+    "structure_bits": 16.720671786825555,
+    "param_bits": 22.0,
+    "residual_bits": 3851.968918962754,
+    "total_bits": 3890.6895907495796,
+    "bits_per_reading": 7.628803119116823,
+    "n": 510,
+    "sd": 0.875,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 6.0941439462465625e-18,
+     "water_near": -0.8101360260252453
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "water_near",
+     "tree_cell"
+    ],
+    "structure_bits": 24.534452978042594,
+    "param_bits": 28.0,
+    "residual_bits": 3843.935930224502,
+    "total_bits": 3896.470383202545,
+    "bits_per_reading": 7.6401380062795,
+    "n": 510,
+    "sd": 0.875,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 6.0941439462465625e-18,
+     "water_near": -0.8999844007699537,
+     "tree_cell": -0.5290051120588297
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [],
+    "structure_bits": 7.906890595608519,
+    "param_bits": 18.0,
+    "residual_bits": 3871.96545230268,
+    "total_bits": 3897.872342898289,
+    "bits_per_reading": 7.64288694685939,
+    "n": 510,
+    "sd": 0.9375,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 6.094143946246561e-18
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "tree250",
+     "water_near"
+    ],
+    "structure_bits": 24.534452978042594,
+    "param_bits": 28.0,
+    "residual_bits": 3847.0295304071965,
+    "total_bits": 3899.563983385239,
+    "bits_per_reading": 7.646203888990665,
+    "n": 510,
+    "sd": 0.875,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 6.0941439462465625e-18,
+     "tree250": -0.43953325501174256,
+     "water_near": -0.8912937470623865
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "water_near",
+     "built_sub"
+    ],
+    "structure_bits": 24.534452978042594,
+    "param_bits": 26.0,
+    "residual_bits": 3849.292583894766,
+    "total_bits": 3899.8270368728085,
+    "bits_per_reading": 7.646719680142762,
+    "n": 510,
+    "sd": 0.875,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 6.0941439462465625e-18,
+     "water_near": -0.8187132510252109,
+     "built_sub": -0.6122375914839099
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "water_near",
+     "built_cell"
+    ],
+    "structure_bits": 24.534452978042594,
+    "param_bits": 28.0,
+    "residual_bits": 3847.900631507936,
+    "total_bits": 3900.4350844859787,
+    "bits_per_reading": 7.647911930364664,
+    "n": 510,
+    "sd": 0.875,
+    "rho": null,
+    "code": "gauss",
+    "coef": {
+     "level": 6.0941439462465625e-18,
+     "water_near": -0.7993408073604582,
+     "built_cell": 0.36716602973619095
+    },
+    "alpha": {}
+   }
+  ],
+  "passes": false
+ }
+}

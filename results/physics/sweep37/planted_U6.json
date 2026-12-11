@@ -1,0 +1,9 @@
+{
+ "U6": {
+  "power_gap": 0.95,
+  "false_ceiling": 0.0,
+  "false_seeds": 60,
+  "keep": true,
+  "seconds": 49.3
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "Z_direct": 1.0,
+ "X_direct": 0.025,
+ "false_direct": 0.055,
+ "leak_obs": 1.0,
+ "leak_err": 1.0,
+ "clean_flagged": 0.0,
+ "model_out_flagged": 0.23,
+ "keep_graph": true,
+ "keep_leak": true
+}

@@ -1,0 +1,18 @@
+{
+ "false_rows": 1.0,
+ "false_tiles": 0.06,
+ "false_tiles_shape": 0.05,
+ "power_tiles": 0.625,
+ "step_found_shape": 0.275,
+ "per_group_9": {
+  "false": 0.01,
+  "false_shape": 0.04,
+  "power": 0.425
+ },
+ "per_group_36": {
+  "false": 0.06,
+  "false_shape": 0.05,
+  "power": 0.95
+ },
+ "keep": false
+}

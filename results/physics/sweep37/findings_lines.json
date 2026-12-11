@@ -1,0 +1,107 @@
+{
+ "flood_river": [
+  "Typical miss 1.7 ft; average +1.8 ft (a real lean, p 0.001)",
+  "2 strong and 3 weak signals out of 11 inputs tested",
+  "Formula search names: bed deficit, slope, width m (error spread 2.7 to 1.1 ft; chance check p 0.03; old check said 0.03)",
+  "Two inputs acting together: bed deficit x gauge cell x (weak, p 0.045, adds 70.8 % on left-out groups)",
+  "Inputs explain 27 % as straight lines, 72 % with any shape: a curved or combined effect is unnamed",
+  "96 % of the error is a fixed offset per gauge (p 0.002)"
+ ],
+ "flood_river_g3": [
+  "Typical miss 1.7 ft; average +1.2 ft (lean not distinguishable from zero, p 0.12)",
+  "0 strong and 1 weak signals out of 8 inputs tested",
+  "Formula search names nothing"
+ ],
+ "flood_walls": [
+  "Typical miss 1.5 ft; average -0.042 ft (lean not distinguishable from zero, p 0.96)"
+ ],
+ "flood_tidal": [
+  "Typical miss 1.8 in; average -1.9 in (a real lean, p 0.001)",
+  "2 strong and 1 weak signals out of 11 inputs tested",
+  "Formula search names nothing"
+ ],
+ "flood_surge": [
+  "Typical miss 0.91 ft; average -0.093 ft (a real lean, p 0.044)",
+  "5 strong and 3 weak signals out of 12 inputs tested",
+  "Contrast: the model reads too low where levels are high and too high where they are low (too flat) (rho -0.83, p 0.002; scatter in the measurements causes part of this)",
+  "Formula search names: mark uncertainty ft, water: tidal river or creek (error spread 1.4 to 1.4 ft; chance check p 0.42, NOT sure; old check said 0.03)",
+  "Two inputs acting together: water: open ocean when mark uncertainty ft is high (p 0.005, adds 5.2 % on left-out groups)",
+  "Best single expression: mark uncertainty ft * water: open ocean (p 0.010, explains 10.5 % on left-out groups)",
+  "Inputs explain 4 % as straight lines, 6 % with any shape",
+  "18 % of the error is a fixed offset per tide gauge (p 0.002)",
+  "Leftover errors of neighbours agree (Moran 0.34, p 0.002): a mapped cause is missing"
+ ],
+ "flood_sealevel": [
+  "Typical miss 0.032 ft; average +0.0054 ft (lean not distinguishable from zero, p 0.86)",
+  "0 strong and 1 weak signals out of 6 inputs tested",
+  "Formula search names: tide range m (error spread 0.045 to 0.051 ft; chance check p 0.45, NOT sure; old check said 0.03)",
+  "Two inputs acting together: tide range m when sea level rise m is high (weak, p 0.035, adds 6.1 % on left-out groups)",
+  "Best single expression: tide range m above its 75th pct (p 0.015, explains 29.7 % on left-out groups)",
+  "Inputs explain 0 % as straight lines, 0 % with any shape",
+  "32 % of the error is a fixed offset per tide gauge (p 0.002)",
+  "Leftover errors persist in time (lag correlation 0.81, p 0.002)"
+ ],
+ "wind_street": [
+  "Typical miss 26 %; average +9.7 % (lean not distinguishable from zero, p 0.06)",
+  "4 strong and 0 weak signals out of 5 inputs tested",
+  "Contrast: the model reads too high where levels are high and too low where they are low (too stretched) (rho +0.31, p 0.002; scatter in the measurements causes part of this)",
+  "Formula search names: lee wall, near wall (error spread 28 to 28 %; chance check p 0.03; old check said 0.03)",
+  "Two inputs acting together: near wall x cells to wall (p 0.005, adds 15.0 % on left-out groups)",
+  "Best single expression: near wall / cells to wall (p 0.005, explains 40.5 % on left-out groups)",
+  "Inputs explain 31 % as straight lines, 39 % with any shape: a curved or combined effect is unnamed",
+  "4 % of the error is a fixed offset per tunnel case (p 0.002)",
+  "Leftover errors of neighbours agree (Moran 0.17, p 0.002): a mapped cause is missing"
+ ],
+ "heat_air": [
+  "Typical miss 1.5 \u00b0F; average -1.3 \u00b0F (a real lean, p 0.001)",
+  "13 strong and 0 weak signals out of 13 inputs tested",
+  "Contrast: the model reads too high where levels are high and too low where they are low (too stretched) (rho +0.15, p 0.007; scatter in the measurements causes part of this)",
+  "Formula search names: sun w m2, air temp c (error spread 2.2 to 2 \u00b0F; chance check p 0.03; old check said 0.03)",
+  "Two inputs acting together: air temp c when local hour cos is high (p 0.010, adds 0.8 % on left-out groups)",
+  "Best single expression: sun w m2 * soil moisture (p 0.010, explains 10.9 % on left-out groups)",
+  "Inputs explain 13 % as straight lines, 19 % with any shape: a curved or combined effect is unnamed",
+  "17 % of the error is a fixed offset per sensor (p 0.010)",
+  "Leftover errors persist in time (lag correlation 0.18, p 0.010)"
+ ],
+ "fire_spread": [
+  "At 53 % of sampled points the model missed fire that happened; at 14 % it burned ground the fire never reached",
+  "15 strong and 0 weak signals out of 19 inputs tested",
+  "Formula search names: fuel moisture, wind run, distance from start m, path shrub, path canopy (error spread 0.75 to 0.38 reach; chance check p 0.28, NOT sure; old check said 0.03)",
+  "Two inputs acting together: fuel moisture x elevation m (p 0.005, adds 53.7 % on left-out groups)",
+  "Best single expression: fuel moisture / wind 10m (p 0.005, explains 47.7 % on left-out groups)",
+  "Inputs explain 0 % as straight lines, 0 % with any shape",
+  "37 % of the error is a fixed offset per fire (p 0.002)",
+  "Leftover errors of neighbours agree (Moran 0.83, p 0.002): a mapped cause is missing"
+ ],
+ "fire_houses": [
+  "Average miss 0.21 share (more than half the readings are exact); average lean +0.0023 share",
+  "4 strong and 3 weak signals out of 16 inputs tested",
+  "Contrast: the model reads too low where levels are high and too high where they are low (too flat) (rho -0.15, p 0.002; scatter in the measurements causes part of this)",
+  "Formula search names: night hours, fuel moisture (error spread 0.38 to 0.12 share; chance check p 0.03; old check said 0.03)",
+  "Two inputs acting together: buildings 100m when houses in block is high (weak, p 0.015, adds 4.5 % on left-out groups)",
+  "Inputs explain 0 % as straight lines, 20 % with any shape: a curved or combined effect is unnamed",
+  "54 % of the error is a fixed offset per 3 km block (p 0.002)"
+ ],
+ "ground": [
+  "Typical miss 0.035 in/yr; average +0.00025 in/yr (lean not distinguishable from zero, p 0.56)",
+  "1 strong and 1 weak signals out of 12 inputs tested",
+  "Formula search names nothing"
+ ],
+ "hurricane_along": [
+  "Typical miss 36 mi; average -9.9 mi (lean not distinguishable from zero, p 0.09)",
+  "0 strong and 4 weak signals out of 13 inputs tested",
+  "Formula search names nothing",
+  "Two inputs acting together: storm speed when start lat is high (p 0.010, adds 2.7 % on left-out groups)",
+  "Inputs explain 0 % as straight lines, 0 % with any shape",
+  "15 % of the error is a fixed offset per storm (p 0.002)",
+  "Leftover errors persist in time (lag correlation 0.25, p 0.002)"
+ ],
+ "hurricane_cross": [
+  "Typical miss 33 mi; average -11 mi (lean not distinguishable from zero, p 0.16)",
+  "1 strong and 3 weak signals out of 13 inputs tested",
+  "Formula search names: start motion (error spread 48 to 46 mi; chance check p 0.33, NOT sure; old check said 0.03)",
+  "Inputs explain 0 % as straight lines, 0 % with any shape",
+  "13 % of the error is a fixed offset per storm (p 0.002)",
+  "Leftover errors persist in time (lag correlation 0.25, p 0.002)"
+ ]
+}

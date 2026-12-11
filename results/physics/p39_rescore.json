@@ -1,0 +1,186 @@
+{
+ "Amsterdam": {
+  "n_sensors": 22,
+  "mean_day_S": 374.2298616688978,
+  "spread_before_K": 0.7495012473544272,
+  "spread_after_K": 0.6649884605118636,
+  "sun_spread_before_K": 0.9673956443107723,
+  "sun_spread_after_K": 0.8032446484192864,
+  "mean_change_K": 1.1234399653945036e-16,
+  "median_c": 0.04788139153789216,
+  "spread_cut": 0.11275870072381478,
+  "sun_spread_cut": 0.1696834142854099
+ },
+ "Basel": {
+  "n_sensors": 149,
+  "mean_day_S": 422.51334574798256,
+  "spread_before_K": 1.0269789193178882,
+  "spread_after_K": 0.9903646775531701,
+  "sun_spread_before_K": 1.1342301497125251,
+  "sun_spread_after_K": 1.044988023987373,
+  "mean_change_K": 1.3043179590001839e-16,
+  "median_c": -0.007843260451989954,
+  "spread_cut": 0.035652379105344245,
+  "sun_spread_cut": 0.0786807913259675
+ },
+ "Berlin": {
+  "n_sensors": 11,
+  "mean_day_S": 313.9017921146953,
+  "spread_before_K": 1.1145832864852623,
+  "spread_after_K": 1.0840380663978755,
+  "sun_spread_before_K": 1.0012306985644395,
+  "sun_spread_after_K": 0.9129472357050474,
+  "mean_change_K": 1.3120817563751848e-16,
+  "median_c": -0.013080790104487918,
+  "spread_cut": 0.02740505842655183,
+  "sun_spread_cut": 0.088174946079832
+ },
+ "Bern": {
+  "n_sensors": 55,
+  "mean_day_S": 370.7425401277856,
+  "spread_before_K": 0.8526802912316813,
+  "spread_after_K": 0.8208906727490197,
+  "sun_spread_before_K": 0.9223653292127212,
+  "sun_spread_after_K": 0.8385164801716198,
+  "mean_change_K": 1.0900371514501538e-16,
+  "median_c": -0.015551387260144997,
+  "spread_cut": 0.03728199045945113,
+  "sun_spread_cut": 0.09090633221509958
+ },
+ "Biel": {
+  "n_sensors": 38,
+  "mean_day_S": 352.1022597809077,
+  "spread_before_K": 0.7861686240060543,
+  "spread_after_K": 0.7656118000579275,
+  "sun_spread_before_K": 0.881178388082247,
+  "sun_spread_after_K": 0.8246373059318753,
+  "mean_change_K": 9.93357443085666e-17,
+  "median_c": -0.04321082984192735,
+  "spread_cut": 0.026148110367691824,
+  "sun_spread_cut": 0.0641653074054902
+ },
+ "Birmingham": {
+  "n_sensors": 23,
+  "mean_day_S": 266.3049285821681,
+  "spread_before_K": 0.6050930443960619,
+  "spread_after_K": 0.6149518476703165,
+  "sun_spread_before_K": 0.5817577353290524,
+  "sun_spread_after_K": 0.6015871012455032,
+  "mean_change_K": 1.3515758560654078e-16,
+  "median_c": 0.05766454413356242,
+  "spread_cut": -0.016293036856992016,
+  "sun_spread_cut": -0.03408526386887645
+ },
+ "Ghent": {
+  "n_sensors": 6,
+  "mean_day_S": 336.24432986582246,
+  "spread_before_K": 0.8221337449053385,
+  "spread_after_K": 0.7621396893008109,
+  "sun_spread_before_K": 0.9279584796216311,
+  "sun_spread_after_K": 0.7881042431551932,
+  "mean_change_K": 1.4802973661668753e-16,
+  "median_c": -0.0026276628417102148,
+  "spread_cut": 0.07297359581248597,
+  "sun_spread_cut": 0.15071173930482595
+ },
+ "NoviSad": {
+  "n_sensors": 26,
+  "mean_day_S": 426.8247717001714,
+  "spread_before_K": 0.9769631186520812,
+  "spread_after_K": 0.9769631186520812,
+  "sun_spread_before_K": 0.8141739609247818,
+  "sun_spread_after_K": 0.8141739609247818,
+  "mean_change_K": 0.0,
+  "median_c": null,
+  "spread_cut": 0.0,
+  "sun_spread_cut": 0.0
+ },
+ "Rennes": {
+  "n_sensors": 19,
+  "mean_day_S": 369.1346172839506,
+  "spread_before_K": 0.7608017704171335,
+  "spread_after_K": 0.752448882158839,
+  "sun_spread_before_K": 0.8460908246657178,
+  "sun_spread_after_K": 0.8300150131061749,
+  "mean_change_K": 1.1842378929335005e-16,
+  "median_c": -0.11580752942842854,
+  "spread_cut": 0.010979059964220106,
+  "sun_spread_cut": 0.019000101514981438
+ },
+ "Turku": {
+  "n_sensors": 67,
+  "mean_day_S": 299.86738386308065,
+  "spread_before_K": 0.914906953608677,
+  "spread_after_K": 0.8699692924091945,
+  "sun_spread_before_K": 0.8608605207467586,
+  "sun_spread_after_K": 0.7558156432956746,
+  "mean_change_K": 1.3256394323882467e-16,
+  "median_c": 0.014756007612362251,
+  "spread_cut": 0.04911719276177151,
+  "sun_spread_cut": 0.12202310934175742
+ },
+ "Zurich": {
+  "n_sensors": 221,
+  "mean_day_S": 376.13365701836295,
+  "spread_before_K": 1.5106041463661364,
+  "spread_after_K": 1.4853515618699464,
+  "sun_spread_before_K": 1.781703499198937,
+  "sun_spread_after_K": 1.7080444106029464,
+  "mean_change_K": 1.7350462152281518e-16,
+  "median_c": 0.07662681939552195,
+  "spread_cut": 0.016716877520121187,
+  "sun_spread_cut": 0.04134194529511115
+ },
+ "NYC2018": {
+  "n_sensors": 356,
+  "mean_day_S": 339.69933562428406,
+  "spread_before_K": 1.1163324640300376,
+  "spread_after_K": 1.042546773743364,
+  "sun_spread_before_K": 1.6127830957976668,
+  "sun_spread_after_K": 1.4518283739506195,
+  "mean_change_K": 3.2114925910061025e-16,
+  "median_c": 0.155803121252382,
+  "spread_cut": 0.0660965193292885,
+  "sun_spread_cut": 0.09979936066197459,
+  "tree_minus_pole_before": 2.943477658057667,
+  "n_tree_pole": [
+   253,
+   103
+  ],
+  "tree_minus_pole_after": 1.1080873253728925,
+  "gap_shrink": 0.6235448492909256
+ },
+ "NYC2019": {
+  "n_sensors": 354,
+  "mean_day_S": 371.34120862694857,
+  "spread_before_K": 1.1479339868252987,
+  "spread_after_K": 1.0784880295498844,
+  "sun_spread_before_K": 1.598737212854274,
+  "sun_spread_after_K": 1.4553659308587934,
+  "mean_change_K": 4.844609562000683e-16,
+  "median_c": 0.15581525402527613,
+  "spread_cut": 0.06049647285683424,
+  "sun_spread_cut": 0.08967782875305419,
+  "tree_minus_pole_before": 2.727243885625694,
+  "n_tree_pole": [
+   253,
+   101
+  ],
+  "tree_minus_pole_after": 1.336163828787829,
+  "gap_shrink": 0.5100680816151939
+ },
+ "_summary": {
+  "sunniest": [
+   "NoviSad",
+   "Basel"
+  ],
+  "networks_cut20": 0,
+  "n": 13,
+  "nyc_gap_shrink": [
+   0.6235448492909256,
+   0.5100680816151939
+  ],
+  "max_mean_change_K": 4.844609562000683e-16,
+  "pass": false
+ }
+}

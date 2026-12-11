@@ -1,0 +1,257 @@
+{
+ "drain_overcapacity": {
+  "winners": [
+   [
+    "drain_overcapacity"
+   ],
+   [
+    "drain_overcapacity"
+   ],
+   [
+    "drain_overcapacity"
+   ],
+   [
+    "drain_overcapacity"
+   ],
+   [
+    "drain_overcapacity"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "rain_ratio": {
+  "winners": [
+   [
+    "rain_ratio"
+   ],
+   [
+    "rain_ratio"
+   ],
+   [
+    "rain_ratio"
+   ],
+   [
+    "rain_ratio"
+   ],
+   [
+    "rain_ratio"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "basin_fill": {
+  "winners": [
+   [
+    "basin_fill"
+   ],
+   [
+    "basin_fill"
+   ],
+   [
+    "basin_fill"
+   ],
+   [
+    "basin_fill"
+   ],
+   [
+    "basin_fill"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "combined_sewer": {
+  "winners": [
+   [
+    "combined_sewer"
+   ],
+   [
+    "combined_sewer"
+   ],
+   [
+    "combined_sewer"
+   ],
+   [
+    "combined_sewer"
+   ],
+   [
+    "combined_sewer"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "sewer_era": {
+  "winners": [
+   [
+    "sewer_era"
+   ],
+   [
+    "sewer_era"
+   ],
+   [
+    "sewer_era"
+   ],
+   [
+    "sewer_era"
+   ],
+   [
+    "sewer_era"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "grate_bypass": {
+  "winners": [
+   [
+    "grate_bypass"
+   ],
+   [
+    "grate_bypass"
+   ],
+   [
+    "grate_bypass"
+   ],
+   [
+    "grate_bypass"
+   ],
+   [
+    "grate_bypass"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "cell_closure": {
+  "winners": [
+   [
+    "cell_closure"
+   ],
+   [
+    "cell_closure"
+   ],
+   [
+    "cell_closure"
+   ],
+   [
+    "cell_closure"
+   ],
+   [
+    "cell_closure"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "outfall_tailwater": {
+  "winners": [
+   [
+    "outfall_tailwater"
+   ],
+   [
+    "outfall_tailwater"
+   ],
+   [
+    "outfall_tailwater"
+   ],
+   [
+    "outfall_tailwater"
+   ],
+   [
+    "outfall_tailwater"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "antecedent_wet": {
+  "winners": [
+   [
+    "antecedent_wet"
+   ],
+   [
+    "antecedent_wet"
+   ],
+   [
+    "antecedent_wet"
+   ],
+   [
+    "antecedent_wet"
+   ],
+   [
+    "antecedent_wet"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "leaf_clog": {
+  "winners": [
+   [
+    "leaf_clog"
+   ],
+   [
+    "leaf_clog"
+   ],
+   [
+    "leaf_clog"
+   ],
+   [
+    "leaf_clog"
+   ],
+   [
+    "leaf_clog"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "inlet_density": {
+  "winners": [
+   [
+    "inlet_density"
+   ],
+   [
+    "inlet_density"
+   ],
+   [
+    "inlet_density"
+   ],
+   [
+    "inlet_density"
+   ],
+   [
+    "inlet_density"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "none": {
+  "winners": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "PASS": true
+}
