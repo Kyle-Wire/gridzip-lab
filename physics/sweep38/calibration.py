@@ -80,9 +80,14 @@ if __name__ == "__main__":
     # scales as 1 / LB, so the hard bound is -50 % for arm b (LB 4 -> 8) and -31 % for arm c (LB 4 -> ~5.8 at 9-12 m/s). I take about 60 % of the
     # bound because over 72 h the wind turns flanks into heads and embers restart the fan.
     P.append(dict(id="fire shape arm b (Anderson, U as mph), Almeda", model="Fire", unit="% of over-burned area", kind="forward", made="2026-12-10", what="fire: narrower ellipse, arm b (Almeda over-burn)", term="1 / LB (geometry bound x 0.6)",
-                  before=100.0, measured=None, forecast=30.0, lo=12.0, hi=48.0, p_pass=0.25, note="flank 325 -> 210 km2 (-35 %, range -15..-50), head -25 %; area ratio about 48x -> 34x; pass chance 25 % if the x1.25 area clause covers controls only, 10 % if it covers Almeda"))
+                  before=100.0, measured=None, forecast=30.0, lo=12.0, hi=48.0, p_pass=0.25, note="flank 325 -> 210 km2 (-35 %, range -15..-50), head -25 %; area ratio about 48x -> 34x; pass chance 25 % if the x1.25 area clause covers controls only, 10 % if it covers Almeda. NOT SCORED: sandbox LB-S1 failed every arm (FireSim 4482770, far-burn ratio 0.81 = -19 %, a proxy inside the range), so the arm never ran on Almeda"))
     P.append(dict(id="fire shape arm c (FBP grass), Almeda", model="Fire", unit="% of over-burned area", kind="forward", made="2026-12-10", what="fire: narrower ellipse, arm c (Almeda over-burn)", term="1 / LB (geometry bound x 0.6)",
-                  before=100.0, measured=None, forecast=16.0, lo=5.0, hi=30.0, p_pass=0.15, note="flank -20 % (range -8..-31)"))
+                  before=100.0, measured=None, forecast=16.0, lo=5.0, hi=30.0, p_pass=0.15, note="flank -20 % (range -8..-31). NOT SCORED: sandbox LB-S1 failed (far-burn ratio 0.85 = -15 %, a proxy inside the range); never ran on Almeda"))
+    # fire ember scatter sig_theta 0.2 -> 0.1 rad (FireSim embers.py), forecast written 10 Dec 9:05 PM ET before any run. Fan half-angle today is
+    # about 14 deg from the ellipse (LB 4) plus 11.5 deg of ember scatter, about 18 deg in quadrature; halving the scatter gives about 15 deg: width -17 %.
+    # HRRR direction changes and house-to-house spread are untouched, so I take about 70 % of that.
+    P.append(dict(id="fire ember scatter halved, Almeda at 17 h", model="Fire", unit="% of over-burned area", kind="forward", made="2026-12-10", what="fire: ember sideways scatter halved (Almeda over-burn at 17 h)", term="fan half-angle (ellipse + scatter in quadrature)",
+                  before=100.0, measured=None, forecast=12.0, lo=3.0, hi=30.0, p_pass=0.08, note="298 -> 262 km2 at 17.25 h (FEDS 23); AUC 0.482 -> +0.01 (-0.02..+0.05); ET area -5 % (-15..+3), i.e. slightly worse where the model already under-spreads"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).

@@ -262,7 +262,7 @@
   "lo": 12.0,
   "hi": 48.0,
   "p_pass": 0.25,
-  "note": "flank 325 -> 210 km2 (-35 %, range -15..-50), head -25 %; area ratio about 48x -> 34x; pass chance 25 % if the x1.25 area clause covers controls only, 10 % if it covers Almeda",
+  "note": "flank 325 -> 210 km2 (-35 %, range -15..-50), head -25 %; area ratio about 48x -> 34x; pass chance 25 % if the x1.25 area clause covers controls only, 10 % if it covers Almeda. NOT SCORED: sandbox LB-S1 failed every arm (FireSim 4482770, far-burn ratio 0.81 = -19 %, a proxy inside the range), so the arm never ran on Almeda",
   "inside": null
  },
  {
@@ -279,7 +279,24 @@
   "lo": 5.0,
   "hi": 30.0,
   "p_pass": 0.15,
-  "note": "flank -20 % (range -8..-31)",
+  "note": "flank -20 % (range -8..-31). NOT SCORED: sandbox LB-S1 failed (far-burn ratio 0.85 = -15 %, a proxy inside the range); never ran on Almeda",
+  "inside": null
+ },
+ {
+  "id": "fire ember scatter halved, Almeda at 17 h",
+  "model": "Fire",
+  "unit": "% of over-burned area",
+  "kind": "forward",
+  "made": "2026-12-10",
+  "what": "fire: ember sideways scatter halved (Almeda over-burn at 17 h)",
+  "term": "fan half-angle (ellipse + scatter in quadrature)",
+  "before": 100.0,
+  "measured": null,
+  "forecast": 12.0,
+  "lo": 3.0,
+  "hi": 30.0,
+  "p_pass": 0.08,
+  "note": "298 -> 262 km2 at 17.25 h (FEDS 23); AUC 0.482 -> +0.01 (-0.02..+0.05); ET area -5 % (-15..+3), i.e. slightly worse where the model already under-spreads",
   "inside": null
  },
  {

@@ -435,3 +435,9 @@ Forecast for the two shape arms (length-to-breadth ratio 4 today): width scales 
 - **Arm c: over-burn falls 16 % (range 5 to 30).** Pass chance 15 %.
 - Risk I cannot price: a narrower start may leave more seeds dead at ignition inside town.
 - With 69 % of the over-burn after hour 12, scoring at the hour the real fire stopped is worth more than either arm.
+
+## Fire: shape sandbox failed; forecast for halved ember scatter (10 Dec, 9:05 PM ET, before any run)
+
+Sandbox LB-S1 failed on every arm (FireSim 4482770): far-burn ratio 0.81 for arm b and 0.85 for arm c, close to my -30 % and -16 % but on a sandbox proxy, so the two shape forecasts are marked not scored (the arms never ran on Almeda). In the sandbox the sideways escape came from embers and houses, not the ellipse. The fire thread's scoring-only read at 17.25 h: 298 km2 burned against 23 measured, AUC 0.482, and 97 % of expected house loss already in place, so an earlier stop does not fix the house miss. My "score earlier" suggestion is answered: no.
+
+Forecast for ember scatter `sig_theta` 0.2 to 0.1 rad: the fan's half-angle is about 14 degrees from the ellipse plus 11.5 from scatter (18 together); halving scatter gives about 15, so width falls 17 % at most by this route. **Almeda over-burn at 17 h falls 12 % (range 3 to 30), 298 to about 262 km2. AUC 0.482 changes by +0.01 (-0.02 to +0.05); chance of the +0.05 pass: 8 %. ET's area falls 5 % (-15 to +3), which is the wrong way for a fire the model already under-spreads.**
