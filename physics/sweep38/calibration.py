@@ -104,7 +104,7 @@ if __name__ == "__main__":
     P.append(dict(id="street ponding split 1: real basins on assumed pipes, Linden", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basins, assumed pipes and outfalls (Linden depth fall vs RS)", term="grate limit lifted, pipe room unchanged",
                   before=11.5, measured=None, forecast=5.0, lo=1.5, hi=7.5, note="sensor depth 6.5 in (4..10): most of the CB fall stays, because the assumed pipe had room and the single grate was the limit"))
     P.append(dict(id="street ponding split 2: CB with bay level on real outfalls, Linden", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basins and pipes, bay level on the outfalls (Linden depth fall vs RS)", term="outfall tailwater",
-                  before=11.5, measured=None, forecast=4.0, lo=0.5, hi=6.5, note="sensor depth 7.5 in (5..11); low confidence, I do not know the dip's height above the bay level during the storm"))
+                  before=11.5, measured=None, forecast=6.2, lo=4.5, hi=7.0, note="RESTATED 11 Dec 6:50 AM ET before the run because the run itself changed: O87 discharges to a pond that peaked at 0.22 m, not to the bay, so the run is CB with the pond's own level at the outfall. Sensor depth 5.3 in (4.5..7). First version, for a bay-level run that will not happen: 7.5 in (5..11)"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).

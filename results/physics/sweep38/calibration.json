@@ -361,10 +361,10 @@
   "term": "outfall tailwater",
   "before": 11.5,
   "measured": null,
-  "forecast": 4.0,
-  "lo": 0.5,
-  "hi": 6.5,
-  "note": "sensor depth 7.5 in (5..11); low confidence, I do not know the dip's height above the bay level during the storm",
+  "forecast": 6.2,
+  "lo": 4.5,
+  "hi": 7.0,
+  "note": "RESTATED 11 Dec 6:50 AM ET before the run because the run itself changed: O87 discharges to a pond that peaked at 0.22 m, not to the bay, so the run is CB with the pond's own level at the outfall. Sensor depth 5.3 in (4.5..7). First version, for a bay-level run that will not happen: 7.5 in (5..11)",
   "inside": null
  },
  {
