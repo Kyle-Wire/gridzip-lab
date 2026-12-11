@@ -692,3 +692,34 @@ TRACK_C1 = [
          lambda c: c["shrm"] / 10.0, group="steering"),
 ]
 DOMAINS["track_c1"] = TRACK_C1
+
+
+# ============================================================================================================ PROTOCOL-31
+# Research terms for HeatSim street-air error (9 Dec 2026, physics/PROTOCOL-31.md). Same residual as heat_c1
+# (model - observed street air, K). Sources per term in the protocol. Constants free.
+def _h2(n, f, m, fn, keys, group=None, physics=True):
+    return Term(n, "heat_c2", f, m, keys, fn, group=group, physics=physics)
+
+
+HEAT_C2 = [
+    _h2("shield_rad", "b · S / U", "passive radiation shields on street sensors read warm in strong sun and light wind",
+        lambda c: c["S"] / c["U"], ("S", "U"), group="shield"),
+    _h2("shield_dir", "b · S_dir / U", "the same, for sensors standing in the direct beam", lambda c: c["Sdir"] / c["U"], ("Sdir", "U"), group="shield"),
+    _h2("ld_gap", "b · (L↓_ERA5 − L↓_formula)", "HeatSim's clear-sky longwave formula misses the sky's real warmth",
+        lambda c: c["ldgap"], ("ldgap",), group="ld"),
+    _h2("ld_gap_night", "b · [sun down] · (L↓_ERA5 − L↓_formula)", "the longwave miss, at night only", lambda c: c["night"] * c["ldgap"],
+        ("night", "ldgap"), group="ld"),
+    _h2("diffuse", "b · S_dif", "diffuse light reaches shaded canyons; beam light does not", lambda c: c["Sdif"], ("Sdif",)),
+    _h2("low_sun", "b · S · (1 − sin β)", "low sun lights walls rather than roofs and roads (facade timing, SOLWEIG walls)",
+        lambda c: c["S"] * (1 - c["sinb"]), ("S", "sinb")),
+    _h2("heatwave_memory", "b · (T̄_72h − T̄_30d)", "multi-day build-up of stored heat in the city fabric",
+        lambda c: c["hw"], ("hw",)),
+    _h2("dry_soil", "b · S · sm", "evaporation from soil and lawns (wetter soil, cooler open sites)", lambda c: c["S"] * c["sm"], ("S", "sm")),
+    _h2("after_rain", "b · e^(−t_rain / 12 h)", "wet surfaces cool by evaporation after rain", lambda c: c["wet"], ("wet",)),
+    _h2("vpd_day", "b · [sun up] · VPD", "tree and lawn transpiration grows with vapour pressure deficit",
+        lambda c: (1 - c["night"]) * c["vpd"], ("night", "vpd")),
+    _h2("weekend", "b · [Sat, Sun]", "less traffic heat on weekends (LQF cuts traffic 20 %)", lambda c: c["wkend"], ("wkend",)),
+    _h2("deep_bl_day", "b · [sun up] · 1000 / h_BL", "a deep afternoon mixed layer dilutes street heat",
+        lambda c: (1 - c["night"]) * 1000.0 / c["hbl"], ("night", "hbl")),
+]
+DOMAINS["heat_c2"] = HEAT_C2

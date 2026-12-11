@@ -1,0 +1,90 @@
+{
+ "n_test": 1242212,
+ "sd_dep_K": 1.1411520076037982,
+ "night_offset+day_offset": {
+  "sd_after": 1.0599895399918666,
+  "share_explained": 0.1371880290342432
+ },
+ "night_offset+day_offset+sun_gain": {
+  "sd_after": 0.855026055597512,
+  "share_explained": 0.4386009136743101
+ },
+ "night_offset+day_offset+sun_gain+shield_gain": {
+  "sd_after": 0.8426528434469048,
+  "share_explained": 0.4547315319090849
+ },
+ "compressor": {
+  "winner": [
+   "night_offset",
+   "day_offset",
+   "sun_gain",
+   "shield_gain"
+  ],
+  "bits": null,
+  "transfers": true,
+  "holdout": [
+   {
+    "fold": "leave out Amsterdam",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Basel",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Berlin",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Bern",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Biel",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Birmingham",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Ghent",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NYC2018",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NYC2019",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Rennes",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Turku",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Zurich",
+    "transfers": true
+   }
+  ]
+ },
+ "by_network": {
+  "Amsterdam": 0.5861350223795663,
+  "Basel": 0.5691330727554507,
+  "Berlin": 0.5223285705958205,
+  "Bern": 0.5339611590392981,
+  "Biel": 0.48489727515155634,
+  "Birmingham": 0.35723184179552225,
+  "Ghent": 0.5461163235946143,
+  "NYC2018": 0.3887145055715031,
+  "NYC2019": 0.39522913783326263,
+  "Rennes": 0.39774455878397164,
+  "Turku": 0.6078006973842941,
+  "Zurich": 0.664465316517216
+ }
+}

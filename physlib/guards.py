@@ -148,11 +148,17 @@ def bootstrap(built, res, y, g, L, B=30, groups=None, prev=None, robust=False, s
     return {"B": B, "selected": {k: v / B for k, v in sorted(sel.items(), key=lambda kv: -kv[1])}, "coef_90": iv}
 
 
-def null_search(built, y, g, L, N=19, blocks=None, prev=None, robust=False, seed=0, search_kw=None):
+def null_search(built, y, g, L, N=19, blocks=None, prev=None, robust=False, seed=0, search_kw=None, clusters=None):
+    """clusters (Protocol 37, U1): group labels; the null copy then keeps the clustering (group means dealt to other
+    groups, deviations shuffled inside groups) instead of a row shuffle, which over-finds group-level terms."""
     rng = np.random.default_rng(seed); out = []
+    if clusters is not None:
+        from physlib import scan as _S
+        cc, GG = _S._codes(clusters, len(y))
     for _ in range(N):
         yp = y.copy()
-        if blocks is None: yp = rng.permutation(y)
+        if clusters is not None: yp = _S.surrogate(rng, y, cc, GG)
+        elif blocks is None: yp = rng.permutation(y)
         else:
             for bl in blocks: yp[bl] = rng.permutation(y[bl])
         w, ranked, _ = E.search(built, yp, g, library_size=L, prev=prev, robust=robust, **(search_kw or {}))
@@ -196,7 +202,7 @@ def neighbour_test(prims, e, n_perm=99, k=8, blocks=None, seed=0, nb=None):
 
 # ------------------------------------------------------------------------------------------------ one case
 def analyse(terms, ctx, y, g, *, grammar=True, robust=True, prev=None, groups=None, folds=(), bootstrap_B=0, null_N=0,
-            neighbour=True, replicate_sd=None, name="", exclude=(), blocks=None, seed=0, boot_by_group=True):
+            neighbour=True, replicate_sd=None, name="", exclude=(), blocks=None, seed=0, boot_by_group=True, null_clusters=None):
     y = np.asarray(y, float); n = len(y)
     pool = list(terms) + (G.candidates(ctx, n, exclude=exclude) if grammar else [])
     memo = {}
@@ -208,7 +214,7 @@ def analyse(terms, ctx, y, g, *, grammar=True, robust=True, prev=None, groups=No
     if groups is not None: out["group_confound"] = group_confound(built, win_full, y, g, L, groups, prev=prev, robust=robust)
     if bootstrap_B: out["bootstrap"] = bootstrap(built, win_full, y, g, L, B=bootstrap_B, groups=groups if boot_by_group else None, prev=prev, robust=robust, seed=seed)
     if null_N:
-        nb = null_search(built, y, g, L, N=null_N, blocks=blocks, prev=prev, robust=robust, seed=seed)
+        nb = null_search(built, y, g, L, N=null_N, blocks=blocks, prev=prev, robust=robust, seed=seed, clusters=null_clusters)
         out["null_bits_saved"] = {"max": max(nb), "mean": float(np.mean(nb)), "all": nb,
                                   "p": float((1 + sum(v >= res["bits_saved_per_reading"] for v in nb)) / (len(nb) + 1))}
     if neighbour:
