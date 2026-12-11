@@ -548,3 +548,9 @@ Nothing gauge-free predicts the deficit:
 - So the one real signal is a method effect: the 8 estimated deficits are biased low against the 15 measured ones. Check that before using them as truth.
 
 Reading: with 23 gauges and a deficit that varies by about 1 m between sites, no input here can replace a measured bed. Flight-day flow does not help because 19 of 23 rivers are not flattened, so the lidar already sees part of the bed and the hidden depth depends on local pool shape, not on the day's flow. Per the declaration: the bed needs a measured source at each site (a survey, a bridge plan, bathymetric lidar). Without one, the honest product is a range: about 1 m of unknown bed, times about 0.3 m of stage per m of bed (G36), is about plus or minus 0.3 m of stage.
+
+## River: downstream control, with the bed deficit held in (11 Dec, 3:30 PM ET)
+
+Rows from the river thread (FloodSim luostt 4110d39, `c2/downstream/downstream.csv`, 10 fast-loop DEV rivers). Script `physics/sweep38/river_downstream.py`. The G3 error is first regressed on the graded bed deficit (0.40 m of error per m of deficit; spread of the error 0.54 m, 0.31 m left). The eight downstream terms are then screened against what is left.
+
+**Nothing is named.** Best are slope break (-0.50) and distance to the high point (-0.47), family p 0.75 and 0.79; at 10 rivers a term needs about 0.77. The river thread also found no sill: the bed never rises more than 0.12 m above its gauge level within 1 km. **My downstream-control lead of 10 Dec is dropped.** What is left after the bed: Alabama -0.45 m and California -0.60 m (both too low, both with estimated beds whose 0.3 m uncertainty moves them only 0.12 m), West Virginia +0.33, New Hampshire +0.31. Next checks are inputs outside the reach: gauge position and datum at the two low sites, the flow fed in, and channel roughness after G3.
