@@ -414,5 +414,22 @@ The specialist docs set comes from a private project and is not included.
 `codelen.lawsearch` ranks short correction formulas for a model's errors by total code length (MDL), checks them on
 held-out data and against a neighbour-context coder. First case: WindSim on AIJ Case C. See `physics/FINDINGS.md`.
 
+### Physics residual diagnostics (this repo is not only a compressor)
+
+`physlib/` and `physics/` are the residual-diagnostics side of the lab: they read the errors of SPARC's physics engines
+(flood, heat, wind, fire, ground, hurricane) and say what structure is left in them and what fixing it would buy.
+
+- Start with `physics/RESIDUAL-GATE.md`: the rule every engine follows before a residual pattern counts as a lead
+  (group-aware chance check, gain forecast with a physical cap, planted test, inputs before physics).
+- `physlib/residuals.py`: the residual-table format engines write, its reader and checker, and `gate()`.
+- `physlib/scan.py` (group-aware screens), `physlib/causal.py` (gain forecast, map tiles, any-shape read, Bayesian
+  inclusion, direct-or-explained graph), `physlib/inputmc.py` (input-uncertainty step), `physlib/terms.py` and the
+  `*_terms.py` files (named physics terms per domain), `physlib/bo_loop.py` (tune, then read the residual).
+- The record: `physics/PROTOCOL-*.md` (rules written before each look) and `physics/FINDINGS-*.md` (what came out,
+  misses included). Current standing: `physics/FINDINGS-38C.md` (track record of leads and the forecast-versus-outcome
+  record, `results/physics/sweep38/calibration.json`).
+- The one-level row shuffle is historical only; see the gate note.
+- Ideas travel between this repo and the engines, code does not.
+
 BO step (10 Dec 2026): `physlib/bo_loop.py` tunes a model's knobs by Bayesian optimization, then runs the compressor on
 the residual at the best setting; a named term becomes the next switch. See `physics/BO-LOOP.md`.

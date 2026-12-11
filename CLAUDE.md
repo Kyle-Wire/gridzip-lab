@@ -31,6 +31,14 @@ Settings for lpaq1g are environment variables: `GFLAGS` (bit field of graft cont
 - `codelen/`: a separate, CPU-only scorer that rates probabilistic forecasts by the bits needed to code real readings, with an integer arithmetic coder to verify the round trip. Its conventions follow the SPARC field-model scores in the separate `sparc-transformers` repo (`docs/design/field-model.md`, `src/sparc_tf/bits.py`), and its tests check agreement within 1e-5 bits.
 - `results/` holds committed JSON/logs of finished runs; `work/` (git-ignored) holds local experiment harnesses (`work/exp/run_round*.py`, `run_full8.py`).
 
+## Physics residual diagnostics
+
+`physlib/` and `physics/` read the errors of SPARC's physics engines. `physics/RESIDUAL-GATE.md` is the standing rule
+(adopted 10 Dec 2026): residual tables in the `physlib/residuals.py` format, no lead without `residuals.gate` (group-aware
+check, gain forecast, planted test), inputs before physics (`physlib/inputmc.py`), row-shuffle checks historical only.
+Write the pass rule in a `physics/PROTOCOL-*.md` (or an amendment) and push it before scoring. Tests:
+`OMP_NUM_THREADS=1 python -m pytest -q physlib`. Never copy engine source in here, or `physlib` source into an engine.
+
 ## Rules every result follows
 
 - **The map counts.** Every size includes the map, region tree, permutation and side stream unless the experiment says the map is pre-shared.

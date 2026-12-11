@@ -189,3 +189,62 @@ setting was only "reported" in A7 and was picked after seeing those seeds, so it
 on unseen seeds: **V8b = `blocked(per_group=36)` + rotation**, base 80000, same three-part rule, one run, no
 further fix. If it misses, tables with spatial neighbors get no within-group verdict at all (their leads are
 labelled "not checkable") until a better null exists.
+
+## Amendment A10 (10 Dec, loop cycle 4; written and pushed before any score)
+
+Open since Protocol 37: U1c, the clustered null inside the formula search (`analyse(null_clusters=)`), held its
+false rate (1 %) but found a planted group-level term only 52.5 % of the time (bar 70 %), so it stayed off by
+default and 13 engine formulas carry only a side note. Suspected cause: with 39 null copies, p < 0.05 means
+beating every one of them (smallest possible p is 0.025), which a real but modest term often fails by one draw.
+
+**U1d**: same search, same clustered surrogates, **99 null copies** (p < 0.05 = top 4 of 100). Same planted
+design as U1c (12 groups x 20 rows, six group-level terms, b = 1.0 for power), seeds moved from 900+s to
+2900+s (unseen). Rule unchanged: clustered false <= 10 % of 100 where the row shuffle exceeds 30 %, and
+clustered power >= 70 % of 40. One run. If it passes, `null_clusters` with `null_N=99` becomes the default call
+for grouped tables in the model threads' `analyse` runs; if it misses, the engine's p stays descriptive and
+`scan.screen` remains the only chance check for grouped tables.
+
+## Amendment A11 (10 Dec, after the U1d score)
+
+U1d (`planted_U1d.json`): clustered false 2 % (row shuffle 68 %), power **62.5 % (bar 70 %): missed.** More
+null copies moved power from 52.5 % to 62.5 %, not enough. One run was the rule, so it stops here: the formula
+search's own p stays descriptive on grouped tables and `scan.screen` / `shape_screen` remain the chance checks.
+
+### A12 (10 Dec, 4:27 PM ET, before opening the heat afternoon table)
+
+Heat afternoons, Zurich and Basel (c3f model, `p43_c3f_afternoon_zurich_basel.parquet`). A weather input (level, U, wdir, S, cloud, contrast_model) is named only if its day-clustered family p is at most 0.05 in both cities with the same sign, and `gain_forecast` gives at least 0.05 K in each. A site input (built, tree, water_dist) is read on per-sensor afternoon means with sensors as rows, same p rule. Anything else is reported as not found. The Melbourne table, when it arrives, gets the sea-breeze test: afternoon error on onshore-wind days (wind from 135 to 270 degrees) minus offshore days, day-clustered, named if p at most 0.05 and the difference is at least 0.3 K.
+
+### A13 (10 Dec, about 5:00 PM ET): distance-weighted anchor, rule before scoring
+
+Seen so far (diagnostic only, Melbourne afternoons, spent set): per-station increments on onshore afternoons are Olympic Park -1.65 K (3 km from the sensors), Essendon +0.25 and -1.08 K (two ids at one airport, 11 km), Viewbank +0.13 K (14 km). The plain median sits with the inland stations.
+
+Anchor rule to test, fixed now: (1) stations within 1 km of each other are averaged into one first; (2) the hourly increment at a target point is the weighted median of station increments with weight exp(-d / 5 km), d = distance from station to the target point (for a network score, to each sensor). No water or wind term. L = 5 km is chosen with Melbourne in view, so Melbourne is a fit, not a test.
+
+Pass rule (the heat thread's line): Melbourne pooled sensor-hour RMSE at least 0.05 K better than night04; on the 7 DEV cities rescored with the same rule, no city worse by more than 0.02 K. My Melbourne number below covers afternoons only (the rows I hold); the heat thread scores all hours and DEV. A real test still needs a coastal city not yet used for this (Sydney, spent, as DEV).
+
+### A14 (10 Dec, about 5:40 PM ET): station QC before the anchor median, rule before scoring
+
+Seen: the heat thread's station table (each station as lone anchor, 22 rows). Two stations stand far from their neighbors: Zurich LAEGEREN (afternoon bias -5.3 K against about -1.2) and Melbourne 94864 "ESSENDON" (night -2.9 K against +0.25 at the airport id 95866 on the same field; my check of the hourly file shows no clock shift, lag 0 fits best, but its nights run 3 K colder and its afternoons 1 K warmer than 95866, the behavior of a more open inland site or of stale station metadata).
+
+Rule, fixed now: in a city with 3 or more stations, for each station take its increment minus the median increment of the other stations, averaged over the run within each of the four windows; drop the station if any window's mean departure exceeds 1.5 K in size; then the plain hourly median of what is left. Cities with 1 or 2 stations are untouched. The 1.5 K is set with these 5 cities in view, so this is a fit.
+
+Expected drops from the table: LAEGEREN and 94864 only. Pass rule (heat thread's line): no DEV city worse by more than 0.02 K. Forecasts: Melbourne pooled gain 0.04 K (0.01 to 0.08; spent set, reported only); 7 DEV cities pooled 0.00 K (-0.01 to +0.02); about 80 % chance the rule passes. The real referee is the station-only cross-check on cities not used here.
+
+### A15 (10 Dec, about 5:55 PM ET): station-only cross-check of anchor rules, written before any data is pulled
+
+Why: anchor rules have been tried on 5 cities, of which 2 carry the result. This check asks a narrower question on many places at no sensor cost: given the other stations of a city, which rule best predicts a station that was left out?
+
+Data: NOAA ISD hourly (open, `noaa-global-hourly-pds`), year 2024, local summer (June to August north of the equator; January, February, December south). Clusters: stations with a 2024 file, at least 4 within 20 km of a seed station, clusters not sharing stations, at most 10 per country, up to 60 clusters taken in order of station count. The 5 cities already seen (Bern, Ghent, Zurich, Basel, Melbourne) are left out of the score and shown apart. Temperature: quality flags 1 or 5, the report nearest each hour within 30 minutes; a station needs 60 % of hours.
+
+Each station in turn is the target; its hourly temperature is predicted from the others by:
+- R0 plain median (today's rule);
+- R1 median after correcting each station to the target's height at 0.0065 K/m;
+- R2 weighted median, weight exp(-d / 5 km), stations within 1 km merged (A13);
+- R3 obs-only QC (drop a station whose mean departure from the others' median exceeds 1.5 K in any of the four windows), then median;
+- R4 nearest station alone.
+
+Score: RMSE of prediction minus reading, per cluster, then the mean over clusters. A rule passes if its mean change against R0 is an improvement, at least 65 % of clusters improve, and the 10th to 90th percentile of the cluster-resampled mean change excludes zero.
+
+Forecasts: R1 passes with a small gain (0.02 to 0.10 K); R2 fails the 65 % clause; R3 changes little (within 0.03 K); R4 is worse than R0 in most clusters.
+
+Limits known now: a station is not a street; this cannot test model-relative QC (the version that passed in the heat thread), because there is no model station here.

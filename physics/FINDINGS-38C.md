@@ -225,3 +225,203 @@ made before fix A is void after fix A lands (re-forecast from the new table).
 Forward forecasts now on record, written before their runs: G36 full survey carve 0.08 m (-0.32 to 0.39) and
 K 0.4 0.52 m (0.14 to 1.06); wind T9 lee fix at most 0.055 ln (-0.004 to 0.098); a wind side-wall switch at
 most 0.063 ln (-0.067 to 0.095). The wind numbers are ceilings for a perfect fix on one case.
+
+### Fresh fire tables at M5 (10 Dec, `physics/sweep38/fire_m5.py`, `results/physics/sweep38/fire_m5.json`)
+
+FireSim branch duioh2 `results/error_tables/*_M5.npz`: 16,224 points on 4 usable fires (Camp, East Troublesome,
+Marshall, Tubbs), 144 rotated tiles. The model misses 38 % of points and over-burns 21 %. Surviving the tiled
+check: **distance from the start** (rho -0.42, family p 0.011; same sign as A32; negative in 3 of 4 fires, flat
+at Tubbs) and **developed land along the path** (rho -0.38, p 0.033; was 0.30 at A32), both direct in the cause
+graph. Buildings within 100 m sits at the edge (p 0.058) and is explained by developed path share. No bent
+shape survives; wind, fuel, canopy and moisture inputs all fail. Shapes on 4 fires, not graded leads.
+
+### First forward forecast scored (10 Dec 12:44 PM ET): wind T9 lee fix
+
+Forecast written at 12:25 PM ET: a perfect lee-side fix buys at most 0.055 ln all-point (-0.004 to 0.098).
+The wind thread's T9 (Smagorinsky Cs tuned for lee points): Cs 0.076 improved the lee points (|median| 0.217 to
+0.140) and bought 0.001 all-point (inside the range); the tuner's own pick, Cs 0.05 on its bound, lost 0.052
+(below the range: a fix can also break other points, which a ceiling does not cover). T9 failed its own rule.
+Record: 4 of 6 scored inside. Bent read on the Cs 0.076 table (`wind_t9.json`): side wall is still a step
+(no wall alongside +0.62 / +0.32, wall alongside -0.27 to -0.34; p 0.001); forecast on record for a side-wall
+switch on that table: at most 0.100 ln (0.030 to 0.147) of a 0.308 typical miss; lee wall still bent (0.071).
+
+## Loop cycle 4 (10 Dec, ~1 PM ET)
+
+- **U1d missed** (A10/A11): the formula search's clustered null with 99 copies: false 2 %, power 62.5 % (bar
+  70 %). It stays off; `scan.screen` and `shape_screen` remain the chance checks for grouped tables.
+- **Street ponding** (new table from that thread, 10 sensors, one storm): nothing statistical is possible. A
+  physical-limit forecast is on record for its roofs-to-sewer probe: the median miss does not drop (3.90 in to
+  4.0 to 4.7 in; range -1.8 to +1.6 in), the mean miss improves 0.4 to 0.8 in, because two under-predicted
+  sensors get worse.
+- **Heat cold nights** (heat thread's Protocol 43 table; `physics/sweep38/heat_p43.py`): night city-hours run
+  -0.82 K; RMSE 1.24 K, 0.93 K once the mean is removed. The bias is the lever: any condition-shaped fix (mixing
+  depth, wind, cloud, bent or straight) buys at most 0.02 K at night. Calm, clear, shallow nights (25 % of night
+  hours) run -1.31 K against -0.66 K on other nights, in 5 of 7 cities (not Bern or Zurich). Against the heat
+  thread's 0.05 K pooled bar: removing the whole night mean buys at most 0.077 K; a knob acting only on the
+  calm-clear-shallow class at most 0.047 K (0.035 K if it does half). Forecasts logged for c3a, c3c and that knob.
+
+### Wind T10 scored and the T11 read (10 Dec 2:25 PM ET; `results/physics/sweep38/wind_t11_open.json`)
+
+T10 (wall-law constant tuned) delivered 0.003 ln against the side-wall ceiling 0.063 (-0.067 to 0.095): inside.
+Record: 5 of 7. Read for T11 on the t8 seed 0 table (105 points): the error is not spread by wall class, it is
+concentrated in **the two rows at y <= 0.02 (20 points): mean +1.65 and +1.27 ln (model 4 to 5 times too slow)**;
+the other 85 points average about -0.2 (model ~20 % too fast). The lee class miss is the same thing (lee points
+at y <= 0.02: +2.09, +1.84; other lee points +0.1 to +0.2). Ceilings on the all-point median |ln| (0.309): fixing
+the open class (17 points) 0.001; a level fix on the wall-side class (63 points, -0.23) 0.145 (0.10 to 0.18);
+removing the all-point mean makes it worse. One case, positions not independent.
+
+### Wind on grids that resolve the canyon (10 Dec 3 PM ET; `physics/sweep38/wind_grids.py`, `wind_grids.json`)
+
+The wind thread traced the 8-cell "two rows 4 to 5 times too slow" to grid resolution (canyon median ln +1.57 at
+8 cells/H, +0.53 at 16, about 0 at 24, 32 and refined 16). On the 2 Dec runs at 24, 32 and refined 16 cells/H
+(before the force fix and slip walls; same 105 points): median |ln| 0.18 to 0.22, 50 to 58 % of points within
+25 %. What is left, the same on all three grids: (1) the row beside the canyon axis (y 0.04, 10 points) runs
+45 to 60 % too fast and does not improve with refinement; (2) on the vertical profile the model is 15 to 40 %
+too fast inside the canyon (z 0.03 to 0.07) and 20 to 45 % too slow at roof level (z 0.09 to 0.11): too much
+mixing across the roof shear layer; (3) a general level about 8 % fast. Near-wall is a small step
+(+0.06 to +0.16 against -0.16) and a perfect fix buys under 0.04 ln. No single-input fix on the pedestrian plane
+buys more than 0.04 of a ~0.2 miss. Lesson for the record: the 8-cell sandbox ceilings logged earlier today
+(lee, side wall, open class, wall-side level) describe that grid, not the model.
+
+### Heat cycle 3 scored (10 Dec 3:15 PM ET) and the sweep forecast
+
+Scored on the basis the forecasts were made on (city-hour pooled RMSE, before 1.140 K), recomputed from the heat
+thread's tables:
+
+| forecast | range | measured | |
+|---|---|---|---|
+| c3c station node | 0.042 (0 to 0.077) | -0.008 | **below the range** |
+| c3f canyon-top exchange x0.4 in the dark (night-only ceiling 0.077, not a named forecast) | 0 to 0.077 | 0.136 | **above the range** |
+| c3a blending height; stable-night slab knob | | not run / never built | void |
+
+Record: **5 of 9 inside.** Two faults of mine, both about the yardstick rather than the statistics: (1) the
+ceiling covered the night window only, and c3f also lifted the evening (-0.73 to -0.36 K), so a "ceiling" was
+beaten; (2) I forecast on city-hour means while the thread scores sensor-hours (its c3f gain is 0.058 K, mine
+0.136 K for the same run). The range also had no room below zero for a fix that does nothing. Rules added: a
+forecast is made on the thread's own score and scoring windows, and a ceiling states which rows the fix may
+touch. The heat thread's own read, which the table could not have told me: knobs that move the slab or the
+background cancel through the station anchor; only street-versus-slab physics moves the anchored error.
+
+Also void: three ceilings written on the 8 cells/H wind table (open points, wall-side level, side wall on Cs
+0.076). The wind thread showed that table is dominated by a grid effect and stopped T11; no outcome existed.
+
+**Forecast on record for the heat sweep of GTOP_SCALE_NIGHT 0.2 to 0.7** (`physics/sweep38/heat_gtop.py`, on the
+heat thread's sensor-hour RMSE; each sensor-hour moves linearly between scale 1.0 and 0.4; a third run, c3e,
+checks the line: night mean predicted -0.32, actual -0.34): the curve is flat at the bottom. Best scale 0.35,
+gain over c3f **0.000 K (0 to 0.021)**, no chance of 0.05. Scale 0.2 brings the night mean to about zero but the
+pooled error does not fall (1.736 against 1.732) and only 4 of 7 cities improve; above 0.5 it gets worse.
+
+## Heat: sweep scored and the Melbourne exam forecast (10 Dec, about 3:55 PM ET)
+
+- Sweep of the night canyon-top scale: the one point run below 0.4 (0.25) scored 1.749 K against my line's 1.733 K, wrong on the worse side (night bias overshot to +0.18 K, Zurich 0.08 K worse). The heat thread keeps 0.4, so tuning bought 0, which is inside the logged range (0 to 0.021 K). The range held; the straight-line response below 0.4 did not.
+- Held-out exam (City of Melbourne street sensors, halfpair against night scale 0.4), written before any Melbourne score (`physics/sweep38/heat_exam.py`): pooled sensor-hour RMSE change -0.066 K (10th to 90th percentile -0.162 to +0.024 K); chance of the 0.05 K gain 62 %, of no window worse by 0.05 K 75 %, of passing both about 50 %. Basis: across the 7 DEV cities the gain follows the night cold bias before the fix (slope 0.115 K per K, scatter 0.044 K), read at Sydney's night bias (-0.54 K). What decides it is Melbourne's own night bias: colder than about -0.6 K passes, warmer than about -0.4 K repeats Zurich.
+
+## Wind: the roof shear layer over the cross-flow canyons (10 Dec, about 4:10 PM ET)
+
+Asked by the wind thread before it builds a shear-aware eddy viscosity (WALE or Vreman). `physics/sweep38/wind_roof.py`, tables from 2 Dec (before the force fix), T21 1H, columns at y = 0.
+
+| grid | roof level z 0.09-0.11 | in canyon z 0.03-0.07 | contrast (range) | mid-canyon, in canyon | beside the walls, z 0.01 |
+|---|---|---|---|---|---|
+| G24 | +0.45 | -0.28 | 0.73 (0.55 to 0.91) | -0.47 | +0.66 |
+| G32 | +0.32 | -0.27 | 0.60 (0.43 to 0.76) | -0.42 | +0.43 |
+| RB_A16 | +0.25 | -0.31 | 0.56 (0.46 to 0.67) | -0.43 | +0.31 |
+
+(ln measured / model; + = model too slow.)
+
+- The contrast does not shrink with the grid (0.56 to 0.73 from 24 cells up), so it is the right sandbox score. The roof-level half is easing with refinement (+0.45 to +0.25; over the blocks themselves +0.20 to +0.11); the in-canyon half is not (-0.27 to -0.31).
+- New detail: inside each canyon the model is too fast mid-canyon and too slow beside both walls at pedestrian height. The vortex looks too much like solid-body rotation. A fix that only slows the canyon evenly buys nothing on the pedestrian plane (-0.03 to 0.00); making all 30 canyon points exact buys 0.06 to 0.10 of 0.18 to 0.22. Forecast logged for the pedestrian median on RB_A16: +0.02 (-0.03 to +0.06).
+- The y 0.04 row follows the in-canyon residual at the same x (rho +0.47 across 30 point-grids, not independent) and not the roof-level one (rho +0.02). It sits inside the same canyons near their open end and runs 0.3 to 0.5 faster than the centreline: same canyon-core cause plus an exchange through the canyon's side opening. Three grids cannot separate those two.
+- Terms committed as `physlib.terms.WIND_ROOF`: `shear_band` (rho +0.31 to +0.36 on the three grids), `below_roof` (-0.42 to -0.57), `canyon_mid` on the pedestrian plane (-0.28 to -0.39). Signs agree on all three grids; no chance check yet (78 column points per grid, 10 columns).
+
+## Heat: Melbourne exam scored (10 Dec, 4:23 PM ET)
+
+Scored once by the heat thread: pooled change -0.060 K against the forecast -0.066 K (range -0.162 to +0.024), a PASS by 0.010 K; no window worse by more than 0.005 K. Melbourne's night bias before the fix was -0.84 K, the cold side where the rule said it would pass. Record: 7 of 11 inside.
+
+What is left, first read on the tables in hand (c3f, afternoons): the 7 DEV cities are not uniformly cold in the afternoon. City means run from -1.46 K (Zurich, which holds 43 % of the rows and sets the pooled -0.5 K) through -0.56 (Biel), -0.48 (Bern), -0.24 (Ghent), +0.17 (Amsterdam), +0.20 (Rennes) to +0.76 K (Basel). Melbourne's +0.73 K sits inside that spread, next to Basel, so the opposite sign is not yet evidence of a climate term: it is one more city-level offset, and 8 cities cannot test a climate input. Candidate to test on Melbourne's own rows: sea breeze (sensors near the bay, anchor stations inland), read as afternoon error against wind direction at the anchor.
+
+## Heat afternoons, Zurich and Basel (10 Dec, about 4:35 PM ET; rule A12)
+
+`physics/sweep38/heat_afternoon.py`, c3f model, 46 days each, e = model minus sensor.
+
+- Weather inputs: none named. Nothing passes in both cities. Sun passes in Zurich alone (rho -0.64, family p 0.006: sunnier afternoons run colder) and not in Basel (-0.08).
+- Site inputs: built share and tree share pass in both cities with the same sign (built50 +0.54 Basel, +0.35 Zurich; tree50 -0.54, -0.36; family p 0.001 each). The model is warmer than the sensor at built sites and cooler at treed sites, so its afternoon built-versus-tree contrast is too strong. That is the opposite sign to a sun-heated sensor, so it is not the sensor-radiation effect of Protocol 38. Per-sensor afternoon means spread 0.89 K (Basel) and 1.46 K (Zurich).
+- Not a rule result, two cities only, but the largest number on the page: the hourly anchor increment averages -1.20 K in Zurich afternoons and +0.13 K in Basel. Zurich's afternoon bias is -1.46 K, Basel's +0.76 K. Zurich's anchor is the median of five stations including LAEGEREN (ridge top, about 870 m) and ZUERICH-FLUNTERN (hill); Basel's is Binningen plus the airport. Most of the Zurich-to-Basel gap (2.2 K) is the anchor (1.3 K). In both cities the error is largest at noon and fades by 5 PM (Zurich -2.08 to -0.46, Basel +1.06 to +0.24).
+
+## Heat: sea-breeze test on Melbourne afternoons (10 Dec, about 4:45 PM ET; rule A12)
+
+`physics/sweep38/heat_seabreeze.py`, night04 model, 9 sensors, 89 summer days (exam set, scored once, now spent). NAMED by the rule: afternoons with wind off the bay (75 days) run +0.95 K warm, afternoons with offshore wind (14 days) run -0.43 K; difference 1.38 K, p 0.011 with days as units, same sign at all 9 sensors, and it holds inside each cloud class. The anchor increment is the same on both kinds of day (-0.66 K), so the stations inland are not carrying the bay's cooling to the city sensors. The bias is largest with light onshore wind (+1.33 K in the lowest wind quarter, +0.64 K in the highest), the pattern of a thermally driven breeze.
+
+Size, honestly: afternoon sensor-hour RMSE 1.74 K; removing the two wind-class means gives 1.50 K, but removing one overall mean already gives 1.57 K. Only 14 offshore days. The model card already lists sea-breeze fronts as out of scope.
+
+## Heat afternoons: three follow-ups (10 Dec, about 5:05 PM ET)
+
+**My Zurich anchor-height lead failed.** The heat thread tested it under its Protocol 44: pooled -0.016 K against a 0.05 line, Zurich 0.046 better, Bern 0.071 worse. Every Zurich station, the airport included, reads colder than the model station in the afternoon (-0.75 to -1.70 K, ridge -5.0), and the median already ignored the ridge. So Zurich's -1.2 K afternoon level is the model station running warm by day, not the station mix. My "about -0.3 K" was conditional on the level going to zero, which the fix could not do. Counted as a missed lead.
+
+**The model's afternoon street-to-street spread has no skill in Zurich or Basel** (`heat_contrast.py`). Per sensor, the afternoon error rises about one for one with the model's own contrast (slope 0.92 Basel, 1.20 Zurich; rho +0.69, +0.51). Scaling the whole contrast does not transfer (Basel wants 0, Zurich 1, because the level differs). Scaling only each sensor's departure from the network's hourly mean does: best scale 0.05 (Basel) and -0.23 (Zurich), and the other city's value buys 0.098 K and 0.116 K of afternoon RMSE; sensor spread 0.89 to 0.70 K and 1.47 to 1.29 K. Pooled over all hours that is about 0.03 K (forecast 0.01 to 0.06), under the 0.05 line unless mornings add. Limits: two cities, both Swiss, one model version; per-sensor offsets that are mounting or calibration add scatter but would not make the slope 1.
+
+**Melbourne: the nearest station removes the bay bias** (`heat_anchor.py`, rule A13 pushed first; a fit, not a test). Onshore afternoons, station minus model station: Olympic Park (3 km) -1.65 K, Essendon +0.25 and -1.08 K (two ids at one airport that disagree by 1.3 K), Viewbank (14 km) +0.13 K. With the distance-weighted median (Olympic Park 76 % of the weight) Melbourne afternoons go from 1.742 to 1.243 K RMSE, bias +0.75 to -0.16 K, onshore +0.98 to -0.04, offshore -0.23 to -0.67; 7 of 9 sensors better. No sea-breeze physics needed for this set. All-hours and the 7 DEV cities are the heat thread's to score.
+
+## Heat: the distance-weighted anchor failed on Ghent (10 Dec, about 5:30 PM ET)
+
+Scored by the heat thread under its Protocol 45: Melbourne 1.296 to 1.238 K (0.058, inside my 0.03 to 0.25, low end); 7 DEV cities pooled 1.732 to 1.687 K (0.046 better, outside my 0.00 +- 0.03 on the good side); Basel 0.164 better, Ghent 0.175 worse, so the rule FAILS (no city worse by more than 0.02 K). Record: 8 of 13 inside.
+
+What it shows: which station anchors a city moves that city by up to 0.17 K either way, more than any physics switch this cycle, and distance picks wrong in Ghent. What it does not allow: only four DEV cities have more than one station, and one of them (Basel) carries the whole pooled gain. A selector rule fitted on four cities cannot be told from a coin. Before any new rule: a station-level table (each station as the lone anchor, score by window, with the station's setting), about 17 rows, and a station-only cross-check that needs no street sensors (predict each station's increment from the others under each rule), which can use many more cities.
+
+## Heat: station QC passes (10 Dec, about 5:45 PM ET)
+
+Rule A14, scored by the heat thread under its Protocol 46: PASS. 7 DEV cities pooled 1.732 to 1.700 K (0.032 better; Zurich 0.063 better with LAEGEREN dropped, nothing else touched). Melbourne all hours 1.296 to 1.146 K (0.150 better with id 94864 dropped), afternoons 1.735 to 1.383 K. Both results are outside my ranges on the good side (forecasts 0.00 and 0.04): I under-priced how far one bad station pulls a median of four or five. Record: 8 of 15 inside. My ranges for anchor changes have been too narrow three times in a row and are to be widened.
+
+The heat thread's extra check matters: the same rule on station readings alone (no model) also drops Olympic Park and makes Melbourne worse, because the bay signal is real. QC has to use departures relative to the model's station values. It cannot go into the shipped model as is (anchoring happens online); that is a design question the heat thread has written down.
+
+## Loop cycle 5: station-only cross-check of anchor rules (10 Dec, about 6:10 PM ET; rule A15)
+
+`physics/sweep38/anchor_xcheck.py`, chart `p38_station_check.png` (drawn from `anchor_xcheck.json`). 37 station clusters scored (the rule allowed up to 60; the per-country cap and the 60 % coverage clause left 37), 4 to 10 stations each, summer 2024, each station predicted from the others. Plain median misses by 2.45 K on average (1.52 K in the 21 flat clusters, 3.68 K in the 16 with 150 m or more of relief).
+
+| rule | mean change vs plain median | clusters better | verdict |
+|---|---|---|---|
+| R1 height-corrected median | +0.691 K (0.437 to 0.950) | 68 % | PASS |
+| R2 distance-weighted (5 km) | -0.222 K | 43 % | fail |
+| R3 obs-only QC | -0.014 K | 41 % | fail |
+| R4 nearest station | -0.386 K | 22 % | fail |
+
+- Distance is the wrong selector everywhere, not just in Ghent: weighting by distance loses in flat and hilly clusters alike, and the nearest station alone is better in only 10 % of flat clusters. Retire distance-based anchor rules.
+- Height correction is all relief: +1.59 K in hilly clusters (81 % better), +0.009 K in flat ones. The median cluster gains 0.03 K. This does not contradict the heat thread's failed Protocol 44: there the increments were already taken against the model's value at each station.
+- QC on readings alone does nothing (-0.014 K), matching the heat thread's finding that the QC which passed has to be judged against the model.
+- Forecasts: R2 and R4 came out as written; R3 inside (within 0.03 K); R1 outside on the good side on the mean (0.69 against 0.02 to 0.10) because mountain clusters are 43 % of the sample, which I did not anticipate. Record: 9 of 17 inside.
+- Limits: a station is not a street; the sample leans on Swiss, US, Canadian and Australian places; one summer.
+
+## Loop cycle 6: street ponding, roofs to the sewer (10 Dec, about 6:30 PM ET)
+
+Scored by the street ponding thread on 7 New York sensors, storm of 30 Oct 2025 (rows: branch `claude/project-thread-0nuguk`, `physics/pluvial_round2/probe3-rows.csv`). Read here with `physics/sweep38/pluvial_rs.py` (`results/physics/sweep38/pluvial_rs.json`). Chart: `figures/p38_ponding_rs.png`.
+
+- **Forecast held.** Median |miss| 3.90 to 4.13 in: gain -0.23 in against a forecast of -0.76 (range -1.77 to +1.55). Mean |miss| 5.49 to 5.10, bias +4.57 to +2.95 in. Forecast record: 10 of 18 inside.
+- **The mechanism matched its physical limit.** Depth drop tracks roof share (rho +0.96). Drop over share is 0.4 to 0.9 at six sites, between the half and full limits. Ocean Pkwy dropped 2.5 times its share because its sewer stopped surcharging (1114 s to 0).
+- **Paired read (`causal.delta_screen`, exact permutation, 17 inputs): nothing named**, family p 0.32. `to_net_m3` alone reaches rho -0.82 (p 0.03) and does not survive the family. No lead.
+- **Left over:** five sites too deep (Linden +11.5, Utica +6.2, Gun Hill +5.1, 51st +2.9, E 108th +2.5 in; three of them sensors that read 0) and two too shallow (Bell -4.1, Ocean -3.4). Seven rows from one storm cannot name a cause.
+- **Asked for in the second storm's rows** (inputs first, per the residual gate): the dip's depth in a second independent ground source, model depth at the sensor's own cell and its distance to the pool maximum, first-wet time for model and sensor, and every probe-3 column with the event id.
+- **Declared before the second storm (20 Aug 2026, runs overnight):** at the 7 common sensors the residual keeps its sign at 5 or more (chance alone 23 %), so the error is mostly site-fixed. Under 5, rain input or sewer state leads instead.
+
+## Loop cycle 7: forecast for the real catch basin probe (10 Dec, 6:50 PM ET, written before any run)
+
+The street ponding thread will rebuild five New York sensor sites with the city's real catch basin map (probe CB, rule in FloodSim `benchmarks/pluvial/FASTLOOP.md` A6.1: keep if median |miss| over the 5 falls 1 in or more against the roofs-to-sewer baseline). Their per-sensor numbers (assumed grate and real basin height above the dip's low point, sensor ground height, pool maximum) give a simple reading: **sensor depth = pool level minus the sensor's ground height above the low point**, which reproduces Bell (21.8 - 14.9 = 6.9), Linden (22.3 - 10.9 = 11.4) and Utica (13.5 - 2.3 = 11.2). Every pool stands 9 to 14 in above its grate, so the pools are held up by grate or pipe capacity, not by grate height alone.
+
+Forecast, sensor depth before to after (measured):
+- Linden 11.5 to 5 in (range 0 to 9; sensor 0). Grate-limited with pipe room, basin 4.2 in lower, more basins. The largest mover.
+- Utica 11.2 to 10.5 (9 to 11.5; sensor 5.0). Pipe-limited, basin only 1.6 in lower.
+- Bell 6.9 to 5.4 (2.9 to 6.9; sensor 11.1). Gets worse.
+- Wallabout and W 125th: sensor cell stays at 0 (sensors 18.1 and 0). No change in miss.
+- **Median |miss| over the 5: 6.2 to 5.5 in, gain 0.7 (range 0 to 2.2). Chance the keep rule passes: 35 %.** Mean |miss| improves about 1 in, carried by Linden.
+
+Inputs-first flag from the same numbers: the model's lidar dip is far deeper than the city's 2017 lidar at W 125th (15.0 vs 0.7 in), 51st Ave (44.8 vs 3.6), Ocean Pkwy (13.6 vs 4.0), Linden (20.5 vs 11.9) and Bell (17.6 vs 11.8). Ground shape is a larger input error than basin position at those sites and is not changed by this probe.
+
+Note, 6:45 PM ET, still before any run: the thread cut the probe to Linden, Utica and Bell (3 runs). The median forecast over those three is unchanged: 6.2 to 5.5 in.
+
+Restated, 7:10 PM ET, still before any run. The thread corrected two inputs: on the solver's 2 m ground the real basin at Linden is only 2.0 in lower than the assumed grate (not 4.2), and the rebuilt networks have 8 to 20 % more grates, not 1.8 times. Its ground check also dropped the lidar lead (the two surveys agree within 0.5 in over each dip; the gaps were stray curb cells, a construction pit and a measuring error), so the inputs-first flag above is withdrawn. New forecast for the 3 runs: Linden 11.5 to 9.5 in (6 to 11.5), Utica 11.2 to 10.5 (9 to 11.5), Bell 6.9 to 5.0 (2.5 to 6.9, worse). **Median |miss| 6.2 to 6.1 in, gain 0.1 (range -0.5 to +1.2); chance the keep rule passes: 10 %.** The first version (gain 0.7, 35 %) stays on the page as written and is not the one scored.
+
+## River: surveyed-bed carve at full strength scored (10 Dec, 8:40 PM ET)
+
+The river thread's full set (4 gauges, signed error before to after): MN +0.477 to +0.321, NH +0.738 to +0.561, NY +1.121 to -0.505, PA -0.042 to -0.164 m. Median |error| 0.607 to 0.413 m: **gain 0.194 m against a forecast of 0.08 (range -0.32 to +0.39): inside.** The forecast's warning also held: New York overshoots (too deep by 1.1 m becomes too shallow by 0.5 m) and the Pennsylvania control drifts the wrong way. The thread's paired read on 4 sites named nothing (family p 0.36). The 0.4 strength carve runs overnight; my forecast for it stands at 0.52 m gain (0.14 to 1.06), which now looks too high next to the thread's own 0.44 m median (gain about 0.17). Forecast record: 11 of 19 inside.
+
+## Fire: forecast for the green-farmland switch on Almeda (10 Dec, 8:50 PM ET, before its runs)
+
+From the fire thread's numbers only, no table yet. Green farmland under the 20 % curing cutoff covers 31 km2; the model's escaped seeds burn 566 to 700 km2 where the real fire burned about 13; most of the excess is forest (272 km2) and grass (162 km2) in the hills. Removing the green fields takes out at most 31 km2 directly (5 %), plus whatever sits in their shadow. **Forecast: burned area of the escaped seeds falls 8 % (range 3 to 25 %), still more than 30 times the real fire; under a 5 % chance that it changes Almeda's verdict.** Low confidence: I have not seen where the fields sit relative to the corridor. Asked of the fire thread for the two reads it wants priced: one row per over-burned cell (or 36 map tiles per seed) with arrival hour, fuel class, the green flag, distance along and across the corridor axis, and the head, flank or back label.
