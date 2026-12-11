@@ -94,6 +94,17 @@ if __name__ == "__main__":
     # (more sideways mixing in the street, or the leading-corner separation) will get a fraction of it.
     P.append(dict(id="wind street cross-profile fix (T12)", model="Wind", unit="ln", kind="forward", made="2026-12-11", what="wind: sideways distribution of speed across the street (T12 grid)", term="rel_pred (model speed over its own street mean)",
                   before=0.185, measured=None, forecast=0.03, lo=0.0, hi=0.084, note="ceiling 0.084 all-point median |ln|; entry twin-jet rows alone 0.026; lateral tilt alone 0.006"))
+    # CB at Linden scored 11 Dec 6:08 AM ET (FloodSim 4ec22d3 FASTLOOP A6.4; the only valid run of the three, so the 3-site median above stays
+    # unscored): sensor depth RS 11.5 -> CB 5.0 in. Restated forecast 9.5 (6..11.5): MISS. The first version (5, range 0..9) was right; the
+    # restatement over-weighted the corrected basin height and ignored the pipe and outfall changes in the same build.
+    P.append(dict(id="street ponding real catch basins (CB), Linden depth fall", model="Flood", unit="in", kind="forward", made="2026-12-10", scored="2026-12-11", what="street ponding: real catch basins at Linden (depth fall at the sensor)", term="grate height + basin count (restated)",
+                  before=11.5, measured=6.5, forecast=2.0, lo=0.0, hi=5.5, note="one real outfall 124 m away carried nearly all the dip's water with no bay level applied, so the thread calls the result unsettled"))
+    # the two split runs at Linden, written 11 Dec 6:20 AM ET before either is built. From the thread's books: RS = one assumed grate, full (1,582 m3),
+    # pipe never within 4.5 ft of full; CB = seven basins share the dip, real outfall O87 carried 2,535 m3 freely. Sensor depth, in (sensor read 0).
+    P.append(dict(id="street ponding split 1: real basins on assumed pipes, Linden", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basins, assumed pipes and outfalls (Linden depth fall vs RS)", term="grate limit lifted, pipe room unchanged",
+                  before=11.5, measured=None, forecast=5.0, lo=1.5, hi=7.5, note="sensor depth 6.5 in (4..10): most of the CB fall stays, because the assumed pipe had room and the single grate was the limit"))
+    P.append(dict(id="street ponding split 2: CB with bay level on real outfalls, Linden", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basins and pipes, bay level on the outfalls (Linden depth fall vs RS)", term="outfall tailwater",
+                  before=11.5, measured=None, forecast=4.0, lo=0.5, hi=6.5, note="sensor depth 7.5 in (5..11); low confidence, I do not know the dip's height above the bay level during the storm"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).

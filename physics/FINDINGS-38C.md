@@ -458,3 +458,11 @@ T21 1H refined, 16 cells/H, walls off, with the force fix and the height-shaped 
   3. Flux: the model carries 5 to 10 % too much through the street, 18 to 22 % at x 0.10 and beyond.
 - **Ceilings on the all-point median |ln| (0.185):** the measured cross-profile at the model's own flux, 0.084 (to 0.101; within 25 % up 19 points); the entrance twin-stream rows alone, 0.026; the sideways tilt alone, 0.006. Forecast logged for any switch aimed at this: 0.03 (0 to 0.084).
 - Reading: the model keeps sharp sideways structure in the street that the tunnel smooths within half a block. Chart `figures/p38_wind_street_profile.png`.
+
+## Street ponding: real catch basins at Linden scored, and two split-run forecasts (11 Dec, 6:20 AM ET)
+
+One valid run (FloodSim 4ec22d3, FASTLOOP A6.4). Sensor depth at Linden: 11.5 in with roofs to the sewer, 5.0 in with the real basin map (sensor read 0). **My restated forecast was 9.5 (6 to 11.5): a miss. The first version, 5 (0 to 9), was right.** The restatement halved the effect because the basin was only 2 in lower on the solver grid; it ignored that the same build changed how many basins share the dip (seven, where one assumed grate had been full) and the pipes behind them. The 3-site median forecast cannot be scored from one run. Forecast record: 11 of 21 inside.
+
+The thread calls the result unsettled, for the reason flagged before the run: one real outfall 124 m from the sensor carried nearly all of the dip's water, draining freely although its pipe sits below bay level for the whole storm. Two split runs follow. Forecasts, written before either is built (sensor depth at Linden, RS 11.5 in):
+- **Real basins on the assumed pipes and outfalls: 6.5 in (4 to 10).** The assumed pipe never came within 4.5 ft of full and the single grate was the limit, so most of the fall should stay.
+- **Real basins and pipes with the bay level on the outfalls: 7.5 in (5 to 11).** Low confidence: I do not know the dip's height above the bay during the storm.
