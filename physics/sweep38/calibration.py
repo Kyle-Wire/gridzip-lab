@@ -113,6 +113,12 @@ if __name__ == "__main__":
                   before=5.12, measured=None, forecast=2.1, lo=0.3, hi=4.1))
     P.append(dict(id="street ponding real basins, 7-sensor median", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basin positions at all 7 sensors (median miss)", term="intake-limited vs pipe-limited split",
                   before=4.13, measured=None, forecast=0.2, lo=-0.5, hi=1.2, bar=1.0, p_pass=0.15, note="with Linden at its scored 5.0 in; mean |miss| 5.1 -> about 3.7; bias +2.95 -> about +1; Bell and Ocean get worse"))
+    # 11 Dec 9:50 AM ET, before the Ocean Pkwy August rerun: the ponding thread's low-point read A5.3 (deepest street cell within 15 m minus the
+    # FloodNet height, 5.98 in at Ocean). October there: M 13.0 in -> score 7.0 (sensor 4.5). August rain is 72 % of October's, and the model's depth
+    # barely moves between storms at 7 of 9 sensors, so M about 10.5 in (8.0..13.0) -> score 4.5 in (2.0..7.0): reads wet where the sensor read 0.
+    # Chance M < 8.0 in (dry, right) about 15 %. So A5.3 lands at 6 of 10 on wet/dry and fails its 7-of-10 clause; its median miss about 3.2 in.
+    P.append(dict(id="street ponding low-point read, Ocean August score fall", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: low-point read at Ocean Pkwy, August storm (fall of the score from October's 7.0 in)", term="ground-set depth, rain 72 % of October",
+                  before=7.0, measured=None, forecast=2.5, lo=0.0, hi=5.0, bar=5.0, p_pass=0.15, note="pass = score under 2 in (dry); A5.3 then 7 of 10, else 6 of 10 and not official"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).

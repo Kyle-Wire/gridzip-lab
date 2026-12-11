@@ -403,6 +403,24 @@
   "inside": null
  },
  {
+  "id": "street ponding low-point read, Ocean August score fall",
+  "model": "Flood",
+  "unit": "in",
+  "kind": "forward",
+  "made": "2026-12-11",
+  "what": "street ponding: low-point read at Ocean Pkwy, August storm (fall of the score from October's 7.0 in)",
+  "term": "ground-set depth, rain 72 % of October",
+  "before": 7.0,
+  "measured": null,
+  "forecast": 2.5,
+  "lo": 0.0,
+  "hi": 5.0,
+  "bar": 5.0,
+  "p_pass": 0.15,
+  "note": "pass = score under 2 in (dry); A5.3 then 7 of 10, else 6 of 10 and not official",
+  "inside": null
+ },
+ {
   "id": "heat c3a blending height",
   "model": "Heat",
   "unit": "K",
