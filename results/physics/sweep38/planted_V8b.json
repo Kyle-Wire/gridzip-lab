@@ -1,0 +1,23 @@
+{
+ "tiles": [
+  36,
+  16,
+  64
+ ],
+ "false_rows": 1.0,
+ "false_tiles": 0.05,
+ "false_tiles_shape": 0.09,
+ "power_tiles": 0.95,
+ "step_found_shape": 0.65,
+ "second": {
+  "false": 0.02,
+  "false_shape": 0.05,
+  "power": 0.7
+ },
+ "third": {
+  "false": 0.04,
+  "false_shape": 0.06,
+  "power": 0.975
+ },
+ "keep": true
+}

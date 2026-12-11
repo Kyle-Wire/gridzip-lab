@@ -1,0 +1,8 @@
+sensor,name,sensor_in,base_in,rs_in,roof_m3,base_surch_s,rs_surch_s,base_nodes_surch,rs_nodes_surch,base_grate_full,rs_grate_full,base_near_cfs,rs_near_cfs,base_lead_min,rs_lead_min
+linden,Linden Pl/28th Ave,0,12.047,11.457,2197.9,0,0,0,0,1,1,9.71,9.41,,
+gunhill,E Gun Hill Rd/Gunther Ave,0,5.748,5.118,3783.2,0,0,0,0,1,1,9.34,8.71,,
+e108,E 108th St/1st Ave,0,3.307,2.52,3599.7,0,0,0,0,1,0,5.57,4.43,,
+q51,51st Ave/Jacobus St,1.14,5.039,4.016,4265.9,0,0,0,0,0,0,1.64,0.4,113.8,
+utica,Utica Ave/Rutland Rd,5.04,15.236,11.22,6261.0,1998,1254,1,1,1,1,8.52,8.19,-15.7,-12.9
+bell,Bell Blvd/Northern Blvd,11.06,8.307,6.929,7656.3,3234,2366,6,3,1,1,8.26,8.26,-13.4,0.9
+ocean,Ocean Pkwy/Ave W,4.45,3.976,1.063,7342.1,1114,0,3,1,1,1,9.48,7.92,0.5,

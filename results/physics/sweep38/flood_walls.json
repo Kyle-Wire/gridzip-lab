@@ -1,0 +1,17 @@
+{
+ "key": "flood_walls",
+ "model": "Flood",
+ "title": "Street flooding at house walls (two towns)",
+ "unit": "m",
+ "n": 16,
+ "n_groups": 0,
+ "group_name": "",
+ "n_inputs": 0,
+ "typical": 0.459,
+ "mde": {
+  "between": null,
+  "within": 0.6640317311443138
+ },
+ "uses_obs": {},
+ "seconds": 0.0
+}

@@ -1,0 +1,227 @@
+# Findings 38: what the compressor's track record says, and seven upgrades that close the gaps
+
+_File named 38C (compressor) because the heat thread's Protocol 38 took the plain number on its own branch the same day._
+
+10 Dec 2026. Protocol: `PROTOCOL-38C.md` (pushed before scoring; amendments A1 to A5 dated there).
+Code: `physlib/causal.py`, `physics/sweep38/`. Results: `results/physics/sweep38/`. Charts: `physics/figures/p38_*.png`.
+CPU only, spent DEV data only. Follows Findings 37.
+
+## One-line answer
+
+The compressor has been good at saying "nothing here" (3 of 3 held up) and at finding bugs with one clear
+mechanism (5 fixes worked), and poor at turning a ranked signal into a fix that pays (8 did not). The reason is
+the same every time: it reported how well an input *ranks* with the error, never how much error a fix would
+*remove*, nor whether the input is a cause or only travels with one. It now reports both, plus a probability,
+and grades each lead. On today's 13 tables only one lead gets an A (wind, near walls), and that is the one lead
+family with a fix that worked.
+
+## Part A: track record (`sweep38/leads.json`, chart `p38_track_record.png`)
+
+19 leads since 22 Nov that a model thread acted on: **5 fixes worked, 8 did not, 3 "nothing here" calls held up,
+3 not scored yet.** (Updated 10 Dec 10:20 AM ET: the heat thread's Protocols 38 to 40 showed the per-sensor sun response is about 6 %, not 44 %, of sensor spread and does not follow shade; counted as a miss.)
+
+- Worked: heat timing (1 h late), flood grate on grade, ground reference, wind near-wall refinement, hurricane
+  start offset. Each had one mechanism and a large effect, or was a plain bug.
+- Did not: river bed carve G1 (0.061 m against a 0.10 m bar), carve on top of G3, bridge scour, fire town fuel,
+  fire canopy ring, fire curing, fire block density (the Protocol 37 lead, scored this morning: no transfer).
+- What the misses share: rank is not size; a marker is not a cause; inputs built from the measurement; p read
+  as probability; fix results never fed back in.
+
+## Part B: upgrades, each tested on planted data (chart `p38_upgrades.png`)
+
+| | Upgrade | Finds planted | False on noise | Verdict |
+|---|---|---|---|---|
+| V1 | Expected gain: drop in typical miss if the term were fixed, groups left out, 80 % range, optional physical cap | range covers the true gain 100 % (bar 70 %) | n/a | KEPT (ranges are wide) |
+| V2 | Bayesian inclusion probability (random-intercept model averaging) | 72.5 % at 0.8 (bar 70 %) | 5 % | KEPT at 0.8. Missed twice at 0.5 (first: power 28 %; after refitting group variance per model: false 14.5 %). The 0.8 line was picked on one set of seeds and confirmed on another. |
+| V3 | Cause graph: which inputs stay when others are held fixed | true cause kept 100 %, its noisy copy kept 2.5 % | 5.5 % | KEPT |
+| V3 | Leak guard: inputs built from the measurement | 100 % | 0 % | KEPT as a prompt; wrongly flags a copy of the model output 23 % |
+| V4 | Tree importance and effect curves | 55 % (bar 90 %) | 3 % | DROPPED. First try 90 % false; with a chance guard, power fell. Left off charts. |
+| V5 | Too flat / too stretched with measurement scatter allowed for | 100 % | 6.5 % (old check 18 to 22 %) | KEPT (first try 14 % false; range widened, new seeds) |
+| V6 | Weakest link a table can find | formula within 0.02 of simulation | n/a | KEPT |
+| V7 | Experiment read: paired before/after at the same sites | 98 % | 5 % | KEPT |
+
+## Part C: checking the new tools against what already happened
+
+- **The bed carve G1, looking back.** From the pre-fix table alone, with the physical limit that a carve can
+  lower the water by at most the depth it adds, V1 forecasts a gain of 0.071 m (80 % range 0.00 to 0.27) at the
+  four probe gauges and a 47 % chance of reaching the 0.10 m bar. Measured: 0.061 m. The straight-line forecast
+  without the limit is useless there (-0.33, range -0.86 to 0.21) but still contains it. One case, spent data.
+- **The grade, looking back.** Three leads can be regraded from their tables: river bed deficit B (fails "built
+  from the measurement" and "worth it") and its fix missed; fire block density B (explained away by buildings
+  within 100 m and grass on the path; forecast gain negative) and its fix missed; wind near wall A and its fix
+  worked. Three cases is an anecdote, not a validation.
+- **The kept river fix G3, read as an experiment.** G3 (channel roughness) helped most where the bed is most
+  wrong: rank correlation +0.76 with the surveyed bed deficit, p 0.014, 10 gauges (family-wide p 0.08). The
+  dropped carve-on-top G13 shows the same pattern (+0.86, p 0.011, 8 gauges). Reading: G3 is partly standing in
+  for missing riverbed, so its roughness value and any bed fix should be tuned together, not one after the other.
+- **On record before the result: the bed-survey probe G36** (MN, NH, NY plus PA control, running today).
+  Forecast gain in typical miss, from G3 errors and the surveyed deficit: full carve (K = 1.0) 0.08 m, 25 %
+  chance of reaching 0.10 m; best near K = 0.4 at 0.52 m (80 % range 0.14 to 1.06). A full carve overshoots at
+  New York. This will be scored against the probe.
+
+## Part D: all 13 tables regraded (chart `p38_dashboard.png`, one page each `p38_<table>.png`)
+
+| Table | Top lead | Grade | Fails | A perfect straight-line fix buys | Note |
+|---|---|---|---|---|---|
+| Flood river, before fix | bed deficit | B | built from measurement; worth it | 13 % (range crosses zero) | hidden bed is the same thing (explained away) |
+| Flood river, after G3 | bed deficit | C | too few gauges to test | 43 % (0.05 to 1.1 ft) | 10 gauges can only see rho 0.86 or more |
+| Flood walls | none | | no inputs stored | | gap |
+| Flood tidal | onset level | C | built from measurement; worth it; groups | 10 %, range crosses zero | |
+| Flood surge (gauge baseline) | open ocean | B | not direct; worth it | nothing | mark uncertainty and tidal river are "likely real" (0.99, 0.98); baseline is too flat even after allowing for mark scatter |
+| Flood sea level | sea level wobble | B | not direct; worth it | 2 % | |
+| Wind street | near wall | **A** | none | 13 % (1.2 to 5 points of 26) | cells-to-wall and side wall are explained by near wall and lee wall; lee wall stays as a second cause |
+| Heat air | sun over wind | B | worth it | nothing as a straight line | sun, soil moisture, mixing depth likely real (1.0); model too flat |
+| Fire spread | distance from start | B | worth it; 4 fires | range crosses zero | wind at 10 m is explained by calm hours and wind run |
+| Fire houses | houses in block | B | not direct; worth it | negative | explained by buildings within 100 m and path grass |
+| Ground | signed ring | C | built from InSAR itself; worth it; groups | 7 %, range crosses zero | |
+| Hurricane, ahead/behind | model turn | B | not direct; worth it | 0 % | |
+| Hurricane, left/right | jet wind at 200 hPa | B | worth it | 0 % | jet wind, last-run error, northwest drift likely real (1.0, 1.0, 0.95) but together move the miss by under 1 mi |
+
+The pattern across models: links are real, sizes are small. Outside wind and the river bed, no single
+straight-line term is worth 10 % of the typical miss. That matches the track record better than the old p
+values did, and it says where not to spend GPU.
+
+## What changes in how the compressor is used
+
+1. A lead goes to a model thread with its grade, its forecast gain against that thread's pass bar, and whether
+   it is direct. "Named, p 0.03" alone is no longer a reason to build.
+2. Inputs built from the measurement are tagged in the table builder and can never carry an A.
+3. After every probe, run `causal.delta_screen` on the before/after errors. Experiments outrank patterns.
+4. Before a probe, write the `gain_forecast` down. The G1 retro and the G36 forecast are the first two entries
+   of that calibration record; it needs about ten before the forecast ranges can be trusted or tightened.
+5. Tables that cannot see rho 0.7 (river after G3, sea level, ground, fire spread between fires) need more
+   sites, not more terms.
+
+## Still open
+
+- V2 has no power between 0.5 and 0.8 worth naming, and splits probability between twin inputs by design.
+- V4 failed: there is still no trustworthy read of *which* input carries a curved effect (river: 27 % as lines,
+  72 % in any shape).
+- The Protocol 37 engine null (U1c) still has only 52 % power. V2 is the better "is it real" read where there
+  are 12 or more groups.
+- The gain forecast assumes a fix removes a straight-line term. Real fixes change the model and can move other
+  errors (curing did). Only the cap mode encodes physics, and only one retro case supports it.
+- Grades were designed after reading the misses, so the three-case retro is not independent evidence.
+
+## How to run
+
+```
+python -m physlib.test_causal V1 V2 V3 V4 V5 V6 V7      # planted tests (set OMP_NUM_THREADS=1)
+python -m physics.sweep38.run [table ...] | experiments
+python -m physics.sweep38.figures
+```
+
+## Loop cycle 1 (10 Dec afternoon): the curved-effect read (V4b, Amendment A6)
+
+Rule written and pushed before scoring (commit 1771132). `causal.shape_screen` bins each input into equal-count
+bins and asks how much of the error's spread sits between bins, between groups and within groups, with the
+same group-keeping shuffles as `scan.screen`. No model is fitted.
+
+| planted case (20 groups x 15 rows) | result | bar |
+|---|---|---|
+| step on a row-level input, ranked first, family p <= 0.05 | 100 % of 40 | 90 % |
+| U shape on a row-level input (rank correlation sees it 15 %) | 100 % of 40 | 80 % |
+| false finds on clustered noise | 6 % of 100 | <= 10 % |
+| not in the rule: step / U on a group-level input | 12.5 % / 7.5 % | |
+
+**Kept.** Limit: with ~20 groups it cannot find a bent effect that differs only between groups (5 bins of 4
+groups). `gain_forecast(..., bins=5)` gives the held-out gain of a bent (binned) fix.
+
+What it found on the 13 tables (`results/physics/sweep38/<table>.json` keys `shape`, `gain_bins`;
+chart `physics/figures/p38_bent_effects.png`):
+
+| table | input | shape | straight-line check | bent fix buys (line) |
+|---|---|---|---|---|
+| wind street | cells to wall | step: -51 % within ~2.4 cells, +7 to +12 % beyond | saw it | 15 % (5 %) |
+| wind street | side wall | too slow at both ends (-17 %, -15 %), too fast between (+9 to +13 %) | saw it, q 0.01 | 11 % (0 %) |
+| river (before fix) | bed deficit | only the end bins are off (-3.2 ft, +3.7 ft), middle flat | saw it | 0 % (13 %) |
+| river (before fix) | flow / 2-year flood | hump (+0.6 ft at 0.7x, -0.6 ft at 3x) | **missed** (q 0.47) | 0 % |
+| fire spread | wind at 33 ft | under-burns below 10 mph, over-burns at 21 mph | saw it | 17 % (12 %) |
+| fire spread | path slope | U | **missed** (q 0.51) | 7 % (2 %) |
+| hurricane left/right | northwest drift | U, 10 to 18 mi each way | **missed** (q 0.13) | 4 % |
+| heat air | mixing depth | warm when shallow, cool when deep | saw it | 0 % |
+
+Reading: (1) wind's near-wall miss is a step at the first ~3 cells, and the side-wall term is bent, which is why
+its straight-line gain was nil; together these are the first "bent" leads worth a switch. (2) The river bed
+deficit matters only at the extremes, which fits the forecast that a partial carve (K ~ 0.4) beats a full one.
+(3) Heat: every bent read still buys nothing city-wide, so the earlier "nothing to buy" verdict holds for curved
+fixes too. (4) Fire and heat rows are neighbors in space/time, so their within-group checks are optimistic
+(fire has only 4 groups); treat those as shapes to look at, not graded leads. Empty: river after G3, tidal,
+sea level, ground, walls.
+
+### Hurricane intensity (the missing table, supplied by the hurricane thread 10 Dec)
+
+Tables I1 (Atlantic 2018-21, 1,433 rows, 73 storms) and I2 (2023-25, 939 rows, 43 storms), DEV only;
+`physics/sweep38/hurricane_intensity.py`, `results/physics/sweep38/hurricane_intensity.json`. Bar set by that
+thread: gain >= 0.5 kt with the 10th percentile above 0.
+
+- **No non-marker input clears the bar at 24, 48 or 72 h, straight or bent.** Only the NHC-minus-model marker
+  does (24 h: 1.5 kt, 1.0 to 2.0).
+- Bent shapes that pass the chance check but not the held-out gain: room to grow at 48 h (p 0.004; gain 0.45 kt,
+  low end -0.24), start pressure, inner-core cold cloud, IR asymmetry at 72 h (step near 0.5 to 0.6; gain 1.8 kt,
+  low end -0.6), model change at 72 h (gain 1.3 kt, low end -0.2). The RI index and minimum IR temperature show
+  nothing bent.
+- Fast strengtheners (72 h, +45 kt): inner-core cold cloud separates them between storms (rho +0.54, q 0.01).
+Grade: C (too few storms for the 72 h shapes). Lesson repeated: a real shape is not a gain.
+
+## Loop cycle 2 (10 Dec afternoon): keeping neighbors together (V8 / V8b, Amendments A7 to A9)
+
+Fault: on tables whose rows are neighbors on a map, the within-group shuffle counts the same evidence many
+times. On planted smooth noise (4 groups of 40 x 40 points) the row-level `scan.screen` cried wolf on **100 %**
+of seeds. Fix: `causal.blocked` averages rows into map tiles; the tiles are rotated in raster order.
+
+| version | false (screen / bent) | power | verdict |
+|---|---|---|---|
+| 16 tiles per group, tiles shuffled (A7) | 14 % / 7 % | 82.5 % | missed (false) |
+| 16 tiles, rotated (A8, new seeds) | 6 % / 5 % | 62.5 % | missed (power): dropped |
+| 36 tiles, rotated (A9 = V8b, unseen seeds, one run) | 5 % / 9 % | 95 % | **kept** |
+
+The 36-tile setting was chosen after seeing the second run, which is why it had to pass on unseen seeds. A
+planted step is found by the tiled bent read only 65 % of the time: tiling costs power for bent effects.
+
+Rerun (`physics/sweep38/tiled.py`, `results/physics/sweep38/tiled.json`, chart `p38_neighbors.png`):
+- **Fire spread (A32 tables): 16 of 19 inputs passed the old check, 2 survive**: distance from start
+  (rho -0.36, family p 0.017) and buildings within 100 m (rho -0.35, p 0.024), both direct. The cycle 1 fire
+  shapes (wind speed, path slope) do **not** survive and are withdrawn. Protocol 37's fire-spread signal list
+  should be read as these two only.
+- **Wind street (6 cases): near wall, cells to wall, lee wall survive; side wall survives as a bent effect only;
+  front wall fails.** The grade A lead stands.
+- Storm-surge marks: 43 per storm, too few to tile; within-storm results there stay "optimistic".
+
+### Wind thread's new tables (T21, 8 cells/H; `physics/sweep38/wind_t8.py`)
+
+Bounce-back walls vs slip walls + inflow fix, same 105 points, seeds averaged. The near-wall step is gone with
+slip walls (nearest bin +0.73 to +0.20 ln; bent p 0.001 to 0.17; 86 of 105 points improved, gain concentrated
+near walls, rho +0.44). Left over and untouched by both fixes: lee wall (+0.64 at strong lee; bent fix 20 %) and
+side wall as a step (no wall alongside: model too slow by 0.4 to 0.55; wall alongside: too fast by 0.25 to 0.35;
+bent fix 23 %, straight line none). One case, so p values are optimistic.
+
+### Track-record note from the fire thread (10 Dec, their FINDINGS-FIRE "A58b")
+
+The older fire lead rule ("lowers held-out bits on >= 5 of 7 fires and keeps its sign on >= 5 of 7") named 3 of
+12 terms as leads on pure-noise tables: with no effect, a sign held on 5 or more of 7 happens about 45 % of the
+time. Leads counted under that rule alone (canopy ring A46, g_none A48, curing line A48, cc15 A50) were weaker
+than recorded; canopy ring and curing are already scored as misses in `sweep38/leads.json`. Fire leads now must
+be named by the pooled winner and pass the tiled check (`causal.blocked`). A second, independent case of the
+same fault as Protocol 37: a vote count across few groups is not a chance check.
+
+## Loop cycle 3 (10 Dec): the forecast record (`physics/sweep38/calibration.py`, `calibration.json`, chart `p38_forecast_record.png`)
+
+Does `gain_forecast` tell a thread what a fix will buy? Four fixes that already ran, forecast from the table as
+it stood before each fix (retro: computed after the fact, disclosed):
+
+| fix | forecast (10-90 %) | measured | |
+|---|---|---|---|
+| wind slip walls (near-wall term), T21 | 0.224 ln (0.164 to 0.319) | 0.212 | inside |
+| wind inflow turbulence (lee term, bent) | 0.053 ln (-0.003 to 0.123) | 0.013 | inside |
+| river bed carve G1 (capped) | 0.071 m (0.00 to 0.27) | 0.061 | inside |
+| river carve on top of G3, G13 (capped) | 0.285 m (0.075 to 0.455) | -0.032 | **missed** |
+
+3 of 4 inside. The miss used `bed_deficit`, an input built from the measured stage (tagged USES_OBS): after G3
+the roughness fix had already absorbed part of what the deficit stood for, and the forecast could not know.
+Rule added: no gain forecast is handed over for an input tagged as built from the measurement, and a forecast
+made before fix A is void after fix A lands (re-forecast from the new table).
+
+Forward forecasts now on record, written before their runs: G36 full survey carve 0.08 m (-0.32 to 0.39) and
+K 0.4 0.52 m (0.14 to 1.06); wind T9 lee fix at most 0.055 ln (-0.004 to 0.098); a wind side-wall switch at
+most 0.063 ln (-0.067 to 0.095). The wind numbers are ceilings for a perfect fix on one case.
