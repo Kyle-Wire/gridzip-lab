@@ -1,0 +1,6 @@
+{
+ "threshold": 0.8,
+ "false": 0.05,
+ "power": 0.725,
+ "keep": true
+}

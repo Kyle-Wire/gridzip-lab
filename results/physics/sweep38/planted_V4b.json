@@ -1,0 +1,10 @@
+{
+ "step": 1.0,
+ "u": 1.0,
+ "false": 0.06,
+ "group_step": 0.125,
+ "group_u": 0.075,
+ "linear_screen_on_u": 0.15,
+ "linear_screen_on_step": 1.0,
+ "keep": true
+}

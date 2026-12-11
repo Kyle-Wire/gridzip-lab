@@ -1,0 +1,1205 @@
+{
+ "n_hours": 16531,
+ "n_days": 717,
+ "networks": [
+  "Amsterdam",
+  "Basel",
+  "Berlin",
+  "Bern",
+  "Biel",
+  "Birmingham",
+  "Ghent",
+  "NYC2018",
+  "NYC2019",
+  "NoviSad",
+  "Rennes",
+  "Turku",
+  "Zurich"
+ ],
+ "R1_A": {
+  "sd_K": 1.0403164810214403,
+  "winner": [
+   "operator",
+   "sun_lag",
+   "shallow_bl",
+   "heatwave_memory",
+   "dry_soil"
+  ],
+  "coef": [
+   -0.28055,
+   -0.00195,
+   -0.16109,
+   -0.028,
+   -0.00454
+  ],
+  "sd_after_K": 0.9346355801654423,
+  "bits_per_reading": null,
+  "transfers": false,
+  "holdout": [
+   {
+    "fold": "leave out Amsterdam",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Basel",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Berlin",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Bern",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Biel",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Birmingham",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Ghent",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NYC2018",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NYC2019",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NoviSad",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Rennes",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Turku",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Zurich",
+    "transfers": true
+   }
+  ],
+  "ranked": [
+   {
+    "terms": [
+     "operator",
+     "sun_lag",
+     "shallow_bl",
+     "heatwave_memory",
+     "dry_soil"
+    ],
+    "structure_bits": 59.08241808752197,
+    "param_bits": 72.0,
+    "residual_bits": 102267.35993419663,
+    "total_bits": 102398.44235228415,
+    "bits_per_reading": 6.194328374102241,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -5.07844800782009e-18,
+     "operator": -0.2805497729469666,
+     "sun_lag": -0.0019452121547572185,
+     "shallow_bl": -0.16108776585599494,
+     "heatwave_memory": -0.02799837989917593,
+     "dry_soil": -0.004542988011897862
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun_lag",
+     "sensor_rad",
+     "shallow_bl",
+     "dry_soil"
+    ],
+    "structure_bits": 59.08241808752197,
+    "param_bits": 70.0,
+    "residual_bits": 102306.62116080543,
+    "total_bits": 102435.70357889295,
+    "bits_per_reading": 6.196582395432396,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 3.03429328723661e-18,
+     "operator": -0.27787657613398836,
+     "sun_lag": -0.0018870739751468935,
+     "sensor_rad": -0.0004379501945464298,
+     "shallow_bl": -0.1699497838614604,
+     "dry_soil": -0.003611372672431825
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun",
+     "sun_lag",
+     "qf_shape",
+     "dry_soil"
+    ],
+    "structure_bits": 59.08241808752197,
+    "param_bits": 78.0,
+    "residual_bits": 102299.12645945608,
+    "total_bits": 102436.2088775436,
+    "bits_per_reading": 6.196612962164636,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 8.411478886426624e-17,
+     "operator": -0.31021846628889105,
+     "sun": -0.0006500875745108059,
+     "sun_lag": -0.0012346738323004453,
+     "qf_shape": 0.6426121833477003,
+     "dry_soil": -0.0032543788431015166
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun_lag",
+     "diurnal_shape",
+     "heatwave_memory",
+     "dry_soil"
+    ],
+    "structure_bits": 59.08241808752197,
+    "param_bits": 82.0,
+    "residual_bits": 102304.41460850462,
+    "total_bits": 102445.49702659214,
+    "bits_per_reading": 6.197174824668329,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -2.401844970406671e-16,
+     "operator": -0.32586131891736375,
+     "sun_lag": -0.0012702358043559206,
+     "diurnal_shape": [
+      -0.15639724338033784,
+      -0.08073389022559793
+     ],
+     "heatwave_memory": -0.02591647078597711,
+     "dry_soil": -0.004717627761562788
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun",
+     "sun_lag",
+     "shallow_bl",
+     "dry_soil"
+    ],
+    "structure_bits": 59.08241808752197,
+    "param_bits": 74.0,
+    "residual_bits": 102316.83582612294,
+    "total_bits": 102449.91824421046,
+    "bits_per_reading": 6.19744227476925,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 1.3035600522653412e-16,
+     "operator": -0.263107349430238,
+     "sun": -0.0005719688576911925,
+     "sun_lag": -0.001852624422260168,
+     "shallow_bl": -0.18642795732020345,
+     "dry_soil": -0.002837931193971032
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun",
+     "sun_lag",
+     "shallow_bl",
+     "heatwave_memory"
+    ],
+    "structure_bits": 59.08241808752197,
+    "param_bits": 82.0,
+    "residual_bits": 102311.67315592413,
+    "total_bits": 102452.75557401165,
+    "bits_per_reading": 6.197613911681789,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 1.689958079801905e-16,
+     "operator": -0.2311146463618159,
+     "sun": -0.0013685177187101236,
+     "sun_lag": -0.001695386438803389,
+     "shallow_bl": -0.19668861549582506,
+     "heatwave_memory": -0.022273403242213743
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun_lag",
+     "heatwave_memory",
+     "dry_soil",
+     "after_rain"
+    ],
+    "structure_bits": 59.08241808752197,
+    "param_bits": 78.0,
+    "residual_bits": 102332.4399066156,
+    "total_bits": 102469.52232470312,
+    "bits_per_reading": 6.198628172808852,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -5.0784480078200894e-18,
+     "operator": -0.2956371407263879,
+     "sun_lag": -0.002029014863286392,
+     "heatwave_memory": -0.027303231644328914,
+     "dry_soil": -0.004002388013916916,
+     "after_rain": 0.09518284298650818
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun_lag",
+     "timing",
+     "shallow_bl",
+     "dry_soil"
+    ],
+    "structure_bits": 59.08241808752197,
+    "param_bits": 76.0,
+    "residual_bits": 102337.65972518416,
+    "total_bits": 102472.74214327168,
+    "bits_per_reading": 6.19882294738804,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -5.07844800782009e-18,
+     "operator": -0.29945506251032233,
+     "sun_lag": -0.0016118654739992876,
+     "timing": -0.05617254426082295,
+     "shallow_bl": -0.1700348202115228,
+     "dry_soil": -0.004286511184497851
+    },
+    "alpha": {}
+   }
+  ]
+ },
+ "R1_B": {
+  "sd_K": 0.9377758917898806,
+  "winner": [
+   "heatwave_memory",
+   "dry_soil",
+   "vpd_day"
+  ],
+  "coef": [
+   -0.02495,
+   -0.00092,
+   0.07755
+  ],
+  "sd_after_K": 0.9348888975366522,
+  "bits_per_reading": null,
+  "transfers": false,
+  "holdout": [
+   {
+    "fold": "leave out Amsterdam",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Basel",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Berlin",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Bern",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Biel",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Birmingham",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Ghent",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NYC2018",
+    "transfers": false
+   },
+   {
+    "fold": "leave out NYC2019",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NoviSad",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Rennes",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Turku",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Zurich",
+    "transfers": false
+   }
+  ],
+  "ranked": [
+   {
+    "terms": [
+     "heatwave_memory",
+     "dry_soil",
+     "vpd_day"
+    ],
+    "structure_bits": 34.65148445440323,
+    "param_bits": 52.0,
+    "residual_bits": 102251.09953928636,
+    "total_bits": 102337.75102374076,
+    "bits_per_reading": 6.190657009481626,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.1347972326704715e-16,
+     "heatwave_memory": -0.02494581654855442,
+     "dry_soil": -0.0009221427256455679,
+     "vpd_day": 0.07755125703646533
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "ld_gap_night",
+     "heatwave_memory",
+     "dry_soil",
+     "vpd_day"
+    ],
+    "structure_bits": 42.266194298518435,
+    "param_bits": 64.0,
+    "residual_bits": 102235.42088781507,
+    "total_bits": 102341.68708211358,
+    "bits_per_reading": 6.190895111131424,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.559762663688609e-16,
+     "ld_gap_night": -0.0016547612048677073,
+     "heatwave_memory": -0.025694822130400752,
+     "dry_soil": -0.0008617391834346975,
+     "vpd_day": 0.08816310672030575
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "diffuse",
+     "heatwave_memory",
+     "dry_soil",
+     "vpd_day"
+    ],
+    "structure_bits": 42.266194298518435,
+    "param_bits": 64.0,
+    "residual_bits": 102241.041935057,
+    "total_bits": 102347.30812935552,
+    "bits_per_reading": 6.191235141815711,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.5597626636886083e-16,
+     "diffuse": -0.00014214183026333148,
+     "heatwave_memory": -0.025107460927423643,
+     "dry_soil": -0.0008299099671241939,
+     "vpd_day": 0.07990557702290427
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "ld_gap",
+     "heatwave_memory",
+     "dry_soil",
+     "vpd_day"
+    ],
+    "structure_bits": 42.266194298518435,
+    "param_bits": 54.0,
+    "residual_bits": 102251.09953928636,
+    "total_bits": 102347.36573358487,
+    "bits_per_reading": 6.191238626434267,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.559762663688609e-16,
+     "ld_gap": -0.001190932149732834,
+     "heatwave_memory": -0.024755399252943365,
+     "dry_soil": -0.0009815746561277832,
+     "vpd_day": 0.07117514776602928
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "heatwave_memory",
+     "dry_soil",
+     "vpd_day",
+     "deep_bl_day"
+    ],
+    "structure_bits": 42.266194298518435,
+    "param_bits": 54.0,
+    "residual_bits": 102251.09953928636,
+    "total_bits": 102347.36573358487,
+    "bits_per_reading": 6.191238626434267,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.5597626636886083e-16,
+     "heatwave_memory": -0.025005371218579958,
+     "dry_soil": -0.0009491452087704323,
+     "vpd_day": 0.0798168642531201,
+     "deep_bl_day": -0.003271151444701192
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "low_sun",
+     "heatwave_memory",
+     "dry_soil",
+     "vpd_day"
+    ],
+    "structure_bits": 42.266194298518435,
+    "param_bits": 54.0,
+    "residual_bits": 102251.09953928636,
+    "total_bits": 102347.36573358487,
+    "bits_per_reading": 6.191238626434267,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.5597626636886083e-16,
+     "low_sun": 0.0003981571653925986,
+     "heatwave_memory": -0.023902597176351226,
+     "dry_soil": -0.001027485227634889,
+     "vpd_day": 0.05542181247408308
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "heatwave_memory",
+     "dry_soil",
+     "vpd_day",
+     "weekend"
+    ],
+    "structure_bits": 42.266194298518435,
+    "param_bits": 54.0,
+    "residual_bits": 102251.09953928636,
+    "total_bits": 102347.36573358487,
+    "bits_per_reading": 6.191238626434267,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.5597626636886083e-16,
+     "heatwave_memory": -0.02493810412222531,
+     "dry_soil": -0.0009268635559972991,
+     "vpd_day": 0.07786373007543189,
+     "weekend": 0.031024747640939706
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "heatwave_memory",
+     "dry_soil"
+    ],
+    "structure_bits": 24.03677461028802,
+    "param_bits": 42.0,
+    "residual_bits": 102284.71720933402,
+    "total_bits": 102350.7539839443,
+    "bits_per_reading": 6.191443589858103,
+    "n": 16531,
+    "sd": 0.75,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.559762663688609e-16,
+     "heatwave_memory": -0.019995416206580605,
+     "dry_soil": -0.0003824212679031454
+    },
+    "alpha": {}
+   }
+  ],
+  "p27_coef": [
+   -0.25343,
+   -0.00156,
+   -0.00129,
+   -0.14939,
+   0.38217
+  ]
+ },
+ "R1_single": {
+  "shield_rad": {
+   "bits": null,
+   "in_winner": true,
+   "transfers": false,
+   "sd_after": 0.9376252802188112,
+   "coef": [
+    -9e-05
+   ]
+  },
+  "shield_dir": {
+   "bits": null,
+   "in_winner": true,
+   "transfers": false,
+   "sd_after": 0.9376719258050283,
+   "coef": [
+    -9e-05
+   ]
+  },
+  "ld_gap": {
+   "bits": null,
+   "in_winner": false,
+   "transfers": null,
+   "sd_after": 0.9375307613865123,
+   "coef": [
+    -0.00092
+   ]
+  },
+  "ld_gap_night": {
+   "bits": null,
+   "in_winner": true,
+   "transfers": false,
+   "sd_after": 0.9374704268484106,
+   "coef": [
+    -0.00139
+   ]
+  },
+  "diffuse": {
+   "bits": null,
+   "in_winner": true,
+   "transfers": false,
+   "sd_after": 0.9375256832510016,
+   "coef": [
+    -0.00026
+   ]
+  },
+  "low_sun": {
+   "bits": null,
+   "in_winner": false,
+   "transfers": null,
+   "sd_after": 0.9377071796328684,
+   "coef": [
+    0.00014
+   ]
+  },
+  "heatwave_memory": {
+   "bits": null,
+   "in_winner": true,
+   "transfers": false,
+   "sd_after": 0.9365034190987807,
+   "coef": [
+    -0.0201
+   ]
+  },
+  "dry_soil": {
+   "bits": null,
+   "in_winner": true,
+   "transfers": false,
+   "sd_after": 0.9372885282717827,
+   "coef": [
+    -0.00039
+   ]
+  },
+  "after_rain": {
+   "bits": null,
+   "in_winner": false,
+   "transfers": null,
+   "sd_after": 0.9377194064427504,
+   "coef": [
+    -0.02858
+   ]
+  },
+  "vpd_day": {
+   "bits": null,
+   "in_winner": false,
+   "transfers": null,
+   "sd_after": 0.93776619314609,
+   "coef": [
+    0.00519
+   ]
+  },
+  "weekend": {
+   "bits": null,
+   "in_winner": false,
+   "transfers": null,
+   "sd_after": 0.9376827348922706,
+   "coef": [
+    0.02923
+   ]
+  },
+  "deep_bl_day": {
+   "bits": null,
+   "in_winner": false,
+   "transfers": null,
+   "sd_after": 0.9377698109853106,
+   "coef": [
+    -0.00102
+   ]
+  }
+ },
+ "R3": {
+  "sd_K": 0.6196312935042149,
+  "winner": [
+   "sun",
+   "heatwave_memory"
+  ],
+  "coef": [
+   -0.00362,
+   -0.04288
+  ],
+  "sd_after_K": 0.5457636586633601,
+  "bits_per_reading": null,
+  "transfers": false,
+  "holdout": [
+   {
+    "fold": "leave out Amsterdam",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Basel",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Berlin",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Bern",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Biel",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Birmingham",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Ghent",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NYC2018",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NYC2019",
+    "transfers": true
+   },
+   {
+    "fold": "leave out NoviSad",
+    "transfers": false
+   },
+   {
+    "fold": "leave out Rennes",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Turku",
+    "transfers": true
+   },
+   {
+    "fold": "leave out Zurich",
+    "transfers": true
+   }
+  ],
+  "ranked": [
+   {
+    "terms": [
+     "sun",
+     "heatwave_memory"
+    ],
+    "structure_bits": 25.437314206251695,
+    "param_bits": 40.0,
+    "residual_bits": 3927.9747598090985,
+    "total_bits": 3993.4120740153503,
+    "bits_per_reading": 5.569612376590447,
+    "n": 717,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -1.3514480476199513e-17,
+     "sun": -0.0036245699259590475,
+     "heatwave_memory": -0.04287966558196736
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "sun"
+    ],
+    "structure_bits": 17.262388523751017,
+    "param_bits": 30.0,
+    "residual_bits": 3947.236125429004,
+    "total_bits": 3994.498513952755,
+    "bits_per_reading": 5.571127634522671,
+    "n": 717,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -1.3514480476199513e-17,
+     "sun": -0.004019990890761262
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun"
+    ],
+    "structure_bits": 25.437314206251695,
+    "param_bits": 38.0,
+    "residual_bits": 3939.9095371979865,
+    "total_bits": 4003.3468514042384,
+    "bits_per_reading": 5.583468412000332,
+    "n": 717,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.213663208004459e-17,
+     "operator": -0.1266801345590277,
+     "sun": -0.003783020873785986
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "sun",
+     "low_sun",
+     "heatwave_memory"
+    ],
+    "structure_bits": 36.61223988875237,
+    "param_bits": 42.0,
+    "residual_bits": 3927.9747598090985,
+    "total_bits": 4006.586999697851,
+    "bits_per_reading": 5.587987447277337,
+    "n": 717,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -1.3514480476199514e-17,
+     "sun": -0.0034015421491955366,
+     "low_sun": -0.00266875534120735,
+     "heatwave_memory": -0.04495812059496664
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "operator",
+     "sun",
+     "heatwave_memory"
+    ],
+    "structure_bits": 36.61223988875237,
+    "param_bits": 42.0,
+    "residual_bits": 3927.9747598090985,
+    "total_bits": 4006.586999697851,
+    "bits_per_reading": 5.587987447277337,
+    "n": 717,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 1.505095041735039e-17,
+     "operator": -0.09651421289305617,
+     "sun": -0.0034621618186569344,
+     "heatwave_memory": -0.04091331066603011
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "sun",
+     "heatwave_memory",
+     "vpd_day"
+    ],
+    "structure_bits": 36.61223988875237,
+    "param_bits": 42.0,
+    "residual_bits": 3927.9747598090985,
+    "total_bits": 4006.586999697851,
+    "bits_per_reading": 5.587987447277337,
+    "n": 717,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.6371595802245742e-17,
+     "sun": -0.003907307869334376,
+     "heatwave_memory": -0.04677391317405872,
+     "vpd_day": 0.0353600294563634
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "sun",
+     "heatwave_memory",
+     "dry_soil"
+    ],
+    "structure_bits": 36.61223988875237,
+    "param_bits": 42.0,
+    "residual_bits": 3927.9747598090985,
+    "total_bits": 4006.586999697851,
+    "bits_per_reading": 5.587987447277337,
+    "n": 717,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": -1.3514480476199511e-17,
+     "sun": -0.0040004069659839245,
+     "heatwave_memory": -0.04058003461049269,
+     "dry_soil": 0.00148069269399722
+    },
+    "alpha": {}
+   },
+   {
+    "terms": [
+     "sun",
+     "heatwave_memory",
+     "deep_bl_day"
+    ],
+    "structure_bits": 36.61223988875237,
+    "param_bits": 42.0,
+    "residual_bits": 3927.9747598090985,
+    "total_bits": 4006.586999697851,
+    "bits_per_reading": 5.587987447277337,
+    "n": 717,
+    "sd": 0.5,
+    "rho": null,
+    "code": "mix0.05",
+    "coef": {
+     "level": 2.985314460999749e-17,
+     "sun": -0.0035061778296898204,
+     "heatwave_memory": -0.04277759265119209,
+     "deep_bl_day": 0.04266259460566984
+    },
+    "alpha": {}
+   }
+  ]
+ },
+ "by_hour": {
+  "r_raw_mean": {
+   "0": 0.1502,
+   "1": 0.1563,
+   "2": 0.185,
+   "3": 0.2202,
+   "4": 0.2738,
+   "5": 0.5219,
+   "6": 0.5031,
+   "7": 0.1404,
+   "8": -0.1785,
+   "9": -0.4146,
+   "10": -0.5554,
+   "11": -0.5803,
+   "12": -0.5907,
+   "13": -0.6279,
+   "14": -0.5636,
+   "15": -0.3975,
+   "16": -0.0903,
+   "17": 0.2331,
+   "18": 0.4363,
+   "19": 0.3981,
+   "20": 0.2523,
+   "21": 0.1733,
+   "22": 0.1979,
+   "23": 0.1735
+  },
+  "r_raw_std": {
+   "0": 0.8655,
+   "1": 0.8838,
+   "2": 0.85,
+   "3": 0.8428,
+   "4": 0.9205,
+   "5": 0.9485,
+   "6": 0.9631,
+   "7": 1.0305,
+   "8": 1.0874,
+   "9": 1.1119,
+   "10": 1.0694,
+   "11": 1.0235,
+   "12": 1.0629,
+   "13": 1.0516,
+   "14": 1.0744,
+   "15": 0.9724,
+   "16": 0.8923,
+   "17": 0.7967,
+   "18": 0.7997,
+   "19": 0.883,
+   "20": 1.01,
+   "21": 1.0705,
+   "22": 1.0041,
+   "23": 0.9719
+  },
+  "r_p27_mean": {
+   "0": -0.0655,
+   "1": -0.0651,
+   "2": -0.0543,
+   "3": -0.039,
+   "4": -0.0121,
+   "5": 0.111,
+   "6": 0.1538,
+   "7": 0.0171,
+   "8": -0.034,
+   "9": -0.031,
+   "10": -0.0189,
+   "11": 0.0487,
+   "12": 0.0389,
+   "13": -0.0332,
+   "14": -0.1557,
+   "15": -0.1708,
+   "16": -0.0578,
+   "17": 0.0854,
+   "18": 0.1444,
+   "19": 0.1165,
+   "20": 0.039,
+   "21": 0.0001,
+   "22": 0.0242,
+   "23": -0.0414
+  },
+  "r_p27_std": {
+   "0": 0.8144,
+   "1": 0.8294,
+   "2": 0.798,
+   "3": 0.802,
+   "4": 0.8742,
+   "5": 0.9287,
+   "6": 0.9451,
+   "7": 1.0088,
+   "8": 1.0506,
+   "9": 1.0712,
+   "10": 1.0482,
+   "11": 0.9954,
+   "12": 1.0406,
+   "13": 1.0284,
+   "14": 1.0445,
+   "15": 0.9455,
+   "16": 0.8665,
+   "17": 0.7595,
+   "18": 0.7673,
+   "19": 0.8501,
+   "20": 0.9668,
+   "21": 0.9974,
+   "22": 0.958,
+   "23": 0.9226
+  },
+  "r_p31_mean": {
+   "0": -0.0679,
+   "1": -0.0648,
+   "2": -0.0565,
+   "3": -0.0414,
+   "4": -0.0155,
+   "5": 0.0975,
+   "6": 0.1465,
+   "7": 0.0255,
+   "8": -0.0042,
+   "9": 0.0148,
+   "10": 0.023,
+   "11": 0.1013,
+   "12": 0.0853,
+   "13": -0.0065,
+   "14": -0.1381,
+   "15": -0.1736,
+   "16": -0.0916,
+   "17": 0.0442,
+   "18": 0.0862,
+   "19": 0.0513,
+   "20": 0.0095,
+   "21": -0.0034,
+   "22": 0.0239,
+   "23": -0.0442
+  },
+  "r_p31_std": {
+   "0": 0.8139,
+   "1": 0.8277,
+   "2": 0.7954,
+   "3": 0.7996,
+   "4": 0.8656,
+   "5": 0.9226,
+   "6": 0.9438,
+   "7": 1.006,
+   "8": 1.0405,
+   "9": 1.0618,
+   "10": 1.0435,
+   "11": 0.9911,
+   "12": 1.0438,
+   "13": 1.0262,
+   "14": 1.0501,
+   "15": 0.9462,
+   "16": 0.8589,
+   "17": 0.7586,
+   "18": 0.7611,
+   "19": 0.8416,
+   "20": 0.9727,
+   "21": 1.0,
+   "22": 0.9606,
+   "23": 0.9236
+  },
+  "ldgap_mean": {
+   "0": -23.6302,
+   "1": -22.2908,
+   "2": -21.1759,
+   "3": -20.3281,
+   "4": -19.3904,
+   "5": -23.6465,
+   "6": -27.214,
+   "7": -29.0771,
+   "8": -33.6718,
+   "9": -35.2552,
+   "10": -37.9093,
+   "11": -40.0258,
+   "12": -39.0475,
+   "13": -37.0424,
+   "14": -36.1631,
+   "15": -36.0007,
+   "16": -36.7948,
+   "17": -35.7719,
+   "18": -33.6303,
+   "19": -27.7485,
+   "20": -24.8777,
+   "21": -23.2934,
+   "22": -24.0005,
+   "23": -24.5827
+  },
+  "ldgap_std": {
+   "0": 22.4503,
+   "1": 23.3199,
+   "2": 22.9118,
+   "3": 23.2157,
+   "4": 22.7645,
+   "5": 21.481,
+   "6": 20.5952,
+   "7": 20.2675,
+   "8": 20.6487,
+   "9": 20.3275,
+   "10": 21.3899,
+   "11": 22.1579,
+   "12": 22.8177,
+   "13": 23.2346,
+   "14": 22.0678,
+   "15": 22.7127,
+   "16": 23.9631,
+   "17": 23.0865,
+   "18": 23.4572,
+   "19": 22.7972,
+   "20": 22.5834,
+   "21": 22.7277,
+   "22": 22.4181,
+   "23": 22.2517
+  },
+  "S_mean": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.0881,
+   "4": 3.0579,
+   "5": 32.0376,
+   "6": 109.7995,
+   "7": 224.879,
+   "8": 349.3909,
+   "9": 467.1524,
+   "10": 567.4219,
+   "11": 615.5647,
+   "12": 628.0195,
+   "13": 619.5097,
+   "14": 547.8471,
+   "15": 467.3887,
+   "16": 372.1162,
+   "17": 250.2582,
+   "18": 138.1695,
+   "19": 45.6284,
+   "20": 4.4941,
+   "21": 0.1983,
+   "22": 0.0,
+   "23": 0.0
+  },
+  "S_std": {
+   "0": 0.0,
+   "1": 0.0,
+   "2": 0.0,
+   "3": 0.5841,
+   "4": 7.7797,
+   "5": 33.5321,
+   "6": 71.1903,
+   "7": 100.6405,
+   "8": 133.7922,
+   "9": 164.5014,
+   "10": 186.8772,
+   "11": 204.0411,
+   "12": 212.3616,
+   "13": 205.4468,
+   "14": 194.6782,
+   "15": 167.718,
+   "16": 136.5942,
+   "17": 102.6811,
+   "18": 68.7374,
+   "19": 34.7837,
+   "20": 10.0199,
+   "21": 1.1596,
+   "22": 0.0,
+   "23": 0.0
+  }
+ }
+}

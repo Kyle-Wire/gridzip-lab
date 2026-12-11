@@ -1,0 +1,256 @@
+{
+ "n": 7695,
+ "sd_K": 0.9665340605934672,
+ "sd_after_K": 0.75,
+ "winner": [
+  "operator",
+  "clear_night",
+  "ld_gap_night",
+  "after_rain",
+  "deep_bl_day"
+ ],
+ "coef": {
+  "level": 3.458920977897839e-18,
+  "operator": -0.14776283095415782,
+  "clear_night": -1.080007810689018,
+  "ld_gap_night": 0.008879977896091185,
+  "after_rain": 0.26079025156467067,
+  "deep_bl_day": -0.029580365047975548
+ },
+ "transfer_folds": 6,
+ "n_folds": 7,
+ "clustered_p": 0.05,
+ "slope_on_pair_shift_by_city": {
+  "Amsterdam": 1.7986949958375458,
+  "Basel": 2.036609910410174,
+  "Bern": 0.08039326673309076,
+  "Biel": 0.6281081136202401,
+  "Ghent": 0.27936910626536116,
+  "Rennes": 0.45243901753298277,
+  "Zurich": -1.6290338640446316
+ },
+ "mean_pair_shift_K": {
+  "Amsterdam": 0.2953972769741641,
+  "Basel": 0.35366682347862244,
+  "Bern": 0.36954505968942003,
+  "Biel": 0.3313177055363073,
+  "Ghent": 0.6019519383591446,
+  "Rennes": 0.42035462889626046,
+  "Zurich": 0.31096889446663906
+ },
+ "ranked": [
+  {
+   "terms": [
+    "operator",
+    "clear_night",
+    "ld_gap_night",
+    "after_rain",
+    "deep_bl_day"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 58.0,
+   "residual_bits": 47578.75095244216,
+   "total_bits": 47697.6318565848,
+   "bits_per_reading": 6.198522658425575,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 3.458920977897839e-18,
+    "operator": -0.14776283095415782,
+    "clear_night": -1.080007810689018,
+    "ld_gap_night": 0.008879977896091185,
+    "after_rain": 0.26079025156467067,
+    "deep_bl_day": -0.029580365047975548
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "clear_night",
+    "low_sun",
+    "after_rain",
+    "pair_shift_day"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 74.0,
+   "residual_bits": 47574.405214646584,
+   "total_bits": 47709.28611878922,
+   "bits_per_reading": 6.200037182428749,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 2.3376183051940474e-17,
+    "operator": -0.21425544099475088,
+    "clear_night": -0.6545962818132823,
+    "low_sun": 0.0015446556651715572,
+    "after_rain": 0.3772845589924216,
+    "pair_shift_day": 0.29218788133607293
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "clear_night",
+    "low_sun",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 78.0,
+   "residual_bits": 47571.709684054964,
+   "total_bits": 47710.5905881976,
+   "bits_per_reading": 6.200206704119246,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 2.3376183051940477e-17,
+    "operator": -0.21136487557222644,
+    "clear_night": -0.6140222787123549,
+    "low_sun": 0.0017137525433707829,
+    "after_rain": 0.37261039741566504,
+    "pair_shift": 0.28738467543713675
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "clear_night",
+    "ld_gap_night",
+    "after_rain",
+    "pair_shift"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 66.0,
+   "residual_bits": 47586.52577326023,
+   "total_bits": 47713.40667740287,
+   "bits_per_reading": 6.200572667628703,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": -2.974219587243854e-18,
+    "operator": -0.18669296076455674,
+    "clear_night": -0.7901544163588465,
+    "ld_gap_night": 0.0058271286479775865,
+    "after_rain": 0.3097223670622031,
+    "pair_shift": 0.33717302445313246
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "clear_night",
+    "low_sun",
+    "after_rain"
+   ],
+   "structure_bits": 51.266194298518435,
+   "param_bits": 60.0,
+   "residual_bits": 47608.390299899846,
+   "total_bits": 47719.65649419837,
+   "bits_per_reading": 6.201384859544947,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 2.3376183051940474e-17,
+    "operator": -0.15579363049056308,
+    "clear_night": -0.6840147243297865,
+    "low_sun": 0.0022291892983352006,
+    "after_rain": 0.37553868284231456
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "clear_night",
+    "shield_dir",
+    "low_sun",
+    "after_rain"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 68.0,
+   "residual_bits": 47591.253185111724,
+   "total_bits": 47720.13408925436,
+   "bits_per_reading": 6.201446925179254,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 4.7869169266691466e-17,
+    "operator": -0.14644760621257827,
+    "clear_night": -0.693109576127193,
+    "shield_dir": -0.0002960068717884952,
+    "low_sun": 0.0024649983530764,
+    "after_rain": 0.36213128615370993
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "clear_night",
+    "low_sun",
+    "heatwave_memory",
+    "after_rain"
+   ],
+   "structure_bits": 60.88090414263364,
+   "param_bits": 70.0,
+   "residual_bits": 47591.56969983119,
+   "total_bits": 47722.450603973826,
+   "bits_per_reading": 6.2017479667282425,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 2.3376183051940474e-17,
+    "operator": -0.1566645817786051,
+    "clear_night": -0.679339116491674,
+    "low_sun": 0.002260986259225271,
+    "heatwave_memory": -0.021350859561138223,
+    "after_rain": 0.38602481498910607
+   },
+   "alpha": {}
+  },
+  {
+   "terms": [
+    "operator",
+    "clear_night",
+    "ld_gap_night",
+    "deep_bl_day"
+   ],
+   "structure_bits": 51.266194298518435,
+   "param_bits": 50.0,
+   "residual_bits": 47638.09932216846,
+   "total_bits": 47739.36551646698,
+   "bits_per_reading": 6.20394613599311,
+   "n": 7695,
+   "sd": 0.75,
+   "rho": null,
+   "code": "mix0.05",
+   "coef": {
+    "level": 2.0577400084663325e-17,
+    "operator": -0.16062190187561265,
+    "clear_night": -1.1422846647041398,
+    "ld_gap_night": 0.008835241556050028,
+    "deep_bl_day": -0.03208760876976234
+   },
+   "alpha": {}
+  }
+ ],
+ "lead": false
+}

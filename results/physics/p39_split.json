@@ -1,0 +1,80 @@
+{
+ "Amsterdam": {
+  "S_only": 0.222,
+  "offsets_only": 0.261,
+  "offsets+S": 0.329,
+  "X_only": 0.184
+ },
+ "Basel": {
+  "S_only": 0.074,
+  "offsets_only": 0.268,
+  "offsets+S": 0.345,
+  "X_only": 0.063
+ },
+ "Berlin": {
+  "S_only": 0.027,
+  "offsets_only": 0.244,
+  "offsets+S": 0.307,
+  "X_only": 0.037
+ },
+ "Bern": {
+  "S_only": 0.096,
+  "offsets_only": 0.257,
+  "offsets+S": 0.318,
+  "X_only": 0.081
+ },
+ "Biel": {
+  "S_only": 0.048,
+  "offsets_only": 0.219,
+  "offsets+S": 0.278,
+  "X_only": 0.053
+ },
+ "Birmingham": {
+  "S_only": 0.051,
+  "offsets_only": 0.169,
+  "offsets+S": 0.201,
+  "X_only": 0.018
+ },
+ "Ghent": {
+  "S_only": 0.184,
+  "offsets_only": 0.278,
+  "offsets+S": 0.332,
+  "X_only": 0.128
+ },
+ "NoviSad": {
+  "S_only": -0.027,
+  "offsets_only": 0.203,
+  "offsets+S": 0.25,
+  "X_only": 0.022
+ },
+ "Rennes": {
+  "S_only": 0.064,
+  "offsets_only": 0.167,
+  "offsets+S": 0.227,
+  "X_only": 0.049
+ },
+ "Turku": {
+  "S_only": 0.025,
+  "offsets_only": 0.335,
+  "offsets+S": 0.368,
+  "X_only": 0.053
+ },
+ "Zurich": {
+  "S_only": 0.08,
+  "offsets_only": 0.315,
+  "offsets+S": 0.416,
+  "X_only": 0.067
+ },
+ "NYC2018": {
+  "S_only": 0.138,
+  "offsets_only": 0.149,
+  "offsets+S": 0.214,
+  "X_only": 0.101
+ },
+ "NYC2019": {
+  "S_only": 0.143,
+  "offsets_only": 0.157,
+  "offsets+S": 0.228,
+  "X_only": 0.094
+ }
+}

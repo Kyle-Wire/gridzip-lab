@@ -1,0 +1,9 @@
+{
+ "U2": {
+  "power_family": 0.875,
+  "false_family_any": 0.05,
+  "false_q_any": 0.0,
+  "keep": true,
+  "seconds": 2.8
+ }
+}

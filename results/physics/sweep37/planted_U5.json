@@ -1,0 +1,10 @@
+{
+ "U5": {
+  "power_ratio": 1.0,
+  "power_power": 1.0,
+  "power_step": 1.0,
+  "false_noise": 0.005,
+  "keep": true,
+  "seconds": 9.7
+ }
+}

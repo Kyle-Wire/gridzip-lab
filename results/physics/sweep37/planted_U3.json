@@ -1,0 +1,10 @@
+{
+ "U3": {
+  "power_product": 1.0,
+  "power_gate": 0.95,
+  "false_main_only": 0.04,
+  "false_noise": 0.065,
+  "keep": true,
+  "seconds": 18.8
+ }
+}

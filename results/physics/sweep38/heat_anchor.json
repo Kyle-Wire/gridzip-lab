@@ -1,0 +1,142 @@
+{
+ "stations": {
+  "MELBOURNE ESSENDON": {
+   "lat": -37.728,
+   "lon": 144.902,
+   "ids": [
+    "94864099999",
+    "95866099999"
+   ]
+  },
+  "VIEWBANK (ARPNSA)": {
+   "lat": -37.733,
+   "lon": 145.1,
+   "ids": [
+    "95874099999"
+   ]
+  },
+  "MELBOURNE (OLYMPIC PARK)": {
+   "lat": -37.833,
+   "lon": 144.983,
+   "ids": [
+    "95936099999"
+   ]
+  }
+ },
+ "sensors": {
+  "ICTMicroclimate-01": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  },
+  "ICTMicroclimate-04": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  },
+  "ICTMicroclimate-05": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  },
+  "ICTMicroclimate-06": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  },
+  "ICTMicroclimate-07": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  },
+  "ICTMicroclimate-08": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  },
+  "ICTMicroclimate-10": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  },
+  "ICTMicroclimate-11": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  },
+  "aws5-0999": {
+   "weights": {
+    "MELBOURNE ESSENDON": 0.16,
+    "VIEWBANK (ARPNSA)": 0.08,
+    "MELBOURNE (OLYMPIC PARK)": 0.76
+   }
+  }
+ },
+ "n": 4419,
+ "rmse": 1.742076114734137,
+ "rmse_new": 1.2432487894561997,
+ "bias": 0.7497760326836979,
+ "bias_new": -0.15832397722501934,
+ "onshore": [
+  0.9810649377822521,
+  -0.03717446466854009
+ ],
+ "offshore": [
+  -0.22848023574497986,
+  -0.6707362350674535
+ ],
+ "by_sensor": {
+  "ICTMicroclimate-01": [
+   1.2566587521392023,
+   1.5673600482906007
+  ],
+  "ICTMicroclimate-04": [
+   1.6606151948979833,
+   1.2949680804272832
+  ],
+  "ICTMicroclimate-05": [
+   1.2368935928008233,
+   1.2840958108044511
+  ],
+  "ICTMicroclimate-06": [
+   1.703816810078837,
+   0.7687718199198033
+  ],
+  "ICTMicroclimate-07": [
+   1.5672619409601234,
+   0.8122631628429176
+  ],
+  "ICTMicroclimate-08": [
+   1.4992712457056105,
+   1.339522964779141
+  ],
+  "ICTMicroclimate-10": [
+   2.9660044927475666,
+   1.9132593735358912
+  ],
+  "ICTMicroclimate-11": [
+   1.9205387719577638,
+   1.0419637595317996
+  ],
+  "aws5-0999": [
+   1.9045590336966456,
+   0.9310460615627372
+  ]
+ }
+}
