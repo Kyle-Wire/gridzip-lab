@@ -125,6 +125,27 @@ if __name__ == "__main__":
     # tailwater in the pipe. Zeros without a logged FloodNet event within 90 days are unconfirmed (their A5.4); Wallabout's readings are wet, so unaffected.
     P.append(dict(id="street ponding Wallabout grates x0.5, August", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: grate open area halved at Wallabout St, August storm (fall in the miss at the sensor)", term="inlet capacity vs peak supply",
                   before=8.2, measured=None, forecast=0.4, lo=0.0, hi=2.1, bar=1.0, p_pass=0.15, note="x0.5 leaves capacity above the August peak supply; x0.25 forecast 4 in (1..8)"))
+    # 11 Dec 10:20 AM ET, before any run (ponding FASTLOOP A9), August storm, A4 depth in, B = synthetic drains as run (Ocean B not in yet, taken as 0.9):
+    #   sensor      obs   B     A drains off        C city basin positions
+    #   Linden      2.7  12.2  13.5 (12.2..16)      5.5 (4..8)
+    #   Gun Hill    2.4   5.2   7.5 (5.5..10)       3.1 (1..4.9)
+    #   E 108th     0     2.4   3.0 (2.4..4.5)      1.5 (0.3..2.4)
+    #   51st        0     3.5   3.6 (3.5..4.5)      3.2 (2.5..3.6)
+    #   Utica       0    10.4  16.5 (13..20)        9.8 (8..10.6)
+    #   Bell        4.1   3.5   9.0 (6..13)         3.5 (2..5.5)
+    #   Ocean       0     0.9   5.0 (2..9)          0.6 (0..1.5)
+    #   Wallabout   9.6   1.4  10.0 (6..14)         1.2 (0.5..2.5)
+    #   W 125th     0     3.2   4.5 (3.2..7)        3.0 (1.5..3.5)
+    #   133rd      13.0   1.6   5.0 (2.5..9)        1.2 (0.5..3)
+    # Wet/dry at 2 in, 10 sensors (5 observed wet): B hit rate 0.6, false alarm ratio 0.57, CSI 0.33; C hit rate 0.6 (0.4..0.6), false alarm ratio 0.5,
+    # CSI 0.38 (0.25..0.5); A hit rate 1.0, false alarm ratio 0.5, CSI 0.5. Confirmed rows only (5 wet + 51st): B and C both CSI 0.5.
+    # 1 m solver, B: Linden 12.2 -> 11.0 (8..14), Utica 10.4 -> 9.5 (7..12.5), E 108th 2.4 -> 2.0 (0.5..4); direction down with 60 % confidence only.
+    P.append(dict(id="street ponding drains off, August, 10-sensor median depth rise", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: drains off against drains as run, August storm (rise in the median modelled depth)", term="how much the drains hold down",
+                  before=3.35, measured=None, forecast=2.9, lo=1.5, hi=5.0))
+    P.append(dict(id="street ponding city basin positions, August, 10-sensor median miss", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: city basin positions on synthetic pipes, August storm (fall in the median miss)", term="intake-limited vs pipe-limited split",
+                  before=3.35, measured=None, forecast=0.45, lo=-0.3, hi=1.5, bar=1.0, p_pass=0.2))
+    P.append(dict(id="street ponding 1 m solver, Linden August depth fall", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: 1 m solver instead of 2 m at Linden, August storm (fall in modelled depth at the sensor)", term="kerb and gutter kept at 1 m",
+                  before=12.2, measured=None, forecast=1.2, lo=-1.8, hi=4.2, note="low confidence; no paired grid run to lean on"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
