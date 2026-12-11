@@ -1,0 +1,257 @@
+{
+ "tide_lock": {
+  "winners": [
+   [
+    "tide_lock"
+   ],
+   [
+    "tide_lock"
+   ],
+   [
+    "tide_lock"
+   ],
+   [
+    "tide_lock"
+   ],
+   [
+    "tide_lock"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "drain_backflow": {
+  "winners": [
+   [
+    "drain_backflow"
+   ],
+   [
+    "drain_backflow"
+   ],
+   [
+    "drain_backflow"
+   ],
+   [
+    "drain_backflow"
+   ],
+   [
+    "drain_backflow"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "peak_overlap": {
+  "winners": [
+   [
+    "peak_overlap"
+   ],
+   [
+    "peak_overlap"
+   ],
+   [
+    "peak_overlap"
+   ],
+   [
+    "peak_overlap"
+   ],
+   [
+    "peak_overlap"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "transition_zone": {
+  "winners": [
+   [
+    "transition_zone"
+   ],
+   [
+    "transition_zone"
+   ],
+   [
+    "transition_zone"
+   ],
+   [
+    "transition_zone"
+   ],
+   [
+    "transition_zone"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "drain_rate_cap": {
+  "winners": [
+   [
+    "drain_rate_cap"
+   ],
+   [
+    "drain_rate_cap"
+   ],
+   [
+    "drain_rate_cap"
+   ],
+   [
+    "drain_rate_cap"
+   ],
+   [
+    "drain_rate_cap"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "river_tailwater": {
+  "winners": [
+   [
+    "river_tailwater"
+   ],
+   [
+    "river_tailwater"
+   ],
+   [
+    "river_tailwater"
+   ],
+   [
+    "river_tailwater"
+   ],
+   [
+    "river_tailwater"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "offsite_trunk": {
+  "winners": [
+   [
+    "offsite_trunk"
+   ],
+   [
+    "offsite_trunk"
+   ],
+   [
+    "offsite_trunk"
+   ],
+   [
+    "offsite_trunk"
+   ],
+   [
+    "offsite_trunk"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "edge_level_error": {
+  "winners": [
+   [
+    "edge_level_error"
+   ],
+   [
+    "edge_level_error"
+   ],
+   [
+    "edge_level_error"
+   ],
+   [
+    "edge_level_error"
+   ],
+   [
+    "edge_level_error"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "wind_setup": {
+  "winners": [
+   [
+    "wind_setup"
+   ],
+   [
+    "wind_setup"
+   ],
+   [
+    "wind_setup"
+   ],
+   [
+    "wind_setup"
+   ],
+   [
+    "wind_setup"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "tidal_water_table": {
+  "winners": [
+   [
+    "tidal_water_table"
+   ],
+   [
+    "tidal_water_table"
+   ],
+   [
+    "tidal_water_table"
+   ],
+   [
+    "tidal_water_table"
+   ],
+   [
+    "tidal_water_table"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "startup_shock": {
+  "winners": [
+   [
+    "startup_shock"
+   ],
+   [
+    "startup_shock"
+   ],
+   [
+    "startup_shock"
+   ],
+   [
+    "startup_shock"
+   ],
+   [
+    "startup_shock"
+   ]
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "none": {
+  "winners": [
+   [],
+   [],
+   [],
+   [],
+   []
+  ],
+  "hits": 5,
+  "of": 5,
+  "pass_": true
+ },
+ "PASS": true
+}
