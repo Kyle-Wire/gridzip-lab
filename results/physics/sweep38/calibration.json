@@ -303,6 +303,22 @@
   "inside": null
  },
  {
+  "id": "wind street cross-profile fix (T12)",
+  "model": "Wind",
+  "unit": "ln",
+  "kind": "forward",
+  "made": "2026-12-11",
+  "what": "wind: sideways distribution of speed across the street (T12 grid)",
+  "term": "rel_pred (model speed over its own street mean)",
+  "before": 0.185,
+  "measured": null,
+  "forecast": 0.03,
+  "lo": 0.0,
+  "hi": 0.084,
+  "note": "ceiling 0.084 all-point median |ln|; entry twin-jet rows alone 0.026; lateral tilt alone 0.006",
+  "inside": null
+ },
+ {
   "id": "heat c3a blending height",
   "model": "Heat",
   "unit": "K",

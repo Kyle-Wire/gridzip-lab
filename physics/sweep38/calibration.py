@@ -89,6 +89,11 @@ if __name__ == "__main__":
     # HRRR direction changes and house-to-house spread are untouched, so I take about 70 % of that.
     P.append(dict(id="fire ember scatter halved, Almeda at 17 h", model="Fire", unit="% of over-burned area", kind="forward", made="2026-12-10", what="fire: ember sideways scatter halved (Almeda over-burn at 17 h)", term="fan half-angle (ellipse + scatter in quadrature)",
                   before=100.0, measured=None, forecast=12.0, lo=3.0, hi=30.0, p_pass=0.08, note="298 -> 262 km2 at 17.25 h (FEDS 23); AUC 0.482 -> +0.01 (-0.02..+0.05); ET area -5 % (-15..+3), i.e. slightly worse where the model already under-spreads"))
+    # wind street cross-profile (T12 table, physics/sweep38/wind_t12.py), written 11 Dec 1:55 AM ET, no fix built. Ceiling 0.084 = every x-station
+    # given the measured cross-street profile at the model's own street flux (touches the 70 street points at y 0.06-0.14 only). A real switch
+    # (more sideways mixing in the street, or the leading-corner separation) will get a fraction of it.
+    P.append(dict(id="wind street cross-profile fix (T12)", model="Wind", unit="ln", kind="forward", made="2026-12-11", what="wind: sideways distribution of speed across the street (T12 grid)", term="rel_pred (model speed over its own street mean)",
+                  before=0.185, measured=None, forecast=0.03, lo=0.0, hi=0.084, note="ceiling 0.084 all-point median |ln|; entry twin-jet rows alone 0.026; lateral tilt alone 0.006"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
