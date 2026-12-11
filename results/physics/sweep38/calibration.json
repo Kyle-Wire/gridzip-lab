@@ -64,8 +64,9 @@
   "what": "surveyed-bed carve, full (4 gauges)",
   "term": "surveyed deficit (cap 1.0)",
   "before": 0.6074999999999999,
-  "measured": 0.194,
+  "measured": 0.16699999999999998,
   "scored": "2026-12-10",
+  "note": "first scored at 0.194; NY rescored on always-wet cells (-0.51 -> about -0.66 m) puts the 4-site median at about 0.44",
   "forecast": 0.07999999999999985,
   "lo": -0.32200000000000006,
   "hi": 0.3859999999999999,
@@ -80,11 +81,13 @@
   "what": "surveyed-bed carve, partial K 0.4",
   "term": "surveyed deficit (cap 0.4)",
   "before": 0.6074999999999999,
-  "measured": null,
+  "measured": 0.09599999999999997,
+  "scored": "2026-12-10",
   "forecast": 0.5179999999999999,
   "lo": 0.13749999999999998,
   "hi": 1.064,
-  "inside": null
+  "note": "scored on 3 sites (MN, NH, PA: median 0.477 -> 0.381); NY had no valid score (run not steady on its 1.8 % slope). The forecast leaned on NY landing near zero",
+  "inside": false
  },
  {
   "id": "wind lee fix T9, Cs 0.076",
