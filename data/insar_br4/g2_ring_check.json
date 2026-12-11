@@ -1,0 +1,659 @@
+{
+ "what": "G2 (CYCLE2_PLAN.md): radar disc (<=100 m) against the 300-1000 m ring, reliable cells (temporal coherence >= 0.4), LOS mm/yr from geo_velocity.h5; report only",
+ "rule": "local if |disc - ring| > 3 mm/yr, else not local (fixed before reading)",
+ "source": "/home/kylew/insar_projects/_kept/br4_seattle_A1",
+ "radar_window": [
+  "20211008",
+  "20251104"
+ ],
+ "stations": {
+  "SEAT": {
+   "piece": "0",
+   "lat": 47.654,
+   "lon": -122.3095,
+   "disc_100m_median_mm_yr": 2.513352632522583,
+   "disc_cells": 168,
+   "disc_cells_all": 168,
+   "ring_300_1000m_median_mm_yr": 2.0069358348846436,
+   "ring_cells": 13479,
+   "disc_minus_ring_mm_yr": 0.5064167976379395,
+   "verdict": "not local",
+   "bridged_regions_in_disc": {
+    "0": 168
+   },
+   "bridged": false,
+   "harness_radar_rate_mm_yr": 6.725,
+   "harness_gnss_rate_mm_yr": 6.052,
+   "gnss_steps_ngl": [
+    {
+     "date": "19980917",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "19980917",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20210513",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20210513",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20210819",
+     "type": 1,
+     "what": "Elevation_Cutoff_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "19990703",
+     "type": 2,
+     "what": "128.825 108.240 5.8 uw10474303",
+     "in_radar_window": false
+    },
+    {
+     "date": "20010228",
+     "type": 2,
+     "what": "407.380 64.335 6.8 uw10530748",
+     "in_radar_window": false
+    },
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 899.310 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  },
+  "SSHO": {
+   "piece": "0",
+   "lat": 47.6823,
+   "lon": -122.3152,
+   "disc_100m_median_mm_yr": 0.7000732421875,
+   "disc_cells": 156,
+   "disc_cells_all": 166,
+   "ring_300_1000m_median_mm_yr": 2.286668539047241,
+   "ring_cells": 15192,
+   "disc_minus_ring_mm_yr": -1.5865952968597412,
+   "verdict": "not local",
+   "bridged_regions_in_disc": {
+    "-1": 1,
+    "0": 165
+   },
+   "bridged": false,
+   "harness_radar_rate_mm_yr": 4.773,
+   "harness_gnss_rate_mm_yr": 4.805,
+   "gnss_steps_ngl": [
+    {
+     "date": "20070125",
+     "type": 1,
+     "what": "Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20110125",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20110210",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20111012",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20111012",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20170710",
+     "type": 1,
+     "what": "Antenna_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 896.852 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  },
+  "SMAI": {
+   "piece": "0",
+   "lat": 47.5236,
+   "lon": -122.3451,
+   "disc_100m_median_mm_yr": -1.5702344179153442,
+   "disc_cells": 166,
+   "disc_cells_all": 166,
+   "ring_300_1000m_median_mm_yr": -0.40965738892555237,
+   "ring_cells": 14934,
+   "disc_minus_ring_mm_yr": -1.1605770289897919,
+   "verdict": "not local",
+   "bridged_regions_in_disc": {
+    "0": 166
+   },
+   "bridged": false,
+   "harness_radar_rate_mm_yr": 2.353,
+   "harness_gnss_rate_mm_yr": 4.461,
+   "gnss_steps_ngl": [
+    {
+     "date": "20080722",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20210224",
+     "type": 1,
+     "what": "Antenna_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 907.335 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  },
+  "WAPS": {
+   "piece": "0",
+   "lat": 47.4512,
+   "lon": -122.3208,
+   "disc_100m_median_mm_yr": 0.16839218139648438,
+   "disc_cells": 170,
+   "disc_cells_all": 170,
+   "ring_300_1000m_median_mm_yr": -1.5910532474517822,
+   "ring_cells": 14939,
+   "disc_minus_ring_mm_yr": 1.7594454288482666,
+   "verdict": "not local",
+   "bridged_regions_in_disc": {
+    "0": 170
+   },
+   "bridged": false,
+   "harness_radar_rate_mm_yr": 4.041,
+   "harness_gnss_rate_mm_yr": 6.024,
+   "gnss_steps_ngl": []
+  },
+  "CBLV": {
+   "piece": "0",
+   "lat": 47.6142,
+   "lon": -122.1915,
+   "disc_100m_median_mm_yr": 2.5191476345062256,
+   "disc_cells": 165,
+   "disc_cells_all": 165,
+   "ring_300_1000m_median_mm_yr": 1.8619050979614258,
+   "ring_cells": 15159,
+   "disc_minus_ring_mm_yr": 0.6572425365447998,
+   "verdict": "not local",
+   "bridged_regions_in_disc": {
+    "0": 165
+   },
+   "bridged": false,
+   "harness_radar_rate_mm_yr": 6.796,
+   "harness_gnss_rate_mm_yr": 5.858,
+   "gnss_steps_ngl": [
+    {
+     "date": "20090128",
+     "type": 1,
+     "what": "Antenna_Code_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20100708",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20100708",
+     "type": 1,
+     "what": "Antenna_and_Radome_Codes_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 908.794 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  },
+  "WARM": {
+   "piece": "0",
+   "lat": 47.6807,
+   "lon": -122.1367,
+   "disc_100m_median_mm_yr": 2.9671335220336914,
+   "disc_cells": 166,
+   "disc_cells_all": 166,
+   "ring_300_1000m_median_mm_yr": 3.0364272594451904,
+   "ring_cells": 15181,
+   "disc_minus_ring_mm_yr": -0.06929373741149902,
+   "verdict": "not local",
+   "bridged_regions_in_disc": {
+    "0": 166
+   },
+   "bridged": false,
+   "harness_radar_rate_mm_yr": 7.885,
+   "harness_gnss_rate_mm_yr": 5.737,
+   "gnss_steps_ngl": []
+  },
+  "P426": {
+   "piece": "1",
+   "lat": 47.8027,
+   "lon": -122.5146,
+   "disc_100m_median_mm_yr": -20.823204040527344,
+   "disc_cells": 166,
+   "disc_cells_all": 166,
+   "ring_300_1000m_median_mm_yr": -26.871135711669922,
+   "ring_cells": 14672,
+   "disc_minus_ring_mm_yr": 6.047931671142578,
+   "verdict": "local",
+   "bridged_regions_in_disc": {
+    "1": 166
+   },
+   "bridged": true,
+   "harness_radar_rate_mm_yr": -2.831,
+   "harness_gnss_rate_mm_yr": 7.862,
+   "gnss_steps_ngl": [
+    {
+     "date": "20140717",
+     "type": 1,
+     "what": "Antenna_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20141014",
+     "type": 1,
+     "what": "Elevation_Cutoff_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20230929",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": true
+    },
+    {
+     "date": "20250820",
+     "type": 1,
+     "what": "Antenna_Type_Changed",
+     "in_radar_window": true
+    },
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 876.813 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  },
+  "WAPO": {
+   "piece": "1",
+   "lat": 47.8035,
+   "lon": -122.5692,
+   "disc_100m_median_mm_yr": 2.2800071239471436,
+   "disc_cells": 167,
+   "disc_cells_all": 167,
+   "ring_300_1000m_median_mm_yr": -43.78899002075195,
+   "ring_cells": 14554,
+   "disc_minus_ring_mm_yr": 46.0689971446991,
+   "verdict": "local",
+   "bridged_regions_in_disc": {
+    "1": 167
+   },
+   "bridged": true,
+   "harness_radar_rate_mm_yr": 6.602,
+   "harness_gnss_rate_mm_yr": 5.221,
+   "gnss_steps_ngl": [
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 873.766 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  },
+  "UFDA": {
+   "piece": "1",
+   "lat": 47.755,
+   "lon": -122.6674,
+   "disc_100m_median_mm_yr": -4.853543281555176,
+   "disc_cells": 167,
+   "disc_cells_all": 167,
+   "ring_300_1000m_median_mm_yr": -0.32027024030685425,
+   "ring_cells": 14971,
+   "disc_minus_ring_mm_yr": -4.5332730412483215,
+   "verdict": "local",
+   "bridged_regions_in_disc": {
+    "1": 167
+   },
+   "bridged": true,
+   "harness_radar_rate_mm_yr": 5.923,
+   "harness_gnss_rate_mm_yr": 5.172,
+   "gnss_steps_ngl": [
+    {
+     "date": "20080614",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20080614",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20180621",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20180621",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 872.098 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  },
+  "KTBW": {
+   "piece": "1",
+   "lat": 47.5473,
+   "lon": -122.7954,
+   "disc_100m_median_mm_yr": -4.839603424072266,
+   "disc_cells": 166,
+   "disc_cells_all": 166,
+   "ring_300_1000m_median_mm_yr": -30.953689575195312,
+   "ring_cells": 14467,
+   "disc_minus_ring_mm_yr": 26.114086151123047,
+   "verdict": "local",
+   "bridged_regions_in_disc": {
+    "1": 166
+   },
+   "bridged": true,
+   "harness_radar_rate_mm_yr": -0.679,
+   "harness_gnss_rate_mm_yr": 5.669,
+   "gnss_steps_ngl": [
+    {
+     "date": "20010404",
+     "type": 1,
+     "what": "Elevation_Cutoff_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20030502",
+     "type": 1,
+     "what": "Elevation_Cutoff_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20040312",
+     "type": 1,
+     "what": "Elevation_Cutoff_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20040330",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20060502",
+     "type": 1,
+     "what": "Elevation_Cutoff_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20190401",
+     "type": 1,
+     "what": "Elevation_Cutoff_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20210715",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20210812",
+     "type": 1,
+     "what": "Antenna_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 881.293 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  },
+  "ELSR": {
+   "piece": "1",
+   "lat": 47.4976,
+   "lon": -122.7606,
+   "disc_100m_median_mm_yr": 1.9647259712219238,
+   "disc_cells": 167,
+   "disc_cells_all": 167,
+   "ring_300_1000m_median_mm_yr": 0.34843406081199646,
+   "ring_cells": 15091,
+   "disc_minus_ring_mm_yr": 1.6162919104099274,
+   "verdict": "not local",
+   "bridged_regions_in_disc": {
+    "1": 167
+   },
+   "bridged": true,
+   "harness_radar_rate_mm_yr": 11.021,
+   "harness_gnss_rate_mm_yr": 3.664,
+   "gnss_steps_ngl": [
+    {
+     "date": "20071115",
+     "type": 1,
+     "what": "Antenna_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20080304",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20110210",
+     "type": 1,
+     "what": "Antenna_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20110210",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20161227",
+     "type": 1,
+     "what": "Antenna_and_Radome_Type_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20171227",
+     "type": 1,
+     "what": "Receiver_Make_and_Model_Changed",
+     "in_radar_window": false
+    },
+    {
+     "date": "20220513",
+     "type": 1,
+     "what": "Antenna_Type_Changed",
+     "in_radar_window": true
+    },
+    {
+     "date": "20121028",
+     "type": 2,
+     "what": "1288.250 887.049 7.8 usp000juhz",
+     "in_radar_window": false
+    }
+   ]
+  }
+ },
+ "harness_step_warnings": [
+  "P426: its GNSS steps move its LOS rate by 2.679 mm/yr (over 1; step-corrected less plain fit)",
+  "ELSR: its GNSS steps move its LOS rate by -3.031 mm/yr (over 1; step-corrected less plain fit)"
+ ],
+ "harness_step_check": {
+  "SEAT": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "SSHO": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "SMAI": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "WAPS": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "CBLV": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "WARM": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "P426": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": -0.847,
+    "n": 0.149,
+    "u": 2.813
+   },
+   "los_change_mm_yr": 2.679,
+   "flagged": true,
+   "flag_mm_yr": 1.0
+  },
+  "WAPO": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "UFDA": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "KTBW": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 0.0,
+    "n": 0.0,
+    "u": 0.0
+   },
+   "los_change_mm_yr": 0.0,
+   "flagged": false,
+   "flag_mm_yr": 1.0
+  },
+  "ELSR": {
+   "method": "rate_fit",
+   "enu_change_mm_yr": {
+    "e": 1.696,
+    "n": -0.293,
+    "u": -2.585
+   },
+   "los_change_mm_yr": -3.031,
+   "flagged": true,
+   "flag_mm_yr": 1.0
+  }
+ },
+ "type_codes": "NGL steps.txt: type 1 = equipment change, type 2 = earthquake (distance km, magnitude, event id)",
+ "site_log": "no NGL/SOPAC site log on THE-COW offline; only NGL steps.txt (validation gnss_cache/ngl_steps.txt)"
+}

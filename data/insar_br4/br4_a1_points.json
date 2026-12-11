@@ -1,0 +1,501 @@
+{
+ "run": "BR4-A1 (protocol BR4 amendment A1, insar_pipeline 5b73bbf / code 186060f2b335)",
+ "stations": [
+  {
+   "station": "SEAT",
+   "piece": "0",
+   "lat": 47.654,
+   "lon": -122.3095,
+   "radar_los_rate_100m_mm_yr": 6.725,
+   "radar_sigma_stated_mm_yr": 1.917,
+   "gnss_los_rate_mm_yr": 6.052,
+   "gnss_sigma_mm_yr": 0.251,
+   "rate_model": "linear"
+  },
+  {
+   "station": "SSHO",
+   "piece": "0",
+   "lat": 47.6823,
+   "lon": -122.3152,
+   "radar_los_rate_100m_mm_yr": 4.773,
+   "radar_sigma_stated_mm_yr": 1.917,
+   "gnss_los_rate_mm_yr": 4.805,
+   "gnss_sigma_mm_yr": 0.307,
+   "rate_model": "linear"
+  },
+  {
+   "station": "SMAI",
+   "piece": "0",
+   "lat": 47.5236,
+   "lon": -122.3451,
+   "radar_los_rate_100m_mm_yr": 2.353,
+   "radar_sigma_stated_mm_yr": 2.417,
+   "gnss_los_rate_mm_yr": 4.461,
+   "gnss_sigma_mm_yr": 0.24,
+   "rate_model": "linear"
+  },
+  {
+   "station": "WAPS",
+   "piece": "0",
+   "lat": 47.4512,
+   "lon": -122.3208,
+   "radar_los_rate_100m_mm_yr": 4.041,
+   "radar_sigma_stated_mm_yr": 2.417,
+   "gnss_los_rate_mm_yr": 6.024,
+   "gnss_sigma_mm_yr": 0.3,
+   "rate_model": "linear"
+  },
+  {
+   "station": "CBLV",
+   "piece": "0",
+   "lat": 47.6142,
+   "lon": -122.1915,
+   "radar_los_rate_100m_mm_yr": 6.796,
+   "radar_sigma_stated_mm_yr": 1.917,
+   "gnss_los_rate_mm_yr": 5.858,
+   "gnss_sigma_mm_yr": 0.295,
+   "rate_model": "linear"
+  },
+  {
+   "station": "WARM",
+   "piece": "0",
+   "lat": 47.6807,
+   "lon": -122.1367,
+   "radar_los_rate_100m_mm_yr": 7.885,
+   "radar_sigma_stated_mm_yr": 2.417,
+   "gnss_los_rate_mm_yr": 5.737,
+   "gnss_sigma_mm_yr": 0.226,
+   "rate_model": "linear"
+  },
+  {
+   "station": "P426",
+   "piece": "1",
+   "lat": 47.8027,
+   "lon": -122.5146,
+   "radar_los_rate_100m_mm_yr": -2.831,
+   "radar_sigma_stated_mm_yr": 17.407,
+   "gnss_los_rate_mm_yr": 7.862,
+   "gnss_sigma_mm_yr": 0.653,
+   "rate_model": "linear"
+  },
+  {
+   "station": "WAPO",
+   "piece": "1",
+   "lat": 47.8035,
+   "lon": -122.5692,
+   "radar_los_rate_100m_mm_yr": 6.602,
+   "radar_sigma_stated_mm_yr": 5.466,
+   "gnss_los_rate_mm_yr": 5.221,
+   "gnss_sigma_mm_yr": 0.286,
+   "rate_model": "linear"
+  },
+  {
+   "station": "UFDA",
+   "piece": "1",
+   "lat": 47.755,
+   "lon": -122.6674,
+   "radar_los_rate_100m_mm_yr": 5.923,
+   "radar_sigma_stated_mm_yr": 17.407,
+   "gnss_los_rate_mm_yr": 5.172,
+   "gnss_sigma_mm_yr": 0.257,
+   "rate_model": "linear"
+  },
+  {
+   "station": "KTBW",
+   "piece": "1",
+   "lat": 47.5473,
+   "lon": -122.7954,
+   "radar_los_rate_100m_mm_yr": -0.679,
+   "radar_sigma_stated_mm_yr": 17.407,
+   "gnss_los_rate_mm_yr": 5.669,
+   "gnss_sigma_mm_yr": 0.291,
+   "rate_model": "linear"
+  },
+  {
+   "station": "ELSR",
+   "piece": "1",
+   "lat": 47.4976,
+   "lon": -122.7606,
+   "radar_los_rate_100m_mm_yr": 11.021,
+   "radar_sigma_stated_mm_yr": 1.952,
+   "gnss_los_rate_mm_yr": 3.664,
+   "gnss_sigma_mm_yr": 0.324,
+   "rate_model": "linear"
+  }
+ ],
+ "within_piece_pairs": [
+  {
+   "pair": "SEAT-SSHO",
+   "pieces": "0/0",
+   "epochs": 124,
+   "radar_dd_mm_yr": 1.82,
+   "gnss_dd_mm_yr": 1.25,
+   "residual_mm_yr": 0.57
+  },
+  {
+   "pair": "SEAT-SMAI",
+   "pieces": "0/0",
+   "epochs": 124,
+   "radar_dd_mm_yr": 3.93,
+   "gnss_dd_mm_yr": 1.59,
+   "residual_mm_yr": 2.34
+  },
+  {
+   "pair": "SEAT-WAPS",
+   "pieces": "0/0",
+   "epochs": 117,
+   "radar_dd_mm_yr": 2.42,
+   "gnss_dd_mm_yr": 0.06,
+   "residual_mm_yr": 2.36
+  },
+  {
+   "pair": "SEAT-CBLV",
+   "pieces": "0/0",
+   "epochs": 123,
+   "radar_dd_mm_yr": -0.04,
+   "gnss_dd_mm_yr": 0.2,
+   "residual_mm_yr": -0.23
+  },
+  {
+   "pair": "SEAT-WARM",
+   "pieces": "0/0",
+   "epochs": 118,
+   "radar_dd_mm_yr": -0.77,
+   "gnss_dd_mm_yr": 0.33,
+   "residual_mm_yr": -1.11
+  },
+  {
+   "pair": "SSHO-SMAI",
+   "pieces": "0/0",
+   "epochs": 124,
+   "radar_dd_mm_yr": 2.11,
+   "gnss_dd_mm_yr": 0.34,
+   "residual_mm_yr": 1.77
+  },
+  {
+   "pair": "SSHO-WAPS",
+   "pieces": "0/0",
+   "epochs": 117,
+   "radar_dd_mm_yr": 0.52,
+   "gnss_dd_mm_yr": -1.17,
+   "residual_mm_yr": 1.69
+  },
+  {
+   "pair": "SSHO-CBLV",
+   "pieces": "0/0",
+   "epochs": 123,
+   "radar_dd_mm_yr": -1.87,
+   "gnss_dd_mm_yr": -1.05,
+   "residual_mm_yr": -0.82
+  },
+  {
+   "pair": "SSHO-WARM",
+   "pieces": "0/0",
+   "epochs": 118,
+   "radar_dd_mm_yr": -2.62,
+   "gnss_dd_mm_yr": -0.88,
+   "residual_mm_yr": -1.74
+  },
+  {
+   "pair": "SMAI-WAPS",
+   "pieces": "0/0",
+   "epochs": 117,
+   "radar_dd_mm_yr": -1.87,
+   "gnss_dd_mm_yr": -1.48,
+   "residual_mm_yr": -0.39
+  },
+  {
+   "pair": "SMAI-CBLV",
+   "pieces": "0/0",
+   "epochs": 123,
+   "radar_dd_mm_yr": -3.93,
+   "gnss_dd_mm_yr": -1.39,
+   "residual_mm_yr": -2.54
+  },
+  {
+   "pair": "SMAI-WARM",
+   "pieces": "0/0",
+   "epochs": 118,
+   "radar_dd_mm_yr": -4.94,
+   "gnss_dd_mm_yr": -1.21,
+   "residual_mm_yr": -3.74
+  },
+  {
+   "pair": "WAPS-CBLV",
+   "pieces": "0/0",
+   "epochs": 116,
+   "radar_dd_mm_yr": -2.34,
+   "gnss_dd_mm_yr": 0.12,
+   "residual_mm_yr": -2.46
+  },
+  {
+   "pair": "WAPS-WARM",
+   "pieces": "0/0",
+   "epochs": 117,
+   "radar_dd_mm_yr": -3.15,
+   "gnss_dd_mm_yr": 0.28,
+   "residual_mm_yr": -3.43
+  },
+  {
+   "pair": "CBLV-WARM",
+   "pieces": "0/0",
+   "epochs": 117,
+   "radar_dd_mm_yr": -0.86,
+   "gnss_dd_mm_yr": 0.15,
+   "residual_mm_yr": -1.01
+  },
+  {
+   "pair": "P426-WAPO",
+   "pieces": "1/1",
+   "epochs": 94,
+   "radar_dd_mm_yr": -7.99,
+   "gnss_dd_mm_yr": 2.6,
+   "residual_mm_yr": -10.6
+  },
+  {
+   "pair": "P426-UFDA",
+   "pieces": "1/1",
+   "epochs": 109,
+   "radar_dd_mm_yr": -8.07,
+   "gnss_dd_mm_yr": 2.59,
+   "residual_mm_yr": -10.66
+  },
+  {
+   "pair": "P426-KTBW",
+   "pieces": "1/1",
+   "epochs": 111,
+   "radar_dd_mm_yr": -3.42,
+   "gnss_dd_mm_yr": 2.21,
+   "residual_mm_yr": -5.62
+  },
+  {
+   "pair": "P426-ELSR",
+   "pieces": "1/1",
+   "epochs": 73,
+   "radar_dd_mm_yr": -11.02,
+   "gnss_dd_mm_yr": 4.06,
+   "residual_mm_yr": -15.08
+  },
+  {
+   "pair": "WAPO-UFDA",
+   "pieces": "1/1",
+   "epochs": 104,
+   "radar_dd_mm_yr": -0.05,
+   "gnss_dd_mm_yr": 0.34,
+   "residual_mm_yr": -0.39
+  },
+  {
+   "pair": "WAPO-KTBW",
+   "pieces": "1/1",
+   "epochs": 107,
+   "radar_dd_mm_yr": 4.62,
+   "gnss_dd_mm_yr": 0.06,
+   "residual_mm_yr": 4.56
+  },
+  {
+   "pair": "WAPO-ELSR",
+   "pieces": "1/1",
+   "epochs": 68,
+   "radar_dd_mm_yr": -2.36,
+   "gnss_dd_mm_yr": 0.15,
+   "residual_mm_yr": -2.51
+  },
+  {
+   "pair": "UFDA-KTBW",
+   "pieces": "1/1",
+   "epochs": 121,
+   "radar_dd_mm_yr": 4.88,
+   "gnss_dd_mm_yr": -0.52,
+   "residual_mm_yr": 5.4
+  },
+  {
+   "pair": "UFDA-ELSR",
+   "pieces": "1/1",
+   "epochs": 83,
+   "radar_dd_mm_yr": -3.24,
+   "gnss_dd_mm_yr": 1.48,
+   "residual_mm_yr": -4.72
+  },
+  {
+   "pair": "KTBW-ELSR",
+   "pieces": "1/1",
+   "epochs": 84,
+   "radar_dd_mm_yr": -6.58,
+   "gnss_dd_mm_yr": 2.19,
+   "residual_mm_yr": -8.77
+  }
+ ],
+ "bridge": {
+  "grade": "fail",
+  "why": "a bridge is wrong: piece(s) 0, 1 miss the limit; failing piece pairs 0/1 19 of 28 under",
+  "limit_mm_yr": 5.0,
+  "share": 0.68,
+  "pairs_beyond_km": 2,
+  "piece_pairs": [
+   {
+    "pieces": [
+     "0",
+     "1"
+    ],
+    "pairs": [
+     "SEAT-P426",
+     "SEAT-WAPO",
+     "SEAT-UFDA",
+     "SEAT-KTBW",
+     "SEAT-ELSR",
+     "SSHO-P426",
+     "SSHO-WAPO",
+     "SSHO-UFDA",
+     "SSHO-KTBW",
+     "SSHO-ELSR",
+     "SMAI-P426",
+     "SMAI-WAPO",
+     "SMAI-UFDA",
+     "SMAI-KTBW",
+     "SMAI-ELSR",
+     "WAPS-P426",
+     "WAPS-WAPO",
+     "WAPS-UFDA",
+     "WAPS-KTBW",
+     "WAPS-ELSR",
+     "CBLV-P426",
+     "CBLV-WAPO",
+     "CBLV-UFDA",
+     "CBLV-KTBW",
+     "CBLV-ELSR",
+     "WARM-P426",
+     "WARM-WAPO",
+     "WARM-UFDA"
+    ],
+    "km": [
+     22.5,
+     25.5,
+     29.1,
+     38.3,
+     38.0,
+     20.0,
+     23.3,
+     27.6,
+     39.0,
+     39.2,
+     33.4,
+     35.2,
+     35.2,
+     33.9,
+     31.3,
+     41.5,
+     43.2,
+     42.5,
+     37.2,
+     33.4,
+     32.0,
+     35.2,
+     38.9,
+     45.9,
+     44.6,
+     31.4,
+     35.2,
+     40.6
+    ],
+    "n": 28,
+    "under_limit": 19,
+    "share": 0.679,
+    "median_abs_mm_yr": 2.73,
+    "meets": false
+   }
+  ]
+ },
+ "by_radius_m": {
+  "100": {
+   "rate_rmse_dd": {
+    "rmse": 5.299970219534544,
+    "n": 25
+   },
+   "opera_va1": {
+    "n": 25,
+    "bins_failing": 0,
+    "pairs_beyond_km": 0
+   },
+   "bridge": {
+    "piece_pairs": 1,
+    "failing_pieces": [
+     "0",
+     "1"
+    ]
+   },
+   "rate_bias_loo": {
+    "abs_bias": 0.7194510847612123,
+    "bias": -0.7194510847612123,
+    "n": 11
+   },
+   "uncertainty_calibration": {
+    "share_inside": 1.0,
+    "n_outside": 0,
+    "n": 11
+   },
+   "noise_benchmark": {
+    "worst_p68_mm_yr": 3.534,
+    "bins_tested": 8,
+    "bins_over": 0,
+    "cells": 2966374
+   }
+  },
+  "200": {
+   "rate_rmse_dd": {
+    "rmse": 7.982787946947467,
+    "n": 25
+   },
+   "rate_bias_loo": {
+    "abs_bias": 0.9902792642117433,
+    "bias": -0.9902792642117433,
+    "n": 11
+   },
+   "uncertainty_calibration": {
+    "share_inside": 1.0,
+    "n_outside": 0,
+    "n": 11
+   },
+   "opera_va1": {
+    "n": 25,
+    "bins_failing": 1,
+    "pairs_beyond_km": 0
+   },
+   "bridge": {
+    "piece_pairs": 1,
+    "failing_pieces": [
+     "0",
+     "1"
+    ]
+   }
+  },
+  "300": {
+   "rate_rmse_dd": {
+    "rmse": 11.518709459612877,
+    "n": 25
+   },
+   "rate_bias_loo": {
+    "abs_bias": 1.5386288091581535,
+    "bias": -1.5386288091581535,
+    "n": 11
+   },
+   "uncertainty_calibration": {
+    "share_inside": 1.0,
+    "n_outside": 0,
+    "n": 11
+   },
+   "opera_va1": {
+    "n": 25,
+    "bins_failing": 1,
+    "pairs_beyond_km": 0
+   },
+   "bridge": {
+    "piece_pairs": 1,
+    "failing_pieces": [
+     "0",
+     "1"
+    ]
+   }
+  }
+ },
+ "not_in_validation_json": "per-station radar rates at 200 m and 300 m, and per-pair residuals of the 28 cross-piece (bridge) pairs: the harness keeps only their row metrics, and they are not recomputed here (one look)."
+}

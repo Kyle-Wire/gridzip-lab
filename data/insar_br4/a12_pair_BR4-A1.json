@@ -1,0 +1,389 @@
+{
+ "rule": "Climate Inspection GROUND-POC-PLAN.md A12 (tools/gate4/gnss_c1.pair), BR1 amendment A1",
+ "chi_commit": "42a94d34f9bfecfc94418aeae3c27824fdb1804e",
+ "config": "/home/kylew/insar_projects/configs/exp_br4_seattle_asc137_a_A1.yaml",
+ "centre": [
+  47.62735,
+  -122.46605
+ ],
+ "files": {
+  "holdings": [
+   "/mnt/c/Users/kylew/Desktop/Climate Inspection/data/raw/ngl/DataHoldings.txt",
+   "cd32dbeff1ea0e1444c5ab1a2eade0379ef515125daa66310cfdec8555b91cdf"
+  ],
+  "midas": [
+   "/mnt/c/Users/kylew/Desktop/Climate Inspection/data/raw/ngl/midas.IGS20.txt",
+   "f74d7aee585376388b8f28ec2e4b2208f0a3eec811f4fc1c719d8b9a534d136d"
+  ]
+ },
+ "bridged_layer": "/home/kylew/insar_projects/exp_br4_seattle_asc137/mintpy/geo/geo_bridged.h5",
+ "stations_not_graded": [],
+ "gnss_rate": "radar_window",
+ "graded_bridged_left_out": {
+  "rule": "GROUND-POC-PLAN.md A12",
+  "stations": [
+   {
+    "station": "SEAT",
+    "distance_km": 12.1,
+    "cells": 4176,
+    "insar_rate_mm_yr": 2.3389387130737305,
+    "station_rate_mm_yr": 6.326164316697779,
+    "offset_mm_yr": 3.987225603624048,
+    "sigma_mm_yr": 0.6794280578540719,
+    "insar_sigma_mm_yr": 0.6572272777557373,
+    "gnss_sigma_mm_yr": 0.1722637256451253,
+    "los_unit_enu": [
+     -0.6402,
+     -0.1099,
+     0.7603
+    ]
+   },
+   {
+    "station": "SSHO",
+    "distance_km": 12.8,
+    "cells": 4064,
+    "insar_rate_mm_yr": 2.166149616241455,
+    "station_rate_mm_yr": 5.148891285961733,
+    "offset_mm_yr": 2.982741669720278,
+    "sigma_mm_yr": 0.7376320155135294,
+    "insar_sigma_mm_yr": 0.7202655673027039,
+    "gnss_sigma_mm_yr": 0.15911788984481257,
+    "los_unit_enu": [
+     -0.6403,
+     -0.1099,
+     0.7602
+    ]
+   }
+  ],
+  "skipped_short_overlap": [
+   "COBI",
+   "NSTS"
+  ],
+  "difference_mm_yr": 1.0044839339037699,
+  "tolerance_mm_yr": 1.9656010037196823,
+  "result": "pass",
+  "note": "the two stations' offsets from the radar; tie stations included, so not independent of the pipeline's tie",
+  "tolerance_terms": {
+   "z": 1.96,
+   "sigmas_mm_yr": {
+    "SEAT": {
+     "radar": 0.6572272777557373,
+     "gnss": 0.1722637256451253
+    },
+    "SSHO": {
+     "radar": 0.7202655673027039,
+     "gnss": 0.15911788984481257
+    }
+   }
+  }
+ },
+ "reported_every_cell_counted": {
+  "rule": "GROUND-POC-PLAN.md A12",
+  "stations": [
+   {
+    "station": "SEAT",
+    "distance_km": 12.1,
+    "cells": 4176,
+    "insar_rate_mm_yr": 2.3389387130737305,
+    "station_rate_mm_yr": 6.326164316697779,
+    "offset_mm_yr": 3.987225603624048,
+    "sigma_mm_yr": 0.6794280578540719,
+    "insar_sigma_mm_yr": 0.6572272777557373,
+    "gnss_sigma_mm_yr": 0.1722637256451253,
+    "los_unit_enu": [
+     -0.6402,
+     -0.1099,
+     0.7603
+    ]
+   },
+   {
+    "station": "SSHO",
+    "distance_km": 12.8,
+    "cells": 4064,
+    "insar_rate_mm_yr": 2.166149616241455,
+    "station_rate_mm_yr": 5.148891285961733,
+    "offset_mm_yr": 2.982741669720278,
+    "sigma_mm_yr": 0.7376320155135294,
+    "insar_sigma_mm_yr": 0.7202655673027039,
+    "gnss_sigma_mm_yr": 0.15911788984481257,
+    "los_unit_enu": [
+     -0.6403,
+     -0.1099,
+     0.7602
+    ]
+   }
+  ],
+  "skipped_short_overlap": [
+   "COBI",
+   "NSTS"
+  ],
+  "difference_mm_yr": 1.0044839339037699,
+  "tolerance_mm_yr": 1.9656010037196823,
+  "result": "pass",
+  "note": "the two stations' offsets from the radar; tie stations included, so not independent of the pipeline's tie",
+  "tolerance_terms": {
+   "z": 1.96,
+   "sigmas_mm_yr": {
+    "SEAT": {
+     "radar": 0.6572272777557373,
+     "gnss": 0.1722637256451253
+    },
+    "SSHO": {
+     "radar": 0.7202655673027039,
+     "gnss": 0.15911788984481257
+    }
+   }
+  }
+ },
+ "radar_window": {
+  "first_date": "20211008",
+  "last_date": "20251104",
+  "stations": {
+   "COBI": {
+    "used": true,
+    "window": [
+     "2021-10-08",
+     "2025-11-04"
+    ],
+    "n_days": 367,
+    "span_yr": 1.016,
+    "enu_mm_yr": [
+     -7.261695207222066,
+     -12.053084700891274,
+     -0.8777103187022697
+    ],
+    "enu_sigma_mm_yr": [
+     0.717584800990552,
+     0.5831229484540964,
+     1.8768559022711555
+    ],
+    "midas_enu_mm_yr": [
+     -8.264000000000001,
+     -8.901,
+     -2.359
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "4348be979672e6b2d9f2af8a2474c29884c1f8c2eebcc49caa07fd90b6c92b8c"
+   },
+   "NSTS": {
+    "used": true,
+    "window": [
+     "2021-10-08",
+     "2025-11-04"
+    ],
+    "n_days": 690,
+    "span_yr": 1.892,
+    "enu_mm_yr": [
+     -10.315466526491498,
+     -10.329398778920723,
+     0.48514440882204823
+    ],
+    "enu_sigma_mm_yr": [
+     0.31836916267479287,
+     0.23029840046973857,
+     0.5382041604260591
+    ],
+    "midas_enu_mm_yr": [
+     -9.972999999999999,
+     -9.201,
+     -1.7440000000000002
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "dfce6d5f423994ebbba103eed5c57ae37e84c5976f45c84548c2c5f23733df48"
+   },
+   "P426": {
+    "used": true,
+    "window": [
+     "2021-10-08",
+     "2025-11-04"
+    ],
+    "n_days": 1113,
+    "span_yr": 4.074,
+    "enu_mm_yr": [
+     -9.783083442385543,
+     -8.438289827078378,
+     1.5825260837261341
+    ],
+    "enu_sigma_mm_yr": [
+     0.13061802998825622,
+     0.07430060398288768,
+     0.3185424020363668
+    ],
+    "midas_enu_mm_yr": [
+     -9.25,
+     -8.351,
+     -1.694
+    ],
+    "steps_removed": 2,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "9557652299bf04c662dc16a435d51ea73c8d093ab514ea3004a8ef8a8170bc4a"
+   },
+   "SEAI": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 1997-12-17 .. 2014-01-28)"
+   },
+   "SEAT": {
+    "used": true,
+    "window": [
+     "2021-10-08",
+     "2025-11-04"
+    ],
+    "n_days": 1487,
+    "span_yr": 4.074,
+    "enu_mm_yr": [
+     -9.427751765837455,
+     -8.082396813073496,
+     -0.786870609579025
+    ],
+    "enu_sigma_mm_yr": [
+     0.11486542065442774,
+     0.06161716173984973,
+     0.2047006347173426
+    ],
+    "midas_enu_mm_yr": [
+     -9.774,
+     -8.417,
+     -1.471
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "7d6b4f58b531e13bf853d023caaa4993f0da0c0d3152c87048ea3576d305d924"
+   },
+   "SMAI": {
+    "used": true,
+    "window": [
+     "2021-10-08",
+     "2025-11-04"
+    ],
+    "n_days": 1375,
+    "span_yr": 4.074,
+    "enu_mm_yr": [
+     -9.828797986674285,
+     -7.811899738700175,
+     -2.9580080573980947
+    ],
+    "enu_sigma_mm_yr": [
+     0.10709620040865248,
+     0.06506649365377731,
+     0.19450108629506885
+    ],
+    "midas_enu_mm_yr": [
+     -10.147,
+     -8.156,
+     -2.0669999999999997
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "d07aa4fc98de3cf3b37997ddc6e42bebe07e0404f7897f237747b8eb4bee135c"
+   },
+   "SSHO": {
+    "used": true,
+    "window": [
+     "2021-10-08",
+     "2025-11-04"
+    ],
+    "n_days": 1410,
+    "span_yr": 4.074,
+    "enu_mm_yr": [
+     -9.374446385121493,
+     -8.19269610814145,
+     -2.3079953319538515
+    ],
+    "enu_sigma_mm_yr": [
+     0.09699144281988024,
+     0.07180635764698842,
+     0.19242925854515602
+    ],
+    "midas_enu_mm_yr": [
+     -9.844999999999999,
+     -8.737,
+     -1.619
+    ],
+    "steps_removed": 0,
+    "steps_not_removed": 0,
+    "step_method": "rate_fit",
+    "source_sha256": "abd42d710d5b468c85ba2a9f19ff50b6843cd8186ea75bb6fde4229c4402d638"
+   },
+   "V081": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2016-01-01 .. 2017-12-07)"
+   },
+   "V096": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2010-03-25 .. 2017-11-13)"
+   },
+   "V102": {
+    "used": false,
+    "why": "series not loaded: no daily solution inside the window (the record runs 2010-01-06 .. 2017-12-07)"
+   }
+  }
+ },
+ "reported_midas_bridged_left_out": {
+  "rule": "GROUND-POC-PLAN.md A12",
+  "stations": [
+   {
+    "station": "SEAT",
+    "distance_km": 12.1,
+    "cells": 4176,
+    "insar_rate_mm_yr": 2.3389387130737305,
+    "station_rate_mm_yr": 6.064492687902455,
+    "offset_mm_yr": 3.725553974828725,
+    "sigma_mm_yr": 0.7161816513149438,
+    "insar_sigma_mm_yr": 0.6572272777557373,
+    "gnss_sigma_mm_yr": 0.2845495792546225,
+    "los_unit_enu": [
+     -0.6402,
+     -0.1099,
+     0.7603
+    ]
+   },
+   {
+    "station": "SSHO",
+    "distance_km": 12.8,
+    "cells": 4064,
+    "insar_rate_mm_yr": 2.166149616241455,
+    "station_rate_mm_yr": 6.033813544010519,
+    "offset_mm_yr": 3.8676639277690636,
+    "sigma_mm_yr": 0.814696641491981,
+    "insar_sigma_mm_yr": 0.7202655673027039,
+    "gnss_sigma_mm_yr": 0.38072054083858864,
+    "los_unit_enu": [
+     -0.6403,
+     -0.1099,
+     0.7602
+    ]
+   }
+  ],
+  "skipped_short_overlap": [
+   "COBI",
+   "NSTS",
+   "V081",
+   "V096",
+   "V102"
+  ],
+  "difference_mm_yr": -0.14210995294033868,
+  "tolerance_mm_yr": 2.1260776684167566,
+  "result": "pass",
+  "note": "the two stations' offsets from the radar; tie stations included, so not independent of the pipeline's tie",
+  "tolerance_terms": {
+   "z": 1.96,
+   "sigmas_mm_yr": {
+    "SEAT": {
+     "radar": 0.6572272777557373,
+     "gnss": 0.2845495792546225
+    },
+    "SSHO": {
+     "radar": 0.7202655673027039,
+     "gnss": 0.38072054083858864
+    }
+   }
+  }
+ }
+}
