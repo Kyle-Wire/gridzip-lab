@@ -1,0 +1,63 @@
+{
+ "n_sensors": 1347,
+ "A1_carry": {
+  "spearman": 0.17573148635771657,
+  "p": 8.346389823834483e-11,
+  "by_network": {
+   "Amsterdam": 0.728,
+   "Basel": 0.038,
+   "Berlin": -0.427,
+   "Bern": -0.256,
+   "Biel": -0.17,
+   "Birmingham": -0.087,
+   "Ghent": 0.257,
+   "NYC2018": 0.445,
+   "NYC2019": 0.337,
+   "NoviSad": 0.162,
+   "Rennes": 0.207,
+   "Turku": 0.325,
+   "Zurich": -0.02
+  },
+  "positive": 8,
+  "n_net": 13,
+  "passes": false
+ },
+ "A2_lag": {
+  "median_ratio": -0.534620225773692,
+  "by_network": {
+   "Amsterdam": -0.091,
+   "Basel": -0.387,
+   "Berlin": -0.194,
+   "Bern": -0.638,
+   "Biel": -0.493,
+   "Birmingham": 0.029,
+   "Ghent": -0.316,
+   "NYC2018": -0.598,
+   "NYC2019": -0.623,
+   "NoviSad": -0.884,
+   "Rennes": -1.049,
+   "Turku": -0.654,
+   "Zurich": -0.402
+  },
+  "positive": 1,
+  "passes": false
+ },
+ "A3_mount": {
+  "Light Pole": {
+   "n": 204,
+   "median_g": -1.9924016363996035
+  },
+  "Street Tree": {
+   "n": 506,
+   "median_g": 0.9008042061209517
+  },
+  "tree_minus_pole": 2.893205842520555,
+  "p": 3.1422775984268068e-83,
+  "passes": true
+ },
+ "A4_wind": {
+  "median_abs_g": 1.1844716309711136,
+  "median_abs_gsu_scaled": 0.10660213666234704
+ },
+ "verdict": "mostly sensor radiation error"
+}

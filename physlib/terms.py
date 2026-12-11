@@ -766,3 +766,44 @@ FLOOD_DOWNSTREAM = [
          lambda c: np.log(np.maximum(_f(c, "slope"), 1e-5) / np.maximum(_f(c, "s_down"), 1e-5))),
 ]
 DOMAINS["flood_downstream"] = FLOOD_DOWNSTREAM
+
+# Protocol 40 (heat cycle 2, fix 2): what sits around a street sensor. Rows are sensors, the target a fixed day or night
+# offset (model - observed, centred per network). Fractions from ESA WorldCover 10 m; elevation from Copernicus GLO-30;
+# *_cell from HeatSim's own 300 m layers (so *_sub is what lies inside the cell, which the model cannot see).
+def _hs(n, f, m, fn, keys, group=None):
+    return Term(n, "heat_site", f, m, keys, fn, group=group, physics=True)
+
+
+HEAT_SITE = [
+    _hs("tree50", "b · f_tree(50 m)", "a canopy right over or beside the sensor shades and cools it", lambda c: c["tree50"], ("tree50",), group="tree"),
+    _hs("tree100", "b · f_tree(100 m)", "tree cover within 100 m cools street air (Bosch et al., Zurich)", lambda c: c["tree100"], ("tree100",), group="tree"),
+    _hs("tree250", "b · f_tree(250 m)", "a leafy neighbourhood cools by evapotranspiration and shade", lambda c: c["tree250"], ("tree250",), group="tree"),
+    _hs("built100", "b · f_built(100 m)", "paving and walls close by store heat and block the sky", lambda c: c["built100"], ("built100",), group="built"),
+    _hs("built250", "b · f_built(250 m)", "a dense built neighbourhood", lambda c: c["built250"], ("built250",), group="built"),
+    _hs("low100", "b · f_grass/shrub/crop(100 m)", "open lawns and fields cool fast at night", lambda c: c["low100"], ("low100",)),
+    _hs("water_near", "b · e^(−d_water / 200 m)", "lakes and rivers damp the daily swing", lambda c: np.exp(-np.minimum(c["water_dist"], 1000.0) / 200.0), ("water_dist",)),
+    _hs("elev_rel", "b · (z − z̄_network) / 100 m", "higher sensors are cooler (lapse rate) and catch cold-air drainage less",
+        lambda c: c["elev_rel"] / 100.0, ("elev_rel",)),
+]
+HEAT_SITE_CELL = [
+    _hs("tree_cell", "b · f_tree(300 m cell)", "the tree cover HeatSim already uses", lambda c: c["tree_cell"], ("tree_cell",), group="tree_cell"),
+    _hs("built_cell", "b · f_built(300 m cell)", "the built cover HeatSim already uses", lambda c: c["built_cell"], ("built_cell",), group="built_cell"),
+    _hs("bh_cell", "b · h_building(cell) / 10 m", "building height HeatSim already uses", lambda c: c["bh_cell"] / 10.0, ("bh_cell",)),
+    _hs("tree_sub", "b · (f_tree(100 m) − f_tree(cell))", "trees at the sensor that the 300 m cell averages away", lambda c: c["tree100"] - c["tree_cell"], ("tree100", "tree_cell"), group="tree"),
+    _hs("built_sub", "b · (f_built(100 m) − f_built(cell))", "paving at the sensor that the 300 m cell averages away", lambda c: c["built100"] - c["built_cell"], ("built100", "built_cell"), group="built"),
+]
+DOMAINS["heat_site"] = HEAT_SITE + HEAT_SITE_CELL
+
+
+# Protocol 42H (heat cycle 2, fix 4): is the slab-lag pair's correction the right strength? ctx["pshift"] is, per city-hour,
+# the network-mean street air (with station level) with the pair minus without it.
+def _hp(n, f, m, fn, keys):
+    return Term(n, "heat_pair", f, m, keys, fn, physics=True)
+
+
+HEAT_PAIR = [
+    _hp("pair_shift", "b · ΔT_pair", "the slab-lag pair moves street air by the wrong amount (b > 0: too strong)", lambda c: c["pshift"], ("pshift",)),
+    _hp("pair_shift_day", "b · [sun up] · ΔT_pair", "the pair's daytime correction is the wrong size", lambda c: (1 - c["night"]) * c["pshift"], ("night", "pshift")),
+    _hp("pair_shift_night", "b · [sun down] · ΔT_pair", "the pair's night correction is the wrong size", lambda c: c["night"] * c["pshift"], ("night", "pshift")),
+]
+DOMAINS["heat_pair"] = HEAT_PAIR
