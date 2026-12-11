@@ -498,13 +498,13 @@ What it is: for each model, the engine's own prediction at each site plus the ch
 | Street heat | 7 cities | 1.72 K | 0.26 K | 2 % | 25 % | not the inputs | (measurement: fixed per-sensor offsets) |
 | Hurricane track 24 h | 746 forecasts | 77 km | 14 km | 3 % | 22 % | not the inputs | start position |
 | Hurricane track 72 h | 501 forecasts | 181 km | 5 km | 0 % | 3 % | not the inputs | |
-| Ground movement | 34 GPS stations | 2.4 mm/yr | 7.3 mm/yr | 100 % | 100 % | **inputs first** | radar noise |
+| Ground movement (corrected, see below) | 34 GPS stations | 2.4 mm/yr | 0.5 mm/yr | 5 % | 9 % | not the inputs | radar rate noise |
 
 Sea-level rise and compound flooding have no run with an input to vary.
 
 Reading it:
 - **Tidal** is at the limit of its inputs. With the onset level taken from the map, the ground height (10 cm) and datum transfer (9 cm) give as much spread as the whole remaining miss. Better ground at each sensor (a surveyed curb height) comes before any new physics there.
-- **Ground** is noise-limited: the InSAR minus GPS scatter (2.4 mm/yr) is inside the stated noise of both. The stated radar noise (7 mm/yr) is three times the actual scatter, so that noise figure is too pessimistic and should be re-derived before it is shown as a range.
+- **Ground** (CORRECTED 11 Dec 9:25 AM ET): the first version read `radar_noise` and `gnss_noise` as rate noise in mm/yr. They are per-date scatter in mm. The ground thread caught it (gridzip-lab PR 60, `results/physics/ground_noise_units.json`): rate noise from each station's own series is about 0.5 mm/yr for the radar and 0.4 for GPS. Input share is 5 % (9 % with GPS noise), so ground reads "not the inputs" like the others, and the earlier claims (noise-limited, GPS cannot confirm below 2.5 mm/yr) are withdrawn. The excess sits at a few stations (NETP, P426, KTBW, OK05, OK07).
 - **Street ponding, rivers, walls, surge, wind, fire, heat and hurricane** miss by far more than their inputs can explain. For these, more careful input data will not close the gap; the model itself has to change. That agrees with where the threads already are (catch basin positions and drains for ponding, the bed and downstream control for rivers, street cross-profile for wind, ember and fuel for fire, afternoons for heat).
 - Street ponding has one caveat: the catch basin position effect is in the budget from one sensor (Linden, 6.3 of 11.5 in). If other sensors respond like Linden, basins move from "physics" to "input" and the share rises; the real-basin runs at the other sensors settle it.
 - River: almost all the input spread is channel roughness, and its 25 % is assumed. Even at 50 % the share stays under one half.
@@ -514,3 +514,5 @@ Reading it:
 Forecast check (verdicts, not in the numeric record): 6 of 7 as forecast (tidal inputs first; ponding, river, wind, fire, heat structure remains); hurricane 24 h wrong.
 
 Limits: sensitivities are linear and taken from few paired runs; inputs are treated as independent; several spreads are assumed and flagged in the JSON; fire is one fire; the street ponding and wall sets are small.
+
+Correction note: the ground row above was wrong for about 25 minutes (units). Checked the other rows for the same mistake (a per-sample scatter used as the spread of a mean or a rate): none found; the wind averaging term was already converted from the split-half figure, and the heat station term is per hour on per-hour rows.

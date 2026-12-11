@@ -130,10 +130,13 @@ def hurricane():
 
 
 def ground():
-    t = T.ground(); y = np.asarray(t["y"], float); rn = np.asarray(t["X"]["radar_noise"], float); gn = np.asarray(t["X"]["gnss_noise"], float)
+    # CORRECTED 11 Dec (ground thread, gridzip-lab PR 60): radar_noise / gnss_noise in ground_triage26 are per-date scatter in mm, not rate
+    # sigmas. Rate sigmas (AR(1)) per station come from results/physics/ground_noise_units.json on that branch.
+    G = json.loads(git(str(ROOT), "origin/claude/project-thread-oke8v8", "results/physics/ground_noise_units.json"))["five_sites_as_PR59"]["rows"]
+    y = np.array([r["miss"] for r in G], float); rn = np.array([r["radar_ar1"] for r in G], float); gn = np.array([r["gnss_ar1"] for r in G], float)
     m = lambda v: y + v["radar"]
     return run("Ground movement vs GPS (34 stations)", m, dict(radar=np.zeros(len(y))), dict(radar=lambda rng, base: base + rng.normal(0, 1, len(base)) * rn), np.zeros(len(y)), "mm/yr", gn,
-               note="input = each point's own stated radar noise; measurement = each GPS station's stated noise", n_label="stations")
+               note="input = each point's radar rate noise (AR(1), from its own series); measurement = each GPS station's rate noise. First version wrongly used per-date scatter in mm as a rate", n_label="stations")
 
 
 if __name__ == "__main__":
