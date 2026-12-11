@@ -516,3 +516,41 @@ Forecast check (verdicts, not in the numeric record): 6 of 7 as forecast (tidal 
 Limits: sensitivities are linear and taken from few paired runs; inputs are treated as independent; several spreads are assumed and flagged in the JSON; fire is one fire; the street ponding and wall sets are small.
 
 Correction note: the ground row above was wrong for about 25 minutes (units). Checked the other rows for the same mistake (a per-sample scatter used as the spread of a mean or a rate): none found; the wind averaging term was already converted from the split-half figure, and the heat station term is per hour on per-hour rows.
+
+## Street ponding, two storms (11 Dec, about 9:55 AM ET)
+
+Table: project files `flood-pluvial/two-storms-rows.csv` (ponding thread; 10 sensors, storms of 30 Oct and 20 Aug 2026; Ocean Pkwy August model run pending).
+
+Declared tests, scored:
+- Sign repeat (declared 10 Dec): 6 of 6 common sensors in keep the sign of their residual; the 5-of-7 line is met. Site-fixed error holds.
+- Test 1 (dips at their spill level in both storms at 6 or more of 9): 5 of 9 (Linden, Gun Hill, E 108th, Utica, Bell). **Not met.**
+- Test 2 (the storm in which a sensor flooded has the higher peak rain there, 6 of 7 needed): six sensors differ; peak 5-minute rain is higher in the flooded storm at 4 of 6, peak 15-minute at 3 of 6. **Not met.** Linden and Gun Hill flooded in August with the lower peak but the larger hour and total.
+
+Read after the fact (not declared; four rain measures tried, so the family chance is about 0.05): across the 10 sensors the change in measured depth between storms follows the change in rain: rank correlation +0.74 with peak 5-minute rain (p 0.014), +0.72 with the total, +0.65 with the peak hour. The sensors move about 0.19 in per mm/h of peak 5-minute rain. The model's depth at the same sites moves 0.05 in per mm/h, a quarter as much. So the model is not wrong about which storm is worse; it is too stiff: its depth is set by the ground shape and barely answers the rain. Candidate causes to separate with inputs-first reruns: the dip filling to its brim in both storms (five sites), and street inflow reaching the dip regardless of intensity.
+
+Forecast open: Ocean Pkwy August, low-point read (logged before the run).
+
+Note, 11 Dec 10:02 AM ET (confirmed zeros): FloodNet publishes flood events only, so a zero is confirmed only with a logged event within 90 days each side (ponding thread, FASTLOOP A5.4). Under that flag only three sensors have both storms confirmed (Bell, Wallabout, 51st). All three show the sensor falling with the rain peak, which agrees with the rain-response read above but has no power on its own. The read stands as "post hoc, zeros unconfirmed", and the 90-day rule says nothing about October (no sensor logged anything in the 90 days after it). Held-out exposure passed on by the ponding thread: 133rd St is out of all four TEST/SEALED exams, and Linden, Utica and Ocean are out of the 20 May exam; nothing held by this thread uses those rows.
+
+## River: can gauge-free inputs predict the hidden bed? (11 Dec, 1:50 PM ET)
+
+Asked by the river thread after P9 (carving to the surveyed bed along the lidar-snapped channel took MN +0.32 to -0.21 m, NH +0.56 to +0.08, PA -0.16 to -0.20; median 0.32 to 0.20). First pass on what is already in `c2-sites.json` (23 DEV gauges; target = `deficit`, the lidar bed minus the lowest observed stage, which is not yet the surveyed-bed deficit): 20 gauge-free inputs screened with the family check. Nothing is named except site altitude (rank correlation -0.57, family p 0.050: lower sites hide more bed), which is borderline and not a mechanism. The regional depth estimates have no skill: BED-3 flight-day depth leave-one-out error 0.66 m against 0.67 m for the plain mean, and used as-is it over-carves by 0.61 m on average. So the present columns cannot stand in for a survey. Needed for a real screen: per gauge the surveyed deficit, lidar flat-water width and length, the lidar flight date with a flow estimate for that day that does not use the gauge, and land cover at the banks.
+
+## River: bed-proxy screen on the river thread's table (11 Dec, 3:10 PM ET)
+
+Table: FloodSim `benchmarks/cycles/c2/bedproxy/rows.csv` (2e35173; 23 DEV gauges, surveyed deficit = lidar low minus surveyed bed, 15 from a measured maximum depth, 8 estimated). Script `physics/sweep38/river_bedproxy.py`, results `results/physics/sweep38/river_bedproxy.json`.
+
+**Declared forecast failed.** The hydraulic-geometry depth at the flight-day flow (17 gauges have a flow; 16 usable) is not the best term and does not beat the plain mean: leave-one-out error 1.05 m against 1.00 m (+5 %). Used as-is it gives 0.91 m error against 1.07 m for no carve at all.
+
+Nothing gauge-free predicts the deficit:
+- All 23: no term passes the family check. Best leave-one-out gains are about 10 % (altitude, reach slope, BED-3 depth), all family p above 0.1.
+- The 16 with a flight-day flow: "bridge within 200 m" (rank correlation +0.75, family p 0.017) and "deficit was estimated" (-0.73, p 0.029) pass. They are the same fact: the estimated rows (stage minus 1.45 x mean depth) run lower than the measured ones and mostly lack a bridge. On the 15 gauges with a measured maximum depth the bridge term vanishes (-0.12) and nothing is named.
+- So the one real signal is a method effect: the 8 estimated deficits are biased low against the 15 measured ones. Check that before using them as truth.
+
+Reading: with 23 gauges and a deficit that varies by about 1 m between sites, no input here can replace a measured bed. Flight-day flow does not help because 19 of 23 rivers are not flattened, so the lidar already sees part of the bed and the hidden depth depends on local pool shape, not on the day's flow. Per the declaration: the bed needs a measured source at each site (a survey, a bridge plan, bathymetric lidar). Without one, the honest product is a range: about 1 m of unknown bed, times about 0.3 m of stage per m of bed (G36), is about plus or minus 0.3 m of stage.
+
+## River: downstream control, with the bed deficit held in (11 Dec, 3:30 PM ET)
+
+Rows from the river thread (FloodSim luostt 4110d39, `c2/downstream/downstream.csv`, 10 fast-loop DEV rivers). Script `physics/sweep38/river_downstream.py`. The G3 error is first regressed on the graded bed deficit (0.40 m of error per m of deficit; spread of the error 0.54 m, 0.31 m left). The eight downstream terms are then screened against what is left.
+
+**Nothing is named.** Best are slope break (-0.50) and distance to the high point (-0.47), family p 0.75 and 0.79; at 10 rivers a term needs about 0.77. The river thread also found no sill: the bed never rises more than 0.12 m above its gauge level within 1 km. **My downstream-control lead of 10 Dec is dropped.** What is left after the bed: Alabama -0.45 m and California -0.60 m (both too low, both with estimated beds whose 0.3 m uncertainty moves them only 0.12 m), West Virginia +0.33, New Hampshire +0.31. Next checks are inputs outside the reach: gauge position and datum at the two low sites, the flow fed in, and channel roughness after G3.

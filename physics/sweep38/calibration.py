@@ -113,6 +113,48 @@ if __name__ == "__main__":
                   before=5.12, measured=None, forecast=2.1, lo=0.3, hi=4.1))
     P.append(dict(id="street ponding real basins, 7-sensor median", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basin positions at all 7 sensors (median miss)", term="intake-limited vs pipe-limited split",
                   before=4.13, measured=None, forecast=0.2, lo=-0.5, hi=1.2, bar=1.0, p_pass=0.15, note="with Linden at its scored 5.0 in; mean |miss| 5.1 -> about 3.7; bias +2.95 -> about +1; Bell and Ocean get worse"))
+    # 11 Dec 9:50 AM ET, before the Ocean Pkwy August rerun: the ponding thread's low-point read A5.3 (deepest street cell within 15 m minus the
+    # FloodNet height, 5.98 in at Ocean). October there: M 13.0 in -> score 7.0 (sensor 4.5). August rain is 72 % of October's, and the model's depth
+    # barely moves between storms at 7 of 9 sensors, so M about 10.5 in (8.0..13.0) -> score 4.5 in (2.0..7.0): reads wet where the sensor read 0.
+    # Chance M < 8.0 in (dry, right) about 15 %. So A5.3 lands at 6 of 10 on wet/dry and fails its 7-of-10 clause; its median miss about 3.2 in.
+    P.append(dict(id="street ponding low-point read, Ocean August score fall", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: low-point read at Ocean Pkwy, August storm (fall of the score from October's 7.0 in)", term="ground-set depth, rain 72 % of October",
+                  before=7.0, measured=None, forecast=2.5, lo=0.0, hi=5.0, bar=5.0, p_pass=0.15, note="pass = score under 2 in (dry); A5.3 then 7 of 10, else 6 of 10 and not official"))
+    # 11 Dec 10:00 AM ET, before any run: Wallabout St, August storm, grate open area x0.5. Books from the ponding thread: 3 grates took 881 m3, peak
+    # 154 L/s, none full; the same grates ran full at 554 L/s in October (base setup). Half capacity is about 277 L/s, still above the August peak, so
+    # the pool barely grows: A4 depth 1.4 -> 1.8 in (1.4..3.5), sensor 9.6. Matching the sensor needs capacity under the August peak (about x0.25) or a
+    # tailwater in the pipe. Zeros without a logged FloodNet event within 90 days are unconfirmed (their A5.4); Wallabout's readings are wet, so unaffected.
+    P.append(dict(id="street ponding Wallabout grates x0.5, August", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: grate open area halved at Wallabout St, August storm (fall in the miss at the sensor)", term="inlet capacity vs peak supply",
+                  before=8.2, measured=None, forecast=0.4, lo=0.0, hi=2.1, bar=1.0, p_pass=0.15, note="x0.5 leaves capacity above the August peak supply; x0.25 forecast 4 in (1..8)"))
+    # 11 Dec 10:20 AM ET, before any run (ponding FASTLOOP A9), August storm, A4 depth in, B = synthetic drains as run (Ocean B not in yet, taken as 0.9):
+    #   sensor      obs   B     A drains off        C city basin positions
+    #   Linden      2.7  12.2  13.5 (12.2..16)      5.5 (4..8)
+    #   Gun Hill    2.4   5.2   7.5 (5.5..10)       3.1 (1..4.9)
+    #   E 108th     0     2.4   3.0 (2.4..4.5)      1.5 (0.3..2.4)
+    #   51st        0     3.5   3.6 (3.5..4.5)      3.2 (2.5..3.6)
+    #   Utica       0    10.4  16.5 (13..20)        9.8 (8..10.6)
+    #   Bell        4.1   3.5   9.0 (6..13)         3.5 (2..5.5)
+    #   Ocean       0     0.9   5.0 (2..9)          0.6 (0..1.5)
+    #   Wallabout   9.6   1.4  10.0 (6..14)         1.2 (0.5..2.5)
+    #   W 125th     0     3.2   4.5 (3.2..7)        3.0 (1.5..3.5)
+    #   133rd      13.0   1.6   5.0 (2.5..9)        1.2 (0.5..3)
+    # Wet/dry at 2 in, 10 sensors (5 observed wet): B hit rate 0.6, false alarm ratio 0.57, CSI 0.33; C hit rate 0.6 (0.4..0.6), false alarm ratio 0.5,
+    # CSI 0.38 (0.25..0.5); A hit rate 1.0, false alarm ratio 0.5, CSI 0.5. Confirmed rows only (5 wet + 51st): B and C both CSI 0.5.
+    # 1 m solver, B: Linden 12.2 -> 11.0 (8..14), Utica 10.4 -> 9.5 (7..12.5), E 108th 2.4 -> 2.0 (0.5..4); direction down with 60 % confidence only.
+    P.append(dict(id="street ponding drains off, August, 10-sensor median depth rise", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: drains off against drains as run, August storm (rise in the median modelled depth)", term="how much the drains hold down",
+                  before=3.35, measured=None, forecast=2.9, lo=1.5, hi=5.0))
+    P.append(dict(id="street ponding city basin positions, August, 10-sensor median miss", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: city basin positions on synthetic pipes, August storm (fall in the median miss)", term="intake-limited vs pipe-limited split",
+                  before=3.35, measured=None, forecast=0.45, lo=-0.3, hi=1.5, bar=1.0, p_pass=0.2))
+    P.append(dict(id="street ponding 1 m solver, Linden August depth fall", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: 1 m solver instead of 2 m at Linden, August storm (fall in modelled depth at the sensor)", term="kerb and gutter kept at 1 m",
+                  before=12.2, measured=None, forecast=1.2, lo=-1.8, hi=4.2, note="low confidence; no paired grid run to lean on"))
+    # 11 Dec 3:15 PM ET, before any run: river, constant carve of 0.9 m along the lidar-snapped stem +-600 m, against G3 (signed m, 8 fast-loop sites with
+    # a G3 number). Stage response from P9 (surveyed carve): MN -0.58, NH -0.61, PA -0.76 m per m of carve -> 0.62 (0.45..0.80), so every site drops
+    # 0.56 m (0.40..0.72): AL -0.12 -> -0.68, MN +0.48 -> -0.08, WV +0.61 -> +0.05, PA -0.04 -> -0.60, NY +1.12 -> +0.56 (unstable site, -0.7..+0.8),
+    # NH +0.74 -> +0.18, TN +0.54 -> -0.02, CA -0.46 -> -1.02. Median |error| 0.51 -> 0.37; 3 of 8 get worse (AL, PA, CA) by about the full 0.56 m;
+    # CO and SD (lidar at or below the surveyed bed) would too if they are in the set.
+    P.append(dict(id="river constant carve 0.9 m, 8-site median", model="Flood", unit="m", kind="forward", made="2026-12-11", what="river: constant 0.9 m carve along the lidar-snapped stem (fall in the median error, 8 fast-loop sites, against G3)", term="median measured bed deficit as a default",
+                  before=0.5075, measured=None, forecast=0.14, lo=-0.05, hi=0.30, note="mean |error| 0.51 -> about 0.40; three sites worsen by about 0.56 m each"))
+    P.append(dict(id="river constant carve 0.9 m, California error growth", model="Flood", unit="m", kind="forward", made="2026-12-11", what="river: constant 0.9 m carve, growth of the error at the California gauge (already too low)", term="worst-site cost of a constant default",
+                  before=0.464, measured=None, forecast=-0.56, lo=-0.72, hi=-0.40, note="negative = the error grows; new error about -1.02 m"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
