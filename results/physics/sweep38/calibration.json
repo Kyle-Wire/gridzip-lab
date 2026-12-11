@@ -64,11 +64,12 @@
   "what": "surveyed-bed carve, full (4 gauges)",
   "term": "surveyed deficit (cap 1.0)",
   "before": 0.6074999999999999,
-  "measured": null,
+  "measured": 0.194,
+  "scored": "2026-12-10",
   "forecast": 0.07999999999999985,
   "lo": -0.32200000000000006,
   "hi": 0.3859999999999999,
-  "inside": null
+  "inside": true
  },
  {
   "id": "river survey carve G36, K 0.4",

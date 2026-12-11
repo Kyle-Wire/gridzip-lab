@@ -29,7 +29,7 @@ if __name__ == "__main__":
     P.append(dict(id="river carve on top of G3 (G13)", model="Flood", unit="m", kind="retro", what="bed carve on top of the roughness fix (8 gauges)", term="bed_deficit (capped)", before=C._typ(eb), measured=C._typ(eb) - C._typ(ea),
                   **pick(C.gain_forecast(eb, d, np.arange(len(eb)), cap=1.0, n_boot=1000, seed=38))))
     # forward, on record before the result
-    f = E["forecast_G36"]; P.append(dict(id="river survey carve G36, K 1", model="Flood", unit="m", kind="forward", made="2026-12-10", what="surveyed-bed carve, full (4 gauges)", term="surveyed deficit (cap 1.0)", before=f["before"], measured=None, **pick(f["capped"])))
+    f = E["forecast_G36"]; P.append(dict(id="river survey carve G36, K 1", model="Flood", unit="m", kind="forward", made="2026-12-10", what="surveyed-bed carve, full (4 gauges)", term="surveyed deficit (cap 1.0)", before=f["before"], measured=0.607 - 0.413, scored="2026-12-10", **pick(f["capped"])))
     b = f["best_cap"]; P.append(dict(id="river survey carve G36, K 0.4", model="Flood", unit="m", kind="forward", made="2026-12-10", what="surveyed-bed carve, partial K 0.4", term="surveyed deficit (cap 0.4)", before=f["before"], measured=None, forecast=b["gain"], lo=b["lo"], hi=b["hi"]))
     P.append(dict(id="wind lee fix T9", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="lee-side fix T9 (best case)", term="lee_wall (bent)", before=C._typ(y8), measured=None,
                   **pick(C.gain_forecast(y8, X["lee_wall"], None, n_boot=1000, seed=38, bins=5))))
