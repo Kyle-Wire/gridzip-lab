@@ -739,3 +739,30 @@ HEAT_C2 = [
         lambda c: (1 - c["night"]) * 1000.0 / c["hbl"], ("night", "hbl")),
 ]
 DOMAINS["heat_c2"] = HEAT_C2
+
+# Downstream controls on a river gauge (11 Dec 2026, asked by the river thread after the surveyed-bed carve G36 left MN +0.32 m
+# and NH +0.56 m too high; written before any control finding was seen). r = measured − model (m), so a model that reads high
+# has r < 0. Context per gauge and event, all from the build and the run, none from the measured stage:
+# depth_m (model flow depth at the gauge), slope (bed slope of the gauge reach), l_bw = depth_m / slope (backwater length, m);
+# hump_m (highest bed or lidar point above the gauge-reach bed line within l_bw downstream, m), w_gauge and w_min_down (wetted
+# width at the gauge and the narrowest within l_bw downstream, m), n_cross_down (road or rail crossings within l_bw downstream),
+# l_out_m (distance from the gauge to the model's outlet boundary along the channel, m), s_down (bed slope over l_bw downstream).
+_f = lambda c, k: np.asarray(c[k], np.float64)
+_lbw = lambda c: np.maximum(_f(c, "depth_m"), 0.05) / np.maximum(_f(c, "slope"), 1e-5)
+FLOOD_DOWNSTREAM = [
+    Term("sill_head", "flood", "b · hump / depth", "a bed or lidar hump below the gauge (a riffle, a weir, or the lidar's water "
+         "surface read as bed) holds water up like a sill; if the hump is not real the model reads high: b < 0", ("hump_m", "depth_m"),
+         lambda c: _f(c, "hump_m") / np.maximum(_f(c, "depth_m"), 0.05)),
+    Term("constriction", "flood", "b · ln(W_gauge / W_min downstream)", "a narrowing below the gauge (bridge opening, a deck burned "
+         "in as solid, a missing culvert) backs water up; if the model's opening is tighter than the real one it reads high: b < 0",
+         ("w_gauge", "w_min_down"), lambda c: np.log(np.maximum(_f(c, "w_gauge"), 0.1) / np.maximum(_f(c, "w_min_down"), 0.1))),
+    Term("crossings_below", "flood", "b · n crossings within the backwater length", "each crossing below the gauge is a place where "
+         "lidar deck returns or an unmodeled opening can dam the channel", ("n_cross_down",), lambda c: _f(c, "n_cross_down"),
+         physics=False),
+    Term("outlet_near", "flood", "b · exp(−L_outlet / L_backwater)", "the outlet boundary sits inside the gauge's backwater reach, so "
+         "its assumed level or slope sets the gauge's stage", ("l_out_m", "depth_m", "slope"), lambda c: np.exp(-_f(c, "l_out_m") / _lbw(c))),
+    Term("slope_break", "flood", "b · ln(S_reach / S_downstream)", "the channel flattens below the gauge, so the water surface backs "
+         "up into the gauge reach (M1 curve); a fixed roughness or a short domain mis-sizes that", ("slope", "s_down"),
+         lambda c: np.log(np.maximum(_f(c, "slope"), 1e-5) / np.maximum(_f(c, "s_down"), 1e-5))),
+]
+DOMAINS["flood_downstream"] = FLOOD_DOWNSTREAM
