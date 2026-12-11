@@ -487,6 +487,38 @@
   "inside": null
  },
  {
+  "id": "river constant carve 0.9 m, 8-site median",
+  "model": "Flood",
+  "unit": "m",
+  "kind": "forward",
+  "made": "2026-12-11",
+  "what": "river: constant 0.9 m carve along the lidar-snapped stem (fall in the median error, 8 fast-loop sites, against G3)",
+  "term": "median measured bed deficit as a default",
+  "before": 0.5075,
+  "measured": null,
+  "forecast": 0.14,
+  "lo": -0.05,
+  "hi": 0.3,
+  "note": "mean |error| 0.51 -> about 0.40; three sites worsen by about 0.56 m each",
+  "inside": null
+ },
+ {
+  "id": "river constant carve 0.9 m, California error growth",
+  "model": "Flood",
+  "unit": "m",
+  "kind": "forward",
+  "made": "2026-12-11",
+  "what": "river: constant 0.9 m carve, growth of the error at the California gauge (already too low)",
+  "term": "worst-site cost of a constant default",
+  "before": 0.464,
+  "measured": null,
+  "forecast": -0.56,
+  "lo": -0.72,
+  "hi": -0.4,
+  "note": "negative = the error grows; new error about -1.02 m",
+  "inside": null
+ },
+ {
   "id": "heat c3a blending height",
   "model": "Heat",
   "unit": "K",

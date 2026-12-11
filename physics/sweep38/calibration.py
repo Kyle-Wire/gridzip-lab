@@ -146,6 +146,15 @@ if __name__ == "__main__":
                   before=3.35, measured=None, forecast=0.45, lo=-0.3, hi=1.5, bar=1.0, p_pass=0.2))
     P.append(dict(id="street ponding 1 m solver, Linden August depth fall", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: 1 m solver instead of 2 m at Linden, August storm (fall in modelled depth at the sensor)", term="kerb and gutter kept at 1 m",
                   before=12.2, measured=None, forecast=1.2, lo=-1.8, hi=4.2, note="low confidence; no paired grid run to lean on"))
+    # 11 Dec 3:15 PM ET, before any run: river, constant carve of 0.9 m along the lidar-snapped stem +-600 m, against G3 (signed m, 8 fast-loop sites with
+    # a G3 number). Stage response from P9 (surveyed carve): MN -0.58, NH -0.61, PA -0.76 m per m of carve -> 0.62 (0.45..0.80), so every site drops
+    # 0.56 m (0.40..0.72): AL -0.12 -> -0.68, MN +0.48 -> -0.08, WV +0.61 -> +0.05, PA -0.04 -> -0.60, NY +1.12 -> +0.56 (unstable site, -0.7..+0.8),
+    # NH +0.74 -> +0.18, TN +0.54 -> -0.02, CA -0.46 -> -1.02. Median |error| 0.51 -> 0.37; 3 of 8 get worse (AL, PA, CA) by about the full 0.56 m;
+    # CO and SD (lidar at or below the surveyed bed) would too if they are in the set.
+    P.append(dict(id="river constant carve 0.9 m, 8-site median", model="Flood", unit="m", kind="forward", made="2026-12-11", what="river: constant 0.9 m carve along the lidar-snapped stem (fall in the median error, 8 fast-loop sites, against G3)", term="median measured bed deficit as a default",
+                  before=0.5075, measured=None, forecast=0.14, lo=-0.05, hi=0.30, note="mean |error| 0.51 -> about 0.40; three sites worsen by about 0.56 m each"))
+    P.append(dict(id="river constant carve 0.9 m, California error growth", model="Flood", unit="m", kind="forward", made="2026-12-11", what="river: constant 0.9 m carve, growth of the error at the California gauge (already too low)", term="worst-site cost of a constant default",
+                  before=0.464, measured=None, forecast=-0.56, lo=-0.72, hi=-0.40, note="negative = the error grows; new error about -1.02 m"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
