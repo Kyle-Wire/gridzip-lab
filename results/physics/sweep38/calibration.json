@@ -233,6 +233,22 @@
   "inside": null
  },
  {
+  "id": "fire green farmland switch (AG1), Almeda",
+  "model": "Fire",
+  "unit": "% of burned area",
+  "kind": "forward",
+  "made": "2026-12-10",
+  "what": "fire: green farmland does not carry fire (Almeda, escaped seeds)",
+  "term": "green farmland area (physical limit + shadow)",
+  "before": 100.0,
+  "measured": null,
+  "forecast": 8.0,
+  "lo": 3.0,
+  "hi": 25.0,
+  "note": "burned area of escaped seeds falls 8 % (3..25); still more than 30x the real fire; under 5 % chance it changes Almeda's verdict",
+  "inside": null
+ },
+ {
   "id": "heat c3a blending height",
   "model": "Heat",
   "unit": "K",

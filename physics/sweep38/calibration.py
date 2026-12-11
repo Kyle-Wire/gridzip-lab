@@ -70,6 +70,11 @@ if __name__ == "__main__":
     P.append(dict(id="street ponding real catch basins (CB)", model="Flood", unit="in", kind="forward", made="2026-12-10", what="street ponding: real catch basin map (3 sensors)", term="grate height above the dip's low point",
                   before=6.18, measured=None, forecast=0.1, lo=-0.5, hi=1.2, bar=1.0, p_pass=0.10,
                   note="RESTATED 10 Dec 7:10 PM ET before any run, after the thread corrected its inputs (basin only 2.0 in lower at Linden on the solver grid, grates up 8 to 20 %, not 1.8x). First version: gain 0.7 (0..2.2), 35 % pass, Linden 11.5 -> 5. Now per site: Linden 11.5 -> 9.5 (6..11.5), Utica 11.2 -> 10.5 (9..11.5), Bell 6.9 -> 5.0 (2.5..6.9, worse)"))
+    # fire AG1 green-farmland switch (FireSim FL9) on Almeda, forecast written 10 Dec 8:50 PM ET before its 4-seed runs, from the fire thread's
+    # numbers only (no table yet): 31 km2 of green farmland under the 20 % curing cutoff, escaped seeds burn 566-700 km2 against ~13 km2 real,
+    # over-burn mostly forest 272 + grass 162 km2 in the hills. Direct removal <= 31 km2 (5 %); shadowing behind fields adds some. Low confidence.
+    P.append(dict(id="fire green farmland switch (AG1), Almeda", model="Fire", unit="% of burned area", kind="forward", made="2026-12-10", what="fire: green farmland does not carry fire (Almeda, escaped seeds)", term="green farmland area (physical limit + shadow)",
+                  before=100.0, measured=None, forecast=8.0, lo=3.0, hi=25.0, note="burned area of escaped seeds falls 8 % (3..25); still more than 30x the real fire; under 5 % chance it changes Almeda's verdict"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).
