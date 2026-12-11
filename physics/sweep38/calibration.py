@@ -29,8 +29,9 @@ if __name__ == "__main__":
     P.append(dict(id="river carve on top of G3 (G13)", model="Flood", unit="m", kind="retro", what="bed carve on top of the roughness fix (8 gauges)", term="bed_deficit (capped)", before=C._typ(eb), measured=C._typ(eb) - C._typ(ea),
                   **pick(C.gain_forecast(eb, d, np.arange(len(eb)), cap=1.0, n_boot=1000, seed=38))))
     # forward, on record before the result
-    f = E["forecast_G36"]; P.append(dict(id="river survey carve G36, K 1", model="Flood", unit="m", kind="forward", made="2026-12-10", what="surveyed-bed carve, full (4 gauges)", term="surveyed deficit (cap 1.0)", before=f["before"], measured=0.607 - 0.413, scored="2026-12-10", **pick(f["capped"])))
-    b = f["best_cap"]; P.append(dict(id="river survey carve G36, K 0.4", model="Flood", unit="m", kind="forward", made="2026-12-10", what="surveyed-bed carve, partial K 0.4", term="surveyed deficit (cap 0.4)", before=f["before"], measured=None, forecast=b["gain"], lo=b["lo"], hi=b["hi"]))
+    f = E["forecast_G36"]; P.append(dict(id="river survey carve G36, K 1", model="Flood", unit="m", kind="forward", made="2026-12-10", what="surveyed-bed carve, full (4 gauges)", term="surveyed deficit (cap 1.0)", before=f["before"], measured=0.607 - 0.44, scored="2026-12-10", note="first scored at 0.194; NY rescored on always-wet cells (-0.51 -> about -0.66 m) puts the 4-site median at about 0.44", **pick(f["capped"])))
+    b = f["best_cap"]; P.append(dict(id="river survey carve G36, K 0.4", model="Flood", unit="m", kind="forward", made="2026-12-10", what="surveyed-bed carve, partial K 0.4", term="surveyed deficit (cap 0.4)", before=f["before"], measured=0.477 - 0.381, scored="2026-12-10", forecast=b["gain"], lo=b["lo"], hi=b["hi"],
+                  note="scored on 3 sites (MN, NH, PA: median 0.477 -> 0.381); NY had no valid score (run not steady on its 1.8 % slope). The forecast leaned on NY landing near zero"))
     P.append(dict(id="wind lee fix T9", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="lee-side fix T9 (best case)", term="lee_wall (bent)", before=C._typ(y8), measured=None,
                   **pick(C.gain_forecast(y8, X["lee_wall"], None, n_boot=1000, seed=38, bins=5))))
     P.append(dict(id="wind side-wall switch", model="Wind", unit="ln", kind="forward", made="2026-12-10", what="side-wall switch, not built yet (best case)", term="side_wall (bent)", before=C._typ(y8), measured=None,
@@ -88,6 +89,30 @@ if __name__ == "__main__":
     # HRRR direction changes and house-to-house spread are untouched, so I take about 70 % of that.
     P.append(dict(id="fire ember scatter halved, Almeda at 17 h", model="Fire", unit="% of over-burned area", kind="forward", made="2026-12-10", what="fire: ember sideways scatter halved (Almeda over-burn at 17 h)", term="fan half-angle (ellipse + scatter in quadrature)",
                   before=100.0, measured=None, forecast=12.0, lo=3.0, hi=30.0, p_pass=0.08, note="298 -> 262 km2 at 17.25 h (FEDS 23); AUC 0.482 -> +0.01 (-0.02..+0.05); ET area -5 % (-15..+3), i.e. slightly worse where the model already under-spreads"))
+    # wind street cross-profile (T12 table, physics/sweep38/wind_t12.py), written 11 Dec 1:55 AM ET, no fix built. Ceiling 0.084 = every x-station
+    # given the measured cross-street profile at the model's own street flux (touches the 70 street points at y 0.06-0.14 only). A real switch
+    # (more sideways mixing in the street, or the leading-corner separation) will get a fraction of it.
+    P.append(dict(id="wind street cross-profile fix (T12)", model="Wind", unit="ln", kind="forward", made="2026-12-11", what="wind: sideways distribution of speed across the street (T12 grid)", term="rel_pred (model speed over its own street mean)",
+                  before=0.185, measured=None, forecast=0.03, lo=0.0, hi=0.084, note="ceiling 0.084 all-point median |ln|; entry twin-jet rows alone 0.026; lateral tilt alone 0.006"))
+    # CB at Linden scored 11 Dec 6:08 AM ET (FloodSim 4ec22d3 FASTLOOP A6.4; the only valid run of the three, so the 3-site median above stays
+    # unscored): sensor depth RS 11.5 -> CB 5.0 in. Restated forecast 9.5 (6..11.5): MISS. The first version (5, range 0..9) was right; the
+    # restatement over-weighted the corrected basin height and ignored the pipe and outfall changes in the same build.
+    P.append(dict(id="street ponding real catch basins (CB), Linden depth fall", model="Flood", unit="in", kind="forward", made="2026-12-10", scored="2026-12-11", what="street ponding: real catch basins at Linden (depth fall at the sensor)", term="grate height + basin count (restated)",
+                  before=11.5, measured=6.5, forecast=2.0, lo=0.0, hi=5.5, note="one real outfall 124 m away carried nearly all the dip's water with no bay level applied, so the thread calls the result unsettled"))
+    # the two split runs at Linden, written 11 Dec 6:20 AM ET before either is built. From the thread's books: RS = one assumed grate, full (1,582 m3),
+    # pipe never within 4.5 ft of full; CB = seven basins share the dip, real outfall O87 carried 2,535 m3 freely. Sensor depth, in (sensor read 0).
+    P.append(dict(id="street ponding split 1: real basins on assumed pipes, Linden", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basins, assumed pipes and outfalls (Linden depth fall vs RS)", term="grate limit lifted, pipe room unchanged",
+                  before=11.5, measured=11.5 - 5.2, scored="2026-12-11", forecast=5.0, lo=1.5, hi=7.5, note="came in 5.2 in. sensor depth 6.5 in (4..10): most of the CB fall stays, because the assumed pipe had room and the single grate was the limit"))
+    P.append(dict(id="street ponding split 2: CB with bay level on real outfalls, Linden", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basins and pipes, bay level on the outfalls (Linden depth fall vs RS)", term="outfall tailwater",
+                  before=11.5, measured=11.5 - 5.0, scored="2026-12-11", forecast=6.2, lo=4.5, hi=7.0, note="came in 5.0 in; the outfall does nothing, basin positions carry 6.3 of the 6.5 in fall. RESTATED 11 Dec 6:50 AM ET before the run because the run itself changed: O87 discharges to a pond that peaked at 0.22 m, not to the bay, so the run is CB with the pond's own level at the outfall. Sensor depth 5.3 in (4.5..7). First version, for a bay-level run that will not happen: 7.5 in (5..11)"))
+    # real basin positions at the other New York sensors (same storm, roofs-to-sewer baseline), written 11 Dec 7:50 AM ET before any run.
+    # Rule taken from Linden: a site moves a lot when its grate is full and its pipe is not surcharged (intake-limited), little when the pipe
+    # backs up. Per sensor, depth RS -> real basins (sensor): Gun Hill 5.1 -> 3.0 (1..4.8; 0), E 108th 2.5 -> 1.5 (0.3..2.5; 0),
+    # 51st 4.0 -> 3.2 (2..4; 1.1), Utica 11.2 -> 10.5 (9..11.5; 5.0), Bell 6.9 -> 6.0 (4..7.2; 11.1, worse), Ocean 1.1 -> 0.5 (0..1.1; 4.5, worse).
+    P.append(dict(id="street ponding real basins, Gun Hill depth fall", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basin positions at Gun Hill (depth fall at the sensor)", term="intake-limited site (grate full, pipe not surcharged)",
+                  before=5.12, measured=None, forecast=2.1, lo=0.3, hi=4.1))
+    P.append(dict(id="street ponding real basins, 7-sensor median", model="Flood", unit="in", kind="forward", made="2026-12-11", what="street ponding: real basin positions at all 7 sensors (median miss)", term="intake-limited vs pipe-limited split",
+                  before=4.13, measured=None, forecast=0.2, lo=-0.5, hi=1.2, bar=1.0, p_pass=0.15, note="with Linden at its scored 5.0 in; mean |miss| 5.1 -> about 3.7; bias +2.95 -> about +1; Bell and Ocean get worse"))
     # heat cycle 3 (cold nights), forecasts written 10 Dec ~1:10 PM ET from physics/sweep38/heat_p43.py (city-hour RMSE basis, all hours pooled, K).
     # Ceilings: a fix that removes the whole night mean buys 0.077; one that zeroes only stable-shallow-clear nights 0.047. Point forecast = ceiling x 0.55
     # (the median share of their ceiling that the four scored clean fixes delivered).

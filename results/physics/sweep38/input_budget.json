@@ -1,0 +1,308 @@
+{
+ "protocol": "38C A16",
+ "draws": 2000,
+ "cover": 0.5,
+ "not_run": {
+  "Sea-level rise": "the model assumes no change; no input to vary",
+  "Compound flooding": "no real storm run yet"
+ },
+ "results": [
+  {
+   "n_sites": 7,
+   "draws": 2000,
+   "rmse": 5.840839946935225,
+   "bias": 2.947571428571429,
+   "input_sd": 2.4133211105425523,
+   "share": 0.17071811721141897,
+   "inside_2sd": 0.5714285714285714,
+   "mean_shift": -1.3405646813158605,
+   "by_input": {
+    "ground": 0.5443698894690938,
+    "rain": 0.2842385951119107,
+    "basin": 0.17139151541899553
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.007328066424475048,
+   "share_with_obs": 0.17804618363589403,
+   "inside_2sd_with_obs": 0.5714285714285714,
+   "model": "Street ponding (7 sensors)",
+   "unit": "in",
+   "assumed": [
+    "catch basin effect measured at one sensor only"
+   ],
+   "note": "RS setup, storm of 2 Aug",
+   "n_label": "sites"
+  },
+  {
+   "n_sites": 23,
+   "draws": 2000,
+   "rmse": 1.2309791569245268,
+   "bias": 0.8154130434782517,
+   "input_sd": 0.4457207654159895,
+   "share": 0.13110653400959132,
+   "inside_2sd": 0.4782608695652174,
+   "mean_shift": -0.0016443767183987252,
+   "by_input": {
+    "lnn": 0.9027273569581503,
+    "bed": 0.06284555680098076,
+    "datum": 0.02419942918027856,
+    "lnq": 0.010227657060590355
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.000593937997650369,
+   "share_with_obs": 0.13170047200724172,
+   "inside_2sd_with_obs": 0.4782608695652174,
+   "model": "River gauges (23)",
+   "unit": "m",
+   "assumed": [
+    "roughness 25 %",
+    "bed spread = half the flight-day depth"
+   ],
+   "note": "cycle 2 table, no carve; one row per gauge (middle flow)",
+   "n_label": "sites"
+  },
+  {
+   "n_sites": 23,
+   "draws": 2000,
+   "rmse": 2.7049804481110593,
+   "bias": -1.889773874140141,
+   "input_sd": 2.6658780614869975,
+   "share": 0.9712975667084662,
+   "inside_2sd": 0.6521739130434783,
+   "mean_shift": 0.028570068188789103,
+   "by_input": {
+    "ground": 0.5310396373729066,
+    "datum": 0.46896036262709334
+   },
+   "verdict": "inputs first",
+   "obs_share": 0.034167385524405694,
+   "share_with_obs": 1.0,
+   "inside_2sd_with_obs": 0.6521739130434783,
+   "model": "Tidal street sensors (23)",
+   "unit": "in",
+   "assumed": [],
+   "note": "still-water rule; residual is with onset fitted per sensor, input spread is what the map's onset would add",
+   "n_label": "sites"
+  },
+  {
+   "n_sites": 855,
+   "draws": 2000,
+   "rmse": 0.6933199070899749,
+   "bias": -0.028243274853801157,
+   "input_sd": 0.0958873211446611,
+   "share": 0.019127359963679206,
+   "inside_2sd": 0.3871345029239766,
+   "mean_shift": -0.0005473454876973237,
+   "by_input": {
+    "datum": 0.9023491923669994,
+    "peak": 0.09765080763300067
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.0055369922304245285,
+   "share_with_obs": 0.024664352194103737,
+   "inside_2sd_with_obs": 0.4233918128654971,
+   "model": "Storm surge marks (855, baseline)",
+   "unit": "m",
+   "assumed": [
+    "gauge peak reading 3 cm"
+   ],
+   "note": "nearest tide-gauge peak, no FloodSim run",
+   "n_label": "marks"
+  },
+  {
+   "n_sites": 16,
+   "draws": 2000,
+   "rmse": 1.0692928153691112,
+   "bias": -0.012749999999999928,
+   "input_sd": 0.24080321281862008,
+   "share": 0.050714395882120525,
+   "inside_2sd": 0.25,
+   "mean_shift": -0.0009359202076911766,
+   "by_input": {
+    "rain": 0.8271519416300256,
+    "ground": 0.17284805836997447
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.0031485399138109055,
+   "share_with_obs": 0.053862935795931426,
+   "inside_2sd_with_obs": 0.3125,
+   "model": "Street flooding at house walls (16)",
+   "unit": "m",
+   "assumed": [
+    "mark survey 6 cm"
+   ],
+   "note": "",
+   "n_label": "marks"
+  },
+  {
+   "n_sites": 104,
+   "draws": 2000,
+   "rmse": 0.3084156553508247,
+   "bias": 0.0903769246318222,
+   "input_sd": 0.0926012291521032,
+   "share": 0.09014895002464998,
+   "inside_2sd": 0.36538461538461536,
+   "mean_shift": 0.0003302095252962991,
+   "by_input": {
+    "py": 0.45726662527846845,
+    "avg": 0.22035731755865454,
+    "inflow": 0.19413553957370033,
+    "px": 0.1282405175891768
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.026282530600708932,
+   "share_with_obs": 0.11643148062535894,
+   "inside_2sd_with_obs": 0.4807692307692308,
+   "model": "Street wind, tunnel case (105 points)",
+   "unit": "ln",
+   "assumed": [
+    "probe position 2 mm",
+    "inflow turbulence 10 %",
+    "tunnel reading 5 %"
+   ],
+   "note": "T12 run (16 cells per building height, refined)",
+   "n_label": "points"
+  },
+  {
+   "n_sites": 1,
+   "draws": 2000,
+   "rmse": 2.561599270576255,
+   "bias": 2.561599270576255,
+   "input_sd": 0.6666614745169483,
+   "share": 0.06773113218515862,
+   "inside_2sd": 0.0,
+   "mean_shift": -0.06566185661969826,
+   "by_input": {
+    "wind": 0.6005785494607504,
+    "moist": 0.37614118249923134,
+    "start": 0.023280268040018287
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.006095896848721839,
+   "share_with_obs": 0.07382702903388046,
+   "inside_2sd_with_obs": 0.0,
+   "model": "Fire spread, Almeda (1 fire)",
+   "unit": "ln area",
+   "assumed": [
+    "fuel moisture 2 points, 10 % of spread rate per point",
+    "start point effect on area",
+    "mapped area 20 %"
+   ],
+   "note": "burned area at hour 17; one fire only",
+   "n_label": "fire"
+  },
+  {
+   "n_sites": 20000,
+   "draws": 2000,
+   "rmse": 1.723418017947119,
+   "bias": -0.4134983990894605,
+   "input_sd": 0.2628801706920302,
+   "share": 0.023266678993818284,
+   "inside_2sd": 0.2931,
+   "mean_shift": -0.00099336147549827,
+   "by_input": {
+    "station_noise": 0.5766715638100243,
+    "anchor": 0.4233284361899759
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.2293579208773503,
+   "share_with_obs": 0.2526245998711686,
+   "inside_2sd_with_obs": 0.74685,
+   "model": "Heat, street sensors (7 cities)",
+   "unit": "K",
+   "assumed": [
+    "station reading 0.2 K"
+   ],
+   "note": "candidate c3f, sensor-hours (20,000 sampled); measurement error = per-sensor fixed offsets",
+   "n_label": "sensor-hours"
+  },
+  {
+   "n_sites": 1492,
+   "draws": 2000,
+   "rmse": 76.73177742006344,
+   "bias": -8.326252966004168,
+   "input_sd": 14.13432573796935,
+   "share": 0.03393123561612759,
+   "inside_2sd": 0.38605898123324395,
+   "mean_shift": -0.005634790024081447,
+   "by_input": {
+    "start": 1.0
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.18825034244862712,
+   "share_with_obs": 0.22218157806475472,
+   "inside_2sd_with_obs": 0.7607238605898123,
+   "model": "Hurricane track, 24 h",
+   "unit": "km",
+   "assumed": [],
+   "note": "start position from published best-track uncertainty; the verifying position has the same uncertainty (measurement)",
+   "n_label": "forecast axes"
+  },
+  {
+   "n_sites": 1258,
+   "draws": 2000,
+   "rmse": 117.83057757589519,
+   "bias": -13.717652097841738,
+   "input_sd": 8.506227948523167,
+   "share": 0.005211443340206815,
+   "inside_2sd": 0.13910969793322733,
+   "mean_shift": -0.00580746291790705,
+   "by_input": {
+    "start": 1.0
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.07860986580452616,
+   "share_with_obs": 0.08382130914473299,
+   "inside_2sd_with_obs": 0.5230524642289348,
+   "model": "Hurricane track, 48 h",
+   "unit": "km",
+   "assumed": [],
+   "note": "start position from published best-track uncertainty; the verifying position has the same uncertainty (measurement)",
+   "n_label": "forecast axes"
+  },
+  {
+   "n_sites": 1002,
+   "draws": 2000,
+   "rmse": 180.92351932856295,
+   "bias": -32.21273344050431,
+   "input_sd": 5.123651174448779,
+   "share": 0.0008019901886136225,
+   "inside_2sd": 0.04590818363273453,
+   "mean_shift": -0.002428004430188993,
+   "by_input": {
+    "start": 1.0
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.03286896889069537,
+   "share_with_obs": 0.033670959079309,
+   "inside_2sd_with_obs": 0.3343313373253493,
+   "model": "Hurricane track, 72 h",
+   "unit": "km",
+   "assumed": [],
+   "note": "start position from published best-track uncertainty; the verifying position has the same uncertainty (measurement)",
+   "n_label": "forecast axes"
+  },
+  {
+   "n_sites": 34,
+   "draws": 2000,
+   "rmse": 2.3743880998273523,
+   "bias": -0.02675933396081455,
+   "input_sd": 0.525981561030797,
+   "share": 0.04907243691533318,
+   "inside_2sd": 0.5294117647058824,
+   "mean_shift": -0.0031498413003981855,
+   "by_input": {
+    "radar": 1.0
+   },
+   "verdict": "structure remains",
+   "obs_share": 0.042886107338088585,
+   "share_with_obs": 0.09195854425342179,
+   "inside_2sd_with_obs": 0.6470588235294118,
+   "model": "Ground movement vs GPS (34 stations)",
+   "unit": "mm/yr",
+   "assumed": [],
+   "note": "input = each point's radar rate noise (AR(1), from its own series); measurement = each GPS station's rate noise. First version wrongly used per-date scatter in mm as a rate",
+   "n_label": "stations"
+  }
+ ]
+}
