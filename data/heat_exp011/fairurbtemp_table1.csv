@@ -1,0 +1,13 @@
+city,sensor_type,n_stations,height_text,height_m,period,interval,shield_note
+Amsterdam,"VP-3 (Decagon) in cylindrical Davis shield",23,4 m,4.0,2014-2023,5 min,passive (Davis cylindrical)
+Basel,"Pessl LoRAIN",217,3 m,3.0,2020-2022,15 min,passive (device housing)
+Bern,"HOBO Pendant 8k",50-85,3 m,3.0,Summer 2019-2022,10 min,passive housing before 2023 (paper text)
+Berlin,"Campbell CS215; Vaisala HMP155A; Pessl nMetos; ...",11,2-3 m,2.5,2020-2023,5 min,not stated in Table 1
+Biel,"HOBO Pendant 8k",40,3 m,3.0,Summer 2023,10 min,passive (as Bern)
+Birmingham,"Aginova Sentinel Micro and Vaisala WXT",23,2-3 m,2.5,2019-2022,5 min,not stated in Table 1
+Freiburg,"Campbell ClimaVue50 and Pessl LoRAIN",44,3 m,3.0,2022-2023,1 min,not stated in Table 1
+Ghent,"PT100 PRT probe",6,2 m,2.0,2016-2023,1 h,actively ventilated (paper text)
+NoviSad,"ChipCap 2 (GE)",26,2-4 m,3.0,2014-2017,10 min,not stated in Table 1
+Rennes,"Davis Vantage Pro 2",23,2-3 m,2.5,2018,1 h,not stated in Table 1
+Turku,"HOBO U23-001 / MX2301A",67,3 m,3.0,2019-2021,30 min,not stated in Table 1
+Zurich,"Sensirion SHT31 Smart Gadget & Pessl LoRAIN v1",276,3 m,3.0,2019-2021,15 min,passive (self-built shield / device housing)
