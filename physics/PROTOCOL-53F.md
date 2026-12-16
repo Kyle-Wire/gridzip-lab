@@ -27,3 +27,13 @@ that same case, so it is now a tuning case). Falling tide: 12.0 m3 in, 12.0 out,
 network (tidal A3, startStage): best build -4.9 % vs -2.1 % off (missed); the extra error was traced to a start state
 that puts sea water behind shut gates (24 of 32 gated ends), with gated ends started dry the same build reads -1.0 %
 (off -17.4 %), post hoc. The second-order residual forecast (minimum end area, ~1 %) was not where the error was.
+
+## A1 (forecast for FloodSim/EXP-2026-708 A8-A9; written in the FloodSim ledger before the A8 run, FloodSim commit
+ac267e4, 16 Dec 2026 ~18:30Z; copied here with its score)
+- Forecast: starting flap-gated ends dry buys the A3 gap (-17.4 % -> about -1 %) on unseen tide windows of the same
+  network, with the A6 patch; capped at 0 % by construction.
+- Score (16 Dec 2026 ~20:20Z, after A8 and A9): **met on real networks, missed in the sandbox.** Unseen windows -1.08 %
+  and -0.003 % (vendored, same start: -10.8 and -12.0 %), TB523 replay +0.007 % (vendored -7.8 %). The sandbox's held
+  tides showed the second-order term forecast above (minimum end area x end depth): a surcharged shut end held its
+  1.2 m2 column unbooked, +15.5 % on K5; booking it (A7/A9) leaves +2.0 % after shaft water, against a forecast of
+  ~1 %. So the original residual forecast was right in kind and about half the size.
