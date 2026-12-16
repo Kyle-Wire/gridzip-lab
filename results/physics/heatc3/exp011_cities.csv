@@ -1,0 +1,12 @@
+city,height_m,grade,resid
+Amsterdam,4.0,pro,0.5672
+Basel,3.0,low-cost,0.7969
+Berlin,2.5,pro,-1.1272
+Bern,3.0,low-cost,-0.0195
+Biel,3.0,low-cost,0.8012
+Birmingham,2.5,pro,-0.8174
+Ghent,2.0,pro,0.0954
+NoviSad,3.0,low-cost,0.5244
+Rennes,2.5,pro,-0.168
+Turku,3.0,low-cost,0.1567
+Zurich,3.0,low-cost,-0.0541

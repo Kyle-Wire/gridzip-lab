@@ -1,0 +1,788 @@
+city,site,lat,lon,name
+Amsterdam,D2198,52.37,4.91,NLD_AMS_Ams3
+Amsterdam,D2228,52.39,4.94,NLD_AMS_Ams12
+Amsterdam,D2239,52.36,4.78,NLD_AMS_Ams21
+Amsterdam,D2223,52.36,4.83,NLD_AMS_Ams9
+Amsterdam,D2225,52.37,4.87,NLD_AMS_Ams22
+Amsterdam,D2245,52.37,4.9,NLD_AMS_Ams16
+Amsterdam,D2195,52.4,4.96,NLD_AMS_Ams17
+Amsterdam,D2199,52.32,4.88,NLD_AMS_Ams24
+Amsterdam,D2222,52.37,5.01,NLD_AMS_Ams8
+Amsterdam,D2229,52.37,4.9,NLD_AMS_Ams15
+Amsterdam,D2244,52.38,4.88,NLD_AMS_Ams7
+Amsterdam,D2235,52.36,4.92,NLD_AMS_Ams18
+Amsterdam,D2221,52.35,4.94,NLD_AMS_Ams14
+Amsterdam,D2241,52.38,4.93,NLD_AMS_Ams5
+Amsterdam,D2230,52.36,4.86,NLD_AMS_Ams13
+Amsterdam,D2236,52.35,4.89,NLD_AMS_Ams11
+Amsterdam,D2247,52.29,4.98,NLD_AMS_Ams4
+Amsterdam,D2227,52.38,4.89,NLD_AMS_Ams1
+Amsterdam,D2231,52.36,4.94,NLD_AMS_Ams19
+Amsterdam,D2240,52.34,4.87,NLD_AMS_Ams25
+Amsterdam,D2226,52.36,5.0,NLD_AMS_Ams6
+Amsterdam,D2246,52.39,4.93,NLD_AMS_Ams10
+Amsterdam,D2237,52.35,4.87,NLD_AMS_Ams20
+Basel,Rheinpromenade.1,47.571,7.583,CH_BSL_Rheinpromenade_1
+Basel,Blotzheimerweg,47.562,7.561,CH_BSL_Blotzheimerweg
+Basel,Schweizerhalle,47.531,7.662,CH_BSL_Schweizerhalle
+Basel,temperature_A2Hard_.hinterer_Mast._pesslCityClimateBasel,47.538,7.649,CH_BSL_temperature_A2_Hard_.hinterer_Mast.
+Basel,Areal.Wolf.Mast.7,47.542,7.614,CH_BSL_Areal_Wolf_Mast_7
+Basel,Lehenmattstrasse,47.548,7.621,CH_BSL_Lehenmattstrasse
+Basel,Gruthweg,47.512,7.63,CH_BSL_Gruthweg
+Basel,Klusstrasse,47.468,7.59,CH_BSL_Klusstrasse
+Basel,Äussere.Baselstrasse,47.58,7.641,CH_BSL_Äussere_Baselstrasse
+Basel,Marktplatz,47.559,7.587,CH_BSL_Marktplatz
+Basel,Bruderholzallee,47.533,7.597,CH_BSL_Bruderholzallee
+Basel,Hornrain,47.556,7.648,CH_BSL_Hornrain
+Basel,temperature_Allschwilerstrasse_pesslCityClimateBasel,47.557,7.567,CH_BSL_temperature_Allschwilerstrasse
+Basel,Gleisbett.3,47.542,7.608,CH_BSL_Gleisbett_3
+Basel,Gellertstrasse,47.552,7.609,CH_BSL_Gellertstrasse
+Basel,Unterer.Batterieweg,47.539,7.586,CH_BSL_Unterer_Batterieweg
+Basel,Lärchengartenstrasse,47.554,7.627,CH_BSL_Lärchengartenstrasse
+Basel,Römerstrasse,47.601,7.621,CH_BSL_Römerstrasse
+Basel,Bahnhof.SBB.Süd,47.546,7.589,CH_BSL_Bahnhof_SBB_Süd
+Basel,Gempenstrasse.1,47.521,7.686,CH_BSL_Gempenstrasse_1
+Basel,Gleisbett.5,47.543,7.603,CH_BSL_Gleisbett_5
+Basel,Horburgstrasse,47.571,7.593,CH_BSL_Horburgstrasse
+Basel,Schulhaus.Leonhard.4,47.554,7.587,CH_BSL_Schulhaus_Leonhard_4
+Basel,Grenzacherstrasse.487,47.562,7.627,CH_BSL_Grenzacherstrasse_487
+Basel,Brändelistalweg,47.522,7.587,CH_BSL_Brändelistalweg
+Basel,Hegenheimermattweg..119.,47.557,7.547,CH_BSL_Hegenheimermattweg_.119.
+Basel,In.den.Schorenmatten,47.571,7.608,CH_BSL_In_den_Schorenmatten
+Basel,Friedrich.Miescher.Strasse,47.572,7.562,CH_BSL_Friedrich_Miescher_Strasse
+Basel,MeteoblueDach,47.561,7.593,CH_BSL_MeteoblueDach
+Basel,Hegenheimermattweg,47.563,7.555,CH_BSL_Hegenheimermattweg
+Basel,St..Albananlage,47.552,7.598,CH_BSL_St._Albananlage
+Basel,Kohlenstrasse,47.576,7.574,CH_BSL_Kohlenstrasse
+Basel,Güterstrasse,47.545,7.588,CH_BSL_Güterstrasse
+Basel,Jupiterstrasse,47.513,7.601,CH_BSL_Jupiterstrasse
+Basel,Breite,47.556,7.615,CH_BSL_Breite
+Basel,Im.Wannenboden,47.523,7.715,CH_BSL_Im_Wannenboden
+Basel,Kantstrasse,47.552,7.68,CH_BSL_Kantstrasse
+Basel,Altrheinweg,47.574,7.587,CH_BSL_Altrheinweg
+Basel,Falkensteinerstrasse,47.539,7.601,CH_BSL_Falkensteinerstrasse
+Basel,Unterer.Rheinweg.148,47.569,7.586,CH_BSL_Unterer_Rheinweg_148
+Basel,Im.Spitzacker,47.528,7.599,CH_BSL_Im_Spitzacker
+Basel,Laupenring,47.548,7.567,CH_BSL_Laupenring
+Basel,Primärschule.Lysbüchel.2,47.573,7.574,CH_BSL_Primärschule_Lysbüchel_2
+Basel,Kägenstrasse,47.486,7.598,CH_BSL_Kägenstrasse
+Basel,Oscar.Frey.Strasse,47.529,7.586,CH_BSL_Oscar_Frey_Strasse
+Basel,Areal.Wolf.Mast.6,47.544,7.603,CH_BSL_Areal_Wolf_Mast_6
+Basel,Rosenweg,47.477,7.62,CH_BSL_Rosenweg
+Basel,Tüllingerstrasse,47.6,7.64,CH_BSL_Tüllingerstrasse
+Basel,Sevogelstrasse,47.549,7.601,CH_BSL_Sevogelstrasse
+Basel,Dorenbachviadukt,47.544,7.581,CH_BSL_Dorenbachviadukt
+Basel,Schützenmattpark,47.553,7.574,CH_BSL_Schützenmattpark
+Basel,Rosentalstrasse,47.565,7.603,CH_BSL_Rosentalstrasse
+Basel,Neuweilerstrasse,47.549,7.534,CH_BSL_Neuweilerstrasse_
+Basel,Benkenstrasse,47.549,7.574,CH_BSL_Benkenstrasse
+Basel,Barcelona.Strasse,47.531,7.608,CH_BSL_Barcelona_Strasse
+Basel,Liestalerstrasse,47.517,7.701,CH_BSL_Liestalerstrasse
+Basel,Bruderholzstrasse,47.525,7.602,CH_BSL_Bruderholzstrasse
+Basel,Ofenstrasse,47.543,7.547,CH_BSL_Ofenstrasse_
+Basel,Barfüsserplatz,47.555,7.589,CH_BSL_Barfüsserplatz
+Basel,Langegasse..Oberwil.,47.512,7.561,CH_BSL_Langegasse_.Oberwil.
+Basel,Gleisbett.2,47.543,7.61,CH_BSL_Gleisbett_2
+Basel,Goetheanum,47.486,7.621,CH_BSL_Goetheanum
+Basel,Hasenrainstrasse,47.544,7.568,CH_BSL_Hasenrainstrasse
+Basel,Birsstrasse.2,47.545,7.622,CH_BSL_Birsstrasse_2
+Basel,Obertorweg.3,47.553,7.534,CH_BSL_Obertorweg_3
+Basel,Schulhaus.Leonhard.5,47.554,7.587,CH_BSL_Schulhaus_Leonhard_5
+Basel,Gleisbett.4,47.544,7.603,CH_BSL_Gleisbett_4
+Basel,Im.Katzenwadel,47.531,7.56,CH_BSL_Im_Katzenwadel
+Basel,Wilhelm.Klein.Strasse,47.57,7.568,CH_BSL_Wilhelm_Klein_Strasse
+Basel,Muttenzerstrasse..Birsfelden.,47.545,7.627,CH_BSL_Muttenzerstrasse_.Birsfelden.
+Basel,Fasanenstrasse,47.571,7.616,CH_BSL_Fasanenstrasse
+Basel,Grenzacherstrasse.103,47.559,7.604,CH_BSL_Grenzacherstrasse_103
+Basel,Brünnlinrain..Schild.,47.593,7.654,CH_BSL_Brünnlinrain_.Schild.
+Basel,Bahnhof.SBB,47.548,7.59,CH_BSL_Bahnhof_SBB
+Basel,Leimgrubenweg,47.537,7.607,CH_BSL_Leimgrubenweg
+Basel,Schützenweg,47.553,7.56,CH_BSL_Schützenweg
+Basel,Weidenstrasse,47.479,7.607,CH_BSL_Weidenstrasse
+Basel,Florastrasse,47.521,7.613,CH_BSL_Florastrasse
+Basel,Gundeldingerstrasse.1,47.543,7.583,CH_BSL_Gundeldingerstrasse_1
+Basel,Bahnweg,47.589,7.622,CH_BSL_Bahnweg
+Basel,Kronenweg,47.539,7.574,CH_BSL_Kronenweg
+Basel,Paul.Sacher.Anlage,47.559,7.609,CH_BSL_Paul_Sacher_Anlage
+Basel,Avenue.General.de.Gaulle,47.581,7.554,CH_BSL_Avenue_General_de_Gaulle
+Basel,Münchensteinerstrasse,47.539,7.606,CH_BSL_Münchensteinerstrasse
+Basel,Hirzbodenweg,47.549,7.608,CH_BSL_Hirzbodenweg
+Basel,Erlenmatt.1,47.569,7.603,CH_BSL_Erlenmatt_1
+Basel,Ingelsteinweg,47.54,7.594,CH_BSL_Ingelsteinweg
+Basel,Burgunderstrasse,47.553,7.58,CH_BSL_Burgunderstrasse
+Basel,Hauptstrasse..Weil.,47.593,7.61,CH_BSL_Hauptstrasse_.Weil.
+Basel,Wartenbergstrasse,47.525,7.621,CH_BSL_Wartenbergstrasse
+Basel,Dürenmattweg,47.553,7.548,CH_BSL_Dürenmattweg
+Basel,Brüglingerstrasse,47.54,7.616,CH_BSL_Brüglingerstrasse
+Basel,Mittlere.Brücke,47.56,7.59,CH_BSL_Mittlere_Brücke
+Basel,Chrischonastrasse,47.605,7.672,CH_BSL_Chrischonastrasse
+Basel,Lindenplatz..Park.,47.558,7.56,CH_BSL_Lindenplatz_.Park.
+Basel,Primärschule.Lysbüchel.3,47.573,7.574,CH_BSL_Primärschule_Lysbüchel_3
+Basel,Niederfeldstrasse,47.531,7.68,CH_BSL_Niederfeldstrasse
+Basel,Hauptstrasse..Lörrach.,47.601,7.665,CH_BSL_Hauptstrasse_.Lörrach.
+Basel,Gotthelfstrasse,47.553,7.569,CH_BSL_Gotthelfstrasse
+Basel,Höhenstrasse,47.572,7.653,CH_BSL_Höhenstrasse
+Basel,Areal.Wolf.Mast.3,47.545,7.612,CH_BSL_Areal_Wolf_Mast_3
+Basel,Emanuel.Büchel.Strasse,47.55,7.613,CH_BSL_Emanuel_Büchel_Strasse
+Basel,Fröschmattstrasse,47.521,7.7,CH_BSL_Fröschmattstrasse
+Basel,Hofstrasse,47.558,7.627,CH_BSL_Hofstrasse
+Basel,Rüdinstrasse,47.571,7.64,CH_BSL_Rüdinstrasse
+Basel,Hardstrasse,47.545,7.684,CH_BSL_Hardstrasse
+Basel,Rheinpromenade.3,47.574,7.583,CH_BSL_Rheinpromenade_3
+Basel,Messeplatz,47.563,7.6,CH_BSL_Messeplatz
+Basel,General.Guisan.Strasse,47.549,7.559,CH_BSL_General_Guisan_Strasse
+Basel,Areal.Wolf.Mast.5,47.544,7.608,CH_BSL_Areal_Wolf_Mast_5
+Basel,Schaffhauserrheinweg,47.557,7.601,CH_BSL_Schaffhauserrheinweg
+Basel,Steingasse,47.594,7.638,CH_BSL_Steingasse
+Basel,Langenhagstrasse,47.553,7.641,CH_BSL_Langenhagstrasse
+Basel,Rheinstrasse,47.557,7.621,CH_BSL_Rheinstrasse
+Basel,Feldbergstrasse,47.567,7.595,CH_BSL_Feldbergstrasse
+Basel,Käppelestrasse,47.602,7.655,CH_BSL_Käppelestrasse
+Basel,Colmarer.Strasse,47.594,7.594,CH_BSL_Colmarer_Strasse
+Basel,Birsstrasse.1,47.535,7.623,CH_BSL_Birsstrasse_1
+Basel,St..Johann,47.566,7.582,CH_BSL_St._Johann
+Basel,Spitzwaldstrasse,47.548,7.554,CH_BSL_Spitzwaldstrasse
+Basel,Bottminger.Strasse,47.531,7.573,CH_BSL_Bottminger_Strasse
+Basel,Birsstegweg,47.553,7.622,CH_BSL_Birsstegweg
+Basel,Badischer.Bahnhof,47.566,7.607,CH_BSL_Badischer_Bahnhof
+Basel,Gleisbett.1,47.542,7.613,CH_BSL_Gleisbett_1
+Basel,Hafenstrasse,47.556,7.637,CH_BSL_Hafenstrasse
+Basel,Kannenfeldstrasse,47.566,7.573,CH_BSL_Kannenfeldstrasse
+Basel,Langegasse..Binningen.,47.54,7.567,CH_BSL_Langegasse_.Binningen.
+Basel,Kirschweg,47.494,7.613,CH_BSL_Kirschweg
+Basel,Zeughaus,47.55,7.692,CH_BSL_Zeughaus
+Basel,Pfädlistrasse,47.589,7.627,CH_BSL_Pfädlistrasse
+Basel,Gundeldingerstrasse.2,47.542,7.586,CH_BSL_Gundeldingerstrasse_2
+Basel,Brünnlirain..Laterne.,47.593,7.654,CH_BSL_Brünnlirain_.Laterne.
+Basel,Freiburgerstrasse..Basel.,47.576,7.602,CH_BSL_Freiburgerstrasse_.Basel.
+Basel,temperature_Aliothstrasse_pesslCityClimateBasel,47.513,7.616,CH_BSL_temperature_Aliothstrasse
+Basel,Kleinriehenstrasse,47.567,7.614,CH_BSL_Kleinriehenstrasse
+Basel,Parkplatz.Lindweg,47.538,7.692,CH_BSL_Parkplatz_Lindweg
+Basel,Bahnhofstrasse,47.467,7.601,CH_BSL_Bahnhofstrasse
+Basel,Maulbeerstrasse,47.506,7.617,CH_BSL_Maulbeerstrasse
+Basel,Am.Wasserkraftwerk,47.541,7.706,CH_BSL_Am_Wasserkraftwerk
+Basel,Claraplatz,47.562,7.595,CH_BSL_Claraplatz
+Basel,Wenkenstrasse,47.58,7.652,CH_BSL_Wenkenstrasse
+Basel,Rottmannsbodenstrasse,47.54,7.56,CH_BSL_Rottmannsbodenstrasse
+Basel,temperature_A2Hard.vorderer.Mast._pesslCityClimateBasel,47.538,7.649,CH_BSL_temperature_A2_Hard_.vorderer_Mast.
+Basel,Erlenmatt.4,47.57,7.602,CH_BSL_Erlenmatt_4
+Basel,St..Jakobsstrasse,47.54,7.622,CH_BSL_St._Jakobsstrasse
+Basel,Obertorweg.101,47.549,7.523,CH_BSL_Obertorweg_101
+Basel,Bachmattenstrasse,47.544,7.56,CH_BSL_Bachmattenstrasse
+Basel,Georges.Köhler.Strasse,47.611,7.657,CH_BSL_Georges_Köhler_Strasse
+Basel,Auf.der.Wacht,47.521,7.56,CH_BSL_Auf_der_Wacht
+Basel,Münsterplatz,47.556,7.592,CH_BSL_Münsterplatz
+Basel,Erlenmatt.2,47.57,7.603,CH_BSL_Erlenmatt_2
+Basel,St..Johanns.Ring,47.562,7.574,CH_BSL_St._Johanns_Ring
+Basel,Lindenplatz..Lörrach.,47.601,7.64,CH_BSL_Lindenplatz_.Lörrach.
+Basel,Rheinpromenade.4,47.576,7.583,CH_BSL_Rheinpromenade_4
+Basel,Schwarzwaldstrasse,47.623,7.671,CH_BSL_Schwarzwaldstrasse
+Basel,Areal.Wolf.Mast.2,47.543,7.617,CH_BSL_Areal_Wolf_Mast_2
+Basel,Bahnhofsplatz,47.614,7.664,CH_BSL_Bahnhofsplatz
+Basel,Schäferrain,47.495,7.624,CH_BSL_Schäferrain
+Basel,temperature_Ahornstrasse_pesslCityClimateBasel,47.557,7.575,CH_BSL_temperature_Ahornstrasse
+Basel,Bäumlihofstrasse,47.57,7.627,CH_BSL_Bäumlihofstrasse
+Basel,Güterstrasse..BS.,47.545,7.588,CH_BSL_Güterstrasse_.BS.
+Basel,Fabrikstrasse,47.549,7.547,CH_BSL_Fabrikstrasse
+Basel,Areal.Wolf.Mast.4,47.544,7.612,CH_BSL_Areal_Wolf_Mast_4
+Basel,Rheinpromenade.2,47.572,7.584,CH_BSL_Rheinpromenade_2
+Basel,Hüningerstrasse,47.571,7.575,CH_BSL_Hüningerstrasse
+Basel,Schulstrasse,47.552,7.66,CH_BSL_Schulstrasse
+Basel,Dorenbachstrasse,47.544,7.574,CH_BSL_Dorenbachstrasse
+Basel,Areal.Wolf.Mast.8,47.543,7.614,CH_BSL_Areal_Wolf_Mast_8
+Basel,Kannenfeldpark,47.566,7.569,CH_BSL_Kannenfeldpark
+Basel,temperature_Alte.Strasse_pesslCityClimateBasel,47.599,7.599,CH_BSL_temperature_Alte_Strasse
+Basel,Schützenstrasse,47.522,7.573,CH_BSL_Schützenstrasse
+Basel,temperature_Aeschenplatz_pesslCityClimateBasel,47.551,7.595,CH_BSL_temperature_Aeschenplatz
+Basel,Dorneckstrasse,47.482,7.62,CH_BSL_Dorneckstrasse
+Basel,Hangelimattweg,47.459,7.578,CH_BSL_Hangelimattweg
+Basel,Westquaistrasse,47.586,7.589,CH_BSL_Westquaistrasse
+Basel,Dreirosenbrücke,47.571,7.585,CH_BSL_Dreirosenbrücke
+Basel,Sandweg,47.553,7.553,CH_BSL_Sandweg
+Basel,Gundeldingerstrasse.3,47.542,7.588,CH_BSL_Gundeldingerstrasse_3
+Basel,Tannenstrasse,47.518,7.613,CH_BSL_Tannenstrasse
+Basel,Kraftwerk.Insel,47.559,7.635,CH_BSL_Kraftwerk_Insel
+Basel,Gempenstrasse..BS.,47.544,7.587,CH_BSL_Gempenstrasse_.BS.
+Basel,Lindenplatz,47.558,7.561,CH_BSL_Lindenplatz
+Basel,Spitalstrasse,47.563,7.583,CH_BSL_Spitalstrasse
+Basel,Rankstrasse,47.561,7.616,CH_BSL_Rankstrasse
+Basel,Moosackerweg,47.457,7.595,CH_BSL_Moosackerweg
+Basel,St..Johanntunnel,47.571,7.581,CH_BSL_St._Johanntunnel
+Basel,Freiburgerstrasse..Lörrach.,47.614,7.665,CH_BSL_Freiburgerstrasse_.Lörrach.
+Basel,Rue.Phillipe.Keiffer,47.581,7.568,CH_BSL_Rue_Phillipe_Keiffer
+Basel,Unterer.Rheinweg.82,47.566,7.587,CH_BSL_Unterer_Rheinweg_82
+Basel,Kornhausgasse,47.556,7.583,CH_BSL_Kornhausgasse
+Basel,Hirtenweg,47.564,7.637,CH_BSL_Hirtenweg
+Basel,Primärschule.Lysbüchel.1,47.574,7.574,CH_BSL_Primärschule_Lysbüchel_1
+Basel,Netzibodenstrasse,47.532,7.703,CH_BSL_Netzibodenstrasse
+Basel,Salinenstrasse,47.548,7.627,CH_BSL_Salinenstrasse
+Basel,Baselmattweg,47.558,7.554,CH_BSL_Baselmattweg
+Basel,Rue.de.Mulhouse,47.595,7.585,CH_BSL_Rue_de_Mulhouse
+Basel,Heuwaage,47.551,7.587,CH_BSL_Heuwaage
+Basel,Erlenmatt.3,47.57,7.603,CH_BSL_Erlenmatt_3
+Basel,Muttenzerstrasse..Grenzach.,47.563,7.673,CH_BSL_Muttenzerstrasse_.Grenzach.
+Basel,Migrosstrasse,47.526,7.61,CH_BSL_Migrosstrasse
+Berlin,potsdamneuga,52.411,13.064,DEU_BER_potsdamneuga
+Berlin,albrecht,52.445,13.349,DEU_BER_albrecht
+Berlin,bamberger,52.496,13.338,DEU_BER_bamberger
+Berlin,jagen91,52.473,13.225,DEU_BER_jagen91
+Berlin,schlosscharl,52.521,13.294,DEU_BER_schlosscharl
+Berlin,spandauer,52.536,13.158,DEU_BER_spandauer
+Berlin,tiergarten,52.514,13.364,DEU_BER_tiergarten
+Berlin,rothenburg,52.457,13.316,DEU_BER_rothenburg
+Berlin,dahlemerfeld,52.478,13.225,DEU_BER_dahlemerfeld
+Berlin,swinemuender,52.543,13.397,DEU_BER_swinemuender
+Berlin,dessauer,52.505,13.378,DEU_BER_dessauer
+Bern,Log_45,46.9483,7.4474,CHE_BRN_Zytglogge
+Bern,Log_21,46.9395,7.4421,CHE_BRN_Gaswerkareal Industrie EWB
+Bern,Log_16,46.9473,7.4385,CHE_BRN_Bubenbergplatz
+Bern,Log_10,46.9579,7.4354,CHE_BRN_Langgasse_ Neufeldstrasse 135
+Bern,Log_78,46.9445,7.4457,CHE_BRN_Dalmazibrucke
+Bern,Log_37,46.959,7.4451,CHE_BRN_Lorraine_ Steckweg 15
+Bern,Log_68,46.9483,7.4337,CHE_BRN_Gleisfeld Welle
+Bern,Log_87,46.9655,7.445,CHE_BRN_Engehalde Stauwehr
+Bern,Log_31,46.9204,7.41,CHE_BRN_K0niz Aussenquartier
+Bern,Log_59,46.9421,7.4169,CHE_BRN_Schlossmatte Familiengarten
+Bern,Log_62,46.974,7.4412,CHE_BRN_Felsenhaldenweg
+Bern,Log_55,46.9515,7.4408,CHE_BRN_Bollwerk (Strasseninsel)
+Bern,Log_53,46.9617,7.4519,CHE_BRN_Breitenrain_ Waffenweg
+Bern,Log_42,46.9481,7.4535,CHE_BRN_Gerechtigkeitsgasse 55
+Bern,Log_73,46.9471,7.4641,CHE_BRN_Obstberg_ Wattenwylweg 32
+Bern,Log_48,46.9651,7.4382,CHE_BRN_Viererfeld
+Bern,Log_17,46.9519,7.4602,CHE_BRN_Rosengarten
+Bern,Log_26,46.9472,7.4257,CHE_BRN_Inselspital
+Bern,Log_79,46.8994,7.5118,CHE_BRN_Umland Belp
+Bern,Log_69,46.9372,7.4231,CHE_BRN_Eisenbahnquartier
+Bern,Log_86,46.9529,7.4871,CHE_BRN_Ostermundigen_ L0tschenstr 13
+Bern,Log_36,46.9552,7.4477,CHE_BRN_Viktoriarain
+Bern,Log_1,46.9529,7.4225,CHE_BRN_VonRoll PH
+Bern,Log_58,46.9392,7.4801,CHE_BRN_Murifeld (vor Wohnturm 3)
+Bern,Log_30,46.9556,7.4719,CHE_BRN_Galgenfeld Industrie
+Bern,Log_80,46.9356,7.4695,CHE_BRN_Elfenau Kreuzung Hofmeister_ Matterstrasse (Wegli)
+Bern,Log_7,46.9448,7.4271,CHE_BRN_Kreuzung Brunmatt_ Schwarztorstrasse
+Bern,Log_102,46.9517,7.4371,CHE_BRN_Vorderes LG_Quartier_ Falkenweg 5
+Bern,Log_65,46.9668,7.5038,CHE_BRN_Umland Bolligen
+Bern,Log_52,46.9336,7.3659,CHE_BRN_Umland Bumpliz
+Bern,Log_70,46.9469,7.4435,CHE_BRN_Bundesplatz
+Bern,Log_99,46.9908,7.464,CHE_BRN_Zollikofen Referenz 3m
+Bern,Log_76,46.9312,7.4533,CHE_BRN_Wabern_ Viktoriastrasse 9
+Bern,Log_25,46.9278,7.4203,CHE_BRN_K0niz Neubausiedlung
+Bern,Log_23,46.9558,7.4987,CHE_BRN_Ostermundigen_ Ahornstr 16
+Bern,Log_14,46.9438,7.4489,CHE_BRN_Helvetiaplatz
+Bern,Log_83,46.9631,7.4626,CHE_BRN_Stadtlabor
+Bern,Log_33,46.938,7.4566,CHE_BRN_Dahlh0lzli_Wald
+Bern,Log_2,46.9433,7.4063,CHE_BRN_Europaplatz
+Bern,Log_51,46.943,7.3959,CHE_BRN_Bumpliz St0ckacker
+Bern,Log_39,46.9489,7.4013,CHE_BRN_Weyermannshaus Industrie
+Bern,Log_101,46.9351,7.4281,CHE_BRN_Steinh0lzliwald_ (Zugang: Goumoenstr. 58)
+Bern,Log_8,46.968,7.4625,CHE_BRN_Wankdorf ESP
+Bern,Log_57,46.9408,7.4313,CHE_BRN_Eigerplatz
+Bern,Log_19,46.9507,7.4699,CHE_BRN_Galgenfeld Neubausiedlung
+Bern,Log_71,46.9466,7.4379,CHE_BRN_Hirschengraben
+Bern,Log_28,46.9419,7.431,CHE_BRN_Parkli bei Eigerplatz
+Bern,Log_13,46.9447,7.4644,CHE_BRN_Egelsee
+Bern,Log_22,46.9469,7.4562,CHE_BRN_Matte Muhleplatz
+Bern,Log_32,46.9574,7.4213,CHE_BRN_Bremgartenwald
+Bern,Log_82,46.9407,7.4582,CHE_BRN_Thunplatz
+Bern,Log_34,46.957,7.458,CHE_BRN_Kasernenareal
+Bern,Log_38,46.9261,7.4374,CHE_BRN_Spiegel
+Bern,Log_61,46.9456,7.3748,CHE_BRN_Westside Center
+Bern,Log_9,46.9503,7.4202,CHE_BRN_Bremgartenfriedhof
+Biel,X229,47.136,7.239,CHE_BIE_Log 229
+Biel,X218,47.133,7.243,CHE_BIE_Log 218
+Biel,X223,47.126,7.257,CHE_BIE_Log 223
+Biel,X214,47.128,7.266,CHE_BIE_Log 214
+Biel,X212,47.134,7.231,CHE_BIE_Log 212
+Biel,X225,47.159,7.278,CHE_BIE_Log 225
+Biel,X202,47.131,7.236,CHE_BIE_Log 202
+Biel,X235,47.151,7.257,CHE_BIE_Log 235
+Biel,X233,47.133,7.249,CHE_BIE_Log 233
+Biel,X204,47.141,7.253,CHE_BIE_Log 204
+Biel,X208,47.13,7.262,CHE_BIE_Log 208
+Biel,X239,47.125,7.233,CHE_BIE_Log 239
+Biel,X228,47.142,7.271,CHE_BIE_Log 228
+Biel,X219,47.139,7.246,CHE_BIE_Log 219
+Biel,X215,47.142,7.246,CHE_BIE_Log 215
+Biel,X222,47.147,7.244,CHE_BIE_Log 222
+Biel,X224,47.151,7.271,CHE_BIE_Log 224
+Biel,X213,47.12,7.254,CHE_BIE_Log 213
+Biel,X234,47.159,7.292,CHE_BIE_Log 234
+Biel,X203,47.137,7.247,CHE_BIE_Log 203
+Biel,X205,47.145,7.265,CHE_BIE_Log 205
+Biel,X232,47.144,7.256,CHE_BIE_Log 232
+Biel,X209,47.135,7.256,CHE_BIE_Log 209
+Biel,X238,47.139,7.242,CHE_BIE_Log 238
+Biel,X210,47.135,7.249,CHE_BIE_Log 210
+Biel,X227,47.15,7.261,CHE_BIE_Log 227
+Biel,X221,47.147,7.264,CHE_BIE_Log 221
+Biel,X216,47.125,7.239,CHE_BIE_Log 216
+Biel,X231,47.126,7.232,CHE_BIE_Log 231
+Biel,X206,47.139,7.295,CHE_BIE_Log 206
+Biel,X237,47.163,7.292,CHE_BIE_Log 237
+Biel,X226,47.122,7.251,CHE_BIE_Log 226
+Biel,X211,47.128,7.249,CHE_BIE_Log 211
+Biel,X217,47.144,7.284,CHE_BIE_Log 217
+Biel,X220,47.137,7.251,CHE_BIE_Log 220
+Biel,X207,47.179,7.415,CHE_BIE_Log 207
+Biel,X230,47.131,7.221,CHE_BIE_Log 230
+Biel,X236,47.154,7.268,CHE_BIE_Log 236
+Birmingham,Moseley,52.443,-1.884,ENG_BHM_Moseley
+Birmingham,Rookery_Road,52.511,-1.936,ENG_BHM_Rookery Road
+Birmingham,The_Oratory,52.477,-1.929,ENG_BHM_The Oratory
+Birmingham,Featherstone,52.526,-1.85,ENG_BHM_Featherstone
+Birmingham,Allens_Croft,52.421,-1.913,ENG_BHM_Allens Croft
+Birmingham,Bell_Heath,52.396,-2.062,ENG_BHM_Bell Heath
+Birmingham,St_Catherines,52.472,-1.901,ENG_BHM_St Catherines
+Birmingham,Forge_Mill,52.533,-1.96,ENG_BHM_Forge Mill
+Birmingham,St_Josephs,52.422,-1.935,ENG_BHM_St Josephs
+Birmingham,Thinktank,52.482,-1.887,ENG_BHM_Thinktank
+Birmingham,Chilcote,52.417,-1.843,ENG_BHM_Chilcote
+Birmingham,Kingsland,52.557,-1.888,ENG_BHM_Kingsland
+Birmingham,wychall,52.408,-1.95,ENG_BHM_Wychall
+Birmingham,Colebourne,52.492,-1.808,ENG_BHM_Colbourne
+Birmingham,Somerville,52.471,-1.855,ENG_BHM_Somerville
+Birmingham,Warley_Woods,52.47,-1.982,ENG_BHM_Warley Woods
+Birmingham,Northfield_Manor,52.429,-1.962,ENG_BHM_Northfield Manor
+Birmingham,Donkey_Sanctuary,52.566,-1.838,ENG_BHM_Donkey Sanctuary
+Birmingham,Mount_Pleasant,52.373,-1.92,ENG_BHM_Mount Pleasant
+Birmingham,Holy_Cross,52.556,-1.793,ENG_BHM_Holy Cross
+Birmingham,Rednal,52.392,-1.999,ENG_BHM_Rednal
+Birmingham,Archbishop_Ilsley,52.445,-1.821,ENG_BHM_Archbishop Ilsley
+Birmingham,Lea_Forest,52.483,-1.786,ENG_BHM_Lea Forest
+Freiburg,FRFRIE,48.011,7.842,DEU_FR_Hauptfriedhof
+Freiburg,FRLORE,47.981,7.845,DEU_FR_Loretto
+Freiburg,FRGLBA,48.007,7.869,DEU_FR_Glasbach
+Freiburg,FRBETZ.tsv,48.005,7.818,DEU_FR_Betzenhausen
+Freiburg,FRMERZ,47.96,7.827,DEU_FR_Merzhausen
+Freiburg,FRPDAS,47.995,7.846,DEU_FR_Platz der alten Synagoge
+Freiburg,FRSEEP,48.011,7.821,DEU_FR_Seepark
+Freiburg,FRGUNT,47.964,7.859,DEU_FR_Gunterstal
+Freiburg,FROPFS,48.013,7.765,DEU_FR_Opfinger See
+Freiburg,FRLAND,48.019,7.805,DEU_FR_Landwasser
+Freiburg,FRTIEN,47.982,7.724,DEU_FR_Tiengen
+Freiburg,FROWIE,47.987,7.856,DEU_FR_Oberwiehre
+Freiburg,FRWAHS,47.971,7.84,DEU_FR_Waldhaus
+Freiburg,FRSTGA,47.998,7.858,DEU_FR_Stadtgarten
+Freiburg,FRHERD,48.006,7.857,DEU_FR_Herdern
+Freiburg,FRVAUB,47.976,7.823,DEU_FR_Vauban
+Freiburg,FRHAID,47.986,7.785,DEU_FR_Haid
+Freiburg,FRZAHR,48.02,7.867,DEU_FR_Zähringen
+Freiburg,FRTECH,48.015,7.83,DEU_FR_Technische Fakultät
+Freiburg,FRINST,48.0,7.849,DEU_FR_Institutsviertel
+Freiburg,FRDREI,47.996,7.827,DEU_FR_Dreisam
+Freiburg,FRHOLZ,47.991,7.85,DEU_FR_Holzmarkt
+Freiburg,FREBNE,47.983,7.923,DEU_FR_Ebnet
+Freiburg,FRASHA.tsv,47.987,7.87,DEU_FR_Alte Stadthalle
+Freiburg,FRUWIE,47.989,7.843,DEU_FR_Unterwiehre
+Freiburg,FRWILD,48.033,7.893,DEU_FR_Wildtal
+Freiburg,FRHOCH,48.054,7.805,DEU_FR_Hochdorf
+Freiburg,FRSTGE,47.98,7.799,DEU_FR_St. Georgen
+Freiburg,FRUNIK,48.005,7.84,DEU_FR_Uniklinikum
+Freiburg,FRMESS,48.017,7.843,DEU_FR_Messe
+Freiburg,FRKART,47.997,7.851,DEU_FR_Kartoffelmarkt
+Freiburg,FRWITT,47.938,7.821,DEU_FR_Wittnau
+Freiburg,FREICH,47.954,7.883,DEU_FR_Eichkopf
+Freiburg,FRSTUH,47.996,7.836,DEU_FR_Stuhlinger
+Freiburg,FRIHOC,48.037,7.816,DEU_FR_Industriegebiet Hochdorf
+Freiburg,FRWEIN,47.996,7.808,DEU_FR_Weingarten
+Freiburg,FRHBHF,48.0,7.842,DEU_FR_Hauptbahnhof
+Freiburg,FRGART,47.987,7.824,DEU_FR_Gartenstadt
+Freiburg,FRWSEE,47.986,7.894,DEU_FR_Waldsee
+Freiburg,FRRIES,47.998,7.791,DEU_FR_Rieselfeld
+Ghent,Provinciehuis.tsv,51.051,3.728,BEL_GNE_Provinciehuis
+Ghent,Plantentuin.tsv,51.036,3.722,BEL_GNE_Plantentuin
+Ghent,Wondelgem.tsv,51.084,3.703,BEL_GNE_Wondelgem
+Ghent,Melle.tsv,50.98,3.816,BEL_GNE_Melle
+Ghent,Sintbavo.tsv,51.052,3.732,BEL_GNE_Sint_Bavo
+Ghent,Honda.tsv,51.09,3.749,BEL_GNE_Honda
+NoviSad,s6.1,45.255,19.763,SRB_NSD_s6_1
+NoviSad,s6.7,45.222,19.846,SRB_NSD_s6_7
+NoviSad,s2.1,45.258,19.815,SRB_NSD_s2_1
+NoviSad,s5.6,45.242,19.847,SRB_NSD_s5_6
+NoviSad,A.1,45.295,19.886,SRB_NSD_A_1
+NoviSad,s6.6,45.299,19.823,SRB_NSD_s6_6
+NoviSad,s9.1.tsv,45.235,19.768,SRB_NSD_s9_1
+NoviSad,s5.1,45.252,19.798,SRB_NSD_s5_1
+NoviSad,s8.1.tsv,45.272,19.821,SRB_NSD_s8_1
+NoviSad,s3.2,45.233,19.81,SRB_NSD_s3_2
+NoviSad,s6.5,45.287,19.828,SRB_NSD_s6_5
+NoviSad,D.1,45.385,19.831,SRB_NSD_D_1
+NoviSad,s6.3,45.243,19.782,SRB_NSD_s6_3
+NoviSad,s2.3,45.261,19.849,SRB_NSD_s2_3
+NoviSad,s6.9,45.241,19.881,SRB_NSD_s6_9
+NoviSad,s10.1,45.267,19.884,SRB_NSD_s10_1
+NoviSad,s5.2,45.25,19.816,SRB_NSD_s5_2
+NoviSad,s9.2.tsv,45.299,19.812,SRB_NSD_s9_2
+NoviSad,s5.4,45.238,19.833,SRB_NSD_s5_4
+NoviSad,s3.1,45.243,19.806,SRB_NSD_s3_1
+NoviSad,s6.4,45.234,19.792,SRB_NSD_s6_4
+NoviSad,s6.2,45.277,19.781,SRB_NSD_s6_2
+NoviSad,s2.2,45.249,19.837,SRB_NSD_s2_2
+NoviSad,s6.8,45.251,19.876,SRB_NSD_s6_8
+NoviSad,s5.3,45.263,19.826,SRB_NSD_s5_3
+NoviSad,s5.5,45.253,19.848,SRB_NSD_s5_5
+Rennes,SM33,48.105,-1.674,FRA_RNS_Champs_Libres
+Rennes,SM35,48.117,-1.688,FRA_RNS_Anatole_France
+Rennes,SM18,48.157,-1.634,FRA_RNS_La_Lice
+Rennes,SM29,48.098,-1.683,FRA_RNS_Villeneuve
+Rennes,SM25,48.126,-1.642,FRA_RNS_Gallets
+Rennes,SM14,48.205,-1.681,FRA_RNS_Melesse
+Rennes,SM23,48.182,-1.622,FRA_RNS_Morinais
+Rennes,SM32,48.069,-1.736,FRA_RNS_Saint_Jacques
+Rennes,SM19,48.111,-1.684,FRA_RNS_Griffon
+Rennes,SM28,48.085,-1.686,FRA_RNS_Brequigny
+Rennes,SM24,48.144,-1.632,FRA_RNS_Savio
+Rennes,SM15,48.118,-1.703,FRA_RNS_Villejean
+Rennes,SM37,48.118,-1.64,FRA_RNS_Beaulieu_OSUR
+Rennes,SM53,48.189,-1.545,FRA_RNS_Mi_Foret
+Rennes,SM16,48.115,-1.666,FRA_RNS_Thabor
+Rennes,SM21,48.088,-1.642,FRA_RNS_Poterie
+Rennes,SM27,48.103,-1.705,FRA_RNS_Cleunay
+Rennes,SM36,48.12,-1.753,FRA_RNS_Vezin_Coquet
+Rennes,SM30,48.079,-1.665,FRA_RNS_Bintinais
+Rennes,SM54,48.195,-1.58,FRA_RNS_St_Denis
+Rennes,SM42,48.108,-1.613,FRA_RNS_Cesson_Z.I.
+Rennes,SM26,48.104,-1.649,FRA_RNS_Cimetiere_Est
+Turku,Vanhalinna,60.462,22.383,FIN_TKU_Vanhalinna
+Turku,Ryhmäpuutarha,60.395,22.297,FIN_TKU_Ryhmäpuutarha
+Turku,Messukeskus,60.429,22.186,FIN_TKU_Messukeskus
+Turku,Sirkkala,60.426,22.293,FIN_TKU_Sirkkala
+Turku,Hiiriluoto_manner,60.407,22.165,FIN_TKU_Hiiriluoto_manner
+Turku,Kaarina,60.381,22.387,FIN_TKU_Kaarina
+Turku,Halinen,60.44,22.309,FIN_TKU_Halinen
+Turku,Satava,60.355,22.227,FIN_TKU_Satava
+Turku,Alfa,60.44,22.28,FIN_TKU_Alfa
+Turku,Rautatieasema,60.428,22.253,FIN_TKU_Rautatieasema
+Turku,Niuskala,60.503,22.361,FIN_TKU_Niuskala
+Turku,Vapaavarasto,60.418,22.215,FIN_TKU_Vapaavarasto
+Turku,Rauhanniemi,60.426,22.384,FIN_TKU_Rauhanniemi
+Turku,Ylijoki,60.509,22.335,FIN_TKU_Ylijoki
+Turku,Urheilupuisto,60.418,22.265,FIN_TKU_Urheilupuisto
+Turku,Hirvensalo,60.397,22.198,FIN_TKU_Hirvensalo
+Turku,Metsäkylä,60.453,22.23,FIN_TKU_Metsäkylä
+Turku,Tuorla,60.388,22.44,FIN_TKU_Tuorla
+Turku,Liponkuja,60.443,22.322,FIN_TKU_Liponkuja
+Turku,Rieskalähde,60.441,22.26,FIN_TKU_Rieskalähde
+Turku,Hiiriluoto_mäki,60.409,22.163,FIN_TKU_Hiiriluoto_mäki
+Turku,Betel,60.426,22.264,FIN_TKU_Betel
+Turku,Suikkila,60.439,22.223,FIN_TKU_Suikkila
+Turku,Runosmäki,60.464,22.266,FIN_TKU_Runosmäki
+Turku,Varissuo,60.421,22.361,FIN_TKU_Varissuo
+Turku,Hautausmaa,60.407,22.317,FIN_TKU_Hautausmaa
+Turku,Lieto,60.502,22.472,FIN_TKU_Lieto
+Turku,Camping,60.401,22.099,FIN_TKU_Camping
+Turku,Luolavuori,60.404,22.282,FIN_TKU_Luolavuori
+Turku,Kurala,60.437,22.342,FIN_TKU_Kurala
+Turku,Kasvitieteellinen,60.41,22.175,FIN_TKU_Kasvitieteellinen
+Turku,Huhkola,60.401,22.329,FIN_TKU_Huhkola
+Turku,Mikaelinkirkko,60.424,22.251,FIN_TKU_Mikaelinkirkko
+Turku,Yliopistonmäki,60.43,22.286,FIN_TKU_Yliopistonmäki
+Turku,Kauppatori,60.427,22.269,FIN_TKU_Kauppatori
+Turku,Luostarivuori,60.42,22.273,FIN_TKU_Luostarivuori
+Turku,Pääskyvuori_WS,60.421,22.332,FIN_TKU_Pääskyvuori_WS
+Turku,Puutori,60.43,22.271,FIN_TKU_Puutori
+Turku,Kolkka,60.395,22.099,FIN_TKU_Kolkka
+Turku,Kupittaa,60.42,22.294,FIN_TKU_Kupittaa
+Turku,Puolalanmäki,60.428,22.265,FIN_TKU_Puolalanmäki
+Turku,Jäkärlä,60.517,22.354,FIN_TKU_Jäkärlä
+Turku,Sikilä,60.551,22.481,FIN_TKU_Sikilä
+Turku,Pansio,60.421,22.139,FIN_TKU_Pansio
+Turku,Pääskyvuori,60.423,22.34,FIN_TKU_Pääskyvuori
+Turku,Martti,60.417,22.254,FIN_TKU_Martti
+Turku,Hiiriluoto_ranta,60.411,22.161,FIN_TKU_Hiiriluoto_ranta
+Turku,Nummi,60.432,22.315,FIN_TKU_Nummi
+Turku,Kakskerta,60.339,22.298,FIN_TKU_Kakskerta
+Turku,Metsämäki,60.477,22.359,FIN_TKU_Metsämäki
+Turku,Valkiasvuori,60.453,22.281,FIN_TKU_Valkiasvuori
+Turku,Virastotalo,60.42,22.265,FIN_TKU_Virastotalo
+Turku,Saarnitie,60.418,22.283,FIN_TKU_Saarnitie
+Turku,Ispoinen,60.4,22.269,FIN_TKU_Ispoinen
+Turku,Kähäri,60.432,22.249,FIN_TKU_Kähäri
+Turku,Kakola,60.417,22.241,FIN_TKU_Kakola
+Turku,Kuuva,60.382,22.114,FIN_TKU_Kuuva
+Turku,Mylly,60.467,22.21,FIN_TKU_Mylly
+Turku,Heikkilänkasarmi,60.403,22.247,FIN_TKU_Heikkilänkasarmi
+Turku,Raisio,60.463,22.169,FIN_TKU_Raisio
+Turku,Yo_kylä,60.437,22.3,FIN_TKU_Yo_kylä
+Turku,Kerttuli,60.425,22.287,FIN_TKU_Kerttuli
+Turku,Katariina,60.384,22.28,FIN_TKU_Katariina
+Turku,Ruissalo,60.404,22.187,FIN_TKU_Ruissalo
+Turku,Impivaara,60.455,22.256,FIN_TKU_Impivaara
+Turku,Marjaniemi,60.418,22.201,FIN_TKU_Marjaniemi
+Turku,Vahdontie,60.467,22.27,FIN_TKU_Vahdontie
+Zurich,M2,47.425,8.546,CHE_ZRH_M2
+Zurich,O17,47.358,8.571,CHE_ZRH_O17
+Zurich,F2,47.421,8.502,CHE_ZRH_F2
+Zurich,N5,47.411,8.557,CHE_ZRH_N5
+Zurich,E5,47.407,8.496,CHE_ZRH_E5
+Zurich,M12,47.379,8.554,CHE_ZRH_M12
+Zurich,M14,47.371,8.555,CHE_ZRH_M14
+Zurich,N3,47.42,8.554,CHE_ZRH_N3
+Zurich,P4,47.417,8.568,CHE_ZRH_P4
+Zurich,M4,47.415,8.548,CHE_ZRH_M4
+Zurich,I18,47.351,8.532,CHE_ZRH_I18
+Zurich,M18,47.353,8.557,CHE_ZRH_M18
+Zurich,K11,47.383,8.54,CHE_ZRH_K11
+Zurich,F13,47.372,8.508,CHE_ZRH_F13
+Zurich,F8,47.394,8.505,CHE_ZRH_F8
+Zurich,H7,47.4,8.517,CHE_ZRH_H7
+Zurich,D16,47.358,8.497,CHE_ZRH_D16
+Zurich,I14,47.369,8.529,CHE_ZRH_I14
+Zurich,M8,47.398,8.553,CHE_ZRH_M8
+Zurich,C7,47.397,8.484,CHE_ZRH_C7
+Zurich,AWEL_Paradeplatz,47.37,8.539,CHE_ZRH_AWEL_Paradeplatz
+Zurich,AWEL_Bucheggplatz,47.398,8.533,CHE_ZRH_AWEL_Bucheggplatz
+Zurich,Zeurich_Schimmelstrasse_srn,47.371,8.524,CHE_ZRH_Zeurich_Schimmelstrasse_srn
+Zurich,S16,47.365,8.595,CHE_ZRH_S16
+Zurich,I12,47.379,8.525,CHE_ZRH_I12
+Zurich,D10,47.384,8.493,CHE_ZRH_D10
+Zurich,H1,47.428,8.513,CHE_ZRH_H1
+Zurich,F15,47.363,8.509,CHE_ZRH_F15
+Zurich,K6,47.406,8.537,CHE_ZRH_K6
+Zurich,E9,47.388,8.497,CHE_ZRH_E9
+Zurich,R18,47.356,8.59,CHE_ZRH_R18
+Zurich,N15,47.367,8.562,CHE_ZRH_N15
+Zurich,AWEL_Zeurihorn,47.354,8.551,CHE_ZRH_AWEL_Zeurihorn
+Zurich,D9,47.389,8.492,CHE_ZRH_D9
+Zurich,J6,47.405,8.53,CHE_ZRH_J6
+Zurich,L10,47.388,8.545,CHE_ZRH_L10
+Zurich,A6,47.402,8.473,CHE_ZRH_A6
+Zurich,L16,47.361,8.549,CHE_ZRH_L16
+Zurich,Q8,47.4,8.579,CHE_ZRH_Q8
+Zurich,T17,47.361,8.602,CHE_ZRH_T17
+Zurich,N13,47.375,8.561,CHE_ZRH_N13
+Zurich,C11,47.38,8.487,CHE_ZRH_C11
+Zurich,B7,47.397,8.478,CHE_ZRH_B7
+Zurich,I7,47.399,8.525,CHE_ZRH_I7
+Zurich,G8,47.395,8.511,CHE_ZRH_G8
+Zurich,H21,47.337,8.527,CHE_ZRH_H21
+Zurich,P17,47.359,8.577,CHE_ZRH_P17
+Zurich,J13,47.373,8.535,CHE_ZRH_J13
+Zurich,L4,47.414,8.542,CHE_ZRH_L4
+Zurich,G4,47.413,8.509,CHE_ZRH_G4
+Zurich,E14,47.367,8.502,CHE_ZRH_E14
+Zurich,H16,47.36,8.523,CHE_ZRH_H16
+Zurich,G2,47.421,8.507,CHE_ZRH_G2
+Zurich,J22,47.334,8.54,CHE_ZRH_J22
+Zurich,H10,47.386,8.519,CHE_ZRH_H10
+Zurich,E12,47.376,8.501,CHE_ZRH_E12
+Zurich,N19,47.349,8.564,CHE_ZRH_N19
+Zurich,L2,47.424,8.541,CHE_ZRH_L2
+Zurich,AWEL_Eichbeuhl,47.384,8.475,CHE_ZRH_AWEL_Eichbeuhl
+Zurich,D5,47.407,8.49,CHE_ZRH_D5
+Zurich,J15,47.365,8.536,CHE_ZRH_J15
+Zurich,O5,47.412,8.562,CHE_ZRH_O5
+Zurich,M13,47.375,8.553,CHE_ZRH_M13
+Zurich,E4,47.41,8.493,CHE_ZRH_E4
+Zurich,N4,47.416,8.554,CHE_ZRH_N4
+Zurich,F18,47.351,8.511,CHE_ZRH_F18
+Zurich,AWEL_Lindenhof,47.373,8.541,CHE_ZRH_AWEL_Lindenhof
+Zurich,F3,47.417,8.501,CHE_ZRH_F3
+Zurich,O16,47.363,8.569,CHE_ZRH_O16
+Zurich,M3,47.42,8.547,CHE_ZRH_M3
+Zurich,P5,47.412,8.57,CHE_ZRH_P5
+Zurich,L8_AWEL_Irchelpark_lrn,47.397,8.545,CHE_ZRH_L8_AWEL_Irchelpark_lrn
+Zurich,I19,47.346,8.532,CHE_ZRH_I19
+Zurich,M5,47.411,8.549,CHE_ZRH_M5
+Zurich,F5,47.408,8.503,CHE_ZRH_F5
+Zurich,AWEL_Witikon,47.358,8.591,CHE_ZRH_AWEL_Witikon
+Zurich,B12,47.375,8.481,CHE_ZRH_B12
+Zurich,Q18,47.355,8.584,CHE_ZRH_Q18
+Zurich,N2,47.425,8.554,CHE_ZRH_N2
+Zurich,M15,47.366,8.556,CHE_ZRH_M15
+Zurich,M9,47.393,8.551,CHE_ZRH_M9
+Zurich,I15,47.364,8.529,CHE_ZRH_I15
+Zurich,F9,47.389,8.507,CHE_ZRH_F9
+Zurich,I22,47.333,8.535,CHE_ZRH_I22
+Zurich,F12,47.377,8.507,CHE_ZRH_F12
+Zurich,K7,47.401,8.537,CHE_ZRH_K7
+Zurich,E8,47.394,8.498,CHE_ZRH_E8
+Zurich,ZHAW_TN_Nord,47.497,8.726,CHE_ZRH_ZHAW_TN_Nord
+Zurich,F14,47.368,8.509,CHE_ZRH_F14
+Zurich,S8,47.4,8.591,CHE_ZRH_S8
+Zurich,AWEL_Vulkanplatz,47.392,8.49,CHE_ZRH_AWEL_Vulkanplatz
+Zurich,S17,47.36,8.596,CHE_ZRH_S17
+Zurich,I13,47.373,8.528,CHE_ZRH_I13
+Zurich,D11,47.38,8.494,CHE_ZRH_D11
+Zurich,R8,47.399,8.584,CHE_ZRH_R8
+Zurich,L11,47.384,8.546,CHE_ZRH_L11
+Zurich,A7,47.397,8.471,CHE_ZRH_A7
+Zurich,D8,47.393,8.492,CHE_ZRH_D8
+Zurich,J7,47.401,8.532,CHE_ZRH_J7
+Zurich,N14,47.371,8.562,CHE_ZRH_N14
+Zurich,G9,47.39,8.512,CHE_ZRH_G9
+Zurich,T16,47.365,8.602,CHE_ZRH_T16
+Zurich,N12,47.38,8.56,CHE_ZRH_N12
+Zurich,C10,47.384,8.487,CHE_ZRH_C10
+Zurich,B6,47.401,8.477,CHE_ZRH_B6
+Zurich,L9,47.392,8.545,CHE_ZRH_L9
+Zurich,L17,47.357,8.551,CHE_ZRH_L17
+Zurich,E15,47.363,8.504,CHE_ZRH_E15
+Zurich,H17,47.355,8.524,CHE_ZRH_H17
+Zurich,L5,47.411,8.542,CHE_ZRH_L5
+Zurich,H20,47.341,8.526,CHE_ZRH_H20
+Zurich,P16,47.364,8.575,CHE_ZRH_P16
+Zurich,J12,47.378,8.534,CHE_ZRH_J12
+Zurich,G10,47.386,8.514,CHE_ZRH_G10
+Zurich,O4,47.416,8.561,CHE_ZRH_O4
+Zurich,D4,47.41,8.488,CHE_ZRH_D4
+Zurich,ZHAW_TN_Sued,47.497,8.726,CHE_ZRH_ZHAW_TN_Sued
+Zurich,G16,47.359,8.517,CHE_ZRH_G16
+Zurich,J14,47.369,8.535,CHE_ZRH_J14
+Zurich,L8_AWEL_Irchelpark_srn,47.397,8.545,CHE_ZRH_L8_AWEL_Irchelpark_srn
+Zurich,AWEL_Blumenfeld,47.423,8.507,CHE_ZRH_AWEL_Blumenfeld
+Zurich,N18,47.353,8.565,CHE_ZRH_N18
+Zurich,L3,47.42,8.541,CHE_ZRH_L3
+Zurich,G3,47.417,8.509,CHE_ZRH_G3
+Zurich,H11,47.381,8.52,CHE_ZRH_H11
+Zurich,E13,47.371,8.502,CHE_ZRH_E13
+Zurich,E1,47.423,8.494,CHE_ZRH_E1
+Zurich,M16,47.362,8.556,CHE_ZRH_M16
+Zurich,N1,47.429,8.554,CHE_ZRH_N1
+Zurich,O13,47.376,8.568,CHE_ZRH_O13
+Zurich,B11,47.379,8.48,CHE_ZRH_B11
+Zurich,F6,47.403,8.504,CHE_ZRH_F6
+Zurich,H9,47.39,8.518,CHE_ZRH_H9
+Zurich,M6,47.406,8.55,CHE_ZRH_M6
+Zurich,C9,47.389,8.486,CHE_ZRH_C9
+Zurich,Zeurich_Fluntern_srn,47.377,8.566,CHE_ZRH_Zeurich_Fluntern_srn
+Zurich,P6,47.408,8.57,CHE_ZRH_P6
+Zurich,S18,47.355,8.597,CHE_ZRH_S18
+Zurich,O15,47.367,8.569,CHE_ZRH_O15
+Zurich,C6_AWEL_Werdinsel,47.401,8.486,CHE_ZRH_C6_AWEL_Werdinsel
+Zurich,N7,47.403,8.557,CHE_ZRH_N7
+Zurich,K8,47.397,8.538,CHE_ZRH_K8
+Zurich,E7,47.398,8.498,CHE_ZRH_E7
+Zurich,M10,47.388,8.552,CHE_ZRH_M10
+Zurich,S7,47.405,8.59,CHE_ZRH_S7
+Zurich,I8_Zeurich_Rosengartenstrasse_srn,47.395,8.526,CHE_ZRH_I8_Zeurich_Rosengartenstrasse_srn
+Zurich,I10,47.386,8.525,CHE_ZRH_I10
+Zurich,D12,47.376,8.494,CHE_ZRH_D12
+Zurich,C3,47.415,8.481,CHE_ZRH_C3
+Zurich,H3,47.418,8.515,CHE_ZRH_H3
+Zurich,O19,47.349,8.571,CHE_ZRH_O19
+Zurich,F17,47.353,8.511,CHE_ZRH_F17
+Zurich,K15,47.366,8.542,CHE_ZRH_K15
+Zurich,K4,47.414,8.535,CHE_ZRH_K4
+Zurich,Zeurich_Affoltern_srn,47.428,8.518,CHE_ZRH_Zeurich_Affoltern_srn
+Zurich,K2,47.423,8.534,CHE_ZRH_K2
+Zurich,Q17,47.358,8.583,CHE_ZRH_Q17
+Zurich,K13,47.374,8.541,CHE_ZRH_K13
+Zurich,F11,47.381,8.507,CHE_ZRH_F11
+Zurich,I21,47.337,8.534,CHE_ZRH_I21
+Zurich,ZHAW_TN_West,47.497,8.726,CHE_ZRH_ZHAW_TN_West
+Zurich,C5,47.406,8.484,CHE_ZRH_C5
+Zurich,D14,47.367,8.496,CHE_ZRH_D14
+Zurich,I16,47.36,8.531,CHE_ZRH_I16
+Zurich,L14,47.37,8.549,CHE_ZRH_L14
+Zurich,P19,47.35,8.578,CHE_ZRH_P19
+Zurich,I8_Zeurich_Rosengartenstrasse_lrn,47.395,8.526,CHE_ZRH_I8_Zeurich_Rosengartenstrasse_lrn
+Zurich,B5,47.406,8.477,CHE_ZRH_B5
+Zurich,N11,47.384,8.56,CHE_ZRH_N11
+Zurich,C13,47.371,8.489,CHE_ZRH_C13
+Zurich,H18,47.351,8.525,CHE_ZRH_H18
+Zurich,Zeurich_Affoltern_lrn,47.428,8.518,CHE_ZRH_Zeurich_Affoltern_lrn
+Zurich,I5,47.409,8.523,CHE_ZRH_I5
+Zurich,B3,47.414,8.475,CHE_ZRH_B3
+Zurich,N17,47.357,8.564,CHE_ZRH_N17
+Zurich,J4,47.414,8.529,CHE_ZRH_J4
+Zurich,L12,47.38,8.546,CHE_ZRH_L12
+Zurich,A10,47.382,8.474,CHE_ZRH_A10
+Zurich,R16,47.364,8.59,CHE_ZRH_R16
+Zurich,H12,47.378,8.522,CHE_ZRH_H12
+Zurich,E10,47.386,8.5,CHE_ZRH_E10
+Zurich,J20,47.341,8.539,CHE_ZRH_J20
+Zurich,Zeurich_Fluntern_lrn,47.377,8.566,CHE_ZRH_Zeurich_Fluntern_lrn
+Zurich,R7,47.404,8.583,CHE_ZRH_R7
+Zurich,P13,47.377,8.575,CHE_ZRH_P13
+Zurich,G15,47.364,8.516,CHE_ZRH_G15
+Zurich,J17,47.355,8.536,CHE_ZRH_J17
+Zurich,D7,47.399,8.493,CHE_ZRH_D7
+Zurich,J8,47.396,8.532,CHE_ZRH_J8
+Zurich,O7,47.403,8.564,CHE_ZRH_O7
+Zurich,A8,47.392,8.472,CHE_ZRH_A8
+Zurich,AWEL_Oerlikerpark,47.415,8.539,CHE_ZRH_AWEL_Oerlikerpark
+Zurich,L18,47.352,8.553,CHE_ZRH_L18
+Zurich,J11,47.383,8.532,CHE_ZRH_J11
+Zurich,G13,47.372,8.516,CHE_ZRH_G13
+Zurich,Q6,47.408,8.576,CHE_ZRH_Q6
+Zurich,B9,47.388,8.48,CHE_ZRH_B9
+Zurich,L6,47.406,8.543,CHE_ZRH_L6
+Zurich,E16,47.358,8.505,CHE_ZRH_E16
+Zurich,H14,47.369,8.522,CHE_ZRH_H14
+Zurich,I9,47.391,8.525,CHE_ZRH_I9
+Zurich,G6,47.404,8.507,CHE_ZRH_G6
+Zurich,M7,47.401,8.551,CHE_ZRH_M7
+Zurich,C8,47.393,8.485,CHE_ZRH_C8
+Zurich,F7,47.399,8.504,CHE_ZRH_F7
+Zurich,H8,47.395,8.518,CHE_ZRH_H8
+Zurich,O12,47.38,8.567,CHE_ZRH_O12
+Zurich,B10,47.384,8.48,CHE_ZRH_B10
+Zurich,P7,47.403,8.57,CHE_ZRH_P7
+Zurich,Zeurich_Kaserne_lrn,47.378,8.531,CHE_ZRH_Zeurich_Kaserne_lrn
+Zurich,M17,47.357,8.557,CHE_ZRH_M17
+Zurich,G5_AWEL_ScienceCity,47.409,8.508,CHE_ZRH_G5_AWEL_ScienceCity
+Zurich,M11,47.384,8.553,CHE_ZRH_M11
+Zurich,K9,47.392,8.539,CHE_ZRH_K9
+Zurich,E6,47.402,8.497,CHE_ZRH_E6
+Zurich,N6,47.407,8.557,CHE_ZRH_N6
+Zurich,F1,47.425,8.501,CHE_ZRH_F1
+Zurich,O14,47.371,8.569,CHE_ZRH_O14
+Zurich,M1,47.429,8.547,CHE_ZRH_M1
+Zurich,K5,47.41,8.535,CHE_ZRH_K5
+Zurich,AWEL_Greunau,47.396,8.491,CHE_ZRH_AWEL_Greunau
+Zurich,F16,47.358,8.51,CHE_ZRH_F16
+Zurich,K14,47.37,8.542,CHE_ZRH_K14
+Zurich,O18,47.354,8.572,CHE_ZRH_O18
+Zurich,H2,47.422,8.514,CHE_ZRH_H2
+Zurich,I11,47.382,8.528,CHE_ZRH_I11
+Zurich,D13,47.372,8.494,CHE_ZRH_D13
+Zurich,K10_Zeurich_Stampfenbachstrasse_lrn,47.387,8.54,CHE_ZRH_K10_Zeurich_Stampfenbachstrasse_lrn
+Zurich,C4,47.409,8.482,CHE_ZRH_C4
+Zurich,D15,47.362,8.497,CHE_ZRH_D15
+Zurich,I17,47.355,8.531,CHE_ZRH_I17
+Zurich,H4,47.413,8.516,CHE_ZRH_H4
+Zurich,AWEL_Sechelaeutenplatz,47.366,8.546,CHE_ZRH_AWEL_Sechelaeutenplatz
+Zurich,G11_AWEL_Hardplatz,47.382,8.515,CHE_ZRH_G11_AWEL_Hardplatz
+Zurich,K12,47.379,8.54,CHE_ZRH_K12
+Zurich,F10,47.386,8.506,CHE_ZRH_F10
+Zurich,I20,47.342,8.532,CHE_ZRH_I20
+Zurich,K3,47.419,8.536,CHE_ZRH_K3
+Zurich,H19,47.347,8.525,CHE_ZRH_H19
+Zurich,I4,47.413,8.521,CHE_ZRH_I4
+Zurich,C12,47.375,8.487,CHE_ZRH_C12
+Zurich,ZHAW_TN_Ost,47.497,8.726,CHE_ZRH_ZHAW_TN_Ost
+Zurich,P18,47.354,8.579,CHE_ZRH_P18
+Zurich,L15,47.366,8.549,CHE_ZRH_L15
+Zurich,L13,47.375,8.547,CHE_ZRH_L13
+Zurich,G18,47.351,8.519,CHE_ZRH_G18
+Zurich,J5,47.409,8.529,CHE_ZRH_J5
+Zurich,K10_Zeurich_Stampfenbachstrasse_srn,47.387,8.54,CHE_ZRH_K10_Zeurich_Stampfenbachstrasse_srn
+Zurich,C14,47.367,8.489,CHE_ZRH_C14
+Zurich,N16,47.363,8.562,CHE_ZRH_N16
+Zurich,R6,47.408,8.582,CHE_ZRH_R6
+Zurich,Zeurich_Kaserne_srn,47.378,8.531,CHE_ZRH_Zeurich_Kaserne_srn
+Zurich,O6,47.407,8.563,CHE_ZRH_O6
+Zurich,A9,47.387,8.472,CHE_ZRH_A9
+Zurich,P12,47.381,8.573,CHE_ZRH_P12
+Zurich,G14,47.368,8.516,CHE_ZRH_G14
+Zurich,J16,47.36,8.537,CHE_ZRH_J16
+Zurich,D6,47.402,8.49,CHE_ZRH_D6
+Zurich,J9,47.392,8.532,CHE_ZRH_J9
+Zurich,L1,47.428,8.54,CHE_ZRH_L1
+Zurich,R17,47.359,8.59,CHE_ZRH_R17
+Zurich,H13,47.373,8.521,CHE_ZRH_H13
+Zurich,E11,47.381,8.501,CHE_ZRH_E11
+Zurich,J21,47.338,8.54,CHE_ZRH_J21
+Zurich,G1,47.426,8.507,CHE_ZRH_G1
+Zurich,Q7,47.404,8.577,CHE_ZRH_Q7
+Zurich,E17,47.353,8.503,CHE_ZRH_E17
+Zurich,H15,47.364,8.522,CHE_ZRH_H15
+Zurich,G7,47.399,8.51,CHE_ZRH_G7
+Zurich,B8,47.392,8.478,CHE_ZRH_B8
+Zurich,L7,47.401,8.544,CHE_ZRH_L7
+Zurich,T18,47.356,8.604,CHE_ZRH_T18
+Zurich,P14,47.372,8.575,CHE_ZRH_P14
+Zurich,J10,47.387,8.533,CHE_ZRH_J10
+Zurich,G12,47.377,8.514,CHE_ZRH_G12
+Zurich,H22,47.332,8.529,CHE_ZRH_H22

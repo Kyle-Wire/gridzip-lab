@@ -1,0 +1,101 @@
+{
+ "all11": {
+  "n": 11,
+  "R1_sub_pos": 9,
+  "R1_pass": true,
+  "rho_resid_sub": 0.20000000000000004,
+  "p_sub": 0.27375,
+  "rho_resid_built300": 0.6636363636363638,
+  "p_built300": 0.01515,
+  "rho_obs_built300": 0.8727272727272729,
+  "rho_model_built300": 0.790909090909091,
+  "verdict": "P",
+  "slope_obs_per10_b300": 0.46964691333248887,
+  "slope_model_per10_b300": 0.24832715950126194
+ },
+ "no_amsterdam": {
+  "n": 10,
+  "R1_sub_pos": 8,
+  "R1_pass": true,
+  "rho_resid_sub": 0.1515151515151515,
+  "p_sub": 0.33975,
+  "rho_resid_built300": 0.6242424242424242,
+  "p_built300": 0.0294,
+  "rho_obs_built300": 0.8545454545454544,
+  "rho_model_built300": 0.8181818181818182,
+  "verdict": "P",
+  "slope_obs_per10_b300": 0.4643978080534777,
+  "slope_model_per10_b300": 0.25897713149747564
+ },
+ "within": {
+  "n_sensors": 510,
+  "per_city": {
+   "Amsterdam": {
+    "n": 22,
+    "rho_sub": 0.1863880334138829
+   },
+   "Basel": {
+    "n": 149,
+    "rho_sub": 0.09369359891449579
+   },
+   "Bern": {
+    "n": 55,
+    "rho_sub": -0.005916305916305918
+   },
+   "Biel": {
+    "n": 38,
+    "rho_sub": -0.06970128022759602
+   },
+   "Ghent": {
+    "n": 6,
+    "rho_sub": -0.6
+   },
+   "Rennes": {
+    "n": 19,
+    "rho_sub": 0.04035087719298246
+   },
+   "Zurich": {
+    "n": 221,
+    "rho_sub": 0.09078106043524105
+   }
+  },
+  "pooled_rho_demeaned_sub": 0.07678058150064308,
+  "slope_K_per_10pts_sub": 0.033271759943395755,
+  "gate": {
+   "n": 510,
+   "groups": 7,
+   "tiled": false,
+   "typical": 0.6970535535282557,
+   "bar": 0.06970535535282557,
+   "inputs": {
+    "sub": {
+     "rho": 0.09015352963506768,
+     "fam_p": 0.212,
+     "uses_obs": false,
+     "status": "not found"
+    },
+    "built300": {
+     "rho": 0.29039771111860235,
+     "fam_p": 0.002,
+     "uses_obs": false,
+     "gain": -0.05481553531394234,
+     "lo": -0.08285901646439682,
+     "hi": 0.007541351822551026,
+     "status": "real but small: fixing it buys less than the bar"
+    },
+    "tree50": {
+     "rho": -0.18695115513355628,
+     "fam_p": 0.002,
+     "uses_obs": false,
+     "gain": -0.008494973094945846,
+     "lo": -0.024432389383790575,
+     "hi": 0.01618656382880167,
+     "status": "real but small: fixing it buys less than the bar"
+    }
+   },
+   "leads": [],
+   "planted_power": 1.0,
+   "note": null
+  }
+ }
+}

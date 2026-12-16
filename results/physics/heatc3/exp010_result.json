@@ -1,0 +1,26 @@
+{
+ "all11": {
+  "n": 11,
+  "rho_resid_anchor_b3k": -0.08181818181818183,
+  "p_anchor_neg": 0.40865,
+  "rho_resid_net_b3k": -0.018181818181818184,
+  "p_net_pos": 0.5268,
+  "rho_anchor_net": 0.20000000000000004,
+  "rho_resid_dist": 0.03636363636363637,
+  "rho_obs_anchor_b3k": -0.06363636363636364,
+  "rho_model_anchor_b3k": -0.16363636363636366,
+  "verdict": "undecided"
+ },
+ "no_amsterdam": {
+  "n": 10,
+  "rho_resid_anchor_b3k": -0.34545454545454546,
+  "p_anchor_neg": 0.1686,
+  "rho_resid_net_b3k": -0.17575757575757575,
+  "p_net_pos": 0.69495,
+  "rho_anchor_net": -0.06666666666666665,
+  "rho_resid_dist": -0.05454545454545454,
+  "rho_obs_anchor_b3k": -0.19999999999999998,
+  "rho_model_anchor_b3k": -0.17575757575757575,
+  "verdict": "undecided"
+ }
+}
