@@ -21,3 +21,9 @@ mechanism case, not a lead from a table: the cause was found by reading the solv
 - Score line: forecast met if A4 (a) and (b) pass; partial if (a) passes and (b) fails; missed otherwise.
 
 ## Score (append after the A4 run)
+Scored 16 Dec 2026 ~20:10Z after A4-A7 (FloodSim ledger `experiments/proposed/EXP-2026-708-flap-gate-ledger.md`):
+**partial.** Single pipe: J0 0.4542 m vs control 0.4539 (100 % of the 0.490 m removed; met, after two fixes made on
+that same case, so it is now a tuning case). Falling tide: 12.0 m3 in, 12.0 out, raw 0.000 % (met, A5 on). Real
+network (tidal A3, startStage): best build -4.9 % vs -2.1 % off (missed); the extra error was traced to a start state
+that puts sea water behind shut gates (24 of 32 gated ends), with gated ends started dry the same build reads -1.0 %
+(off -17.4 %), post hoc. The second-order residual forecast (minimum end area, ~1 %) was not where the error was.
