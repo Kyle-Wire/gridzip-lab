@@ -1,0 +1,99 @@
+{
+ "rho_height_resid": 0.6464561664087485,
+ "perm_p_one_sided": 0.9846,
+ "heights_top_incl_ties": [
+  "Amsterdam",
+  "Basel",
+  "Bern",
+  "Biel",
+  "NoviSad",
+  "Turku",
+  "Zurich"
+ ],
+ "verdict": "FAIL",
+ "n": 11,
+ "distinct_heights": [
+  2.0,
+  2.5,
+  3.0,
+  4.0
+ ],
+ "post_hoc_grade_mean_resid": {
+  "pro": [
+   -0.29,
+   5
+  ],
+  "low-cost": [
+   0.3676,
+   6
+  ]
+ },
+ "rows": [
+  {
+   "city": "Amsterdam",
+   "height_m": 4.0,
+   "resid": 0.5672,
+   "grade": "pro"
+  },
+  {
+   "city": "Basel",
+   "height_m": 3.0,
+   "resid": 0.7969,
+   "grade": "low-cost"
+  },
+  {
+   "city": "Berlin",
+   "height_m": 2.5,
+   "resid": -1.1272,
+   "grade": "pro"
+  },
+  {
+   "city": "Bern",
+   "height_m": 3.0,
+   "resid": -0.0195,
+   "grade": "low-cost"
+  },
+  {
+   "city": "Biel",
+   "height_m": 3.0,
+   "resid": 0.8012,
+   "grade": "low-cost"
+  },
+  {
+   "city": "Birmingham",
+   "height_m": 2.5,
+   "resid": -0.8174,
+   "grade": "pro"
+  },
+  {
+   "city": "Ghent",
+   "height_m": 2.0,
+   "resid": 0.0954,
+   "grade": "pro"
+  },
+  {
+   "city": "NoviSad",
+   "height_m": 3.0,
+   "resid": 0.5244,
+   "grade": "low-cost"
+  },
+  {
+   "city": "Rennes",
+   "height_m": 2.5,
+   "resid": -0.168,
+   "grade": "pro"
+  },
+  {
+   "city": "Turku",
+   "height_m": 3.0,
+   "resid": 0.1567,
+   "grade": "low-cost"
+  },
+  {
+   "city": "Zurich",
+   "height_m": 3.0,
+   "resid": -0.0541,
+   "grade": "low-cost"
+  }
+ ]
+}
