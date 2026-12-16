@@ -15,3 +15,11 @@ changes FloodSim or proves a physical fix.
 - Pass rule for a lead: as RESIDUAL-GATE.md. Forecast written by the engine thread before any fix: if the bathtub gap
   is a lead, a drain-path class (onset = ground, not spill, where storm drains reach tidal water) is forecast to cut the
   median |y| from the screen's value to the bathtub baseline's value; scored after.
+
+## Result (16 Dec 2026, after the table existed; appended)
+Primary 14 (6 NTA groups): typical miss 0.23 m, bar 0.023 m. No lead. bath_gap ρ 0.81 (fam p 0.75), behind ρ 0.83 (0.71),
+distance to water ρ −0.81 (0.17); planted power 0.33: this table would miss a moderate effect most of the time. All 23
+(7 groups): no lead, planted power 0.08. Output `physics/sealevel/p54s/gate.json`. Reading: the errors split by
+neighbourhood (land path at Hamilton Beach, drain path on the Rockaway bay side); with one or two groups per regime the
+group-aware check cannot separate that from chance, so the engine thread tests the mechanism (mapped catch basins,
+FloodSim/EXP-2026-620) instead of claiming a lead. No forecast was scored (no lead, no fix built).

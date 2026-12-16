@@ -1,0 +1,122 @@
+{
+ "primary": {
+  "n": 14,
+  "groups": 6,
+  "tiled": false,
+  "typical": 0.2345,
+  "bar": 0.02345,
+  "inputs": {
+   "bath_gap": {
+    "rho": 0.8116794499130369,
+    "fam_p": 0.746,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "behind": {
+    "rho": 0.828078671210388,
+    "fam_p": 0.71,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "z_low": {
+    "rho": -0.20140730832352124,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "dist_water_m": {
+    "rho": -0.805117560182184,
+    "fam_p": 0.166,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "gauge_km": {
+    "rho": -0.3714285714283938,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "gauge_code": {
+    "rho": 0.10141851056736906,
+    "fam_p": 1.0,
+    "uses_obs": true,
+    "status": "built from the measurement: shown, never a lead"
+   },
+   "offset_in": {
+    "rho": -0.3714285714283938,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "csi": {
+    "rho": 0.6571428571425428,
+    "fam_p": 1.0,
+    "uses_obs": true,
+    "status": "built from the measurement: shown, never a lead"
+   }
+  },
+  "leads": [],
+  "planted_power": 0.3333333333333333,
+  "note": "this table would miss a moderate effect more often than not: 'not found' here is weak evidence; add independent groups"
+ },
+ "all23": {
+  "n": 23,
+  "groups": 7,
+  "tiled": false,
+  "typical": 0.382,
+  "bar": 0.038200000000000005,
+  "inputs": {
+   "bath_gap": {
+    "rho": 0.8592561373803147,
+    "fam_p": 0.326,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "behind": {
+    "rho": 0.9515422195432014,
+    "fam_p": 0.326,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "z_low": {
+    "rho": 0.45108952030457455,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "dist_water_m": {
+    "rho": 0.7207499701561735,
+    "fam_p": 0.326,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "gauge_km": {
+    "rho": 0.6864966991383946,
+    "fam_p": 0.732,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "gauge_code": {
+    "rho": 0.4278153437054632,
+    "fam_p": 1.0,
+    "uses_obs": true,
+    "status": "built from the measurement: shown, never a lead"
+   },
+   "offset_in": {
+    "rho": -0.8363636363633175,
+    "fam_p": 0.312,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "csi": {
+    "rho": 0.24255472178089355,
+    "fam_p": 1.0,
+    "uses_obs": true,
+    "status": "built from the measurement: shown, never a lead"
+   }
+  },
+  "leads": [],
+  "planted_power": 0.08333333333333333,
+  "note": "this table would miss a moderate effect more often than not: 'not found' here is weak evidence; add independent groups"
+ }
+}
