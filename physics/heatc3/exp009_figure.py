@@ -1,0 +1,20 @@
+import pandas as pd, numpy as np, matplotlib, sys; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+R = sys.argv[1] if len(sys.argv) > 1 else "results/physics/heatc3/"; F = 1.8
+C = pd.read_csv(R + "exp009_cities.csv"); P = pd.read_csv(R + "exp009_within.csv")
+fig, ax = plt.subplots(1, 3, figsize=(17, 5.6), dpi=150)
+a = ax[0]; o = C.sort_values("built300"); y = np.arange(len(o))
+a.barh(y - 0.2, o.built50 * 100, 0.4, color="#3b6fb6", label="within 50 m of sensors"); a.barh(y + 0.2, o.built300 * 100, 0.4, color="#9db8de", label="300 m box (model cell stand-in)")
+a.set_yticks(y, o.city); a.set_xlabel("Built cover, city mean over sensors (%)"); a.legend(fontsize=8, loc="lower right")
+a.set_title("1. Sensors sit only slightly more built\nthan their cell (+2 to +7 points)", fontsize=11); a.grid(axis="x", alpha=.25)
+b = ax[1]; x = C.built300 * 100; b.scatter(x, C.resid * F, s=60, color="#222")
+for r in C.itertuples(): b.annotate(r.city, (r.built300 * 100, r.resid * F), xytext=(5, 4), textcoords="offset points", fontsize=9)
+p = np.polyfit(x, C.resid * F, 1); xx = np.linspace(x.min(), x.max(), 5); b.plot(xx, np.polyval(p, xx), "--", color="#d9682b")
+b.axhline(0, color="#999", lw=.8); b.grid(alpha=.25); b.set_xlabel("Built cover in the 300 m box, city mean (%)"); b.set_ylabel("Night contrast miss, observed minus model (°F)")
+b.set_title("2. Between cities: model too flat at its own scale\nrho 0.66 (p 0.015); sub-grid excess explains nothing (rho 0.20)", fontsize=11)
+c = ax[2]; P["dm"] = P.e_night - P.groupby("city").e_night.transform("mean"); P["b"] = (P.built300 - P.groupby("city").built300.transform("mean")) * 100
+c.scatter(P.b, -P.dm * F, s=8, alpha=.35, color="#555"); q = np.polyfit(P.b, -P.dm * F, 1); xx = np.linspace(-50, 50, 5); c.plot(xx, np.polyval(q, xx), "--", color="#d9682b")
+c.axhline(0, color="#999", lw=.8); c.grid(alpha=.25); c.set_xlim(-55, 55); c.set_ylim(-6, 6)
+c.set_xlabel("Built cover in 300 m box minus the city's mean (points)"); c.set_ylabel("Sensor night miss, observed minus model,\nminus the city mean (°F)")
+c.set_title("3. Within cities the sign flips: built cells read\ntoo WARM in the model (510 sensors, 7 cities)", fontsize=11)
+fig.text(0.01, 0.005, "HeatSim/EXP-2026-009, gridzip-lab Protocol 50H. FAIRUrbTemp networks (spent DEV data), nights 0-5 h local, candidate c3f. ESA WorldCover 2021 10 m. Amsterdam positions ~1 km precision.", fontsize=8, color="#555")
+fig.tight_layout(rect=(0, 0.03, 1, 1)); fig.savefig("/mnt/project-files/heat-model-cycle2/08-exp009-subgrid-or-physics.png")

@@ -1,0 +1,31 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "HeatSim",
+ "commit": "c3f (0.7.0 4e8cd38 + switches)",
+ "run": "p43_c3f_sensorhour, night 0-5 h local, per-sensor mean",
+ "bucket": "DEV",
+ "y": "e_night",
+ "y_def": "model minus observed, K, per-sensor mean over night hours",
+ "unit": "K",
+ "groups": "city",
+ "inputs": {
+  "sub": {
+   "unit": "fraction",
+   "meaning": "WorldCover built within 50 m minus within centred 300 m box",
+   "uses_obs": false,
+   "cap": null
+  },
+  "built300": {
+   "unit": "fraction",
+   "meaning": "WorldCover built in centred 300 m box (cell stand-in)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "tree50": {
+   "unit": "fraction",
+   "meaning": "WorldCover tree within 50 m",
+   "uses_obs": false,
+   "cap": null
+  }
+ }
+}
