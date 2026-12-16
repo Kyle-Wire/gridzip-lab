@@ -1,0 +1,41 @@
+{
+ "all11": {
+  "n": 11,
+  "rho_dB_obs": 0.26363636363636367,
+  "p_perm": 0.2132,
+  "bottom3_sensor_built50": [
+   "Turku",
+   "Berlin",
+   "Rennes"
+  ],
+  "P1": false,
+  "P2": false,
+  "rho_dT_obs": -0.2545454545454546,
+  "rho_dB_model": 0.41818181818181827,
+  "rho_dB_resid": -0.06363636363636364,
+  "rho_sensorB_obs": 0.8272727272727273,
+  "verdict": "FAIL"
+ },
+ "no_amsterdam": {
+  "n": 10,
+  "rho_dB_obs": 0.38181818181818183,
+  "p_perm": 0.1378,
+  "bottom3_sensor_built50": [
+   "Turku",
+   "Berlin",
+   "Rennes"
+  ],
+  "P1": false,
+  "P2": false,
+  "rho_dT_obs": -0.22424242424242422,
+  "rho_dB_model": 0.4666666666666666,
+  "rho_dB_resid": 0.10303030303030303,
+  "rho_sensorB_obs": 0.7939393939393938,
+  "verdict": "UNDECIDED"
+ },
+ "planted": {
+  "beta_over_sd": 0.7500000000000001,
+  "mean_rho": 0.6035818181818181,
+  "hit_rate": 0.5815
+ }
+}

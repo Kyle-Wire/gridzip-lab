@@ -1,0 +1,338 @@
+{
+ "Berlin": {
+  "tag": "Berlin_2020",
+  "n_sensors": 11,
+  "n_stations": 1,
+  "stations": {
+   "10382099999": {
+    "name": "TEGEL",
+    "tpi": -1.7,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": true,
+  "rule_bites": false,
+  "night_bias_a14": 1.1272304220329423,
+  "night_bias_n1": 1.1272304220329423,
+  "night_rmse_a14": 1.7839842306236542,
+  "night_rmse_n1": 1.7839842306236542,
+  "all_rmse_a14": 1.5443603262575614,
+  "all_rmse_n1": 1.5443603262575614,
+  "night_contrast_obs": -0.37634744180939705,
+  "night_contrast_model": 0.7508821487426758,
+  "n_night": 3036
+ },
+ "Birmingham": {
+  "tag": "Birmingham_2020",
+  "n_sensors": 23,
+  "n_stations": 2,
+  "stations": {
+   "03534099999": {
+    "name": "BIRMINGHAM",
+    "tpi": -0.7,
+    "a14": true,
+    "n1": true
+   },
+   "03535099999": {
+    "name": "COLESHILL",
+    "tpi": 9.1,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": true,
+  "rule_bites": false,
+  "night_bias_a14": 0.8174022723080554,
+  "night_bias_n1": 0.8174022723080554,
+  "night_rmse_a14": 1.1537629556937106,
+  "night_rmse_n1": 1.1537629556937106,
+  "all_rmse_a14": 1.046326560600347,
+  "all_rmse_n1": 1.046326560600347,
+  "night_contrast_obs": -0.09215448435202767,
+  "night_contrast_model": 0.7252483367919922,
+  "n_night": 6348
+ },
+ "Turku": {
+  "tag": "Turku_2020",
+  "n_sensors": 67,
+  "n_stations": 2,
+  "stations": {
+   "02773099999": {
+    "name": "TURKU ARTUKAINEN",
+    "tpi": -2.9,
+    "a14": true,
+    "n1": true
+   },
+   "02972099999": {
+    "name": "TURKU",
+    "tpi": 2.1,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": true,
+  "rule_bites": false,
+  "night_bias_a14": -0.1508504477321049,
+  "night_bias_n1": -0.1508504477321049,
+  "night_rmse_a14": 1.7875465194175097,
+  "night_rmse_n1": 1.7875465194175097,
+  "all_rmse_a14": 2.0878301235882994,
+  "all_rmse_n1": 2.0878301235882994,
+  "night_contrast_obs": 0.5068925087998775,
+  "night_contrast_model": 0.3501749038696289,
+  "n_night": 18425
+ },
+ "NoviSad": {
+  "tag": "NoviSad_2015",
+  "n_sensors": 26,
+  "n_stations": 1,
+  "stations": {
+   "13168099999": {
+    "name": "NOVI SAD RIMSKI SANCEVI",
+    "tpi": 5.5,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": true,
+  "rule_bites": false,
+  "night_bias_a14": -0.3470957370461837,
+  "night_bias_n1": -0.3470957370461837,
+  "night_rmse_a14": 1.61732913637171,
+  "night_rmse_n1": 1.61732913637171,
+  "all_rmse_a14": 1.43403950008816,
+  "all_rmse_n1": 1.43403950008816,
+  "night_contrast_obs": 2.2277562393162356,
+  "night_contrast_model": 1.7033538818359375,
+  "n_night": 2391
+ },
+ "Bern": {
+  "tag": "Bern_2019",
+  "n_sensors": 55,
+  "n_stations": 3,
+  "stations": {
+   "06630399999": {
+    "name": "BERN BELP",
+    "tpi": -26.1,
+    "a14": true,
+    "n1": false
+   },
+   "06631099999": {
+    "name": "BERN-ZOLLIKOFEN",
+    "tpi": 10.7,
+    "a14": true,
+    "n1": true
+   },
+   "06636099999": {
+    "name": "MUEHLEBERG",
+    "tpi": -92.1,
+    "a14": true,
+    "n1": false
+   }
+  },
+  "all_flat": false,
+  "rule_bites": true,
+  "night_bias_a14": 0.028089526335451257,
+  "night_bias_n1": 0.20558401442247634,
+  "night_rmse_a14": 1.0491690942231628,
+  "night_rmse_n1": 1.074649616771756,
+  "all_rmse_a14": 1.2073434651330957,
+  "all_rmse_n1": 1.2129341602597745,
+  "night_contrast_obs": 1.3550065414114414,
+  "night_contrast_model": 1.3744869232177734,
+  "n_night": 14985
+ },
+ "Biel": {
+  "tag": "Biel_2023",
+  "n_sensors": 38,
+  "n_stations": 2,
+  "stations": {
+   "06632099999": {
+    "name": "GRENCHEN",
+    "tpi": -7.1,
+    "a14": true,
+    "n1": true
+   },
+   "06662199999": {
+    "name": "GRENCHEN",
+    "tpi": -5.0,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": true,
+  "rule_bites": false,
+  "night_bias_a14": -0.8018006401438503,
+  "night_bias_n1": -0.8018006401438503,
+  "night_rmse_a14": 1.397356681686293,
+  "night_rmse_n1": 1.397356681686293,
+  "all_rmse_a14": 1.3807830823252656,
+  "all_rmse_n1": 1.3807830823252656,
+  "night_contrast_obs": 1.7029295127507353,
+  "night_contrast_model": 0.9017677307128906,
+  "n_night": 10470
+ },
+ "Amsterdam": {
+  "tag": "Amsterdam_2018",
+  "n_sensors": 22,
+  "n_stations": 1,
+  "stations": {
+   "06240099999": {
+    "name": "SCHIPHOL",
+    "tpi": 0.3,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": true,
+  "rule_bites": false,
+  "night_bias_a14": -0.5446184699401715,
+  "night_bias_n1": -0.5446184699401715,
+  "night_rmse_a14": 1.2825463010681823,
+  "night_rmse_n1": 1.2825463010681823,
+  "all_rmse_a14": 1.3049791196928104,
+  "all_rmse_n1": 1.3049791196928104,
+  "night_contrast_obs": 1.6857054546975512,
+  "night_contrast_model": 1.1185264587402344,
+  "n_night": 5871
+ },
+ "Ghent": {
+  "tag": "Ghent_2019",
+  "n_sensors": 6,
+  "n_stations": 3,
+  "stations": {
+   "06428099999": {
+    "name": "SEMMERZAKE",
+    "tpi": 15.6,
+    "a14": true,
+    "n1": true
+   },
+   "06434099999": {
+    "name": "MELLE",
+    "tpi": -2.9,
+    "a14": true,
+    "n1": true
+   },
+   "06490199999": {
+    "name": "SEMMERZAKE (BAFB)",
+    "tpi": 23.8,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": false,
+  "rule_bites": false,
+  "night_bias_a14": -0.14605705397307125,
+  "night_bias_n1": -0.14605705397307125,
+  "night_rmse_a14": 0.9402256879213869,
+  "night_rmse_n1": 0.9402256879213869,
+  "all_rmse_a14": 1.0032011641919567,
+  "all_rmse_n1": 1.0032011641919567,
+  "night_contrast_obs": 1.2877601946575759,
+  "night_contrast_model": 1.1923599243164062,
+  "n_night": 1397
+ },
+ "Rennes": {
+  "tag": "Rennes_2018",
+  "n_sensors": 19,
+  "n_stations": 1,
+  "stations": {
+   "07130099999": {
+    "name": "RENNES SAINT JACQUES",
+    "tpi": 8.5,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": true,
+  "rule_bites": false,
+  "night_bias_a14": 0.05834672753961225,
+  "night_bias_n1": 0.05834672753961225,
+  "night_rmse_a14": 0.961550430927749,
+  "night_rmse_n1": 0.961550430927749,
+  "all_rmse_a14": 0.956351227329202,
+  "all_rmse_n1": 0.956351227329202,
+  "night_contrast_obs": 0.7760809520981287,
+  "night_contrast_model": 0.9441061019897461,
+  "n_night": 4625
+ },
+ "Zurich": {
+  "tag": "Zurich_2020",
+  "n_sensors": 221,
+  "n_stations": 5,
+  "stations": {
+   "06609999999": {
+    "name": "DUBENDORF",
+    "tpi": -6.2,
+    "a14": true,
+    "n1": true
+   },
+   "06660099999": {
+    "name": "ZUERICH-FLUNTERN",
+    "tpi": -3.0,
+    "a14": true,
+    "n1": true
+   },
+   "06664099999": {
+    "name": "ZUERICH-AFFOLTERN",
+    "tpi": -21.5,
+    "a14": true,
+    "n1": false
+   },
+   "06669099999": {
+    "name": "LAEGEREN",
+    "tpi": 234.6,
+    "a14": false,
+    "n1": false
+   },
+   "06670099999": {
+    "name": "ZURICH",
+    "tpi": 1.1,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": false,
+  "rule_bites": true,
+  "night_bias_a14": 0.06529783073816063,
+  "night_bias_n1": 0.19918911617922397,
+  "night_rmse_a14": 1.466915295511395,
+  "night_rmse_n1": 1.483029558715326,
+  "all_rmse_a14": 1.9569740267941547,
+  "all_rmse_n1": 1.9600054829534623,
+  "night_contrast_obs": 1.3865955208739216,
+  "night_contrast_model": 1.4407224655151367,
+  "n_night": 59099
+ },
+ "Basel": {
+  "tag": "Basel_2022",
+  "n_sensors": 149,
+  "n_stations": 2,
+  "stations": {
+   "06601099999": {
+    "name": "BASEL-BINNINGEN",
+    "tpi": 32.6,
+    "a14": true,
+    "n1": true
+   },
+   "07299099999": {
+    "name": "BALE MULHOUSE",
+    "tpi": 3.3,
+    "a14": true,
+    "n1": true
+   }
+  },
+  "all_flat": false,
+  "rule_bites": false,
+  "night_bias_a14": -0.7893237591758024,
+  "night_bias_n1": -0.7893237591758024,
+  "night_rmse_a14": 1.595887049372722,
+  "night_rmse_n1": 1.595887049372722,
+  "all_rmse_a14": 1.6621407385654023,
+  "all_rmse_n1": 1.6621407385654023,
+  "night_contrast_obs": 2.3194615441464954,
+  "night_contrast_model": 1.5225448608398438,
+  "n_night": 38742
+ }
+}
