@@ -47,3 +47,8 @@ ac267e4, 16 Dec 2026 ~18:30Z; copied here with its score)
 - Planted test: none possible on a 4-case mechanism set; V1/V2 (seen) are reported beside W1-W4 to show the same
   change moves seen and unseen cases alike.
 - Score line: met if W1-W4 pass the ledger's A10 line; missed otherwise.
+- Score (16 Dec 2026 ~20:50Z, after A10, FloodSim 5d4ffec): **missed.** W1-W4 +2.41 to +2.46 % after shaft; the gain
+  was ~0 as H2 said. Follow-up FloodSim EXP-718/719: a gate-free pipe of the same size misses by itself, and on three
+  unseen pipes SWMM's books loss = 0.723 x (level-pool integral minus L (a1 + a2) / 2), R2 0.999. The idea that
+  travels: a solver's own storage formula can set a books floor several per cent wide on short sloped pipes, so a
+  mass-balance line must be read against a no-fault control of the same geometry before a residual is called a fault.
