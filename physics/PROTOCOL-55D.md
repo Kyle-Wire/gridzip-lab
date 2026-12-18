@@ -102,4 +102,4 @@ a write-up `physics/FINDINGS-55D.md`, and one CHI `docs/standards/CHANGE-REQUEST
 
 ## Amendments
 
-(none yet)
+(none yet; deviations found while running are listed in FINDINGS-55D.md "Disclosures and deviations")
