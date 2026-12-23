@@ -37,3 +37,18 @@ ac267e4, 16 Dec 2026 ~18:30Z; copied here with its score)
   tides showed the second-order term forecast above (minimum end area x end depth): a surcharged shut end held its
   1.2 m2 column unbooked, +15.5 % on K5; booking it (A7/A9) leaves +2.0 % after shaft water, against a forecast of
   ~1 %. So the original residual forecast was right in kind and about half the size.
+
+## A2 (forecast for FloodSim/EXP-2026-708 A10; ledger commit 831d6e6, 16 Dec 2026 ~19:45Z, before any A10 build)
+- Residual: A9 leaves +2.0 % (about 0.34 m3 of ~16 m3) on held tides after shaft water; the shut end holds a 1.2 m2
+  column 1.2 m over its crown that a gated pipe end cannot hold.
+- Forecast: capping the end's own column at the crown (slot-only head above it) brings held-tide variants W1-W4 to
+  |shaft-corrected| <= 1 % (H1). Gain cap: the whole 0.34 m3 (to 0 %). If H2 (the remainder sits in J0 or the conduit's
+  own integration), the gain is ~0 and the error reads ~2.3 % on the smaller inflow.
+- Planted test: none possible on a 4-case mechanism set; V1/V2 (seen) are reported beside W1-W4 to show the same
+  change moves seen and unseen cases alike.
+- Score line: met if W1-W4 pass the ledger's A10 line; missed otherwise.
+- Score (16 Dec 2026 ~20:50Z, after A10, FloodSim 5d4ffec): **missed.** W1-W4 +2.41 to +2.46 % after shaft; the gain
+  was ~0 as H2 said. Follow-up FloodSim EXP-718/719: a gate-free pipe of the same size misses by itself, and on three
+  unseen pipes SWMM's books loss = 0.723 x (level-pool integral minus L (a1 + a2) / 2), R2 0.999. The idea that
+  travels: a solver's own storage formula can set a books floor several per cent wide on short sloped pipes, so a
+  mass-balance line must be read against a no-fault control of the same geometry before a residual is called a fault.
