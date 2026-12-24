@@ -1,0 +1,33 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim",
+ "commit": "benchmarks/house/result526.json",
+ "run": "EXP-526 Ida marks NYC",
+ "bucket": "DEV",
+ "y": "miss",
+ "y_def": "model minus measured water level (m)",
+ "unit": "m",
+ "obs": "obs_m",
+ "pred": "model_m",
+ "groups": "site",
+ "inputs": {
+  "ground_err_m": {
+   "unit": "m",
+   "meaning": "ground_err_m",
+   "uses_obs": false,
+   "cap": null
+  },
+  "model_depth_m": {
+   "unit": "m",
+   "meaning": "model_depth_m",
+   "uses_obs": false,
+   "cap": null
+  },
+  "qual": {
+   "unit": "m",
+   "meaning": "qual",
+   "uses_obs": false,
+   "cap": null
+  }
+ }
+}

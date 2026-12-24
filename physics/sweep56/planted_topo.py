@@ -6,6 +6,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 from physlib import topo as T, scan as S, causal as C
 warnings.filterwarnings("ignore")
 G, NPG = 6, 50; N_PERM = 99
+PATS = ["N noise", "P1 hot spot", "P2 hot + cold spot", "P3 gradient", "P4 ring"]
 
 def field(rng, pat):
     g = np.repeat(np.arange(G), NPG); xy = rng.uniform(0, 1, (G * NPG, 2)); e = rng.normal(size=G * NPG)
@@ -21,7 +22,7 @@ def field(rng, pat):
     return e, xy, g
 
 def one(args):
-    pat, s = args; rng = np.random.default_rng(560000 + 1000 * hash(pat) % 7919 + s); e, xy, g = field(rng, pat); out = {}
+    pat, s = args; rng = np.random.default_rng(560000 + 1000 * PATS.index(pat) + s); e, xy, g = field(rng, pat); out = {}
     out["topology"] = T.blobs(e, xy, g, k=6, n_perm=N_PERM, seed=s)["fam_p"] <= 0.05
     out["local scan"] = T.local_scan(e, xy, g, k=6, n_perm=N_PERM, seed=s)["fam_p"] <= 0.05
     out["Moran (structure)"] = S.structure(e, xy, groups=g, k=8, n_perm=N_PERM, seed=s)["neighbour"]["p"] <= 0.05
@@ -32,7 +33,7 @@ def one(args):
 
 if __name__ == "__main__":
     seeds = int(sys.argv[1]) if len(sys.argv) > 1 else 200
-    pats = ["N noise", "P1 hot spot", "P2 hot + cold spot", "P3 gradient", "P4 ring"]
+    pats = PATS
     with Pool(4) as pool: rows = pool.map(one, [(p, s) for p in pats for s in range(seeds)])
     res = {p: {} for p in pats}
     for p, o in rows:

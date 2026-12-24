@@ -1,0 +1,43 @@
+{
+ "seeds": 200,
+ "n_perm": 99,
+ "n": 300,
+ "groups": 6,
+ "rates": {
+  "N noise": {
+   "topology": 0.05999999999999999,
+   "local scan": 0.04,
+   "Moran (structure)": 0.06499999999999999,
+   "screen x,y": 0.025,
+   "shape_screen x,y": 0.06499999999999999
+  },
+  "P1 hot spot": {
+   "topology": 0.11500000000000003,
+   "local scan": 0.23500000000000013,
+   "Moran (structure)": 0.09000000000000001,
+   "screen x,y": 0.030000000000000002,
+   "shape_screen x,y": 0.13500000000000004
+  },
+  "P2 hot + cold spot": {
+   "topology": 0.3350000000000002,
+   "local scan": 0.7950000000000006,
+   "Moran (structure)": 0.16000000000000006,
+   "screen x,y": 0.2200000000000001,
+   "shape_screen x,y": 0.24000000000000013
+  },
+  "P3 gradient": {
+   "topology": 0.16000000000000006,
+   "local scan": 0.3200000000000002,
+   "Moran (structure)": 0.9000000000000007,
+   "screen x,y": 1.0000000000000007,
+   "shape_screen x,y": 0.9950000000000008
+  },
+  "P4 ring": {
+   "topology": 0.09500000000000001,
+   "local scan": 0.06999999999999999,
+   "Moran (structure)": 0.9000000000000007,
+   "screen x,y": 0.02,
+   "shape_screen x,y": 0.3250000000000002
+  }
+ }
+}

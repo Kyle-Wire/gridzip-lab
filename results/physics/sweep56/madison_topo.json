@@ -1,0 +1,106 @@
+{
+ "night/shape miss": {
+  "topology_p": 1.0,
+  "local_scan_p": 0.042,
+  "moran_p": 0.001,
+  "moran_I": 0.254493261427258,
+  "top": [
+   {
+    "side": "hot",
+    "persistence": 1.2726557939520105,
+    "peak_xy": [
+     6.481543636670304,
+     1.35093954801175
+    ],
+    "group": 3
+   },
+   {
+    "side": "hot",
+    "persistence": 1.0229566901115363,
+    "peak_xy": [
+     -3.608589704775826,
+     -4.23153581198826
+    ],
+    "group": 2
+   }
+  ]
+ },
+ "night/after named terms": {
+  "topology_p": 0.926,
+  "local_scan_p": 0.115,
+  "moran_p": 0.289,
+  "moran_I": -0.03109304040643135,
+  "top": [
+   {
+    "side": "hot",
+    "persistence": 2.133450833662796,
+    "peak_xy": [
+     -1.9799644352527568,
+     -0.4054662987886601
+    ],
+    "group": 2
+   },
+   {
+    "side": "hot",
+    "persistence": 1.5032129188467755,
+    "peak_xy": [
+     6.481543636670304,
+     1.35093954801175
+    ],
+    "group": 3
+   }
+  ]
+ },
+ "afternoon/shape miss": {
+  "topology_p": 0.762,
+  "local_scan_p": 0.383,
+  "moran_p": 0.005,
+  "moran_I": 0.053382732974632266,
+  "top": [
+   {
+    "side": "hot",
+    "persistence": 1.8720832005677843,
+    "peak_xy": [
+     7.499680427597775,
+     1.7204050620110254
+    ],
+    "group": 3
+   },
+   {
+    "side": "hot",
+    "persistence": 0.9096924060494336,
+    "peak_xy": [
+     0.3137892149277859,
+     0.2714683948113537
+    ],
+    "group": 3
+   }
+  ]
+ },
+ "afternoon/after named terms": {
+  "topology_p": 0.733,
+  "local_scan_p": 0.308,
+  "moran_p": 0.001,
+  "moran_I": 0.09684773650443754,
+  "top": [
+   {
+    "side": "hot",
+    "persistence": 0.9647168319188423,
+    "peak_xy": [
+     7.750313227352134,
+     1.7097239080115745
+    ],
+    "group": 3
+   },
+   {
+    "side": "hot",
+    "persistence": 0.8095171788590677,
+    "peak_xy": [
+     3.0530219296944066,
+     -5.223065278388517
+    ],
+    "group": 3
+   }
+  ]
+ }
+}

@@ -1,0 +1,537 @@
+{
+ "night/miss_K/tile": {
+  "scale": 1.331084984303541,
+  "n": 116,
+  "groups": 7,
+  "typical": 0.3197962440701012,
+  "bar": 0.031979624407010125,
+  "power": 0.8333333333333334,
+  "leads": [
+   "grass_100_dm",
+   "water_100_dm",
+   "built_300_dm",
+   "grass_300_dm",
+   "water_300_dm",
+   "grass_1000_dm",
+   "water_1000_dm",
+   "water_3000_dm",
+   "dist_lake_m_dm",
+   "dist_downtown_km_dm"
+  ],
+  "top": [
+   [
+    "grass_100_dm",
+    0.47,
+    0.001,
+    "LEAD",
+    0.044
+   ],
+   [
+    "grass_300_dm",
+    0.53,
+    0.001,
+    "LEAD",
+    0.04
+   ],
+   [
+    "water_300_dm",
+    -0.43,
+    0.001,
+    "LEAD",
+    0.047
+   ],
+   [
+    "grass_1000_dm",
+    0.63,
+    0.001,
+    "LEAD",
+    0.072
+   ],
+   [
+    "water_1000_dm",
+    -0.74,
+    0.001,
+    "LEAD",
+    0.082
+   ],
+   [
+    "water_3000_dm",
+    -0.75,
+    0.001,
+    "LEAD",
+    0.105
+   ],
+   [
+    "dist_lake_m_dm",
+    0.58,
+    0.001,
+    "LEAD",
+    0.032
+   ]
+  ]
+ },
+ "night/miss_K/blk": {
+  "scale": 1.331084984303541,
+  "n": 116,
+  "groups": 44,
+  "typical": 0.3197962440701012,
+  "bar": 0.031979624407010125,
+  "power": 0.75,
+  "leads": [
+   "grass_100_dm",
+   "grass_300_dm",
+   "grass_1000_dm",
+   "water_1000_dm",
+   "water_3000_dm",
+   "dist_lake_m_dm",
+   "dist_downtown_km_dm"
+  ],
+  "top": [
+   [
+    "grass_1000_dm",
+    0.59,
+    0.001,
+    "LEAD",
+    0.065
+   ],
+   [
+    "water_1000_dm",
+    -0.65,
+    0.001,
+    "LEAD",
+    0.119
+   ],
+   [
+    "water_3000_dm",
+    -0.65,
+    0.001,
+    "LEAD",
+    0.099
+   ],
+   [
+    "dist_downtown_km_dm",
+    0.56,
+    0.004,
+    "LEAD",
+    0.101
+   ],
+   [
+    "grass_300_dm",
+    0.52,
+    0.009,
+    "LEAD",
+    0.043
+   ],
+   [
+    "dist_lake_m_dm",
+    0.51,
+    0.01,
+    "LEAD",
+    0.049
+   ],
+   [
+    "grass_100_dm",
+    0.49,
+    0.026,
+    "LEAD",
+    0.043
+   ]
+  ]
+ },
+ "night/shape_miss_K/tile": {
+  "scale": 1.331084984303541,
+  "n": 116,
+  "groups": 7,
+  "typical": 0.2820242304140006,
+  "bar": 0.02820242304140006,
+  "power": 0.8333333333333334,
+  "leads": [
+   "grass_100_dm",
+   "grass_300_dm",
+   "grass_1000_dm",
+   "water_1000_dm",
+   "water_3000_dm",
+   "dist_downtown_km_dm"
+  ],
+  "top": [
+   [
+    "grass_300_dm",
+    0.45,
+    0.001,
+    "LEAD",
+    0.032
+   ],
+   [
+    "water_300_dm",
+    -0.43,
+    0.001,
+    "real but small: fixi",
+    0.018
+   ],
+   [
+    "grass_1000_dm",
+    0.56,
+    0.001,
+    "LEAD",
+    0.041
+   ],
+   [
+    "water_1000_dm",
+    -0.68,
+    0.001,
+    "LEAD",
+    0.064
+   ],
+   [
+    "water_3000_dm",
+    -0.68,
+    0.001,
+    "LEAD",
+    0.053
+   ],
+   [
+    "dist_lake_m_dm",
+    0.57,
+    0.001,
+    "real but small: fixi",
+    0.026
+   ],
+   [
+    "dist_downtown_km_dm",
+    0.63,
+    0.001,
+    "LEAD",
+    0.041
+   ]
+  ]
+ },
+ "night/shape_miss_K/blk": {
+  "scale": 1.331084984303541,
+  "n": 116,
+  "groups": 44,
+  "typical": 0.2820242304140006,
+  "bar": 0.02820242304140006,
+  "power": 0.6666666666666666,
+  "leads": [
+   "grass_1000_dm",
+   "water_1000_dm",
+   "water_3000_dm",
+   "dist_lake_m_dm",
+   "dist_downtown_km_dm"
+  ],
+  "top": [
+   [
+    "water_1000_dm",
+    -0.64,
+    0.001,
+    "LEAD",
+    0.066
+   ],
+   [
+    "water_3000_dm",
+    -0.62,
+    0.001,
+    "LEAD",
+    0.041
+   ],
+   [
+    "local_K",
+    0.5,
+    0.001,
+    "real but small: fixi",
+    -0.01
+   ],
+   [
+    "built_100_dm",
+    0.42,
+    0.01,
+    "real but small: fixi",
+    -0.002
+   ],
+   [
+    "grass_1000_dm",
+    0.52,
+    0.01,
+    "LEAD",
+    0.04
+   ],
+   [
+    "dist_downtown_km_dm",
+    0.52,
+    0.01,
+    "LEAD",
+    0.039
+   ],
+   [
+    "dist_lake_m_dm",
+    0.52,
+    0.012,
+    "LEAD",
+    0.031
+   ]
+  ]
+ },
+ "afternoon/miss_K/tile": {
+  "scale": 0.2428398337862211,
+  "n": 116,
+  "groups": 7,
+  "typical": 0.4326031742444736,
+  "bar": 0.04326031742444736,
+  "power": 0.75,
+  "leads": [
+   "built_100_dm",
+   "tree_100_dm",
+   "built_300_dm",
+   "tree_300_dm",
+   "local_K"
+  ],
+  "top": [
+   [
+    "built_100_dm",
+    0.51,
+    0.001,
+    "LEAD",
+    0.12
+   ],
+   [
+    "tree_100_dm",
+    -0.73,
+    0.001,
+    "LEAD",
+    0.17
+   ],
+   [
+    "built_300_dm",
+    0.47,
+    0.001,
+    "LEAD",
+    0.099
+   ],
+   [
+    "tree_300_dm",
+    -0.67,
+    0.001,
+    "LEAD",
+    0.129
+   ],
+   [
+    "tree_1000_dm",
+    -0.42,
+    0.001,
+    "real but small: fixi",
+    0.04
+   ],
+   [
+    "local_K",
+    0.86,
+    0.001,
+    "LEAD",
+    0.232
+   ],
+   [
+    "built_1000_dm",
+    0.38,
+    0.004,
+    "real but small: fixi",
+    0.041
+   ]
+  ]
+ },
+ "afternoon/miss_K/blk": {
+  "scale": 0.2428398337862211,
+  "n": 116,
+  "groups": 44,
+  "typical": 0.4326031742444736,
+  "bar": 0.04326031742444736,
+  "power": 0.5833333333333334,
+  "leads": [
+   "built_100_dm",
+   "tree_100_dm",
+   "built_300_dm",
+   "tree_300_dm",
+   "built_1000_dm",
+   "tree_1000_dm",
+   "local_K"
+  ],
+  "top": [
+   [
+    "built_100_dm",
+    0.68,
+    0.001,
+    "LEAD",
+    0.12
+   ],
+   [
+    "tree_100_dm",
+    -0.72,
+    0.001,
+    "LEAD",
+    0.184
+   ],
+   [
+    "built_300_dm",
+    0.69,
+    0.001,
+    "LEAD",
+    0.096
+   ],
+   [
+    "tree_300_dm",
+    -0.71,
+    0.001,
+    "LEAD",
+    0.139
+   ],
+   [
+    "built_1000_dm",
+    0.55,
+    0.001,
+    "LEAD",
+    0.062
+   ],
+   [
+    "local_K",
+    0.87,
+    0.001,
+    "LEAD",
+    0.237
+   ],
+   [
+    "dist_lake_m_dm",
+    0.55,
+    0.006,
+    "real but small: fixi",
+    0.036
+   ]
+  ]
+ },
+ "afternoon/shape_miss_K/tile": {
+  "scale": 0.2428398337862211,
+  "n": 116,
+  "groups": 7,
+  "typical": 0.1916202464898113,
+  "bar": 0.019162024648981132,
+  "power": 0.8333333333333334,
+  "leads": [
+   "grass_100_dm",
+   "grass_300_dm",
+   "grass_1000_dm",
+   "dist_downtown_km_dm"
+  ],
+  "top": [
+   [
+    "grass_100_dm",
+    0.52,
+    0.001,
+    "LEAD",
+    0.026
+   ],
+   [
+    "grass_300_dm",
+    0.47,
+    0.001,
+    "LEAD",
+    0.024
+   ],
+   [
+    "grass_1000_dm",
+    0.46,
+    0.001,
+    "LEAD",
+    0.027
+   ],
+   [
+    "dist_lake_m_dm",
+    0.39,
+    0.001,
+    "real but small: fixi",
+    0.013
+   ],
+   [
+    "built_300_dm",
+    -0.37,
+    0.002,
+    "real but small: fixi",
+    0.004
+   ],
+   [
+    "water_3000_dm",
+    -0.37,
+    0.002,
+    "real but small: fixi",
+    0.019
+   ],
+   [
+    "dist_downtown_km_dm",
+    0.37,
+    0.002,
+    "LEAD",
+    0.021
+   ]
+  ]
+ },
+ "afternoon/shape_miss_K/blk": {
+  "scale": 0.2428398337862211,
+  "n": 116,
+  "groups": 44,
+  "typical": 0.1916202464898113,
+  "bar": 0.019162024648981132,
+  "power": 0.3333333333333333,
+  "leads": [
+   "grass_100_dm",
+   "grass_300_dm",
+   "grass_1000_dm"
+  ],
+  "top": [
+   [
+    "grass_100_dm",
+    0.69,
+    0.001,
+    "LEAD",
+    0.026
+   ],
+   [
+    "grass_300_dm",
+    0.69,
+    0.001,
+    "LEAD",
+    0.024
+   ],
+   [
+    "grass_1000_dm",
+    0.75,
+    0.001,
+    "LEAD",
+    0.03
+   ],
+   [
+    "built_300_dm",
+    -0.62,
+    0.002,
+    "real but small: fixi",
+    0.005
+   ],
+   [
+    "built_1000_dm",
+    -0.59,
+    0.003,
+    "real but small: fixi",
+    0.013
+   ],
+   [
+    "built_100_dm",
+    -0.57,
+    0.005,
+    "real but small: fixi",
+    0.002
+   ],
+   [
+    "water_3000_dm",
+    -0.49,
+    0.036,
+    "real but small: fixi",
+    0.014
+   ]
+  ]
+ }
+}

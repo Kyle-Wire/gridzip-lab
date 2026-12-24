@@ -1,0 +1,33 @@
+{
+ "n": 19,
+ "groups": 6,
+ "tiled": false,
+ "typical": 0.4730000000000007,
+ "bar": 0.04730000000000007,
+ "inputs": {
+  "ground_err_m": {
+   "rho": 0.7074347573066612,
+   "fam_p": 0.012,
+   "uses_obs": false,
+   "gain": 0.00381928417025279,
+   "lo": -0.1556847743444191,
+   "hi": 0.06138270818299995,
+   "status": "real but small: fixing it buys less than the bar"
+  },
+  "model_depth_m": {
+   "rho": 0.2337986635301379,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "qual": {
+   "rho": 0.3847036663858094,
+   "fam_p": 0.699,
+   "uses_obs": false,
+   "status": "not found"
+  }
+ },
+ "leads": [],
+ "planted_power": 0.25,
+ "note": "this table would miss a moderate effect more often than not: 'not found' here is weak evidence; add independent groups"
+}
