@@ -40,8 +40,10 @@ def run(path, out=None, n_perm=999, seed=0):
         for k, v in sorted(bad, key=lambda kv: -abs(np.log(abs(kv[1]["ratio"]) + 1e-9)))[:5]:
             lines.append(f"  {k}: model effect {v['ratio']:+.2f}x the measured one (90 % {v['lo']:+.2f} to {v['hi']:+.2f}), {v['verdict']}.")
         if ss["size_share"] >= 0.25:
-            e = d.copy(); e["_shape_miss"] = shp; e["_scaled"] = ss["scale"] * d[m["pred"]].values
-            meta = dict(m, y="_shape_miss", pred="_scaled", y_def="model x best single scale minus measured (after_test)")
+            e = d.copy(); gg = d[m["groups"]].astype(str)
+            e["_obs_anom"] = d[m["obs"]] - d.groupby(gg)[m["obs"]].transform("mean")             # anomalies, as size_split uses
+            e["_scaled"] = e["_obs_anom"].values + shp; e["_shape_miss"] = shp
+            meta = dict(m, y="_shape_miss", obs="_obs_anom", pred="_scaled", y_def="model anomaly x best single scale minus measured anomaly (after_test)")
             shape_path = pathlib.Path(tempfile.mkdtemp()) / "shape.csv"; R.write(e, meta, shape_path)
     for name, p in (("miss", path), ("shape miss", shape_path)):
         if p is None: continue

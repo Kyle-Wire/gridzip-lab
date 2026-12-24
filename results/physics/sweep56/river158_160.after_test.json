@@ -1,0 +1,150 @@
+{
+ "table": "/tmp/cz/out/river158_160.csv",
+ "n": 138,
+ "groups": 6,
+ "dropped": {
+  "rows": 0,
+  "groups": 0
+ },
+ "size": {
+  "scale": 1.4830745046273504,
+  "lo": 1.2260668168544056,
+  "hi": 1.7092452431873952,
+  "sd_ratio": 0.6331989835022611,
+  "r": 0.9390812687911965,
+  "size_share": 0.441985076413409,
+  "n": 138,
+  "groups": 6
+ },
+ "response_ratio": {
+  "ln_q_rel": {
+   "obs_slope": 0.28630957424672077,
+   "model_slope": 0.19654740046066463,
+   "obs_t": 5.070430208652166,
+   "unit": "per 1 SD of the input",
+   "ratio": 0.6864856020892071,
+   "lo": 0.5777308352131059,
+   "hi": 0.8673145323911926,
+   "verdict": "too weak"
+  },
+  "year": {
+   "obs_slope": 0.004831364479837299,
+   "model_slope": -0.015953464654600645,
+   "obs_t": 0.1571518468894743,
+   "unit": "per 1 SD of the input",
+   "ratio": null,
+   "lo": null,
+   "hi": null,
+   "verdict": "measured slope ~0: ratio not defined"
+  },
+  "month_sin": {
+   "obs_slope": -0.014221599736383324,
+   "model_slope": -0.014312481008903455,
+   "obs_t": -0.6509225383548417,
+   "unit": "per 1 SD of the input",
+   "ratio": null,
+   "lo": null,
+   "hi": null,
+   "verdict": "measured slope ~0: ratio not defined"
+  },
+  "month_cos": {
+   "obs_slope": 0.03511557272086422,
+   "model_slope": 0.026853550587208622,
+   "obs_t": 1.3569149712919866,
+   "unit": "per 1 SD of the input",
+   "ratio": null,
+   "lo": null,
+   "hi": null,
+   "verdict": "measured slope ~0: ratio not defined"
+  }
+ },
+ "gate/miss": {
+  "n": 138,
+  "groups": 6,
+  "dropped": {
+   "rows": 0,
+   "groups": 0
+  },
+  "tiled": false,
+  "typical": 0.3403098135348399,
+  "bar": 0.034030981353483994,
+  "inputs": {
+   "ln_q_rel": {
+    "rho": -0.5029365443489027,
+    "fam_p": 0.002,
+    "uses_obs": false,
+    "gain": -0.013194647389455416,
+    "lo": -0.04408737453453582,
+    "hi": 0.06168792518111338,
+    "status": "real but small: fixing it buys less than the bar"
+   },
+   "year": {
+    "rho": -0.16660503121962458,
+    "fam_p": 0.738,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "month_sin": {
+    "rho": 0.14285714285707454,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "month_cos": {
+    "rho": -0.05977324751746052,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   }
+  },
+  "leads": [],
+  "planted_power": 0.9166666666666666,
+  "note": null
+ },
+ "gate/shape miss": {
+  "n": 138,
+  "groups": 6,
+  "dropped": {
+   "rows": 0,
+   "groups": 0
+  },
+  "tiled": false,
+  "typical": 0.07975563452590875,
+  "bar": 0.007975563452590876,
+  "inputs": {
+   "ln_q_rel": {
+    "rho": 0.0467306875479066,
+    "fam_p": 0.986,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "year": {
+    "rho": -0.23705283635735866,
+    "fam_p": 0.147,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "month_sin": {
+    "rho": -0.07555784873457069,
+    "fam_p": 0.929,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "month_cos": {
+    "rho": 0.015341956501085312,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   }
+  },
+  "leads": [],
+  "planted_power": 0.5833333333333334,
+  "note": "this table would miss a moderate effect more often than not: 'not found' here is weak evidence; add independent groups"
+ },
+ "summary": [
+  "Size: the model's differences are 0.63x the measured ones (order r 0.94); one scale alone would remove 44 % of the squared miss.",
+  "  ln_q_rel: model effect +0.69x the measured one (90 % +0.58 to +0.87), too weak.",
+  "Gate on the miss: leads none; planted power 0.92.",
+  "Gate on the shape miss: leads none; planted power 0.58. this table would miss a moderate effect more often than not: 'not found' here is weak evidence; add independent groups"
+ ]
+}

@@ -43,8 +43,7 @@ stand-in only, the engine was not rerun).
 
 **Leads sent to the heat thread, as tests:** (1) night: open-grass radiative cooling and lake warmth within 1-3 km are
 ~0.1-0.3x their measured size (same water-place effect as NYC EXP-151, now in a second city); (2) afternoon: tree
-cooling has the wrong sign against lawns (fix tree air coupling before any size change); (3) height: add a cell-height
-lapse correction (cheapest, physical, both windows).
+cooling has the wrong sign against lawns (fix tree air coupling before any size change); (3) height: possible only (see the correction below).
 
 ## 2. Wildfire size, house floods, ice
 
@@ -91,3 +90,30 @@ points per place, not another statistic.
 After every scored test, the model's thread runs `python -m physlib.after_test <its residual table>` and pastes the
 summary lines plus the leads into its result note; leads go back as tests. Proposed as a change request (rules frozen
 to 15 Jan 2027), not adopted here.
+
+## Correction (24 Dec 2026 ~21:10Z, after the coordinator's check)
+The height slope is 7.2 K/km (3.9 F per 1,000 ft), near the standard 6.5 K/km; the first chat message misstated it in
+F per 10 ft and was corrected. Pole ground spans 257-343 m (within-tile SD 16 m). Tile bootstrap with small-group
+widening, afternoon shape miss: elevation alone 7.1 K/km (4.2-11.0); with built/tree 100 m 7.2 (4.0-8.0); adding lake
+distance and water within 3 km 5.4 (0.2-7.8); adding built 300 m and 1 km 5.3 (-0.3-8.0). The height term is tangled
+with lake distance and paved share and cannot be separated on 7 tiles: lead 3 is downgraded to "possible", to be judged
+in a second city.
+
+## Round 2 (24 Dec 2026 ~21:30Z, coordinator's list: campus wind, wildfire stops, river sites)
+`after_test` bug found on the river table and fixed: the shape table compared raw levels with demeaned values (test added).
+- **Campus wind, WindSim EXP-063 (15 points, one case): too small for any group test.** Descriptive only: the
+  scored read (speed of the mean vector at 3 m) misses by median |ln| 0.94 (model too calm, bias +0.94); the scalar
+  mean-speed read the run also wrote misses by 0.44 (bias +0.19), and the 5 m read by 0.57. Calm spots (point 2:
+  model 0.004 vs 0.11) are where the vector read collapses. A question for the wind thread, not a lead: is the
+  measured value like-for-like with the vector read at those spots?
+- **Wildfire stops, FireSim EXP-106 (40 fires that really stopped within a day, 13 states):** the model still grows
+  them 1.7x from day 1 to day 2. No input names who grows most (weather, humidity-proof share, rain, size, season);
+  planted power 0.42: **too small** to call this a null.
+- **River peaks, FloodSim EXP-158/160 (138 peaks, 6 creeks):** within a creek the model's peak level rises only 0.69x
+  as much as the measured one as flow rises (90 % 0.58-0.87; per creek 0.54, 0.59, 0.66, 0.73, 1.2; Stony's 8 peaks have
+  no measured slope). So the model is too high on ordinary peaks and closer on the biggest ones (e.g. 01464500 +0.40 m
+  median, +0.15 m on its top 3 flows). The gate on the miss names flow (rho -0.50, fam p 0.002) but the forecast gain in
+  median miss is ~0 because the constant offset dominates; the point is the shape: a constant range offset (D103 A2,
+  b = +0.41 m) over-corrects the largest floods. Lead for the river owner: check the stage response to flow (channel
+  width / floodplain roughness at high flow) and whether the range offset should depend on flow. Planted power 0.92 on
+  the miss, 0.58 on the shape miss.

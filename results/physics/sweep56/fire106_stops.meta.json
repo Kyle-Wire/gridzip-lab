@@ -1,0 +1,77 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FireSim",
+ "commit": "main 6ced851 results/exp106+107",
+ "run": "EXP-106 STOP fires (practice)",
+ "bucket": "DEV",
+ "y": "ln_growth",
+ "y_def": "ln(model area 48 h / model area 24 h) on fires that really stopped within a day: log ratio, + = model kept growing",
+ "unit": "ln",
+ "groups": "state",
+ "coords": [
+  "x",
+  "y"
+ ],
+ "inputs": {
+  "ln_first": {
+   "unit": "",
+   "meaning": "ln_first",
+   "uses_obs": false,
+   "cap": null
+  },
+  "month_sin": {
+   "unit": "",
+   "meaning": "month_sin",
+   "uses_obs": false,
+   "cap": null
+  },
+  "month_cos": {
+   "unit": "",
+   "meaning": "month_cos",
+   "uses_obs": false,
+   "cap": null
+  },
+  "share_humidity_proof": {
+   "unit": "",
+   "meaning": "share_humidity_proof",
+   "uses_obs": false,
+   "cap": null
+  },
+  "hours_rh90": {
+   "unit": "",
+   "meaning": "hours_rh90",
+   "uses_obs": false,
+   "cap": null
+  },
+  "grew_in_rh90_hours": {
+   "unit": "",
+   "meaning": "grew_in_rh90_hours",
+   "uses_obs": false,
+   "cap": null
+  },
+  "max_share_stopped": {
+   "unit": "",
+   "meaning": "max_share_stopped",
+   "uses_obs": false,
+   "cap": null
+  },
+  "hours_half_stopped": {
+   "unit": "",
+   "meaning": "hours_half_stopped",
+   "uses_obs": false,
+   "cap": null
+  },
+  "station_rain_48h_mm": {
+   "unit": "",
+   "meaning": "station_rain_48h_mm",
+   "uses_obs": false,
+   "cap": null
+  },
+  "rain_hours": {
+   "unit": "",
+   "meaning": "rain_hours",
+   "uses_obs": false,
+   "cap": null
+  }
+ }
+}
