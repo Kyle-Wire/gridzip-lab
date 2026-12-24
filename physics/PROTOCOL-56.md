@@ -67,3 +67,11 @@ every model after every test is proposed as a change request (rules are frozen t
 ## Amendment A1 (24 Dec 2026 ~20:10Z, before any planted test)
 Section 4's second bullet was first written as a prediction, but the gate had already been run on the Madison tables;
 it is now marked as seen, not predicted. Nothing else had been run.
+
+## Amendment A2 (24 Dec 2026 ~20:25Z, after the first W3 planted run, before any engine table was read with the tool)
+First run (results/physics/sweep56/planted_size.json, seeds as in the script): planted inputs found 100 % at every k on
+both table shapes (pass), but the right inputs' 90 % intervals held 1 in only 81-87 % of seeds on 30 groups and 77-84 %
+on 7 groups (rule >= 85 %): FAIL on calibration. The plain group bootstrap is too narrow with few groups.
+Change, then one re-run on NEW seeds (+500000): widen each interval about the estimate by
+t(G-1, 0.95) / z(0.95) x sqrt(G / (G - 1)) (x1.05 at 30 groups, x1.27 at 7). Same pass rules. If it fails again the tool
+ships with the stated coverage printed beside every interval, not hidden.
