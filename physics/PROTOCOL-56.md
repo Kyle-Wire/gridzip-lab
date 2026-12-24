@@ -75,3 +75,10 @@ on 7 groups (rule >= 85 %): FAIL on calibration. The plain group bootstrap is to
 Change, then one re-run on NEW seeds (+500000): widen each interval about the estimate by
 t(G-1, 0.95) / z(0.95) x sqrt(G / (G - 1)) (x1.05 at 30 groups, x1.27 at 7). Same pass rules. If it fails again the tool
 ships with the stated coverage printed beside every interval, not hidden.
+
+## Amendment A3 (24 Dec 2026 ~20:45Z, after a 4-seed shakedown of the planted topology script, before the scored run)
+The 4-seed shakedown found 0 % detection for the topology statistic on every pattern, by construction: a hot spot that
+holds its group's highest point is the blob that never dies, so "largest finite persistence" leaves it out. The statistic
+is changed to the largest threshold-free cluster score (blob size^0.5 x water line^2, summed over water lines 0.1 SD
+apart, on the same k-nearest-neighbour graph, hot and cold sides, family p over both). Persistence pairs stay as the
+description. Scored run: 200 new seeds, rules of section 3 unchanged. The shakedown numbers are not counted.
