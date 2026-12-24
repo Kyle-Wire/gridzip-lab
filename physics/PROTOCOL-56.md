@@ -55,11 +55,15 @@ plain scan matches topology within 10 points, the simpler scan is what gets reco
 
 - Night response ratios (`response_ratio`, 7 tiles): water within 1-3 km below 0 (model wrong sign) P 60 %; built share
   0.3-0.7 P 60 %. Afternoon: tree share ratio > 3 P 70 %; built 1.5-3 P 55 %.
-- Night shape miss after scaling keeps a lake term (water 1000-3000 m, fam p <= 0.05) P 75 %; terrain position (cold air
-  pooling) not named P 70 %.
+- (Not a prediction: the first gate pass on the Madison tables, run before this protocol was written, already showed the
+  night shape miss keeping water within 1-3 km and grass within 1 km, and terrain position not named. Reported as seen.)
 - Topology on the Madison shape miss after the named terms: no blob beyond chance P 60 %.
 
 ## 5. Hand-off
 
 Each lead goes to the thread that owns the model as something to test, with its gain forecast and range. A habit for
 every model after every test is proposed as a change request (rules are frozen to 15 Jan 2027).
+
+## Amendment A1 (24 Dec 2026 ~20:10Z, before any planted test)
+Section 4's second bullet was first written as a prediction, but the gate had already been run on the Madison tables;
+it is now marked as seen, not predicted. Nothing else had been run.
