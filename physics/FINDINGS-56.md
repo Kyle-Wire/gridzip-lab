@@ -117,3 +117,10 @@ in a second city.
   b = +0.41 m) over-corrects the largest floods. Lead for the river owner: check the stage response to flow (channel
   width / floodplain roughness at high flow) and whether the range offset should depend on flow. Planted power 0.92 on
   the miss, 0.58 on the shape miss.
+- **Winter ice nights (CHI PR 311 tables, 1,129 wet nights, 19 spent practice stations, two arms):** whole-table gate
+  names nothing (planted power 1.00). Size 0.75x (product) / 0.82x (LC-k); cloud, sky long-wave and air effects
+  0.67-0.88x measured (too flat). Misses at "likely": 13 (7 stations) / 8 (5); at both levels 2 / 0 — too few to gate.
+  Missed refreezes lean to cloudier nights at every station with a miss (+0.65 / +0.86 SD sky long-wave) vs +0.17 for
+  a station-held-out linear reference: weak lead. False warnings lean to clear nights, but the reference does too
+  (-0.51 vs -0.65): borderline-night effect, not a fault. Note: conditioning residuals on obs to "hold" it is invalid
+  (any model that uses an input then shows a slope on it); the reference-model comparison is the fair null.
