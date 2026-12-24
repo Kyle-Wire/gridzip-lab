@@ -1,0 +1,302 @@
+{
+ "night": {
+  "size": {
+   "scale": 1.331084984303415,
+   "lo": 0.9545590824912716,
+   "hi": 1.6962624172590481,
+   "sd_ratio": 0.4962003216749202,
+   "r": 0.6604847973891597,
+   "size_share": 0.04568671101671429,
+   "n": 116,
+   "groups": 7
+  },
+  "ratio_100m": {
+   "built": {
+    "obs_slope": 0.543773663108653,
+    "model_slope": 0.2737343143929762,
+    "obs_t": 8.785067370180013,
+    "unit": "per 1 SD of the input",
+    "ratio": 0.5033975217337447,
+    "lo": 0.41453823678185087,
+    "hi": 0.6377885029443437,
+    "verdict": "too weak"
+   },
+   "tree": {
+    "obs_slope": 0.20665956550910158,
+    "model_slope": 0.0028147228609970783,
+    "obs_t": 6.083689085368119,
+    "unit": "per 1 SD of the input",
+    "ratio": 0.013620094739205836,
+    "lo": -0.0787910618341697,
+    "hi": 0.2636091682687995,
+    "verdict": "too weak, sign unsure"
+   },
+   "water": {
+    "obs_slope": 0.3229980907866603,
+    "model_slope": 0.04982071884020023,
+    "obs_t": 1.3249351386451556,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   }
+  },
+  "ratio_300m": {
+   "built": {
+    "obs_slope": 0.531051333489601,
+    "model_slope": 0.26299834904940766,
+    "obs_t": 7.14045635530644,
+    "unit": "per 1 SD of the input",
+    "ratio": 0.4952409163935518,
+    "lo": 0.4046846110924263,
+    "hi": 0.647474324052677,
+    "verdict": "too weak"
+   },
+   "tree": {
+    "obs_slope": 0.13966647744711064,
+    "model_slope": -0.03166259623712683,
+    "obs_t": 2.6805710438402293,
+    "unit": "per 1 SD of the input",
+    "ratio": -0.2267014735093962,
+    "lo": -0.6795034664439978,
+    "hi": 0.00409383504757227,
+    "verdict": "too weak, sign unsure"
+   },
+   "water": {
+    "obs_slope": 0.34938572433786336,
+    "model_slope": 0.040001878684025945,
+    "obs_t": 5.072028795819967,
+    "unit": "per 1 SD of the input",
+    "ratio": 0.11449202385081791,
+    "lo": -0.006337539978636231,
+    "hi": 0.23764633327279122,
+    "verdict": "too weak, sign unsure"
+   }
+  },
+  "ratio_1000m": {
+   "built": {
+    "obs_slope": 0.39858604723287666,
+    "model_slope": 0.21655851680286553,
+    "obs_t": 8.638471793184104,
+    "unit": "per 1 SD of the input",
+    "ratio": 0.5433168529262132,
+    "lo": 0.42279697523387616,
+    "hi": 0.7079353215289887,
+    "verdict": "too weak"
+   },
+   "tree": {
+    "obs_slope": 0.06400251472427496,
+    "model_slope": -0.0499947270717411,
+    "obs_t": 1.374901206741715,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   },
+   "water": {
+    "obs_slope": 0.4278304195519074,
+    "model_slope": 0.04508530829361481,
+    "obs_t": 6.190513037526939,
+    "unit": "per 1 SD of the input",
+    "ratio": 0.10538125909989142,
+    "lo": -0.16340698538009873,
+    "hi": 0.18026579881161742,
+    "verdict": "too weak, sign unsure"
+   }
+  },
+  "ratio_other": {
+   "water_3000": {
+    "obs_slope": 0.44415614102276013,
+    "model_slope": 0.0997084144987782,
+    "obs_t": 5.702018094921886,
+    "unit": "per 1 SD of the input",
+    "ratio": 0.22448955511271154,
+    "lo": -0.36769497902216497,
+    "hi": 0.30299186887770246,
+    "verdict": "too weak, sign unsure"
+   },
+   "dist_lake": {
+    "obs_slope": -0.25945652210618547,
+    "model_slope": -0.013482004139243123,
+    "obs_t": -1.813184473619325,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   },
+   "tpi_1000": {
+    "obs_slope": 0.06908089299353638,
+    "model_slope": -0.024536251091045607,
+    "obs_t": 1.1571813877817463,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   },
+   "elev": {
+    "obs_slope": -0.1772981725572553,
+    "model_slope": -0.0491971971617953,
+    "obs_t": -1.3085811699011027,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   }
+  }
+ },
+ "afternoon": {
+  "size": {
+   "scale": 0.24283983378621704,
+   "lo": 0.11278969286781065,
+   "hi": 0.3323770975508772,
+   "sd_ratio": 2.0278755717832784,
+   "r": 0.49244896679239186,
+   "size_share": 0.7568260052671025,
+   "n": 116,
+   "groups": 7
+  },
+  "ratio_100m": {
+   "built": {
+    "obs_slope": 0.26433183027741797,
+    "model_slope": 0.3731858146182867,
+    "obs_t": 7.741945031104558,
+    "unit": "per 1 SD of the input",
+    "ratio": 1.411808083145438,
+    "lo": 1.1308484745093725,
+    "hi": 2.0626828002007165,
+    "verdict": "too strong"
+   },
+   "tree": {
+    "obs_slope": 0.1141151606947137,
+    "model_slope": -0.2845405080563857,
+    "obs_t": 5.975227014910424,
+    "unit": "per 1 SD of the input",
+    "ratio": -2.493450531236616,
+    "lo": -3.78953930578828,
+    "hi": -1.7001082299245573,
+    "verdict": "wrong sign"
+   },
+   "water": {
+    "obs_slope": -0.03947260496416963,
+    "model_slope": -0.20161967176280537,
+    "obs_t": -0.1972490043349576,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   }
+  },
+  "ratio_300m": {
+   "built": {
+    "obs_slope": 0.25983094454859107,
+    "model_slope": 0.34174580236700774,
+    "obs_t": 7.661721188569937,
+    "unit": "per 1 SD of the input",
+    "ratio": 1.3152621330793715,
+    "lo": 1.0828164048142916,
+    "hi": 1.8149671824681737,
+    "verdict": "too strong"
+   },
+   "tree": {
+    "obs_slope": 0.0852192030327102,
+    "model_slope": -0.32812675520405443,
+    "obs_t": 2.689122588892032,
+    "unit": "per 1 SD of the input",
+    "ratio": -3.850385165865815,
+    "lo": -8.937226736822925,
+    "hi": -2.1992581450458513,
+    "verdict": "wrong sign"
+   },
+   "water": {
+    "obs_slope": -0.026364857672264295,
+    "model_slope": -0.2716855074579026,
+    "obs_t": -0.27400711707824815,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   }
+  },
+  "ratio_1000m": {
+   "built": {
+    "obs_slope": 0.22350342919560218,
+    "model_slope": 0.3396660248995616,
+    "obs_t": 6.847745412900255,
+    "unit": "per 1 SD of the input",
+    "ratio": 1.51973518313358,
+    "lo": 1.1736335635958022,
+    "hi": 1.909046229752156,
+    "verdict": "too strong"
+   },
+   "tree": {
+    "obs_slope": 0.05628587977505412,
+    "model_slope": -0.2936684120529419,
+    "obs_t": 1.5743465253732474,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   },
+   "water": {
+    "obs_slope": 0.06622000822818006,
+    "model_slope": -0.2663805265917193,
+    "obs_t": 1.4606761000151052,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   }
+  },
+  "ratio_other": {
+   "water_3000": {
+    "obs_slope": 0.10457682561494651,
+    "model_slope": 0.014947246338235614,
+    "obs_t": 1.9379920610446328,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   },
+   "dist_lake": {
+    "obs_slope": -0.07538500061315684,
+    "model_slope": 0.16289256760024506,
+    "obs_t": -1.7035725207157464,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   },
+   "tpi_1000": {
+    "obs_slope": -0.03020720674872552,
+    "model_slope": -0.073060100078153,
+    "obs_t": -0.943538311249332,
+    "unit": "per 1 SD of the input",
+    "ratio": null,
+    "lo": null,
+    "hi": null,
+    "verdict": "measured slope ~0: ratio not defined"
+   },
+   "elev": {
+    "obs_slope": -0.09987202762541326,
+    "model_slope": 0.056928930418412446,
+    "obs_t": -2.005519319361919,
+    "unit": "per 1 SD of the input",
+    "ratio": -0.5700187707406313,
+    "lo": -6.258412525716569,
+    "hi": 1.6910336194463538,
+    "verdict": "right size"
+   }
+  }
+ }
+}

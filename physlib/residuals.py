@@ -28,7 +28,7 @@ SCHEMA = "physlib-residual-table/1"; HELD_OUT = ("TEST", "SEALED")
 @dataclass
 class ResidualTable:
     y: np.ndarray; X: dict; groups: np.ndarray; meta: dict; coords: np.ndarray | None = None; order: np.ndarray | None = None
-    uses_obs: set = field(default_factory=set)
+    uses_obs: set = field(default_factory=set); dropped: dict = field(default_factory=dict)
 
     @property
     def n(self): return len(self.y)
@@ -73,8 +73,12 @@ def load(path, allow_held_out=False):
     if m.get("bucket") in HELD_OUT and not allow_held_out: raise PermissionError(f"{pathlib.Path(path).name} is a {m['bucket']} table: not read without allow_held_out=True (one look per cycle)")
     bad = check(path)
     if bad: raise ValueError("; ".join(bad))
-    d = _read(path); d = d[d[m["y"]].notna()].reset_index(drop=True); cols = list(m["inputs"]); ok = d[cols].notna().all(axis=1).values; d = d[ok].reset_index(drop=True)
-    return ResidualTable(y=d[m["y"]].values.astype(float), X={c: d[c].values.astype(float) for c in cols}, groups=d[m["groups"]].astype(str).values, meta=m,
+    d = _read(path); d = d[d[m["y"]].notna()].reset_index(drop=True); cols = list(m["inputs"]); ok = d[cols].notna().all(axis=1).values
+    g0 = d[m["groups"]].astype(str).nunique(); d = d[ok].reset_index(drop=True); lost = int((~ok).sum())
+    dropped = dict(rows=lost, groups=int(g0 - d[m["groups"]].astype(str).nunique()))      # P56 W2: say what was lost
+    if lost:
+        import warnings; warnings.warn(f"{pathlib.Path(path).name}: {lost} rows ({dropped['groups']} whole groups) dropped for a missing input")
+    return ResidualTable(dropped=dropped, y=d[m["y"]].values.astype(float), X={c: d[c].values.astype(float) for c in cols}, groups=d[m["groups"]].astype(str).values, meta=m,
                          coords=d[list(m["coords"])].values.astype(float) if m.get("coords") else None, order=d[m["order"]].values if m.get("order") else None,
                          uses_obs={c for c, s in m["inputs"].items() if s.get("uses_obs")})
 
@@ -108,7 +112,7 @@ def gate(t: ResidualTable, bar=None, n_perm=999, seed=0, tiles=36, planted=True)
             cap = t.meta["inputs"][k].get("cap"); gf = C.gain_forecast(y, X[k], g, cap=cap, n_boot=300, seed=seed); r.update(gain=gf["gain"], lo=gf["lo"], hi=gf["hi"])
             r["status"] = "LEAD" if gf["gain"] >= bar else "real but small: fixing it buys less than the bar"
         out[k] = r
-    res = dict(n=len(y), groups=int(len(set(g))), tiled=tiled, typical=typ, bar=float(bar), inputs=out, leads=[k for k, r in out.items() if r["status"] == "LEAD"])
+    res = dict(n=len(y), groups=int(len(set(g))), dropped=t.dropped, tiled=tiled, typical=typ, bar=float(bar), inputs=out, leads=[k for k, r in out.items() if r["status"] == "LEAD"])
     if planted:
         rng = np.random.default_rng(seed + 1); c, G = S._codes(g, len(y)); el = [k for k in X if k not in t.uses_obs and np.std(X[k]) > 0]; hits = tot = 0
         for k in (el if len(el) <= 3 else list(rng.choice(el, 3, replace=False))):

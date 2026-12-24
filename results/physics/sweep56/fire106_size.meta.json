@@ -1,0 +1,95 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FireSim",
+ "commit": "results/exp106 (main 6ced851)",
+ "run": "EXP-2026-106 practice fires, 48 h runs",
+ "bucket": "DEV",
+ "y": "ln_miss",
+ "y_def": "ln(model burned area at 48 h / real final area): log ratio, + = model too big",
+ "unit": "ln",
+ "groups": "state",
+ "coords": [
+  "x",
+  "y"
+ ],
+ "inputs": {
+  "ln_first": {
+   "unit": "",
+   "meaning": "ln_first",
+   "uses_obs": false,
+   "cap": null
+  },
+  "month_sin": {
+   "unit": "",
+   "meaning": "month_sin",
+   "uses_obs": false,
+   "cap": null
+  },
+  "month_cos": {
+   "unit": "",
+   "meaning": "month_cos",
+   "uses_obs": false,
+   "cap": null
+  },
+  "yrs_since_burn_1km": {
+   "unit": "",
+   "meaning": "yrs_since_burn_1km",
+   "uses_obs": false,
+   "cap": null
+  },
+  "rx_2km": {
+   "unit": "",
+   "meaning": "rx_2km",
+   "uses_obs": false,
+   "cap": null
+  },
+  "ne": {
+   "unit": "",
+   "meaning": "ne",
+   "uses_obs": false,
+   "cap": null
+  },
+  "share_humidity_proof": {
+   "unit": "",
+   "meaning": "share_humidity_proof",
+   "uses_obs": false,
+   "cap": null
+  },
+  "hours_rh90": {
+   "unit": "",
+   "meaning": "hours_rh90",
+   "uses_obs": false,
+   "cap": null
+  },
+  "station_rain_48h_mm": {
+   "unit": "",
+   "meaning": "station_rain_48h_mm",
+   "uses_obs": false,
+   "cap": null
+  },
+  "rain_hours": {
+   "unit": "",
+   "meaning": "rain_hours",
+   "uses_obs": false,
+   "cap": null
+  },
+  "frp_sum": {
+   "unit": "",
+   "meaning": "frp_sum",
+   "uses_obs": true,
+   "cap": null
+  },
+  "n_det": {
+   "unit": "",
+   "meaning": "n_det",
+   "uses_obs": true,
+   "cap": null
+  },
+  "days_detected": {
+   "unit": "",
+   "meaning": "days_detected",
+   "uses_obs": true,
+   "cap": null
+  }
+ }
+}

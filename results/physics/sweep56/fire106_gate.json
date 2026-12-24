@@ -1,0 +1,90 @@
+{
+ "n": 78,
+ "groups": 16,
+ "tiled": false,
+ "typical": 1.5032480258268803,
+ "bar": 0.15032480258268804,
+ "inputs": {
+  "ln_first": {
+   "rho": 0.32759077424497957,
+   "fam_p": 0.167,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "month_sin": {
+   "rho": 0.28468080509705285,
+   "fam_p": 0.435,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "month_cos": {
+   "rho": -0.38229042559143295,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "yrs_since_burn_1km": {
+   "rho": -0.12307982841089528,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "rx_2km": {
+   "rho": -0.24343224778004457,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "ne": {
+   "rho": -0.36303009472103476,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "share_humidity_proof": {
+   "rho": 0.13123073739786717,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "hours_rh90": {
+   "rho": -0.4669400111996625,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "station_rain_48h_mm": {
+   "rho": -0.6324853416408636,
+   "fam_p": 0.213,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "rain_hours": {
+   "rho": -0.4276179870598312,
+   "fam_p": 1.0,
+   "uses_obs": false,
+   "status": "not found"
+  },
+  "frp_sum": {
+   "rho": -0.19867477225113442,
+   "fam_p": 1.0,
+   "uses_obs": true,
+   "status": "built from the measurement: shown, never a lead"
+  },
+  "n_det": {
+   "rho": -0.4312158591695094,
+   "fam_p": 0.01,
+   "uses_obs": true,
+   "status": "built from the measurement: shown, never a lead"
+  },
+  "days_detected": {
+   "rho": -0.5283478514711735,
+   "fam_p": 0.001,
+   "uses_obs": true,
+   "status": "built from the measurement: shown, never a lead"
+  }
+ },
+ "leads": [],
+ "planted_power": 0.6666666666666666,
+ "note": null
+}

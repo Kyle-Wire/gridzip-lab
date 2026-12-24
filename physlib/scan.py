@@ -104,7 +104,8 @@ def screen(y, X, groups=None, n_perm=999, seed=0, order=None, shift=False, min_g
     levels = {}
     if c is not None and 2 <= G < n:
         Rg = _gmean(R, c, G); yg = _gmean(ry[:, None], c, G)[:, 0]
-        if G >= min_groups:         # with fewer groups a between-group signal cannot be tested at all
+        ym = _gmean(y[:, None], c, G)[:, 0]; demeaned = ym.var() <= 1e-6 * y.var()     # P56 W1: y is anomalies about its group mean
+        if G >= min_groups and not demeaned:    # fewer groups, or nothing between groups to find: no between level
             live_b = Rg.std(0) > 1e-9; rgz = _z(np.column_stack([rankdata(Rg[:, j]) for j in range(Rg.shape[1])]))
             st = rgz.T @ _z(rankdata(yg)[:, None])[:, 0]; nl = np.empty((n_perm, len(names)))
             for i in range(n_perm): nl[i] = rgz.T @ _z(rankdata(rng.permutation(yg))[:, None])[:, 0]
