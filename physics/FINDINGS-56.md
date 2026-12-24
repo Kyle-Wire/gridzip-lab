@@ -43,8 +43,7 @@ stand-in only, the engine was not rerun).
 
 **Leads sent to the heat thread, as tests:** (1) night: open-grass radiative cooling and lake warmth within 1-3 km are
 ~0.1-0.3x their measured size (same water-place effect as NYC EXP-151, now in a second city); (2) afternoon: tree
-cooling has the wrong sign against lawns (fix tree air coupling before any size change); (3) height: add a cell-height
-lapse correction (cheapest, physical, both windows).
+cooling has the wrong sign against lawns (fix tree air coupling before any size change); (3) height: possible only (see the correction below).
 
 ## 2. Wildfire size, house floods, ice
 
@@ -91,3 +90,11 @@ points per place, not another statistic.
 After every scored test, the model's thread runs `python -m physlib.after_test <its residual table>` and pastes the
 summary lines plus the leads into its result note; leads go back as tests. Proposed as a change request (rules frozen
 to 15 Jan 2027), not adopted here.
+
+## Correction (24 Dec 2026 ~21:10Z, after the coordinator's check)
+The height slope is 7.2 K/km (3.9 F per 1,000 ft), near the standard 6.5 K/km; the first chat message misstated it in
+F per 10 ft and was corrected. Pole ground spans 257-343 m (within-tile SD 16 m). Tile bootstrap with small-group
+widening, afternoon shape miss: elevation alone 7.1 K/km (4.2-11.0); with built/tree 100 m 7.2 (4.0-8.0); adding lake
+distance and water within 3 km 5.4 (0.2-7.8); adding built 300 m and 1 km 5.3 (-0.3-8.0). The height term is tangled
+with lake distance and paved share and cannot be separated on 7 tiles: lead 3 is downgraded to "possible", to be judged
+in a second city.
