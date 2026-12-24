@@ -43,3 +43,15 @@ def test_persistence_pairs():
     pr = T.persistence(np.array([3.0, 1.0, 2.0, 0.0]), nb)
     fin = [(b, d) for b, d, _ in pr if np.isfinite(d)]
     assert fin == [(2.0, 1.0)]
+
+
+def test_after_test_runs_shape_gate_on_raw_levels(tmp_path):
+    import pandas as pd
+    from physlib import residuals as R, after_test as A
+    rng = np.random.default_rng(7); g = np.repeat(np.arange(8), 15); x = rng.normal(size=120)
+    obs = 20 + 3 * g + x + 0.3 * rng.normal(size=120); pred = 20.5 + 3 * g + 0.4 * x + 0.1 * rng.normal(size=120)   # levels, too weak response
+    d = pd.DataFrame(dict(g=g, obs=obs, pred=pred, e=pred - obs, x=x)); p = tmp_path / "t.csv"
+    R.write(d, dict(engine="test", commit="0", bucket="SANDBOX", y="e", y_def="model minus measured", unit="m", obs="obs", pred="pred",
+                    groups="g", inputs={"x": {"uses_obs": False}}), p)
+    r = A.run(p, n_perm=99)
+    assert "gate/shape miss" in r and r["response_ratio"]["x"]["verdict"] == "too weak"

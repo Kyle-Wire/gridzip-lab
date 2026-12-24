@@ -1,0 +1,102 @@
+{
+ "table": "/tmp/cz/out/fire106_stops.csv",
+ "n": 40,
+ "groups": 13,
+ "dropped": {
+  "rows": 0,
+  "groups": 0
+ },
+ "gate/miss": {
+  "n": 40,
+  "groups": 13,
+  "dropped": {
+   "rows": 0,
+   "groups": 0
+  },
+  "tiled": false,
+  "typical": 0.5344285857433277,
+  "bar": 0.05344285857433278,
+  "inputs": {
+   "ln_first": {
+    "rho": 0.35213238264361457,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "month_sin": {
+    "rho": 0.34470761664584637,
+    "fam_p": 0.844,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "month_cos": {
+    "rho": 0.43431190724776875,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "share_humidity_proof": {
+    "rho": -0.11396704957676172,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "hours_rh90": {
+    "rho": -0.22064219363561466,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "grew_in_rh90_hours": {
+    "rho": 0.42599960937763226,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "max_share_stopped": {
+    "rho": 0.044199569608779826,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "hours_half_stopped": {
+    "rho": -0.060374818855051346,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "station_rain_48h_mm": {
+    "rho": 0.2745206158426719,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   },
+   "rain_hours": {
+    "rho": 0.34203748505558923,
+    "fam_p": 1.0,
+    "uses_obs": false,
+    "status": "not found"
+   }
+  },
+  "leads": [],
+  "planted_power": 0.4166666666666667,
+  "note": "this table would miss a moderate effect more often than not: 'not found' here is weak evidence; add independent groups"
+ },
+ "space": {
+  "neighbour": {
+   "moran_I": -0.06816286613430537,
+   "p": 0.399,
+   "k": 8,
+   "null_95": 0.04248978813186389
+  },
+  "hot_spot_scan": {
+   "stat": 0.45069940915950013,
+   "fam_p": 0.417,
+   "null_95": 0.8088642563471213
+  }
+ },
+ "summary": [
+  "Gate on the miss: leads none; planted power 0.42. this table would miss a moderate effect more often than not: 'not found' here is weak evidence; add independent groups",
+  "Space: neighbour check p 0.399 (Moran -0.07); hot-spot scan p 0.417."
+ ]
+}

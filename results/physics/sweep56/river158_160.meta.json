@@ -1,0 +1,40 @@
+{
+ "schema": "physlib-residual-table/1",
+ "engine": "FloodSim",
+ "commit": "main benchmarks/cycles/c8 exp158+exp160",
+ "run": "EXP-158/160 river peaks, 6 creeks",
+ "bucket": "DEV",
+ "y": "e",
+ "y_def": "model minus USGS peak level (m)",
+ "unit": "m",
+ "obs": "obs",
+ "pred": "model",
+ "groups": "gauge",
+ "order": "year",
+ "inputs": {
+  "ln_q_rel": {
+   "unit": "ln",
+   "meaning": "peak flow vs the creek's median peak flow (USGS flow: measured input, not the level)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "year": {
+   "unit": "yr",
+   "meaning": "date (channel or datum change over time)",
+   "uses_obs": false,
+   "cap": null
+  },
+  "month_sin": {
+   "unit": "",
+   "meaning": "season",
+   "uses_obs": false,
+   "cap": null
+  },
+  "month_cos": {
+   "unit": "",
+   "meaning": "season",
+   "uses_obs": false,
+   "cap": null
+  }
+ }
+}
