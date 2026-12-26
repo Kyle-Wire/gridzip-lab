@@ -31,6 +31,18 @@ Settings for lpaq1g are environment variables: `GFLAGS` (bit field of graft cont
 - `codelen/`: a separate, CPU-only scorer that rates probabilistic forecasts by the bits needed to code real readings, with an integer arithmetic coder to verify the round trip. Its conventions follow the SPARC field-model scores in the separate `sparc-transformers` repo (`docs/design/field-model.md`, `src/sparc_tf/bits.py`), and its tests check agreement within 1e-5 bits.
 - `results/` holds committed JSON/logs of finished runs; `work/` (git-ignored) holds local experiment harnesses (`work/exp/run_round*.py`, `run_full8.py`).
 
+## Engineering rules enforced by code (Kyle, 26 Dec 2026)
+
+`tools/guard/` (README there; the original is in climate-home-inspection, change it there). In a new clone run `python tools/guard/guard.py install` first. It refuses changes to fenced files
+(`.guard/fence/`), warns when a new function copies an existing one, and at push runs the critical requirements your files can break
+(`.guard/requirements.json`: the must-follow list, each with its check).
+- If the fence refuses, stop and ask Kyle. Don't work around it, and never use `--no-verify`.
+- A duplicate warning: reuse the existing function, or say in the PR why not.
+- New messy, generated or one-off code goes behind a small interface listed in `.guard/surfaces.json`.
+- New numeric or parsing code gets a property and a fuzz target (`guard.py fuzz`). A bug that is found stays saved as a case.
+  `guard.py mutate` shows which errors your tests would miss.
+- A new critical requirement needs a planted break: `guard.py require --prove <id>`.
+
 ## Physics residual diagnostics
 
 `physlib/` and `physics/` read the errors of SPARC's physics engines. `physics/RESIDUAL-GATE.md` is the standing rule

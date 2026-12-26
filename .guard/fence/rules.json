@@ -1,0 +1,7 @@
+{
+  "rules": [
+    {"id": "protocols", "mode": "append", "paths": ["physics/PROTOCOL*.md"], "why": "a pass rule is written before the score: add a dated amendment"},
+    {"id": "residual-gate", "mode": "freeze", "paths": ["physics/RESIDUAL-GATE.md"], "why": "the standing rule for every engine, adopted by Kyle 10 Dec 2026"},
+    {"id": "private-texts", "mode": "local", "paths": ["data/docs_*.txt"], "why": "experiment 3's texts are private"}
+  ]
+}

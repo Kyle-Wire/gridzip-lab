@@ -1,0 +1,7 @@
+{
+  "requirements": [
+    {"id": "no-lead-without-the-gate", "must": "the gate finds a planted effect, stays quiet on noise, and refuses held-out tables", "paths": ["physlib/**"], "check": ["python", "-m", "pytest", "-q", "-x", "-o", "addopts=", "-p", "no:cacheprovider", "physlib/test_residuals.py"], "break": {"file": "physlib/residuals.py", "find": "HELD_OUT = (\"TEST\", \"SEALED\")", "replace": "HELD_OUT = (\"TEST\",)"}},
+    {"id": "lossless", "must": "what is coded comes back exactly, and its size is the size that is reported", "paths": ["codelen/**"], "check": ["python", "-m", "codelen.test_codelen"], "break": {"file": "codelen/coder.py", "find": "self.pending += 1; self.low -= QTR", "replace": "self.low -= QTR"}},
+    {"id": "research-stays-out", "must": "the tools never import the script behind one finding", "paths": ["physlib/**", "codelen/**", "src/**", ".guard/surfaces*.json"], "check": ["python", "tools/guard/guard.py", "surfaces"], "break": {"file": "codelen/coder.py", "find": "", "replace": "\nimport physics.aij_c\n"}}
+  ]
+}

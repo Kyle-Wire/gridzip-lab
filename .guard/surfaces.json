@@ -1,0 +1,6 @@
+{
+  "modules": [
+    {"name": "guard", "inside": ["tools/guard/inside/*.py"], "door": ["tools/guard/guard.py"], "why": "one command line; how each check works can change without touching a caller"},
+    {"name": "write-ups", "inside": ["physics/**", "results/**"], "door": [], "why": "scripts that made one finding; the tools in physlib/, codelen/ and src/ never depend on one"}
+  ]
+}
