@@ -21,6 +21,9 @@ the packages and the model everything but `dupes` and `mutate` still works, and 
   git, so it does not matter how the file was changed. After an edit, the duplicate check on that file.
 - **git**: before a commit, the fence. Before a push, `check` (fence, interfaces, and the requirements your files can break).
 
+The checks at push run in the first Python 3 on the path, or in `SPARC_PYTHON`. It needs the repo's own packages. When one is
+missing, the push stops and names it.
+
 ## The files in `.guard/`
 
 - `fence/*.json`: rules, each with `mode` `deny` (never), `freeze` (once on main, never), `append` (only add lines; it may move

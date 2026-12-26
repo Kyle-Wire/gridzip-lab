@@ -7,6 +7,8 @@ is a planted violation: --prove applies it to a copy and the check has to fail, 
 from __future__ import annotations
 
 import os
+import re
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -17,6 +19,10 @@ def _holds(root: Path, r: dict, prove: bool) -> str | None:
     limit = r.get("timeout", 300)
     if not prove:
         ok, out = scratch.run(r["check"], root, limit)
+        missing = re.search(r"No module named '?([\w.]+)", out)
+        if not ok and missing:
+            return (f"{r['id']} could not be checked: this Python ({sys.executable}) has no {missing[1]}. Install the repo's packages "
+                    f"in it, or name one that has them in SPARC_PYTHON")
         return None if ok else f"{r['id']} is broken: {r['must']}\n    " + "\n    ".join(out.splitlines()[-8:])
     b = r["break"]
     with scratch.copy(root) as tree:

@@ -22,7 +22,9 @@ def command(words: list[str]) -> list[str]:
 def run(words: list[str], cwd: Path, timeout: float) -> tuple[bool, str]:
     # the copy's own code comes first, or an installed (pip -e) package would be tested in its place
     path = os.pathsep.join(filter(None, [str(cwd / "src"), str(cwd), os.environ.get("PYTHONPATH")]))
-    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": path}
+    # git sets GIT_DIR and the like for its hooks; left in, a test that makes its own repo would commit to this one
+    outer = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env = {**outer, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": path}
     try:
         r = subprocess.run(command(words), cwd=cwd, capture_output=True, timeout=timeout, env=env)
     except subprocess.TimeoutExpired:
