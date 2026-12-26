@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/tools/guard/hook.sh\" hook claude", "timeout": 20 }] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/tools/guard/hook.sh\" hook claude", "timeout": 30 }] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [{ "type": "command", "command": "sh \"$CLAUDE_PROJECT_DIR/tools/guard/hook.sh\" hook claude", "timeout": 60 }] }
+    ]
+  }
+}
